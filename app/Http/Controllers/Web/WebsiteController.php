@@ -338,6 +338,17 @@ class WebsiteController extends Controller
         ]);
     }
 
+    public function apply(): Response
+    {
+        $collegeDetails = $this->getCollegeDetails();
+        $generalSettings = $this->getSettingsByGroup('general');
+
+        return Inertia::render('apply', [
+            'collegeDetails' => $collegeDetails,
+            'generalSettings' => $generalSettings,
+        ]);
+    }
+
     /**
      * Helper: Get settings by group as key-value array.
      */

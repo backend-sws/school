@@ -82,12 +82,25 @@ Route::prefix(env('API_VERSION', 'v1'))->name('api.')->group(function () {
 
         Route::get('r2/asset', [\App\Http\Controllers\Api\V1\R2\R2Controller::class, 'streamAsset']);
         Route::get('public/r2/asset', [\App\Http\Controllers\Api\V1\R2\R2Controller::class, 'streamAsset']);
+        Route::get('r2/view-url', [\App\Http\Controllers\Api\V1\R2\R2Controller::class, 'viewUrl']);
+        Route::get('r2/proxy', [\App\Http\Controllers\Api\V1\R2\R2Controller::class, 'proxy']);
+        Route::post('r2/upload-url', [\App\Http\Controllers\Api\V1\R2\R2Controller::class, 'uploadUrl'])->middleware('throttle:60,1');
+        Route::post('r2/upload', [\App\Http\Controllers\Api\V1\R2\R2Controller::class, 'upload'])->middleware('throttle:30,1');
 
         Route::post('grievances', [\App\Http\Controllers\Api\V1\Grievance\GrievanceController::class, 'publicStore']);
         Route::post('feedback', [\App\Http\Controllers\Api\V1\Grievance\FeedbackController::class, 'store']);
 
         // ID Card verification (public, no auth)
         Route::get('verify/id-card/{token}', [\App\Http\Controllers\Api\V1\IdCards\IdCardVerificationController::class, 'verify']);
+
+        // Public Online Admission Application
+        Route::prefix('admission')->name('admission.')->group(function () {
+            Route::get('options', [\App\Http\Controllers\Api\V1\PublicAdmission\PublicAdmissionController::class, 'options']);
+            Route::post('apply', [\App\Http\Controllers\Api\V1\PublicAdmission\PublicAdmissionController::class, 'submit'])
+                ->middleware('throttle:10,1');
+            Route::get('track', [\App\Http\Controllers\Api\V1\PublicAdmission\PublicAdmissionController::class, 'track'])
+                ->middleware('throttle:30,1');
+        });
 
     });
 

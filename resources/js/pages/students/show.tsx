@@ -798,7 +798,7 @@ const StudentShow = () => {
             {/* Documents section */}
             <div className="grid gap-6 grid-cols-1">
               <VerifiedDocumentsCard
-                documents={student?.documents || []}
+                documents={student?.documents || (student as any)?.user?.documents || []}
                 isLoading={isLoading}
               />
             </div>

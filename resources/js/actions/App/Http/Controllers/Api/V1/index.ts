@@ -6,6 +6,7 @@ import Organization from './Organization'
 import Grievance from './Grievance'
 import R2 from './R2'
 import IdCards from './IdCards'
+import PublicAdmission from './PublicAdmission'
 import Notifications from './Notifications'
 import Lms from './Lms'
 import Support from './Support'
@@ -39,6 +40,7 @@ Organization: Object.assign(Organization, Organization),
 Grievance: Object.assign(Grievance, Grievance),
 R2: Object.assign(R2, R2),
 IdCards: Object.assign(IdCards, IdCards),
+PublicAdmission: Object.assign(PublicAdmission, PublicAdmission),
 Notifications: Object.assign(Notifications, Notifications),
 Lms: Object.assign(Lms, Lms),
 Support: Object.assign(Support, Support),

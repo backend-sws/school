@@ -219,4 +219,9 @@ class StudentProfile extends Model
     {
         return $this->hasMany(StudentLeaveApplication::class, 'user_id', 'user_id');
     }
+
+    public function documents(): HasMany
+    {
+        return $this->hasMany(StudentDocument::class, 'user_id', 'user_id');
+    }
 }

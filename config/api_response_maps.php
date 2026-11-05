@@ -85,6 +85,8 @@ return [
             'has_local_guardian',
             'discount_reason',
             'online_transaction_id',
+            'user.email',
+            'user.contact_email',
         ],
         'enricher' => \App\Services\ApiResponseEnrichers\ApplicationShowEnricher::class,
     ],
