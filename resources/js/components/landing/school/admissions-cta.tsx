@@ -33,7 +33,7 @@ export function AdmissionsCTA() {
 
                     <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 shrink-0">
                         <a
-                            href="/academics#admission"
+                            href="/apply"
                             className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 bg-white text-primary text-xs sm:text-sm font-bold uppercase tracking-widest rounded-xl hover:bg-white/90 transition-colors group"
                         >
                             Apply Now

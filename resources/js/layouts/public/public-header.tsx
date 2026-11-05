@@ -278,7 +278,16 @@ export function PublicHeader() {
                     </Link>
 
                     {/* Desktop Login/Account */}
-                    <div className="hidden xl:flex items-center gap-4 shrink-0">
+                    <div className="hidden xl:flex items-center gap-3 shrink-0">
+                        <Button
+                            asChild
+                            variant="outline"
+                            className="border-primary/60 text-primary hover:bg-primary hover:text-primary-foreground font-semibold px-4 py-2 text-xs sm:text-sm rounded-lg h-auto transition-all shadow-sm"
+                        >
+                            <Link href="/apply">
+                                Apply Online
+                            </Link>
+                        </Button>
                         <div className="relative group">
                             {isLoggedIn ? (
                                 <>

@@ -153,6 +153,41 @@ export function useAdmissionFormStore(): UseFormReturn<ApplicationDeskFormValues
                 }
             }
 
+            // Fallbacks for mother_name & email if not set directly on application root
+            if (!merged.mother_name && (prefillData.guardian_snapshot as any)?.mother_name) {
+                merged.mother_name = (prefillData.guardian_snapshot as any).mother_name;
+            }
+            if (!merged.email) {
+                if (prefillData.user?.contact_email) {
+                    merged.email = prefillData.user.contact_email;
+                } else if (prefillData.user?.email && !prefillData.user.email.includes("@internal.local")) {
+                    merged.email = prefillData.user.email;
+                }
+            }
+
+            // Normalize documents into key-value map for form field bindings
+            const docsObj: Record<string, string> = {};
+            if (prefillData.documents) {
+                if (Array.isArray(prefillData.documents)) {
+                    for (const d of prefillData.documents) {
+                        const k = d.doc_type || d.field_key || d.key;
+                        const p = d.path || d.file_url || d.url;
+                        if (k && p) docsObj[k] = p;
+                    }
+                } else if (typeof prefillData.documents === "object") {
+                    Object.assign(docsObj, prefillData.documents);
+                }
+            }
+            if (prefillData.photo_url && !docsObj.photo) {
+                docsObj.photo = prefillData.photo_url;
+            }
+            if (Object.keys(docsObj).length > 0) {
+                merged.documents = {
+                    ...((merged.documents as Record<string, string>) || {}),
+                    ...docsObj,
+                };
+            }
+
             // Handle relations
             if (prefillData.admission_head?.main_stream_id) {
                 merged.stream_id = String(prefillData.admission_head.main_stream_id);

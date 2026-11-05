@@ -44,6 +44,17 @@ export function MobileNav({ isOpen }: MobileNavProps) {
 
             {/* Scrollable content */}
             <div className="flex-1 overflow-y-auto overscroll-contain px-4 pb-8">
+                {/* Section: Quick Apply */}
+                <div className="pt-2 pb-1">
+                    <Link
+                        href="/apply"
+                        className="flex items-center justify-between min-h-[48px] px-4 py-3 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-sm hover:bg-primary/95 transition-colors"
+                    >
+                        <span>Apply Online for Admission</span>
+                        <ArrowRight className="h-4 w-4 shrink-0" />
+                    </Link>
+                </div>
+
                 {/* Section: Main navigation */}
                 <div className="py-2">
                     <div className="flex items-center gap-2 px-2 py-3">

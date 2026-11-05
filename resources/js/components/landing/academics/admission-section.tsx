@@ -19,15 +19,26 @@ export function AdmissionSection({
     return (
         <div className="space-y-8">
             {/* Section Header */}
-            <div>
-                <div className="section-title-label">Admission Process</div>
-                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-                    Join Our Academic Community
-                </h2>
-                <p className="text-muted-foreground max-w-2xl">
-                    Follow these simple steps to complete your admission to our college.
-                    For any queries, contact the admission office.
-                </p>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div className="section-title-label">Admission Process</div>
+                    <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
+                        Join Our Academic Community
+                    </h2>
+                    <p className="text-muted-foreground max-w-2xl">
+                        Follow these simple steps to complete your admission to our institution.
+                        For any queries, contact the admission office.
+                    </p>
+                </div>
+                <div className="shrink-0">
+                    <a
+                        href="/apply"
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-semibold rounded-xl hover:bg-primary/90 shadow-md transition-colors"
+                    >
+                        Apply Online Now
+                        <ExternalLink className="w-4 h-4" />
+                    </a>
+                </div>
             </div>
 
             {/* Steps Grid */}

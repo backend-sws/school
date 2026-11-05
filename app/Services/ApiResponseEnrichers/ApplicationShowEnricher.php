@@ -43,10 +43,36 @@ class ApplicationShowEnricher implements ResponseMapEnricherContract
             ?? $source->lmsSection?->name
             ?? null;
 
+        $vDocs = \App\Models\AdmissionVerificationData::where('admission_application_id', $source->id)
+            ->where('field_type', 'file')
+            ->get();
+
+        $docs = [];
+        foreach ($vDocs as $vd) {
+            if (!empty($vd->file_url)) {
+                $docs[] = [
+                    'doc_type' => $vd->field_key,
+                    'path' => $vd->file_url,
+                    'file_url' => $vd->file_url,
+                    'field_key' => $vd->field_key,
+                ];
+            }
+        }
+
+        if (!empty($source->photo_url) && !collect($docs)->contains('doc_type', 'photo')) {
+            $docs[] = [
+                'doc_type' => 'photo',
+                'path' => $source->photo_url,
+                'file_url' => $source->photo_url,
+                'field_key' => 'photo',
+            ];
+        }
+
         return [
             'main_stream_name' => $mainStreamName,
             'branch_stream_name' => $branchStreamName,
             'section_name' => $sectionName,
+            'documents' => $docs,
         ];
     }
 }

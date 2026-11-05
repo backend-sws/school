@@ -22,3 +22,4 @@ Route::get('/academics', [WebsiteController::class, 'academics'])->name('academi
 Route::get('/departments', [WebsiteController::class, 'departments'])->name('departments');
 Route::get('/facilities', [WebsiteController::class, 'facilities'])->name('facilities');
 Route::get('/training-placement', [WebsiteController::class, 'trainingPlacement'])->name('training-placement');
+Route::get('/apply', [WebsiteController::class, 'apply'])->name('apply');

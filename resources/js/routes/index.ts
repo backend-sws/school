@@ -1828,3 +1828,81 @@ paymentSuccess.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
         })
     
     paymentSuccess.form = paymentSuccessForm
+/**
+* @see \App\Http\Controllers\Web\WebsiteController::apply
+ * @see app/Http/Controllers/Web/WebsiteController.php:341
+ * @route '/apply'
+ */
+export const apply = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: apply.url(options),
+    method: 'get',
+})
+
+apply.definition = {
+    methods: ["get","head"],
+    url: '/apply',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\Web\WebsiteController::apply
+ * @see app/Http/Controllers/Web/WebsiteController.php:341
+ * @route '/apply'
+ */
+apply.url = (options?: RouteQueryOptions) => {
+    return apply.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Web\WebsiteController::apply
+ * @see app/Http/Controllers/Web/WebsiteController.php:341
+ * @route '/apply'
+ */
+apply.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: apply.url(options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\Web\WebsiteController::apply
+ * @see app/Http/Controllers/Web/WebsiteController.php:341
+ * @route '/apply'
+ */
+apply.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: apply.url(options),
+    method: 'head',
+})
+
+    /**
+* @see \App\Http\Controllers\Web\WebsiteController::apply
+ * @see app/Http/Controllers/Web/WebsiteController.php:341
+ * @route '/apply'
+ */
+    const applyForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: apply.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \App\Http\Controllers\Web\WebsiteController::apply
+ * @see app/Http/Controllers/Web/WebsiteController.php:341
+ * @route '/apply'
+ */
+        applyForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: apply.url(options),
+            method: 'get',
+        })
+            /**
+* @see \App\Http\Controllers\Web\WebsiteController::apply
+ * @see app/Http/Controllers/Web/WebsiteController.php:341
+ * @route '/apply'
+ */
+        applyForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: apply.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    apply.form = applyForm
