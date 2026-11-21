@@ -77,12 +77,13 @@ trait BelongsToDefaultInstitution
     public static function getDefaultInstitutionId(User $user): ?int
     {
         // Primary: user_roles with institution_id
-        $role = $user->roles()->withoutGlobalScope('institution_scope')
-            ->whereNotNull('user_roles.institution_id')
-            ->first();
+        $roleInstitutionId = DB::table('user_roles')
+            ->where('user_id', $user->id)
+            ->whereNotNull('institution_id')
+            ->value('institution_id');
 
-        if ($role && $role->pivot->institution_id !== null) {
-            return (int) $role->pivot->institution_id;
+        if ($roleInstitutionId !== null) {
+            return (int) $roleInstitutionId;
         }
 
         // Fallback: student_profiles (for students without explicit role scope)
@@ -112,7 +113,7 @@ trait BelongsToDefaultInstitution
             return (int) $configId;
         }
 
-        return Institution::value('id');
+        return DB::table('institutions')->value('id');
     }
 
     /**
@@ -123,23 +124,21 @@ trait BelongsToDefaultInstitution
     public static function allowedInstitutionIds(User $user): array
     {
         // Global admin / super admin with global role scope can access all institutions
-        $hasGlobalScope = false;
-        if (method_exists($user, 'isGlobal') && $user->isGlobal()) {
-            $hasGlobalScope = true;
-        } elseif ($user->roles()->withoutGlobalScope('institution_scope')
-            ->whereHas('roleScopes', fn($q) => $q->where('scope_type', 'global'))
-            ->exists()) {
-            $hasGlobalScope = true;
-        }
+        $hasGlobalScope = DB::table('user_roles')
+            ->join('role_scopes', 'user_roles.role_id', '=', 'role_scopes.role_id')
+            ->where('user_roles.user_id', $user->id)
+            ->where('role_scopes.scope_type', 'global')
+            ->exists();
 
         if ($hasGlobalScope) {
-            return Institution::pluck('id')->map(fn($id) => (int) $id)->all();
+            return DB::table('institutions')->pluck('id')->map(fn($id) => (int) $id)->all();
         }
 
-        // From roles: institution_id NOT NULL
-        $fromRoles = $user->roles()->withoutGlobalScope('institution_scope')
-            ->whereNotNull('user_roles.institution_id')
-            ->pluck('user_roles.institution_id')
+        // From user_roles: institution_id NOT NULL
+        $fromRoles = DB::table('user_roles')
+            ->where('user_id', $user->id)
+            ->whereNotNull('institution_id')
+            ->pluck('institution_id')
             ->map(fn($id) => (int) $id)
             ->unique()
             ->values()
@@ -170,7 +169,7 @@ trait BelongsToDefaultInstitution
             if ($configId !== null && $configId !== '') {
                 return [(int) $configId];
             }
-            return Institution::pluck('id')->map(fn($id) => (int) $id)->all();
+            return DB::table('institutions')->pluck('id')->map(fn($id) => (int) $id)->all();
         }
 
         return $merged;
@@ -279,7 +278,11 @@ trait BelongsToDefaultInstitution
 
             $user = request()->user() ?? auth()->user();
             if ($user !== null) {
-                $isGlobal = $user->roles()->withoutGlobalScope('institution_scope')->whereHas('roleScopes', fn($q) => $q->where('scope_type', 'global'))->exists();
+                $isGlobal = DB::table('user_roles')
+                    ->join('role_scopes', 'user_roles.role_id', '=', 'role_scopes.role_id')
+                    ->where('user_roles.user_id', $user->id)
+                    ->where('role_scopes.scope_type', 'global')
+                    ->exists();
 
                 if ($isGlobal) {
                     return;
