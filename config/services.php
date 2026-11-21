@@ -49,11 +49,12 @@ return [
     ],
 
     'sms' => [
-        'api_key'        => env('SMS_API_KEY'),
-        'sender_id'      => env('SMS_SENDER_ID'),
-        'template_id'    => env('SMS_TEMPLATE_ID'),
-        'base_url'       => env('SMS_BASE_URL', 'http://web.adcruxmedia.in/vb/apikey.php'),
-        'short_url_base' => env('SMS_SHORT_URL_BASE'), // e.g. https://pds.in — for compact short URLs in SMS
+        'api_key'                     => env('SMS_API_KEY'),
+        'sender_id'                   => env('SMS_SENDER_ID'),
+        'template_id'                 => env('SMS_TEMPLATE_ID'),
+        'dlt_admission_otp_template_id' => env('DLT_TE_ADMISSION_OTP'),
+        'base_url'                    => env('SMS_BASE_URL', 'http://web.adcruxmedia.in/vb/apikey.php'),
+        'short_url_base'              => env('SMS_SHORT_URL_BASE'), // e.g. https://pds.in — for compact short URLs in SMS
     ],
 
     'whatsapp' => [
@@ -67,6 +68,11 @@ return [
 
     'google' => [
         'analytics_id' => env('GA_MEASUREMENT_ID'),
+    ],
+
+    'razorpay' => [
+        'key' => env('RAZORPAY_KEY', env('RAZORPAY_KEY_ID', '')),
+        'secret' => env('RAZORPAY_SECRET', env('RAZORPAY_KEY_SECRET', '')),
     ],
 
 ];

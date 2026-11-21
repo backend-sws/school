@@ -25,6 +25,7 @@ interface SmartDateTimePickerProps {
     placeholder?: string
     disabled?: boolean
     className?: string
+    inputClassName?: string
     /** Current locale for formatting, defaults to users locale */
     locale?: any
     /** Show seconds in time-related modes */
@@ -41,6 +42,7 @@ export function SmartDateTimePicker({
     placeholder,
     disabled,
     className,
+    inputClassName,
     locale,
     showSeconds = false,
     size = "default",
@@ -233,7 +235,8 @@ export function SmartDateTimePicker({
                         placeholder={placeholder || (
                             mode === "time" ? "HH:mm" :
                                 mode === "year" ? "YYYY" :
-                                    mode === "month" ? "MM/YYYY" : "DD/MM/YYYY"
+                                    mode === "month" ? "MM/YYYY" :
+                                        mode === "datetime" ? "DD/MM/YYYY HH:mm" : "DD/MM/YYYY"
                         )}
                         disabled={disabled}
                         className={cn(
@@ -241,6 +244,7 @@ export function SmartDateTimePicker({
                             !value && "text-muted-foreground",
                             size === "sm" && "h-9",
                             size === "default" && "h-10",
+                            inputClassName
                         )}
                         onBlur={(e) => {
                             if (!value || isNaN(value.getTime())) {
@@ -403,6 +407,16 @@ export function SmartDateTimePicker({
                                     />
                                 )}
                             </div>
+                            {mode === "datetime" && (
+                                <Button
+                                    type="button"
+                                    size="sm"
+                                    className="mt-3 w-full text-xs h-7 font-medium"
+                                    onClick={() => setIsOpen(false)}
+                                >
+                                    Done
+                                </Button>
+                            )}
                         </div>
                     )}
 

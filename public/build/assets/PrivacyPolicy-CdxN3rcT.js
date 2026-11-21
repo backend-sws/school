@@ -1,1 +1,0 @@
-import{c as e,j as c}from"./app-DN5Ryyl8.js";import{L as s}from"./legal-page-layout-BRyhyOn8.js";import"./app-CdcFLgKt.js";import"./AppBrand-DdYOVpdT.js";import"./arrow-left-BHfrrAM5.js";function u(r){const t=e.c(2),{content:i}=r;let o;return t[0]!==i?(o=c.jsx(s,{title:"Privacy Policy",content:i}),t[0]=i,t[1]=o):o=t[1],o}export{u as default};

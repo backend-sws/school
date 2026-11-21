@@ -250,6 +250,142 @@ export function useAdmissionFormStore(): UseFormReturn<ApplicationDeskFormValues
         [form, persist],
     );
 
+    /**
+     * Hydrate form from an Online Application record (Entrance Exam Pipeline -> Regular Admission).
+     * Retains exact application_no, pre-fills student, parent, academic, document, and address info.
+     */
+    const prefillFromOnlineApplication = useCallback(
+        (onlineData: Record<string, any>) => {
+            const formatPhone = (val: any) => {
+                if (!val) return "";
+                const s = String(val).trim();
+                if (!s) return "";
+                if (s.startsWith("+")) return s;
+                const digits = s.replace(/\D/g, "");
+                if (digits.length === 10) return `+91${digits}`;
+                if (digits.length === 12 && digits.startsWith("91")) return `+${digits}`;
+                if (digits.length > 0) return `+91${digits}`;
+                return s;
+            };
+
+            const cleanDob = onlineData.dob
+                ? String(onlineData.dob).split("T")[0]
+                : "";
+
+            const cleanGender = onlineData.gender
+                ? String(onlineData.gender).charAt(0).toUpperCase() + String(onlineData.gender).slice(1).toLowerCase()
+                : "";
+
+            const addressData = onlineData.address_data || {};
+            const corrAddr = addressData.correspondence || {};
+            const permAddr = addressData.permanent || corrAddr;
+
+            const docsObj: Record<string, string> = {};
+            if (onlineData.photo_url) docsObj.photo = onlineData.photo_url;
+            if (onlineData.document_marksheet_url) docsObj.marksheet = onlineData.document_marksheet_url;
+            if (onlineData.document_tc_url) docsObj.tc = onlineData.document_tc_url;
+            if (onlineData.document_aadhaar_url) docsObj.aadhaar = onlineData.document_aadhaar_url;
+
+            const mainStreamId = onlineData.stream?.main_stream_id
+                ? String(onlineData.stream.main_stream_id)
+                : (onlineData.stream?.main_stream?.id ? String(onlineData.stream.main_stream.id) : "");
+
+            const classId = onlineData.stream_id
+                ? String(onlineData.stream_id)
+                : (onlineData.stream?.id ? String(onlineData.stream.id) : "");
+
+            const merged: Record<string, unknown> = {
+                ...APPLICATION_DESK_FORM_DEFAULT_VALUES,
+                application_type: "new",
+                process_status: "pending",
+                admission_date: new Date().toISOString().split("T")[0],
+                // Crucial requirement: Online application number matches regular admission application ID 1:1
+                application_id: onlineData.application_no || "",
+                online_application_id: onlineData.id || "",
+
+                applicant_name: onlineData.applicant_name || "",
+                dob: cleanDob,
+                gender: cleanGender,
+                category: onlineData.category || "General",
+                caste: onlineData.caste || "",
+                religion: onlineData.religion || "",
+                nationality: onlineData.nationality || "Indian",
+                blood_group: onlineData.blood_group || "",
+                aadhaar_no: onlineData.aadhaar_no || "",
+                mobile: formatPhone(onlineData.mobile),
+                email: onlineData.email || "",
+
+                father_name: onlineData.father_name || "",
+                father_mobile: formatPhone(onlineData.father_mobile || onlineData.mobile),
+                father_qualification: onlineData.father_qualification || "",
+                mother_name: onlineData.mother_name || "",
+
+                previous_school_name: onlineData.previous_school_name || "",
+                previous_board: onlineData.previous_board || "",
+                previous_marks: onlineData.previous_marks !== null && onlineData.previous_marks !== undefined ? Number(onlineData.previous_marks) : "",
+                has_tc: Boolean(onlineData.has_tc),
+
+                // Documents map
+                documents: docsObj,
+
+                // Addresses
+                address_snapshot: {
+                    correspondence: {
+                        line1: corrAddr.line1 || "",
+                        line2: corrAddr.line2 || "",
+                        city: corrAddr.city || "",
+                        state: corrAddr.state || "",
+                        pincode: corrAddr.pincode || "",
+                    },
+                    permanent: {
+                        line1: permAddr.line1 || corrAddr.line1 || "",
+                        line2: permAddr.line2 || corrAddr.line2 || "",
+                        city: permAddr.city || corrAddr.city || "",
+                        state: permAddr.state || corrAddr.state || "",
+                        pincode: permAddr.pincode || corrAddr.pincode || "",
+                    },
+                },
+                permanent_address_type: "same",
+
+                // Guardian
+                guardian_snapshot: {
+                    name: onlineData.father_name || "",
+                    relation: "father",
+                    mobile: formatPhone(onlineData.father_mobile || onlineData.mobile),
+                    occupation: onlineData.father_occupation || "",
+                    qualification: onlineData.father_qualification || "",
+                    mother_name: onlineData.mother_name || "",
+                    local_guardian: {
+                        name: "",
+                        phone: "",
+                        relationship: "",
+                    },
+                    emergency_contact: {
+                        name: onlineData.father_name || onlineData.applicant_name || "",
+                        relationship: "father",
+                        mobile: formatPhone(onlineData.mobile),
+                        alternate_mobile: formatPhone(onlineData.father_mobile),
+                    },
+                },
+                has_local_guardian: false,
+
+                // Academic Placement
+                stream_id: mainStreamId,
+                class_id: classId,
+                _to_stream_name: onlineData.stream?.main_stream?.name || "",
+                _to_class_name: onlineData.stream?.name || "",
+
+                // Services
+                hostel_required: Boolean(onlineData.services_data?.hostel_required),
+                transport_amount: 0,
+            };
+
+            form.reset(merged as any);
+            persist(merged);
+        },
+        [form, persist],
+    );
+
     // ── Handle fresh start from URL (runs once on mount) ──────────────
     useEffect(() => {
         const params = new URLSearchParams(window.location.search);
@@ -263,6 +399,6 @@ export function useAdmissionFormStore(): UseFormReturn<ApplicationDeskFormValues
 
     }, []);
 
-    return Object.assign(form, { clearStorage, saveNow, resetForm, prefillFromApplication });
+    return Object.assign(form, { clearStorage, saveNow, resetForm, prefillFromApplication, prefillFromOnlineApplication });
 }
 

@@ -3,6 +3,7 @@ import FullPageLayout from "@/layouts/full-page-layout";
 import { Head, router, usePage } from "@inertiajs/react";
 import { FormProvider } from "react-hook-form";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import axios from "axios";
 
 import AdmissionApi from "@/lib/api/admissionApi";
 import SessionApi from "@/lib/api/sessionApi";
@@ -90,10 +91,14 @@ const ApplicationsNew = () => {
 
 
   const [prefilled, setPrefilled] = useState(false);
-  /* ── Read edit_id from URL and prefill ─────────────────────────── */
+  const [onlineCandidate, setOnlineCandidate] = useState<any | null>(null);
+
+  /* ── Read edit_id or online_application_id from URL and prefill ── */
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const editId = params.get("edit_id");
+    const onlineAppId = params.get("online_application_id");
+
     if (editId && !prefilled) {
       AdmissionApi.show(Number(editId)).then((res) => {
         setPrefilled(true);
@@ -101,6 +106,21 @@ const ApplicationsNew = () => {
         if (appData && (form as any).prefillFromApplication) {
           (form as any).prefillFromApplication(appData);
         }
+      });
+    } else if (onlineAppId && !prefilled) {
+      axios.get(`/api/v1/online-applications/${onlineAppId}`).then((res) => {
+        setPrefilled(true);
+        const onlineData = res.data?.data;
+        if (onlineData) {
+          setOnlineCandidate(onlineData);
+          if ((form as any).prefillFromOnlineApplication) {
+            (form as any).prefillFromOnlineApplication(onlineData);
+          }
+          toast.success(`Candidate details prefilled from application #${onlineData.application_no}`);
+        }
+      }).catch((err) => {
+        console.error("Failed to load online application:", err);
+        toast.error("Failed to load candidate application details.");
       });
     }
   }, [prefilled, form]);
@@ -366,6 +386,8 @@ const ApplicationsNew = () => {
     return {
 
       id: values.id || undefined,
+      application_id: values.application_id || undefined,
+      online_application_id: values.online_application_id ? Number(values.online_application_id) : undefined,
       application_type: "new",
       process_status: isDraft ? "draft" : "pending",
       admission_date: values.admission_date || undefined,
@@ -592,6 +614,28 @@ const ApplicationsNew = () => {
       <Head title="New application – Application Desk" />
       <FormProvider {...form}>
         <div className="max-w-4xl mx-auto space-y-6">
+          {/* ── Online Candidate Conversion Banner ───────────────── */}
+          {(onlineCandidate || watch("application_id")) && (
+            <div className="p-4 bg-gradient-to-r from-purple-500/10 via-indigo-500/10 to-transparent border border-purple-500/30 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+              <div className="flex items-center gap-2.5">
+                <span className="px-2.5 py-1 rounded-lg font-mono font-black text-xs bg-purple-600 text-white shadow-sm">
+                  {watch("application_id") || onlineCandidate?.application_no}
+                </span>
+                <div>
+                  <h4 className="text-xs font-bold text-foreground flex items-center gap-1.5">
+                    Online Entrance Candidate Conversion Desk
+                  </h4>
+                  <p className="text-[11px] text-muted-foreground">
+                    Candidate data is pre-filled. Review or modify details across the steps and click Next to complete admission.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-1 text-[11px] font-bold text-purple-600 bg-purple-50 dark:bg-purple-950/40 px-2.5 py-1 rounded-md border border-purple-200 dark:border-purple-800 shrink-0 self-start sm:self-auto">
+                Application Number Locked & Unified
+              </div>
+            </div>
+          )}
+
           {/* ── Step Header ──────────────────────────────────────── */}
           <div className="bg-muted/10 border-b border-border/40 p-4 sm:p-6 rounded-none shadow-none">
             <StepHeader

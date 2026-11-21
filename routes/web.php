@@ -323,6 +323,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 Route::get('/heads/{id}', fn($id) => Inertia::render('admission/heads/show', ['id' => $id]))->name('heads.show');
                 Route::get('/heads/{id}/edit', fn($id) => Inertia::render('admission/heads/edit', ['id' => $id]))->name('heads.edit');
 
+                Route::get('/online-applications', fn() => Inertia::render('admission/online-applications/index'))->name('online-applications');
                 Route::get('/applications', fn() => Inertia::render('admission/applications/index'))->name('applications');
                 Route::get('/applications/new/{step?}', fn($step = 'identity') => Inertia::render('admission/applications/new', ['step' => $step]))
                     ->where('step', 'identity|address-guardian|medical-documents|academic|services|payment|review')

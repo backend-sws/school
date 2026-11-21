@@ -3,7 +3,6 @@ import { Button } from '@/components/ui/button';
 import type { Slider } from '@/types/website';
 import { cn, htmlToPlainText } from "@/lib/utils";
 import { Link } from '@inertiajs/react';
-import { register } from '@/routes';
 import R2Api from '@/lib/api/r2Api';
 import { useInstitution } from '@/hooks/use-institution';
 
@@ -57,7 +56,7 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
                         asChild
                         className="px-4 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-semibold bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors touch-manipulation h-auto"
                     >
-                        <Link href={register()}>
+                        <Link href="/apply">
                             Register for admission
                         </Link>
                     </Button>
@@ -105,7 +104,7 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
                                             asChild
                                             className="px-4 py-2 sm:px-6 sm:py-2.5 md:px-8 md:py-3 text-xs sm:text-sm font-bold bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors flex items-center gap-2 touch-manipulation h-auto"
                                         >
-                                            <Link href={slide.ctaUrl || register()}>
+                                            <Link href={slide.ctaUrl || "/apply"}>
                                                 {slide.ctaCaption}
                                             </Link>
                                         </Button>

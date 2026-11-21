@@ -110,6 +110,7 @@ const SECTION_RENDERERS: Record<ReviewSectionKey, (ctx: SectionRenderContext) =>
 
   applicant: ({ data }) => ({
     items: [
+      { label: "Application No", value: data.application_id || "Auto-generated on submit" },
       { label: "Full Name", value: data.applicant_name },
       { label: "Father's Name", value: data.father_name },
       { label: "Mother's Name", value: data.mother_name },

@@ -93,6 +93,7 @@ export const applicationDeskFormSchema = z
     from_session_id: z.union([z.string(), z.number()]).optional(),
     from_class_id: z.union([z.string(), z.number()]).optional(),
     application_id: safeOptionalString(50, "Application ID"),
+    online_application_id: z.union([z.string(), z.number()]).optional(),
     process_status: z.enum(["draft", "pending", "approved", "rejected"]).optional(),
     application_type: z.enum(["new", "re-admission"]),
     admission_date: safeOptionalString(50, "Admission Date").optional().or(z.literal("")),

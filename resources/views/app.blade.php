@@ -2,7 +2,7 @@
     $theme = \App\Models\Setting::getBranding('brand_theme') ?? config('ems.default_brand_theme', 'royal');
     $font = \App\Models\Setting::getBranding('brand_font') ?? 'sans';
     $primaryColor = \App\Models\Setting::getBranding('brand_color');
-    $appearance = $page['props']['appearance'] ?? 'light';
+    $appearance = $_COOKIE['appearance'] ?? ($page['props']['appearance'] ?? 'light');
 @endphp
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" 
     @class(['dark' => $appearance == 'dark'])
@@ -33,17 +33,20 @@
     <meta name="application-name" content="{{ config('ems_branding.brand_name') }}">
     <link rel="manifest" href="{{ asset('manifest.json') }}">
 
-    {{-- Inline script to detect system dark mode preference and apply it immediately --}}
+    {{-- Inline script to detect stored theme preference and apply it immediately --}}
     <script>
         (function () {
-            const appearance = '{{ $appearance ?? "system" }}';
-
-            if (appearance === 'system') {
-                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-                if (prefersDark) {
+            try {
+                var stored = localStorage.getItem('appearance') || localStorage.getItem('app-mode');
+                if (stored === 'dark') {
                     document.documentElement.classList.add('dark');
+                    document.documentElement.style.colorScheme = 'dark';
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    document.documentElement.style.colorScheme = 'light';
                 }
+            } catch (e) {
+                document.documentElement.classList.remove('dark');
             }
         })();
     </script>

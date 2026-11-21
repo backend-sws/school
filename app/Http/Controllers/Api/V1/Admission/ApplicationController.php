@@ -360,6 +360,8 @@ class ApplicationController extends BaseController
             'student_profile_id' => 'nullable|integer|exists:student_profiles,id',
             'from_session_id' => 'nullable|integer|exists:academic_sessions,id',
             'from_class_id' => 'nullable|integer',
+            'application_id' => 'nullable|string|max:50',
+            'online_application_id' => 'nullable|integer|exists:online_applications,id',
         ]);
 
         // Use the same institution resolution as the model's global scope (BelongsToDefaultInstitution)
@@ -613,13 +615,30 @@ class ApplicationController extends BaseController
         $validated['submitted_at'] = now();
         $validated['process_status'] = $validated['process_status'] ?? 'pending';
 
-        // Generate collision-safe application_id using MAX sequence for the current year
+        // Collision-safe application_id (retaining online application number if provided)
         $yearPrefix = 'APP' . date('Y');
-        $lastId = AdmissionApplication::withoutGlobalScopes()
-            ->where('application_id', 'like', $yearPrefix . '%')
-            ->max('application_id');
-        $nextSeq = $lastId ? ((int) substr($lastId, strlen($yearPrefix)) + 1) : 1;
-        $validated['application_id'] = $yearPrefix . str_pad($nextSeq, 6, '0', STR_PAD_LEFT);
+        if (!empty($validated['application_id'])) {
+            $existingWithSameId = AdmissionApplication::withoutGlobalScopes()
+                ->where('application_id', $validated['application_id'])
+                ->exists();
+            if (!$existingWithSameId) {
+                // Keep the exact same application number as online application
+                $validated['application_id'] = $validated['application_id'];
+            } else {
+                $lastId = AdmissionApplication::withoutGlobalScopes()
+                    ->where('application_id', 'like', $yearPrefix . '%')
+                    ->max('application_id');
+                $nextSeq = $lastId ? ((int) substr($lastId, strlen($yearPrefix)) + 1) : 1;
+                $validated['application_id'] = $yearPrefix . str_pad($nextSeq, 6, '0', STR_PAD_LEFT);
+            }
+        } else {
+            $lastOnline = \App\Models\OnlineApplication::where('application_no', 'like', $yearPrefix . '%')->max('application_no');
+            $lastRegular = AdmissionApplication::withoutGlobalScopes()->where('application_id', 'like', $yearPrefix . '%')->max('application_id');
+            $seq1 = $lastOnline ? (int) substr($lastOnline, strlen($yearPrefix)) : 0;
+            $seq2 = $lastRegular ? (int) substr($lastRegular, strlen($yearPrefix)) : 0;
+            $nextSeq = max($seq1, $seq2) + 1;
+            $validated['application_id'] = $yearPrefix . str_pad($nextSeq, 6, '0', STR_PAD_LEFT);
+        }
 
         // Calculate total amount using FeeCalculationEngine
         $total = 0;
@@ -726,6 +745,15 @@ class ApplicationController extends BaseController
         try {
             return DB::transaction(function () use ($request, $validated, $hasSplitPayment, $total) {
                 $application = AdmissionApplication::create($validated);
+
+                // If converted from Online Application Desk, update online record
+                if (!empty($validated['online_application_id'])) {
+                    \App\Models\OnlineApplication::where('id', $validated['online_application_id'])->update([
+                        'converted_application_id' => $application->id,
+                        'converted_at' => now(),
+                        'screening_status' => 'admitted',
+                    ]);
+                }
 
                 // Guardian: one parent → many students
                 $guardianSnapshot = $validated['guardian_snapshot'] ?? [];
@@ -938,6 +966,8 @@ public function update(Request $request, $id): JsonResponse
             'student_profile_id' => 'nullable|integer|exists:student_profiles,id',
             'from_session_id' => 'nullable|integer|exists:academic_sessions,id',
             'from_class_id' => 'nullable|integer',
+            'application_id' => 'nullable|string|max:50',
+            'online_application_id' => 'nullable|integer|exists:online_applications,id',
         ]);
 
         // Use the same institution resolution as the model's global scope (BelongsToDefaultInstitution)
@@ -1145,13 +1175,30 @@ public function update(Request $request, $id): JsonResponse
         $validated['submitted_at'] = now();
         $validated['process_status'] = $validated['process_status'] ?? 'pending';
 
-        // Generate collision-safe application_id using MAX sequence for the current year
+        // Collision-safe application_id (retaining online application number if provided)
         $yearPrefix = 'APP' . date('Y');
-        $lastId = AdmissionApplication::withoutGlobalScopes()
-            ->where('application_id', 'like', $yearPrefix . '%')
-            ->max('application_id');
-        $nextSeq = $lastId ? ((int) substr($lastId, strlen($yearPrefix)) + 1) : 1;
-        $validated['application_id'] = $yearPrefix . str_pad($nextSeq, 6, '0', STR_PAD_LEFT);
+        if (!empty($validated['application_id'])) {
+            $existingWithSameId = AdmissionApplication::withoutGlobalScopes()
+                ->where('application_id', $validated['application_id'])
+                ->exists();
+            if (!$existingWithSameId) {
+                // Keep the exact same application number as online application
+                $validated['application_id'] = $validated['application_id'];
+            } else {
+                $lastId = AdmissionApplication::withoutGlobalScopes()
+                    ->where('application_id', 'like', $yearPrefix . '%')
+                    ->max('application_id');
+                $nextSeq = $lastId ? ((int) substr($lastId, strlen($yearPrefix)) + 1) : 1;
+                $validated['application_id'] = $yearPrefix . str_pad($nextSeq, 6, '0', STR_PAD_LEFT);
+            }
+        } else {
+            $lastOnline = \App\Models\OnlineApplication::where('application_no', 'like', $yearPrefix . '%')->max('application_no');
+            $lastRegular = AdmissionApplication::withoutGlobalScopes()->where('application_id', 'like', $yearPrefix . '%')->max('application_id');
+            $seq1 = $lastOnline ? (int) substr($lastOnline, strlen($yearPrefix)) : 0;
+            $seq2 = $lastRegular ? (int) substr($lastRegular, strlen($yearPrefix)) : 0;
+            $nextSeq = max($seq1, $seq2) + 1;
+            $validated['application_id'] = $yearPrefix . str_pad($nextSeq, 6, '0', STR_PAD_LEFT);
+        }
 
         // Calculate total amount using FeeCalculationEngine
         $total = 0;

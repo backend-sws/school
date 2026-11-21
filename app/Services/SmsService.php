@@ -126,6 +126,47 @@ class SmsService
     }
 
     /**
+     * Send a single SMS synchronously (immediate HTTP dispatch to Adcruxmedia, no queue delay).
+     * Ideal for OTPs, 2FA, and critical instant alerts.
+     */
+    public function sendSync(
+        ?int $institutionId,
+        ?int $sentBy,
+        string $phone,
+        string $message,
+        ?string $recipientName = null,
+        ?int $recipientUserId = null,
+        ?string $category = null,
+        ?string $templateId = null
+    ): CommunicationLog {
+        $normalizedPhone = self::normalizePhone($phone);
+
+        $log = CommunicationLog::create([
+            'institution_id'    => $institutionId,
+            'channel'           => CommunicationLog::CHANNEL_SMS,
+            'sent_by'           => $sentBy,
+            'recipient_phone'   => $normalizedPhone,
+            'recipient_name'    => $recipientName,
+            'recipient_user_id' => $recipientUserId,
+            'template_id'       => $templateId,
+            'message'           => $message,
+            'status'            => 'sending',
+            'provider'          => 'sms',
+            'category'          => $category,
+        ]);
+
+        try {
+            $providerId = $this->dispatchToProvider($normalizedPhone, $message, $templateId);
+            $log->markSent($providerId);
+        } catch (\Throwable $e) {
+            $log->markFailed($e->getMessage());
+            throw $e;
+        }
+
+        return $log;
+    }
+
+    /**
      * Send bulk SMS to multiple recipients.
      */
     public function sendBulk(

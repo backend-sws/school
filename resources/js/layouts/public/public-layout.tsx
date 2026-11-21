@@ -45,9 +45,13 @@ export default function PublicLayout({
                 className="flex h-full flex-col bg-background text-foreground selection:bg-primary/10 selection:text-primary relative overflow-y-auto"
                 style={brandStyle as React.CSSProperties | undefined}
             >
-                <PublicHeader />
+                <div className="print:hidden">
+                    <PublicHeader />
+                </div>
                 <main className="flex-1 relative">{children}</main>
-                <PublicFooter />
+                <div className="print:hidden">
+                    <PublicFooter />
+                </div>
             </div>
         </PublicWebsiteProvider>
     );

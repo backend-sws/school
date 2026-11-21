@@ -100,6 +100,14 @@ Route::prefix(env('API_VERSION', 'v1'))->name('api.')->group(function () {
                 ->middleware('throttle:10,1');
             Route::get('track', [\App\Http\Controllers\Api\V1\PublicAdmission\PublicAdmissionController::class, 'track'])
                 ->middleware('throttle:30,1');
+            Route::post('create-order', [\App\Http\Controllers\Api\V1\PublicAdmission\PublicAdmissionController::class, 'createOrder'])
+                ->middleware('throttle:10,1');
+            Route::post('verify-payment', [\App\Http\Controllers\Api\V1\PublicAdmission\PublicAdmissionController::class, 'verifyPayment'])
+                ->middleware('throttle:10,1');
+            Route::post('track/send-otp', [\App\Http\Controllers\Api\V1\PublicAdmission\PublicAdmissionController::class, 'sendTrackOtp'])
+                ->middleware('throttle:10,1');
+            Route::post('track/verify-otp', [\App\Http\Controllers\Api\V1\PublicAdmission\PublicAdmissionController::class, 'verifyTrackOtp'])
+                ->middleware('throttle:10,1');
         });
 
     });
@@ -265,6 +273,20 @@ Route::prefix(env('API_VERSION', 'v1'))->name('api.')->group(function () {
                 Route::apiResource('applications', \App\Http\Controllers\Api\V1\Admission\ApplicationController::class);
                 Route::post('applications/{application}/process', [\App\Http\Controllers\Api\V1\Admission\ApplicationController::class, 'process']);
                 Route::post('applications/{application}/record-payment', [\App\Http\Controllers\Api\V1\Admission\ApplicationController::class, 'recordPayment']);
+
+                // Online Applications Pipeline (Entrance Exam, Admit Card, Results, Razorpay & Admission Conversion)
+                Route::prefix('online-applications')->group(function () {
+                    Route::get('/', [\App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::class, 'index']);
+                    Route::get('/settings', [\App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::class, 'getSettings']);
+                    Route::post('/settings', [\App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::class, 'updateSettings']);
+                    Route::get('/transactions', [\App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::class, 'transactions']);
+                    Route::post('/schedule-exam', [\App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::class, 'scheduleExam']);
+                    Route::post('/publish-results', [\App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::class, 'publishResults']);
+                    Route::get('/{id}', [\App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::class, 'show']);
+                    Route::post('/{id}/verify', [\App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::class, 'verify']);
+                    Route::post('/{id}/admit', [\App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::class, 'admit']);
+                    Route::delete('/{id}', [\App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::class, 'destroy']);
+                });
 
                 //Admission verification
                 Route::post('admission/verification/toggle-stream/{streamId}', [\App\Http\Controllers\Api\V1\Admission\AdmissionSettingsController::class, 'toggleStream']);
