@@ -56,6 +56,7 @@ export interface AuthPanelConfig {
 }
 
 export interface InstitutionProfile {
+  id?: number;
   // From institutions table
   name: string;
   code: string;

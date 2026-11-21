@@ -19,7 +19,7 @@ class InstitutionProfileController
      */
     public static function getProfile(): array
     {
-        $institutionId = config('ems.default_institution_id');
+        $institutionId = \App\Support\InstitutionContext::getActiveInstitutionId() ?? config('ems.default_institution_id');
 
         if (!$institutionId) {
             return [
@@ -65,6 +65,7 @@ class InstitutionProfileController
             $type = $typeRaw instanceof InstitutionType ? $typeRaw->value : (is_string($typeRaw) ? $typeRaw : config('ems.default_institution_type'));
 
             return [
+                'id' => $institution?->id ?? (int) $institutionId,
                 'name' => $institution?->name ?? config('app.name'),
                 'code' => $institution?->code ?? '',
                 'address' => $institution?->address ?? $social['full_address'] ?? '',
@@ -106,7 +107,7 @@ class InstitutionProfileController
      */
     public static function clearProfileCache(): void
     {
-        $institutionId = config('ems.default_institution_id');
+        $institutionId = \App\Support\InstitutionContext::getActiveInstitutionId() ?? config('ems.default_institution_id');
         if ($institutionId) {
             Cache::forget('institution_profile_' . (int) $institutionId);
         }

@@ -20,7 +20,13 @@ class FeeTypeController extends BaseController
      */
     public function index(Request $request): JsonResponse
     {
-        $institutionId = self::getActiveInstitutionId($request->user());
+        $institutionId = $request->input('institution_id')
+            ?: self::getActiveInstitutionId($request->user());
+
+        if (!$institutionId) {
+            $institutionId = config('ems.default_institution_id') ?: \App\Models\Institution::value('id');
+        }
+
         if (!$institutionId) {
             return $this->error('Institution context required.', 422);
         }
@@ -74,7 +80,13 @@ class FeeTypeController extends BaseController
             'display_order' => 'nullable|integer|min:0',
         ]);
 
-        $institutionId = self::getActiveInstitutionId($request->user());
+        $institutionId = $request->input('institution_id')
+            ?: self::getActiveInstitutionId($request->user());
+
+        if (!$institutionId) {
+            $institutionId = config('ems.default_institution_id') ?: \App\Models\Institution::value('id');
+        }
+
         if (!$institutionId) {
             return $this->error('Institution context required.', 422);
         }
@@ -92,7 +104,13 @@ class FeeTypeController extends BaseController
      */
     public function show(Request $request, FeeType $fee_type): JsonResponse
     {
-        $institutionId = self::getActiveInstitutionId($request->user());
+        $institutionId = $request->input('institution_id')
+            ?: self::getActiveInstitutionId($request->user());
+
+        if (!$institutionId) {
+            $institutionId = config('ems.default_institution_id') ?: \App\Models\Institution::value('id');
+        }
+
         if (!$institutionId || (int) $fee_type->institution_id !== (int) $institutionId) {
             return $this->error('Not found.', 404);
         }
@@ -105,7 +123,13 @@ class FeeTypeController extends BaseController
      */
     public function update(Request $request, FeeType $fee_type): JsonResponse
     {
-        $institutionId = self::getActiveInstitutionId($request->user());
+        $institutionId = $request->input('institution_id')
+            ?: self::getActiveInstitutionId($request->user());
+
+        if (!$institutionId) {
+            $institutionId = config('ems.default_institution_id') ?: \App\Models\Institution::value('id');
+        }
+
         if (!$institutionId || (int) $fee_type->institution_id !== (int) $institutionId) {
             return $this->error('Not found.', 404);
         }
@@ -129,7 +153,13 @@ class FeeTypeController extends BaseController
      */
     public function destroy(Request $request, FeeType $fee_type): JsonResponse
     {
-        $institutionId = self::getActiveInstitutionId($request->user());
+        $institutionId = $request->input('institution_id')
+            ?: self::getActiveInstitutionId($request->user());
+
+        if (!$institutionId) {
+            $institutionId = config('ems.default_institution_id') ?: \App\Models\Institution::value('id');
+        }
+
         if (!$institutionId || (int) $fee_type->institution_id !== (int) $institutionId) {
             return $this->error('Not found.', 404);
         }
@@ -146,7 +176,13 @@ class FeeTypeController extends BaseController
     public function restoreDefaults(Request $request): JsonResponse
     {
         $user = $request->user();
-        $institutionId = self::getActiveInstitutionId($user);
+        $institutionId = $request->input('institution_id')
+            ?: self::getActiveInstitutionId($user);
+
+        if (!$institutionId) {
+            $institutionId = config('ems.default_institution_id') ?: \App\Models\Institution::value('id');
+        }
+
         if (!$institutionId) {
             return $this->error('Institution context required.', 422);
         }

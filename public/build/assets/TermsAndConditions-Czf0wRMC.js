@@ -1,1 +1,0 @@
-import{c as r,j as s}from"./app-B9s8ygVV.js";import{L as n}from"./legal-page-layout-Bff2E6UU.js";import"./app-CdcFLgKt.js";import"./AppBrand-Dm_QjMQK.js";import"./arrow-left-CwUbzvkU.js";function u(i){const t=r.c(2),{content:e}=i;let o;return t[0]!==e?(o=s.jsx(n,{title:"Terms & Conditions",content:e}),t[0]=e,t[1]=o):o=t[1],o}export{u as default};
