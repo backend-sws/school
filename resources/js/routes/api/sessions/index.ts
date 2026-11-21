@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::index
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:46
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:47
  * @route '/api/v1/sessions'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::index
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:46
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:47
  * @route '/api/v1/sessions'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::index
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:46
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:47
  * @route '/api/v1/sessions'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::index
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:46
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:47
  * @route '/api/v1/sessions'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::index
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:46
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:47
  * @route '/api/v1/sessions'
  */
     const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -54,7 +54,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::index
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:46
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:47
  * @route '/api/v1/sessions'
  */
         indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -63,7 +63,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::index
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:46
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:47
  * @route '/api/v1/sessions'
  */
         indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -79,7 +79,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::store
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:124
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:142
  * @route '/api/v1/sessions'
  */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -94,7 +94,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::store
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:124
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:142
  * @route '/api/v1/sessions'
  */
 store.url = (options?: RouteQueryOptions) => {
@@ -103,7 +103,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::store
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:124
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:142
  * @route '/api/v1/sessions'
  */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -113,7 +113,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::store
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:124
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:142
  * @route '/api/v1/sessions'
  */
     const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -123,7 +123,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::store
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:124
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:142
  * @route '/api/v1/sessions'
  */
         storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -134,7 +134,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::show
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:174
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:198
  * @route '/api/v1/sessions/{session}'
  */
 export const show = (args: { session: string | number | { id: string | number } } | [session: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -149,7 +149,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::show
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:174
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:198
  * @route '/api/v1/sessions/{session}'
  */
 show.url = (args: { session: string | number | { id: string | number } } | [session: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -182,7 +182,7 @@ show.url = (args: { session: string | number | { id: string | number } } | [sess
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::show
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:174
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:198
  * @route '/api/v1/sessions/{session}'
  */
 show.get = (args: { session: string | number | { id: string | number } } | [session: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -191,7 +191,7 @@ show.get = (args: { session: string | number | { id: string | number } } | [sess
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::show
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:174
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:198
  * @route '/api/v1/sessions/{session}'
  */
 show.head = (args: { session: string | number | { id: string | number } } | [session: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -201,7 +201,7 @@ show.head = (args: { session: string | number | { id: string | number } } | [ses
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::show
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:174
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:198
  * @route '/api/v1/sessions/{session}'
  */
     const showForm = (args: { session: string | number | { id: string | number } } | [session: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -211,7 +211,7 @@ show.head = (args: { session: string | number | { id: string | number } } | [ses
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::show
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:174
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:198
  * @route '/api/v1/sessions/{session}'
  */
         showForm.get = (args: { session: string | number | { id: string | number } } | [session: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -220,7 +220,7 @@ show.head = (args: { session: string | number | { id: string | number } } | [ses
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::show
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:174
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:198
  * @route '/api/v1/sessions/{session}'
  */
         showForm.head = (args: { session: string | number | { id: string | number } } | [session: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -236,7 +236,7 @@ show.head = (args: { session: string | number | { id: string | number } } | [ses
     show.form = showForm
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::update
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:197
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:221
  * @route '/api/v1/sessions/{session}'
  */
 export const update = (args: { session: string | number | { id: string | number } } | [session: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -251,7 +251,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::update
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:197
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:221
  * @route '/api/v1/sessions/{session}'
  */
 update.url = (args: { session: string | number | { id: string | number } } | [session: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -284,7 +284,7 @@ update.url = (args: { session: string | number | { id: string | number } } | [se
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::update
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:197
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:221
  * @route '/api/v1/sessions/{session}'
  */
 update.put = (args: { session: string | number | { id: string | number } } | [session: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -293,7 +293,7 @@ update.put = (args: { session: string | number | { id: string | number } } | [se
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::update
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:197
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:221
  * @route '/api/v1/sessions/{session}'
  */
 update.patch = (args: { session: string | number | { id: string | number } } | [session: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -303,7 +303,7 @@ update.patch = (args: { session: string | number | { id: string | number } } | [
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::update
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:197
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:221
  * @route '/api/v1/sessions/{session}'
  */
     const updateForm = (args: { session: string | number | { id: string | number } } | [session: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -318,7 +318,7 @@ update.patch = (args: { session: string | number | { id: string | number } } | [
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::update
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:197
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:221
  * @route '/api/v1/sessions/{session}'
  */
         updateForm.put = (args: { session: string | number | { id: string | number } } | [session: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -332,7 +332,7 @@ update.patch = (args: { session: string | number | { id: string | number } } | [
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::update
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:197
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:221
  * @route '/api/v1/sessions/{session}'
  */
         updateForm.patch = (args: { session: string | number | { id: string | number } } | [session: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -348,7 +348,7 @@ update.patch = (args: { session: string | number | { id: string | number } } | [
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:251
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:276
  * @route '/api/v1/sessions/{session}'
  */
 export const destroy = (args: { session: string | number | { id: string | number } } | [session: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -363,7 +363,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:251
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:276
  * @route '/api/v1/sessions/{session}'
  */
 destroy.url = (args: { session: string | number | { id: string | number } } | [session: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -396,7 +396,7 @@ destroy.url = (args: { session: string | number | { id: string | number } } | [s
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:251
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:276
  * @route '/api/v1/sessions/{session}'
  */
 destroy.delete = (args: { session: string | number | { id: string | number } } | [session: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -406,7 +406,7 @@ destroy.delete = (args: { session: string | number | { id: string | number } } |
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:251
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:276
  * @route '/api/v1/sessions/{session}'
  */
     const destroyForm = (args: { session: string | number | { id: string | number } } | [session: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -421,7 +421,7 @@ destroy.delete = (args: { session: string | number | { id: string | number } } |
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:251
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:276
  * @route '/api/v1/sessions/{session}'
  */
         destroyForm.delete = (args: { session: string | number | { id: string | number } } | [session: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

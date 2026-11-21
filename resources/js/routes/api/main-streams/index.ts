@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::index
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:12
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:14
  * @route '/api/v1/main-streams'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::index
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:12
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:14
  * @route '/api/v1/main-streams'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::index
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:12
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:14
  * @route '/api/v1/main-streams'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::index
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:12
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:14
  * @route '/api/v1/main-streams'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::index
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:12
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:14
  * @route '/api/v1/main-streams'
  */
     const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -54,7 +54,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::index
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:12
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:14
  * @route '/api/v1/main-streams'
  */
         indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -63,7 +63,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::index
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:12
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:14
  * @route '/api/v1/main-streams'
  */
         indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -79,7 +79,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::store
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:30
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:32
  * @route '/api/v1/main-streams'
  */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -94,7 +94,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::store
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:30
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:32
  * @route '/api/v1/main-streams'
  */
 store.url = (options?: RouteQueryOptions) => {
@@ -103,7 +103,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::store
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:30
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:32
  * @route '/api/v1/main-streams'
  */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -113,7 +113,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::store
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:30
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:32
  * @route '/api/v1/main-streams'
  */
     const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -123,7 +123,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::store
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:30
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:32
  * @route '/api/v1/main-streams'
  */
         storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -134,7 +134,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::show
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:41
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:54
  * @route '/api/v1/main-streams/{main_stream}'
  */
 export const show = (args: { main_stream: string | number | { id: string | number } } | [main_stream: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -149,7 +149,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::show
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:41
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:54
  * @route '/api/v1/main-streams/{main_stream}'
  */
 show.url = (args: { main_stream: string | number | { id: string | number } } | [main_stream: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -182,7 +182,7 @@ show.url = (args: { main_stream: string | number | { id: string | number } } | [
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::show
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:41
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:54
  * @route '/api/v1/main-streams/{main_stream}'
  */
 show.get = (args: { main_stream: string | number | { id: string | number } } | [main_stream: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -191,7 +191,7 @@ show.get = (args: { main_stream: string | number | { id: string | number } } | [
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::show
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:41
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:54
  * @route '/api/v1/main-streams/{main_stream}'
  */
 show.head = (args: { main_stream: string | number | { id: string | number } } | [main_stream: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -201,7 +201,7 @@ show.head = (args: { main_stream: string | number | { id: string | number } } | 
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::show
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:41
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:54
  * @route '/api/v1/main-streams/{main_stream}'
  */
     const showForm = (args: { main_stream: string | number | { id: string | number } } | [main_stream: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -211,7 +211,7 @@ show.head = (args: { main_stream: string | number | { id: string | number } } | 
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::show
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:41
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:54
  * @route '/api/v1/main-streams/{main_stream}'
  */
         showForm.get = (args: { main_stream: string | number | { id: string | number } } | [main_stream: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -220,7 +220,7 @@ show.head = (args: { main_stream: string | number | { id: string | number } } | 
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::show
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:41
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:54
  * @route '/api/v1/main-streams/{main_stream}'
  */
         showForm.head = (args: { main_stream: string | number | { id: string | number } } | [main_stream: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -236,7 +236,7 @@ show.head = (args: { main_stream: string | number | { id: string | number } } | 
     show.form = showForm
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::update
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:46
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:59
  * @route '/api/v1/main-streams/{main_stream}'
  */
 export const update = (args: { main_stream: string | number | { id: string | number } } | [main_stream: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -251,7 +251,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::update
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:46
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:59
  * @route '/api/v1/main-streams/{main_stream}'
  */
 update.url = (args: { main_stream: string | number | { id: string | number } } | [main_stream: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -284,7 +284,7 @@ update.url = (args: { main_stream: string | number | { id: string | number } } |
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::update
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:46
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:59
  * @route '/api/v1/main-streams/{main_stream}'
  */
 update.put = (args: { main_stream: string | number | { id: string | number } } | [main_stream: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -293,7 +293,7 @@ update.put = (args: { main_stream: string | number | { id: string | number } } |
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::update
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:46
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:59
  * @route '/api/v1/main-streams/{main_stream}'
  */
 update.patch = (args: { main_stream: string | number | { id: string | number } } | [main_stream: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -303,7 +303,7 @@ update.patch = (args: { main_stream: string | number | { id: string | number } }
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::update
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:46
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:59
  * @route '/api/v1/main-streams/{main_stream}'
  */
     const updateForm = (args: { main_stream: string | number | { id: string | number } } | [main_stream: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -318,7 +318,7 @@ update.patch = (args: { main_stream: string | number | { id: string | number } }
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::update
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:46
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:59
  * @route '/api/v1/main-streams/{main_stream}'
  */
         updateForm.put = (args: { main_stream: string | number | { id: string | number } } | [main_stream: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -332,7 +332,7 @@ update.patch = (args: { main_stream: string | number | { id: string | number } }
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::update
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:46
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:59
  * @route '/api/v1/main-streams/{main_stream}'
  */
         updateForm.patch = (args: { main_stream: string | number | { id: string | number } } | [main_stream: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -348,7 +348,7 @@ update.patch = (args: { main_stream: string | number | { id: string | number } }
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:57
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:77
  * @route '/api/v1/main-streams/{main_stream}'
  */
 export const destroy = (args: { main_stream: string | number | { id: string | number } } | [main_stream: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -363,7 +363,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:57
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:77
  * @route '/api/v1/main-streams/{main_stream}'
  */
 destroy.url = (args: { main_stream: string | number | { id: string | number } } | [main_stream: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -396,7 +396,7 @@ destroy.url = (args: { main_stream: string | number | { id: string | number } } 
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:57
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:77
  * @route '/api/v1/main-streams/{main_stream}'
  */
 destroy.delete = (args: { main_stream: string | number | { id: string | number } } | [main_stream: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -406,7 +406,7 @@ destroy.delete = (args: { main_stream: string | number | { id: string | number }
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:57
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:77
  * @route '/api/v1/main-streams/{main_stream}'
  */
     const destroyForm = (args: { main_stream: string | number | { id: string | number } } | [main_stream: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -421,7 +421,7 @@ destroy.delete = (args: { main_stream: string | number | { id: string | number }
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:57
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:77
  * @route '/api/v1/main-streams/{main_stream}'
  */
         destroyForm.delete = (args: { main_stream: string | number | { id: string | number } } | [main_stream: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

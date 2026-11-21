@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Api\V1\Organization;
 
 use App\Http\Controllers\Api\V1\BaseController;
 use App\Models\Department;
+use App\Support\InstitutionContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 /**
  * @OA\Schema(
@@ -63,10 +65,21 @@ class DepartmentController extends BaseController
      */
     public function store(Request $request): JsonResponse
     {
+        $institutionId = InstitutionContext::getActiveInstitutionId($request->user());
         $validated = $request->validate([
-            'name' => 'required|string|max:100|unique:departments,name',
-            'code' => 'nullable|string|max:30|unique:departments,code',
+            'name' => [
+                'required', 'string', 'max:100',
+                Rule::unique('departments', 'name')->where('institution_id', $institutionId),
+            ],
+            'code' => [
+                'nullable', 'string', 'max:30',
+                Rule::unique('departments', 'code')->where('institution_id', $institutionId),
+            ],
         ]);
+
+        if ($institutionId) {
+            $validated['institution_id'] = $institutionId;
+        }
 
         $department = Department::create($validated);
         return $this->created($department);
@@ -100,9 +113,16 @@ class DepartmentController extends BaseController
      */
     public function update(Request $request, Department $department): JsonResponse
     {
+        $institutionId = $department->institution_id ?: InstitutionContext::getActiveInstitutionId($request->user());
         $validated = $request->validate([
-            'name' => 'sometimes|string|max:100',
-            'code' => 'sometimes|string|max:30',
+            'name' => [
+                'sometimes', 'string', 'max:100',
+                Rule::unique('departments', 'name')->where('institution_id', $institutionId)->ignore($department->id),
+            ],
+            'code' => [
+                'sometimes', 'nullable', 'string', 'max:30',
+                Rule::unique('departments', 'code')->where('institution_id', $institutionId)->ignore($department->id),
+            ],
             'status' => 'sometimes|integer|in:0,1',
         ]);
         $department->update($validated);

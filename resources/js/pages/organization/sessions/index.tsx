@@ -50,6 +50,7 @@ import { SESSIONS_GUIDE } from "@/constants/guides/academic";
 import academicCalendarApi from "@/lib/api/academicCalendarApi";
 import { useAuth } from "@/hooks/use-can";
 import { AcademicCalendarQueryKeys } from "@/lib/querykey/academicCalendar";
+import { useInstitution } from "@/hooks/use-institution";
 
 const Sessions = () => {
   const sessionDisclosure = useDisclosure();
@@ -70,9 +71,15 @@ const { filter, handleFilter } = useSearchFilter({
   const calendarSettings =
     (calendarRes as { data?: { start_month_label?: string } })?.data ?? calendarRes?.data;
 
+  const { institution } = useInstitution();
+
   const { data, isLoading } = useQuery({
-    queryKey: ["sessions", filter],
-    queryFn: () => SessionApi.getSessions(filter),
+    queryKey: ["sessions", filter, institution?.id],
+    queryFn: () =>
+      SessionApi.getSessions({
+        ...filter,
+        ...(institution?.id ? { institution_id: institution.id } : {}),
+      }),
   });
 
   const handleFilterChange = (updates: Record<string, any>) => {

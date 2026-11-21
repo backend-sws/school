@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Api\V1\Organization;
 
 use App\Http\Controllers\Api\V1\BaseController;
 use App\Models\SubjectGroup;
+use App\Support\InstitutionContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class SubjectGroupController extends BaseController
 {
@@ -29,10 +31,21 @@ class SubjectGroupController extends BaseController
 
     public function store(Request $request): JsonResponse
     {
+        $institutionId = InstitutionContext::getActiveInstitutionId($request->user());
         $validated = $request->validate([
-            'name' => 'required|string|max:100|unique:subject_groups,name',
-            'code' => 'nullable|string|max:30|unique:subject_groups,code',
+            'name' => [
+                'required', 'string', 'max:100',
+                Rule::unique('subject_groups', 'name')->where('institution_id', $institutionId),
+            ],
+            'code' => [
+                'nullable', 'string', 'max:30',
+                Rule::unique('subject_groups', 'code')->where('institution_id', $institutionId),
+            ],
         ]);
+
+        if ($institutionId) {
+            $validated['institution_id'] = $institutionId;
+        }
 
         $subjectGroup = SubjectGroup::create($validated);
         return $this->created($subjectGroup);
@@ -45,9 +58,16 @@ class SubjectGroupController extends BaseController
 
     public function update(Request $request, SubjectGroup $subjectGroup): JsonResponse
     {
+        $institutionId = $subjectGroup->institution_id ?: InstitutionContext::getActiveInstitutionId($request->user());
         $validated = $request->validate([
-            'name' => 'sometimes|string|max:100',
-            'code' => 'sometimes|string|max:30',
+            'name' => [
+                'sometimes', 'string', 'max:100',
+                Rule::unique('subject_groups', 'name')->where('institution_id', $institutionId)->ignore($subjectGroup->id),
+            ],
+            'code' => [
+                'sometimes', 'nullable', 'string', 'max:30',
+                Rule::unique('subject_groups', 'code')->where('institution_id', $institutionId)->ignore($subjectGroup->id),
+            ],
             'status' => 'sometimes|integer|in:0,1',
         ]);
         $subjectGroup->update($validated);

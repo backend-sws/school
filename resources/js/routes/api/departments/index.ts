@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::index
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:32
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:34
  * @route '/api/v1/departments'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::index
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:32
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:34
  * @route '/api/v1/departments'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::index
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:32
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:34
  * @route '/api/v1/departments'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::index
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:32
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:34
  * @route '/api/v1/departments'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::index
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:32
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:34
  * @route '/api/v1/departments'
  */
     const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -54,7 +54,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::index
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:32
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:34
  * @route '/api/v1/departments'
  */
         indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -63,7 +63,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::index
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:32
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:34
  * @route '/api/v1/departments'
  */
         indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -79,7 +79,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::store
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:64
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:66
  * @route '/api/v1/departments'
  */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -94,7 +94,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::store
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:64
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:66
  * @route '/api/v1/departments'
  */
 store.url = (options?: RouteQueryOptions) => {
@@ -103,7 +103,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::store
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:64
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:66
  * @route '/api/v1/departments'
  */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -113,7 +113,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::store
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:64
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:66
  * @route '/api/v1/departments'
  */
     const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -123,7 +123,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::store
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:64
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:66
  * @route '/api/v1/departments'
  */
         storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -134,7 +134,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::show
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:85
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:98
  * @route '/api/v1/departments/{department}'
  */
 export const show = (args: { department: string | number | { id: string | number } } | [department: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -149,7 +149,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::show
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:85
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:98
  * @route '/api/v1/departments/{department}'
  */
 show.url = (args: { department: string | number | { id: string | number } } | [department: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -182,7 +182,7 @@ show.url = (args: { department: string | number | { id: string | number } } | [d
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::show
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:85
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:98
  * @route '/api/v1/departments/{department}'
  */
 show.get = (args: { department: string | number | { id: string | number } } | [department: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -191,7 +191,7 @@ show.get = (args: { department: string | number | { id: string | number } } | [d
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::show
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:85
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:98
  * @route '/api/v1/departments/{department}'
  */
 show.head = (args: { department: string | number | { id: string | number } } | [department: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -201,7 +201,7 @@ show.head = (args: { department: string | number | { id: string | number } } | [
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::show
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:85
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:98
  * @route '/api/v1/departments/{department}'
  */
     const showForm = (args: { department: string | number | { id: string | number } } | [department: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -211,7 +211,7 @@ show.head = (args: { department: string | number | { id: string | number } } | [
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::show
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:85
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:98
  * @route '/api/v1/departments/{department}'
  */
         showForm.get = (args: { department: string | number | { id: string | number } } | [department: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -220,7 +220,7 @@ show.head = (args: { department: string | number | { id: string | number } } | [
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::show
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:85
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:98
  * @route '/api/v1/departments/{department}'
  */
         showForm.head = (args: { department: string | number | { id: string | number } } | [department: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -236,7 +236,7 @@ show.head = (args: { department: string | number | { id: string | number } } | [
     show.form = showForm
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::update
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:101
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:114
  * @route '/api/v1/departments/{department}'
  */
 export const update = (args: { department: string | number | { id: string | number } } | [department: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -251,7 +251,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::update
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:101
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:114
  * @route '/api/v1/departments/{department}'
  */
 update.url = (args: { department: string | number | { id: string | number } } | [department: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -284,7 +284,7 @@ update.url = (args: { department: string | number | { id: string | number } } | 
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::update
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:101
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:114
  * @route '/api/v1/departments/{department}'
  */
 update.put = (args: { department: string | number | { id: string | number } } | [department: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -293,7 +293,7 @@ update.put = (args: { department: string | number | { id: string | number } } | 
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::update
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:101
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:114
  * @route '/api/v1/departments/{department}'
  */
 update.patch = (args: { department: string | number | { id: string | number } } | [department: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -303,7 +303,7 @@ update.patch = (args: { department: string | number | { id: string | number } } 
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::update
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:101
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:114
  * @route '/api/v1/departments/{department}'
  */
     const updateForm = (args: { department: string | number | { id: string | number } } | [department: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -318,7 +318,7 @@ update.patch = (args: { department: string | number | { id: string | number } } 
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::update
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:101
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:114
  * @route '/api/v1/departments/{department}'
  */
         updateForm.put = (args: { department: string | number | { id: string | number } } | [department: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -332,7 +332,7 @@ update.patch = (args: { department: string | number | { id: string | number } } 
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::update
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:101
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:114
  * @route '/api/v1/departments/{department}'
  */
         updateForm.patch = (args: { department: string | number | { id: string | number } } | [department: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -348,7 +348,7 @@ update.patch = (args: { department: string | number | { id: string | number } } 
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:122
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:142
  * @route '/api/v1/departments/{department}'
  */
 export const destroy = (args: { department: string | number | { id: string | number } } | [department: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -363,7 +363,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:122
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:142
  * @route '/api/v1/departments/{department}'
  */
 destroy.url = (args: { department: string | number | { id: string | number } } | [department: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -396,7 +396,7 @@ destroy.url = (args: { department: string | number | { id: string | number } } |
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:122
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:142
  * @route '/api/v1/departments/{department}'
  */
 destroy.delete = (args: { department: string | number | { id: string | number } } | [department: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -406,7 +406,7 @@ destroy.delete = (args: { department: string | number | { id: string | number } 
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:122
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:142
  * @route '/api/v1/departments/{department}'
  */
     const destroyForm = (args: { department: string | number | { id: string | number } } | [department: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -421,7 +421,7 @@ destroy.delete = (args: { department: string | number | { id: string | number } 
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:122
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:142
  * @route '/api/v1/departments/{department}'
  */
         destroyForm.delete = (args: { department: string | number | { id: string | number } } | [department: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

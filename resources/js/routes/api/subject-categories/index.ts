@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::index
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:30
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:32
  * @route '/api/v1/subject-categories'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::index
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:30
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:32
  * @route '/api/v1/subject-categories'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::index
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:30
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:32
  * @route '/api/v1/subject-categories'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::index
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:30
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:32
  * @route '/api/v1/subject-categories'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::index
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:30
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:32
  * @route '/api/v1/subject-categories'
  */
     const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -54,7 +54,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::index
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:30
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:32
  * @route '/api/v1/subject-categories'
  */
         indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -63,7 +63,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::index
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:30
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:32
  * @route '/api/v1/subject-categories'
  */
         indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -79,7 +79,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::store
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:76
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:78
  * @route '/api/v1/subject-categories'
  */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -94,7 +94,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::store
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:76
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:78
  * @route '/api/v1/subject-categories'
  */
 store.url = (options?: RouteQueryOptions) => {
@@ -103,7 +103,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::store
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:76
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:78
  * @route '/api/v1/subject-categories'
  */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -113,7 +113,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::store
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:76
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:78
  * @route '/api/v1/subject-categories'
  */
     const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -123,7 +123,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::store
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:76
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:78
  * @route '/api/v1/subject-categories'
  */
         storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -134,7 +134,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::show
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:98
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:108
  * @route '/api/v1/subject-categories/{subject_category}'
  */
 export const show = (args: { subject_category: string | number | { id: string | number } } | [subject_category: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -149,7 +149,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::show
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:98
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:108
  * @route '/api/v1/subject-categories/{subject_category}'
  */
 show.url = (args: { subject_category: string | number | { id: string | number } } | [subject_category: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -182,7 +182,7 @@ show.url = (args: { subject_category: string | number | { id: string | number } 
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::show
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:98
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:108
  * @route '/api/v1/subject-categories/{subject_category}'
  */
 show.get = (args: { subject_category: string | number | { id: string | number } } | [subject_category: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -191,7 +191,7 @@ show.get = (args: { subject_category: string | number | { id: string | number } 
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::show
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:98
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:108
  * @route '/api/v1/subject-categories/{subject_category}'
  */
 show.head = (args: { subject_category: string | number | { id: string | number } } | [subject_category: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -201,7 +201,7 @@ show.head = (args: { subject_category: string | number | { id: string | number }
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::show
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:98
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:108
  * @route '/api/v1/subject-categories/{subject_category}'
  */
     const showForm = (args: { subject_category: string | number | { id: string | number } } | [subject_category: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -211,7 +211,7 @@ show.head = (args: { subject_category: string | number | { id: string | number }
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::show
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:98
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:108
  * @route '/api/v1/subject-categories/{subject_category}'
  */
         showForm.get = (args: { subject_category: string | number | { id: string | number } } | [subject_category: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -220,7 +220,7 @@ show.head = (args: { subject_category: string | number | { id: string | number }
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::show
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:98
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:108
  * @route '/api/v1/subject-categories/{subject_category}'
  */
         showForm.head = (args: { subject_category: string | number | { id: string | number } } | [subject_category: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -236,7 +236,7 @@ show.head = (args: { subject_category: string | number | { id: string | number }
     show.form = showForm
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::update
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:128
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:138
  * @route '/api/v1/subject-categories/{subject_category}'
  */
 export const update = (args: { subject_category: string | number | { id: string | number } } | [subject_category: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -251,7 +251,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::update
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:128
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:138
  * @route '/api/v1/subject-categories/{subject_category}'
  */
 update.url = (args: { subject_category: string | number | { id: string | number } } | [subject_category: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -284,7 +284,7 @@ update.url = (args: { subject_category: string | number | { id: string | number 
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::update
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:128
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:138
  * @route '/api/v1/subject-categories/{subject_category}'
  */
 update.put = (args: { subject_category: string | number | { id: string | number } } | [subject_category: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -293,7 +293,7 @@ update.put = (args: { subject_category: string | number | { id: string | number 
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::update
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:128
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:138
  * @route '/api/v1/subject-categories/{subject_category}'
  */
 update.patch = (args: { subject_category: string | number | { id: string | number } } | [subject_category: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -303,7 +303,7 @@ update.patch = (args: { subject_category: string | number | { id: string | numbe
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::update
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:128
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:138
  * @route '/api/v1/subject-categories/{subject_category}'
  */
     const updateForm = (args: { subject_category: string | number | { id: string | number } } | [subject_category: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -318,7 +318,7 @@ update.patch = (args: { subject_category: string | number | { id: string | numbe
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::update
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:128
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:138
  * @route '/api/v1/subject-categories/{subject_category}'
  */
         updateForm.put = (args: { subject_category: string | number | { id: string | number } } | [subject_category: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -332,7 +332,7 @@ update.patch = (args: { subject_category: string | number | { id: string | numbe
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::update
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:128
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:138
  * @route '/api/v1/subject-categories/{subject_category}'
  */
         updateForm.patch = (args: { subject_category: string | number | { id: string | number } } | [subject_category: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -348,7 +348,7 @@ update.patch = (args: { subject_category: string | number | { id: string | numbe
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:151
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:165
  * @route '/api/v1/subject-categories/{subject_category}'
  */
 export const destroy = (args: { subject_category: string | number | { id: string | number } } | [subject_category: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -363,7 +363,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:151
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:165
  * @route '/api/v1/subject-categories/{subject_category}'
  */
 destroy.url = (args: { subject_category: string | number | { id: string | number } } | [subject_category: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -396,7 +396,7 @@ destroy.url = (args: { subject_category: string | number | { id: string | number
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:151
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:165
  * @route '/api/v1/subject-categories/{subject_category}'
  */
 destroy.delete = (args: { subject_category: string | number | { id: string | number } } | [subject_category: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -406,7 +406,7 @@ destroy.delete = (args: { subject_category: string | number | { id: string | num
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:151
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:165
  * @route '/api/v1/subject-categories/{subject_category}'
  */
     const destroyForm = (args: { subject_category: string | number | { id: string | number } } | [subject_category: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -421,7 +421,7 @@ destroy.delete = (args: { subject_category: string | number | { id: string | num
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:151
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectCategoryController.php:165
  * @route '/api/v1/subject-categories/{subject_category}'
  */
         destroyForm.delete = (args: { subject_category: string | number | { id: string | number } } | [subject_category: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

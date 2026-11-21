@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::index
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:12
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:14
  * @route '/api/v1/subject-groups'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::index
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:12
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:14
  * @route '/api/v1/subject-groups'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::index
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:12
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:14
  * @route '/api/v1/subject-groups'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::index
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:12
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:14
  * @route '/api/v1/subject-groups'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::index
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:12
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:14
  * @route '/api/v1/subject-groups'
  */
     const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -54,7 +54,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::index
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:12
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:14
  * @route '/api/v1/subject-groups'
  */
         indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -63,7 +63,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::index
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:12
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:14
  * @route '/api/v1/subject-groups'
  */
         indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -79,7 +79,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::store
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:30
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:32
  * @route '/api/v1/subject-groups'
  */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -94,7 +94,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::store
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:30
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:32
  * @route '/api/v1/subject-groups'
  */
 store.url = (options?: RouteQueryOptions) => {
@@ -103,7 +103,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::store
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:30
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:32
  * @route '/api/v1/subject-groups'
  */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -113,7 +113,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::store
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:30
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:32
  * @route '/api/v1/subject-groups'
  */
     const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -123,7 +123,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::store
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:30
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:32
  * @route '/api/v1/subject-groups'
  */
         storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -134,7 +134,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::show
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:41
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:54
  * @route '/api/v1/subject-groups/{subject_group}'
  */
 export const show = (args: { subject_group: string | number | { id: string | number } } | [subject_group: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -149,7 +149,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::show
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:41
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:54
  * @route '/api/v1/subject-groups/{subject_group}'
  */
 show.url = (args: { subject_group: string | number | { id: string | number } } | [subject_group: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -182,7 +182,7 @@ show.url = (args: { subject_group: string | number | { id: string | number } } |
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::show
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:41
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:54
  * @route '/api/v1/subject-groups/{subject_group}'
  */
 show.get = (args: { subject_group: string | number | { id: string | number } } | [subject_group: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -191,7 +191,7 @@ show.get = (args: { subject_group: string | number | { id: string | number } } |
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::show
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:41
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:54
  * @route '/api/v1/subject-groups/{subject_group}'
  */
 show.head = (args: { subject_group: string | number | { id: string | number } } | [subject_group: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -201,7 +201,7 @@ show.head = (args: { subject_group: string | number | { id: string | number } } 
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::show
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:41
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:54
  * @route '/api/v1/subject-groups/{subject_group}'
  */
     const showForm = (args: { subject_group: string | number | { id: string | number } } | [subject_group: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -211,7 +211,7 @@ show.head = (args: { subject_group: string | number | { id: string | number } } 
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::show
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:41
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:54
  * @route '/api/v1/subject-groups/{subject_group}'
  */
         showForm.get = (args: { subject_group: string | number | { id: string | number } } | [subject_group: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -220,7 +220,7 @@ show.head = (args: { subject_group: string | number | { id: string | number } } 
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::show
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:41
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:54
  * @route '/api/v1/subject-groups/{subject_group}'
  */
         showForm.head = (args: { subject_group: string | number | { id: string | number } } | [subject_group: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -236,7 +236,7 @@ show.head = (args: { subject_group: string | number | { id: string | number } } 
     show.form = showForm
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::update
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:46
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:59
  * @route '/api/v1/subject-groups/{subject_group}'
  */
 export const update = (args: { subject_group: string | number | { id: string | number } } | [subject_group: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -251,7 +251,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::update
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:46
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:59
  * @route '/api/v1/subject-groups/{subject_group}'
  */
 update.url = (args: { subject_group: string | number | { id: string | number } } | [subject_group: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -284,7 +284,7 @@ update.url = (args: { subject_group: string | number | { id: string | number } }
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::update
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:46
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:59
  * @route '/api/v1/subject-groups/{subject_group}'
  */
 update.put = (args: { subject_group: string | number | { id: string | number } } | [subject_group: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -293,7 +293,7 @@ update.put = (args: { subject_group: string | number | { id: string | number } }
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::update
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:46
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:59
  * @route '/api/v1/subject-groups/{subject_group}'
  */
 update.patch = (args: { subject_group: string | number | { id: string | number } } | [subject_group: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -303,7 +303,7 @@ update.patch = (args: { subject_group: string | number | { id: string | number }
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::update
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:46
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:59
  * @route '/api/v1/subject-groups/{subject_group}'
  */
     const updateForm = (args: { subject_group: string | number | { id: string | number } } | [subject_group: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -318,7 +318,7 @@ update.patch = (args: { subject_group: string | number | { id: string | number }
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::update
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:46
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:59
  * @route '/api/v1/subject-groups/{subject_group}'
  */
         updateForm.put = (args: { subject_group: string | number | { id: string | number } } | [subject_group: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -332,7 +332,7 @@ update.patch = (args: { subject_group: string | number | { id: string | number }
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::update
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:46
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:59
  * @route '/api/v1/subject-groups/{subject_group}'
  */
         updateForm.patch = (args: { subject_group: string | number | { id: string | number } } | [subject_group: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -348,7 +348,7 @@ update.patch = (args: { subject_group: string | number | { id: string | number }
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:57
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:77
  * @route '/api/v1/subject-groups/{subject_group}'
  */
 export const destroy = (args: { subject_group: string | number | { id: string | number } } | [subject_group: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -363,7 +363,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:57
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:77
  * @route '/api/v1/subject-groups/{subject_group}'
  */
 destroy.url = (args: { subject_group: string | number | { id: string | number } } | [subject_group: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
@@ -396,7 +396,7 @@ destroy.url = (args: { subject_group: string | number | { id: string | number } 
 
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:57
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:77
  * @route '/api/v1/subject-groups/{subject_group}'
  */
 destroy.delete = (args: { subject_group: string | number | { id: string | number } } | [subject_group: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -406,7 +406,7 @@ destroy.delete = (args: { subject_group: string | number | { id: string | number
 
     /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:57
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:77
  * @route '/api/v1/subject-groups/{subject_group}'
  */
     const destroyForm = (args: { subject_group: string | number | { id: string | number } } | [subject_group: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -421,7 +421,7 @@ destroy.delete = (args: { subject_group: string | number | { id: string | number
 
             /**
 * @see \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::destroy
- * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:57
+ * @see app/Http/Controllers/Api/V1/Organization/SubjectGroupController.php:77
  * @route '/api/v1/subject-groups/{subject_group}'
  */
         destroyForm.delete = (args: { subject_group: string | number | { id: string | number } } | [subject_group: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
