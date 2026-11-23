@@ -74,6 +74,10 @@ class OtpService
                 return $this->sendVia2Factor($mobile, $otp);
             }
 
+            $senderId = ($templateKey === 'ADMISSION_TRACKING_OTP')
+                ? (config('services.sms.admission_otp_sender_id') ?: 'PECPDS')
+                : null;
+
             $this->smsService->sendSync(
                 $institutionId,
                 null, // system-sent (no user)
@@ -82,7 +86,8 @@ class OtpService
                 null,  // recipientName
                 null,  // recipientUserId
                 'otp', // category
-                $dltTemplateId // DLT template ID
+                $dltTemplateId, // DLT template ID
+                $senderId
             );
 
             return true;

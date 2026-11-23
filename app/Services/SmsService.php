@@ -137,7 +137,8 @@ class SmsService
         ?string $recipientName = null,
         ?int $recipientUserId = null,
         ?string $category = null,
-        ?string $templateId = null
+        ?string $templateId = null,
+        ?string $senderId = null
     ): CommunicationLog {
         $normalizedPhone = self::normalizePhone($phone);
 
@@ -156,7 +157,7 @@ class SmsService
         ]);
 
         try {
-            $providerId = $this->dispatchToProvider($normalizedPhone, $message, $templateId);
+            $providerId = $this->dispatchToProvider($normalizedPhone, $message, $templateId, $senderId);
             $log->markSent($providerId);
         } catch (\Throwable $e) {
             $log->markFailed($e->getMessage());
@@ -251,10 +252,10 @@ class SmsService
      * should already be 10 digits from send(), but this guards
      * against legacy data or direct calls).
      */
-    public function dispatchToProvider(string $phone, string $message, ?string $templateId): string
+    public function dispatchToProvider(string $phone, string $message, ?string $templateId, ?string $overrideSenderId = null): string
     {
         $apiKey   = config('services.sms.api_key');
-        $senderId = config('services.sms.sender_id');
+        $senderId = $overrideSenderId ?: config('services.sms.sender_id');
         $baseUrl  = config('services.sms.base_url', 'http://web.adcruxmedia.in/vb/apikey.php');
 
         // Resolve DLT template ID — fail fast if none available.

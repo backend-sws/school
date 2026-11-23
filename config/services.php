@@ -51,6 +51,7 @@ return [
     'sms' => [
         'api_key'                     => env('SMS_API_KEY'),
         'sender_id'                   => env('SMS_SENDER_ID'),
+        'admission_otp_sender_id'     => env('SMS_ADMISSION_SENDER_ID', 'PECPDS'),
         'template_id'                 => env('SMS_TEMPLATE_ID'),
         'dlt_admission_otp_template_id' => env('DLT_TE_ADMISSION_OTP'),
         'base_url'                    => env('SMS_BASE_URL', 'http://web.adcruxmedia.in/vb/apikey.php'),
