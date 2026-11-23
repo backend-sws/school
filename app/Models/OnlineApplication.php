@@ -78,6 +78,21 @@ class OnlineApplication extends Model
         'exam_rank' => 'integer',
     ];
 
+    protected $appends = [
+        'transport_required',
+        'hostel_required',
+    ];
+
+    public function getTransportRequiredAttribute(): bool
+    {
+        return !empty($this->services_data['transport_required']);
+    }
+
+    public function getHostelRequiredAttribute(): bool
+    {
+        return !empty($this->services_data['hostel_required']);
+    }
+
     public function institution(): BelongsTo
     {
         return $this->belongsTo(Institution::class);

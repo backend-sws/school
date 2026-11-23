@@ -420,6 +420,7 @@ class OnlineApplicationController extends BaseController
                     'mother_occupation' => $onlineApp->mother_occupation,
                 ],
                 'fee_regulation_profile_id' => $feeProfileId,
+                'hostel_required' => !empty($onlineApp->services_data['hostel_required']),
                 'process_status' => 'approved',
                 'payment_status' => 'pending',
                 'amount' => 0,

@@ -376,7 +376,8 @@ export function useAdmissionFormStore(): UseFormReturn<ApplicationDeskFormValues
                 _to_class_name: onlineData.stream?.name || "",
 
                 // Services
-                hostel_required: Boolean(onlineData.services_data?.hostel_required),
+                hostel_required: Boolean(onlineData.hostel_required ?? onlineData.services_data?.hostel_required),
+                transport_required: Boolean(onlineData.transport_required ?? onlineData.services_data?.transport_required),
                 transport_amount: 0,
             };
 

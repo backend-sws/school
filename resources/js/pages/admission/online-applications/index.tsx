@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { Head } from "@inertiajs/react";
+import { Head, router } from "@inertiajs/react";
 import axios from "axios";
 import { toast } from "sonner";
 import { useInstitution } from "@/hooks/use-institution";
@@ -33,6 +33,8 @@ import {
   Trash2,
   BookOpen,
   Printer,
+  Bus,
+  Building2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -112,6 +114,8 @@ interface OnlineAppRow {
   document_aadhaar_url?: string;
   address_data?: any;
   services_data?: any;
+  transport_required?: boolean;
+  hostel_required?: boolean;
   application_fee: number;
   payment_status: "free" | "paid" | "payment_pending" | "offline_pending" | "failed";
   screening_status:
@@ -166,6 +170,25 @@ function resolveAssetUrl(src?: string | null): string {
     return s;
   }
   return `${R2_BASE_URL}/${s.replace(/^\/+/, "")}`;
+}
+
+function formatDisplayDate(val?: string | null): string {
+  if (!val) return "—";
+  try {
+    const raw = String(val).trim();
+    if (!raw) return "—";
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(raw)) return raw;
+    const d = new Date(raw);
+    if (isNaN(d.getTime())) {
+      return raw.split("T")[0];
+    }
+    const day = String(d.getDate()).padStart(2, "0");
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const year = d.getFullYear();
+    return `${day}/${month}/${year}`;
+  } catch {
+    return String(val).split("T")[0];
+  }
 }
 
 export default function OnlineApplicationsIndex() {
@@ -606,7 +629,7 @@ export default function OnlineApplicationsIndex() {
     <>
       <Head title="Online Applications Pipeline" />
 
-      <div className="p-6 space-y-6 max-w-7xl mx-auto">
+      <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
         {/* Header Banner */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-2 border-b border-border/60">
           <div>
@@ -951,6 +974,7 @@ export default function OnlineApplicationsIndex() {
                       <TableHead className="text-xs font-bold uppercase">Applicant</TableHead>
                       <TableHead className="text-xs font-bold uppercase">Application / Roll No</TableHead>
                       <TableHead className="text-xs font-bold uppercase">Class / Session</TableHead>
+                      <TableHead className="text-xs font-bold uppercase">Facilities</TableHead>
                       <TableHead className="text-xs font-bold uppercase">Contact</TableHead>
                       <TableHead className="text-xs font-bold uppercase">Fee</TableHead>
                       <TableHead className="text-xs font-bold uppercase">Screening Status</TableHead>
@@ -960,14 +984,14 @@ export default function OnlineApplicationsIndex() {
                   <TableBody>
                     {loading ? (
                       <TableRow>
-                        <TableCell colSpan={8} className="h-32 text-center">
+                        <TableCell colSpan={9} className="h-32 text-center">
                           <Loader2 className="w-6 h-6 animate-spin mx-auto text-primary mb-2" />
                           <span className="text-xs text-muted-foreground">Loading applications...</span>
                         </TableCell>
                       </TableRow>
                     ) : applications.length === 0 ? (
                       <TableRow>
-                        <TableCell colSpan={8} className="h-32 text-center text-muted-foreground text-xs">
+                        <TableCell colSpan={9} className="h-32 text-center text-muted-foreground text-xs">
                           No online applications found matching your criteria.
                         </TableCell>
                       </TableRow>
@@ -1046,6 +1070,34 @@ export default function OnlineApplicationsIndex() {
                               <span className="text-[11px] text-muted-foreground block">
                                 {app.session?.name || "—"}
                               </span>
+                            </TableCell>
+
+                            {/* Facilities (Transport / Hostel) */}
+                            <TableCell>
+                              <div className="flex flex-col gap-1 items-start min-w-[95px]">
+                                {app.transport_required || app.services_data?.transport_required ? (
+                                  <Badge
+                                    variant="outline"
+                                    className="bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30 text-[10px] px-1.5 py-0.5 gap-1 flex items-center font-medium"
+                                  >
+                                    <Bus className="w-3 h-3 text-amber-600" />
+                                    Transport
+                                  </Badge>
+                                ) : null}
+                                {app.hostel_required || app.services_data?.hostel_required ? (
+                                  <Badge
+                                    variant="outline"
+                                    className="bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-500/30 text-[10px] px-1.5 py-0.5 gap-1 flex items-center font-medium"
+                                  >
+                                    <Building2 className="w-3 h-3 text-purple-600" />
+                                    Hostel
+                                  </Badge>
+                                ) : null}
+                                {!(app.transport_required || app.services_data?.transport_required) &&
+                                  !(app.hostel_required || app.services_data?.hostel_required) && (
+                                    <span className="text-[11px] text-muted-foreground italic">—</span>
+                                  )}
+                              </div>
                             </TableCell>
 
                             {/* Contact */}
@@ -2228,7 +2280,7 @@ export default function OnlineApplicationsIndex() {
            ═══════════════════════════════════════════════════════════════ */}
         {reviewApp && (
           <Sheet open={Boolean(reviewApp)} onOpenChange={() => setReviewApp(null)}>
-            <SheetContent className="w-full sm:max-w-xl overflow-y-auto">
+            <SheetContent className="w-full sm:max-w-2xl overflow-y-auto">
               <SheetHeader className="pb-4 border-b border-border">
                 <SheetTitle className="text-lg font-black text-foreground">
                   Applicant Profile Review
@@ -2268,7 +2320,7 @@ export default function OnlineApplicationsIndex() {
                       Applied: <strong className="text-foreground">{reviewApp.stream?.name || "Class"}</strong> • {reviewApp.session?.name}
                     </p>
                     <p className="text-xs text-muted-foreground mt-0.5">
-                      DOB: {reviewApp.dob || "—"} • Gender: {reviewApp.gender} • Category: {reviewApp.category || "General"}
+                      DOB: {formatDisplayDate(reviewApp.dob)} • Gender: {reviewApp.gender} • Category: {reviewApp.category || "General"}
                     </p>
                   </div>
                 </div>
@@ -2304,6 +2356,94 @@ export default function OnlineApplicationsIndex() {
                       {reviewApp.previous_school_name || "—"}{" "}
                       {reviewApp.previous_marks ? `(${reviewApp.previous_marks}%)` : ""}
                     </span>
+                  </div>
+                </div>
+
+                {/* Requested Facilities & Services */}
+                <div className="space-y-3">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                    Requested School Facilities & Services
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {/* Transport / Bus */}
+                    <div
+                      className={`p-3.5 rounded-2xl border transition-all ${
+                        reviewApp.transport_required || reviewApp.services_data?.transport_required
+                          ? "border-amber-500/40 bg-amber-50/50 dark:bg-amber-950/20"
+                          : "border-border bg-card"
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-start gap-2.5">
+                          <div
+                            className={`p-2 rounded-xl mt-0.5 ${
+                              reviewApp.transport_required || reviewApp.services_data?.transport_required
+                                ? "bg-amber-500/15 text-amber-600 dark:text-amber-400"
+                                : "bg-muted text-muted-foreground"
+                            }`}
+                          >
+                            <Bus className="w-4 h-4" />
+                          </div>
+                          <div>
+                            <span className="text-xs font-bold block text-foreground">School Transport / Bus</span>
+                            <span className="text-[11px] text-muted-foreground block mt-0.5">
+                              {reviewApp.transport_required || reviewApp.services_data?.transport_required
+                                ? "Applicant opted for school bus commute"
+                                : "Not requested (Self commute)"}
+                            </span>
+                          </div>
+                        </div>
+                        {reviewApp.transport_required || reviewApp.services_data?.transport_required ? (
+                          <Badge className="bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-bold">
+                            Requested
+                          </Badge>
+                        ) : (
+                          <Badge variant="outline" className="text-muted-foreground text-[10px]">
+                            Not Needed
+                          </Badge>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Hostel Accommodation */}
+                    <div
+                      className={`p-3.5 rounded-2xl border transition-all ${
+                        reviewApp.hostel_required || reviewApp.services_data?.hostel_required
+                          ? "border-purple-500/40 bg-purple-50/50 dark:bg-purple-950/20"
+                          : "border-border bg-card"
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-start gap-2.5">
+                          <div
+                            className={`p-2 rounded-xl mt-0.5 ${
+                              reviewApp.hostel_required || reviewApp.services_data?.hostel_required
+                                ? "bg-purple-500/15 text-purple-600 dark:text-purple-400"
+                                : "bg-muted text-muted-foreground"
+                            }`}
+                          >
+                            <Building2 className="w-4 h-4" />
+                          </div>
+                          <div>
+                            <span className="text-xs font-bold block text-foreground">Hostel Accommodation</span>
+                            <span className="text-[11px] text-muted-foreground block mt-0.5">
+                              {reviewApp.hostel_required || reviewApp.services_data?.hostel_required
+                                ? "Applicant opted for residential hostel"
+                                : "Not requested (Day scholar)"}
+                            </span>
+                          </div>
+                        </div>
+                        {reviewApp.hostel_required || reviewApp.services_data?.hostel_required ? (
+                          <Badge className="bg-purple-600 hover:bg-purple-700 text-white text-[10px] font-bold">
+                            Requested
+                          </Badge>
+                        ) : (
+                          <Badge variant="outline" className="text-muted-foreground text-[10px]">
+                            Not Needed
+                          </Badge>
+                        )}
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -2505,6 +2645,27 @@ export default function OnlineApplicationsIndex() {
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Academic Session:</span>
                     <span className="font-medium text-foreground">{admitCandidate.session?.name}</span>
+                  </div>
+                  <div className="flex justify-between items-center pt-1.5 border-t border-border/40">
+                    <span className="text-muted-foreground">Requested Services:</span>
+                    <div className="flex items-center gap-1.5">
+                      {admitCandidate.transport_required || admitCandidate.services_data?.transport_required ? (
+                        <Badge variant="outline" className="bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30 text-[10px] px-1.5 py-0 gap-1 flex items-center font-semibold">
+                          <Bus className="w-3 h-3 text-amber-600" />
+                          Transport
+                        </Badge>
+                      ) : null}
+                      {admitCandidate.hostel_required || admitCandidate.services_data?.hostel_required ? (
+                        <Badge variant="outline" className="bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-500/30 text-[10px] px-1.5 py-0 gap-1 flex items-center font-semibold">
+                          <Building2 className="w-3 h-3 text-purple-600" />
+                          Hostel
+                        </Badge>
+                      ) : null}
+                      {!(admitCandidate.transport_required || admitCandidate.services_data?.transport_required) &&
+                       !(admitCandidate.hostel_required || admitCandidate.services_data?.hostel_required) && (
+                        <span className="text-muted-foreground text-[11px] italic">None</span>
+                      )}
+                    </div>
                   </div>
                 </div>
 

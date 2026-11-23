@@ -79,7 +79,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::getSettings
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:510
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:511
  * @route '/api/v1/online-applications/settings'
  */
 export const getSettings = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -94,7 +94,7 @@ getSettings.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::getSettings
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:510
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:511
  * @route '/api/v1/online-applications/settings'
  */
 getSettings.url = (options?: RouteQueryOptions) => {
@@ -103,7 +103,7 @@ getSettings.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::getSettings
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:510
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:511
  * @route '/api/v1/online-applications/settings'
  */
 getSettings.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -112,7 +112,7 @@ getSettings.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::getSettings
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:510
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:511
  * @route '/api/v1/online-applications/settings'
  */
 getSettings.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -122,7 +122,7 @@ getSettings.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::getSettings
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:510
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:511
  * @route '/api/v1/online-applications/settings'
  */
     const getSettingsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -132,7 +132,7 @@ getSettings.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::getSettings
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:510
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:511
  * @route '/api/v1/online-applications/settings'
  */
         getSettingsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -141,7 +141,7 @@ getSettings.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::getSettings
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:510
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:511
  * @route '/api/v1/online-applications/settings'
  */
         getSettingsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -157,7 +157,7 @@ getSettings.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     getSettings.form = getSettingsForm
 /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::updateSettings
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:621
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:622
  * @route '/api/v1/online-applications/settings'
  */
 export const updateSettings = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -172,7 +172,7 @@ updateSettings.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::updateSettings
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:621
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:622
  * @route '/api/v1/online-applications/settings'
  */
 updateSettings.url = (options?: RouteQueryOptions) => {
@@ -181,7 +181,7 @@ updateSettings.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::updateSettings
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:621
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:622
  * @route '/api/v1/online-applications/settings'
  */
 updateSettings.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -191,7 +191,7 @@ updateSettings.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => 
 
     /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::updateSettings
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:621
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:622
  * @route '/api/v1/online-applications/settings'
  */
     const updateSettingsForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -201,7 +201,7 @@ updateSettings.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => 
 
             /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::updateSettings
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:621
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:622
  * @route '/api/v1/online-applications/settings'
  */
         updateSettingsForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -212,7 +212,7 @@ updateSettings.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => 
     updateSettings.form = updateSettingsForm
 /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::transactions
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:458
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:459
  * @route '/api/v1/online-applications/transactions'
  */
 export const transactions = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -227,7 +227,7 @@ transactions.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::transactions
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:458
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:459
  * @route '/api/v1/online-applications/transactions'
  */
 transactions.url = (options?: RouteQueryOptions) => {
@@ -236,7 +236,7 @@ transactions.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::transactions
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:458
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:459
  * @route '/api/v1/online-applications/transactions'
  */
 transactions.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -245,7 +245,7 @@ transactions.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::transactions
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:458
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:459
  * @route '/api/v1/online-applications/transactions'
  */
 transactions.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -255,7 +255,7 @@ transactions.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::transactions
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:458
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:459
  * @route '/api/v1/online-applications/transactions'
  */
     const transactionsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -265,7 +265,7 @@ transactions.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::transactions
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:458
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:459
  * @route '/api/v1/online-applications/transactions'
  */
         transactionsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -274,7 +274,7 @@ transactions.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::transactions
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:458
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:459
  * @route '/api/v1/online-applications/transactions'
  */
         transactionsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -645,7 +645,7 @@ admit.post = (args: { id: string | number } | [id: string | number ] | string | 
     admit.form = admitForm
 /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::destroy
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:675
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:676
  * @route '/api/v1/online-applications/{id}'
  */
 export const destroy = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -660,7 +660,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::destroy
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:675
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:676
  * @route '/api/v1/online-applications/{id}'
  */
 destroy.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -688,7 +688,7 @@ destroy.url = (args: { id: string | number } | [id: string | number ] | string |
 
 /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::destroy
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:675
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:676
  * @route '/api/v1/online-applications/{id}'
  */
 destroy.delete = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -698,7 +698,7 @@ destroy.delete = (args: { id: string | number } | [id: string | number ] | strin
 
     /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::destroy
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:675
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:676
  * @route '/api/v1/online-applications/{id}'
  */
     const destroyForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -713,7 +713,7 @@ destroy.delete = (args: { id: string | number } | [id: string | number ] | strin
 
             /**
 * @see \App\Http\Controllers\Api\V1\Admission\OnlineApplicationController::destroy
- * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:675
+ * @see app/Http/Controllers/Api/V1/Admission/OnlineApplicationController.php:676
  * @route '/api/v1/online-applications/{id}'
  */
         destroyForm.delete = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
