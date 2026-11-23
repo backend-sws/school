@@ -22,6 +22,7 @@ import {
     LayoutDashboard,
     LogOut,
     Loader2,
+    Search,
 } from "lucide-react";
 import {
     Dialog,
@@ -278,7 +279,7 @@ export function PublicHeader() {
                     </Link>
 
                     {/* Desktop Login/Account */}
-                    <div className="hidden xl:flex items-center gap-3 shrink-0">
+                    <div className="hidden xl:flex items-center gap-2.5 shrink-0">
                         <Button
                             asChild
                             variant="outline"
@@ -286,6 +287,16 @@ export function PublicHeader() {
                         >
                             <Link href="/apply">
                                 Apply Online
+                            </Link>
+                        </Button>
+                        <Button
+                            asChild
+                            variant="secondary"
+                            className="bg-muted hover:bg-accent text-foreground border border-border font-semibold px-3.5 py-2 text-xs sm:text-sm rounded-lg h-auto transition-all shadow-sm flex items-center gap-1.5"
+                        >
+                            <Link href="/apply?tab=track">
+                                <Search className="w-3.5 h-3.5 text-primary" />
+                                <span>Track Status</span>
                             </Link>
                         </Button>
                         <div className="relative group">

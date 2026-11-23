@@ -1,4 +1,4 @@
-import { ArrowRight, Download } from 'lucide-react';
+import { ArrowRight, Download, Search } from 'lucide-react';
 
 /**
  * AdmissionsCTA — School-specific full-width admission call-to-action banner.
@@ -34,17 +34,17 @@ export function AdmissionsCTA() {
                     <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 shrink-0">
                         <a
                             href="/apply"
-                            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 bg-white text-primary text-xs sm:text-sm font-bold uppercase tracking-widest rounded-xl hover:bg-white/90 transition-colors group"
+                            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 bg-white text-primary text-xs sm:text-sm font-bold uppercase tracking-widest rounded-xl hover:bg-white/90 transition-colors group shadow-sm"
                         >
                             Apply Now
                             <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                         </a>
                         <a
-                            href="#"
-                            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 bg-white/10 text-primary-foreground text-xs sm:text-sm font-bold uppercase tracking-widest rounded-xl border border-white/20 hover:bg-white/20 transition-colors group"
+                            href="/apply?tab=track"
+                            className="inline-flex items-center justify-center gap-2 px-5 py-3.5 sm:px-7 sm:py-4 bg-white/10 text-primary-foreground text-xs sm:text-sm font-bold uppercase tracking-widest rounded-xl border border-white/20 hover:bg-white/20 transition-colors group"
                         >
-                            <Download className="h-3.5 w-3.5" />
-                            Prospectus
+                            <Search className="h-3.5 w-3.5" />
+                            Track Status
                         </a>
                     </div>
                 </div>

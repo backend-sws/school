@@ -197,7 +197,29 @@ function resolveAssetUrl(src?: string | null): string {
 
 export default function ApplyPage() {
   const institution = useInstitution();
-  const [activeTab, setActiveTab] = useState<"apply" | "track">("apply");
+  const [activeTab, setActiveTab] = useState<"apply" | "track">(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("tab") === "track" || window.location.hash === "#track") {
+        return "track";
+      }
+    }
+    return "apply";
+  });
+
+  // Listen to popstate or direct URL changes
+  useEffect(() => {
+    const handleUrlTab = () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("tab") === "track" || window.location.hash === "#track") {
+        setActiveTab("track");
+      } else if (params.get("tab") === "apply") {
+        setActiveTab("apply");
+      }
+    };
+    window.addEventListener("popstate", handleUrlTab);
+    return () => window.removeEventListener("popstate", handleUrlTab);
+  }, []);
 
   // Options from API
   const [options, setOptions] = useState<AdmissionOptions | null>(null);
@@ -761,7 +783,12 @@ export default function ApplyPage() {
               <div className="inline-flex rounded-xl p-1 bg-muted border border-border shadow-inner">
                 <button
                   type="button"
-                  onClick={() => setActiveTab("apply")}
+                  onClick={() => {
+                    setActiveTab("apply");
+                    if (typeof window !== "undefined") {
+                      window.history.replaceState(null, "", "/apply");
+                    }
+                  }}
                   className={`px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
                     activeTab === "apply"
                       ? "bg-card text-foreground shadow-sm"
@@ -772,7 +799,12 @@ export default function ApplyPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setActiveTab("track")}
+                  onClick={() => {
+                    setActiveTab("track");
+                    if (typeof window !== "undefined") {
+                      window.history.replaceState(null, "", "/apply?tab=track");
+                    }
+                  }}
                   className={`px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
                     activeTab === "track"
                       ? "bg-card text-foreground shadow-sm"

@@ -14,6 +14,7 @@ import {
     ExternalLink,
     Menu,
     Link2,
+    Search,
 } from 'lucide-react';
 
 const STUDENT_ROLES = ['student', 'candidate'];
@@ -44,14 +45,26 @@ export function MobileNav({ isOpen }: MobileNavProps) {
 
             {/* Scrollable content */}
             <div className="flex-1 overflow-y-auto overscroll-contain px-4 pb-8">
-                {/* Section: Quick Apply */}
-                <div className="pt-2 pb-1">
+                {/* Section: Quick Apply & Track */}
+                <div className="pt-2 pb-1 space-y-2">
                     <Link
                         href="/apply"
+                        onClick={onClose}
                         className="flex items-center justify-between min-h-[48px] px-4 py-3 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-sm hover:bg-primary/95 transition-colors"
                     >
                         <span>Apply Online for Admission</span>
                         <ArrowRight className="h-4 w-4 shrink-0" />
+                    </Link>
+                    <Link
+                        href="/apply?tab=track"
+                        onClick={onClose}
+                        className="flex items-center justify-between min-h-[44px] px-4 py-2.5 rounded-xl border border-primary/30 bg-primary/5 text-primary text-sm font-semibold shadow-xs hover:bg-primary/10 transition-colors"
+                    >
+                        <span className="flex items-center gap-2">
+                            <Search className="h-4 w-4" />
+                            <span>Track Application Status</span>
+                        </span>
+                        <ArrowRight className="h-4 w-4 shrink-0 opacity-70" />
                     </Link>
                 </div>
 

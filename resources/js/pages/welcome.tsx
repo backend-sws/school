@@ -249,7 +249,7 @@ export default function WelcomePage() {
                 <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary/5 rounded-full" />
             </div>
 
-            <NewsTicker tickers={tickers} />
+            <NewsTicker tickers={tickers} notices={pageProps.newsPreview} />
 
             <main id="main-content" className="relative z-10 flex-1 min-h-[60vh]">
                 {/* Hero Section(s) */}

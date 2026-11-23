@@ -1906,3 +1906,74 @@ apply.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
     
     apply.form = applyForm
+/**
+ * @see routes/public.php:26
+ * @route '/track'
+ */
+export const track = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: track.url(options),
+    method: 'get',
+})
+
+track.definition = {
+    methods: ["get","head"],
+    url: '/track',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+ * @see routes/public.php:26
+ * @route '/track'
+ */
+track.url = (options?: RouteQueryOptions) => {
+    return track.definition.url + queryParams(options)
+}
+
+/**
+ * @see routes/public.php:26
+ * @route '/track'
+ */
+track.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: track.url(options),
+    method: 'get',
+})
+/**
+ * @see routes/public.php:26
+ * @route '/track'
+ */
+track.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: track.url(options),
+    method: 'head',
+})
+
+    /**
+ * @see routes/public.php:26
+ * @route '/track'
+ */
+    const trackForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: track.url(options),
+        method: 'get',
+    })
+
+            /**
+ * @see routes/public.php:26
+ * @route '/track'
+ */
+        trackForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: track.url(options),
+            method: 'get',
+        })
+            /**
+ * @see routes/public.php:26
+ * @route '/track'
+ */
+        trackForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: track.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    track.form = trackForm
