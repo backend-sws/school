@@ -34,6 +34,22 @@ class NotificationTemplateSeeder extends Seeder
                 ],
             ],
         ],
+        [
+            'key' => 'ADMISSION_TRACKING_OTP',
+            'name' => 'Admission Tracking OTP',
+            'variables' => [
+                ['name' => 'otp', 'description' => '6-digit OTP code'],
+            ],
+            'channels' => [
+                'sms' => [
+                    'content' => 'Your admission tracking OTP for Pradyuman DreamNest School is {otp}. Valid for 10 min. - PRADYUMAN',
+                    'provider_template_id' => '1777179541421062116',
+                ],
+                'whatsapp' => [
+                    'content' => 'Your admission tracking OTP for Pradyuman DreamNest School is *{otp}*. Valid for 10 min. - PRADYUMAN',
+                ],
+            ],
+        ],
 
         // ── Attendance ──
         [

@@ -49,8 +49,13 @@ class OtpService
             $dltTemplateId = $result['provider_template_id'] ?? null;
 
             // If admission OTP template is requested, check if env variable has the DLT ID
-            if ($templateKey === 'ADMISSION_TRACKING_OTP' && empty($dltTemplateId)) {
-                $dltTemplateId = config('services.sms.dlt_admission_otp_template_id');
+            if ($templateKey === 'ADMISSION_TRACKING_OTP') {
+                if (empty($dltTemplateId)) {
+                    $dltTemplateId = config('services.sms.dlt_admission_otp_template_id') ?: '1777179541421062116';
+                }
+                if (empty($result['message'])) {
+                    $result['message'] = "Your admission tracking OTP for Pradyuman DreamNest School is {$otp}. Valid for 10 min. - PRADYUMAN";
+                }
             }
 
             // If the specific template has no approved DLT ID yet, gracefully fall back to AUTH_OTP_VERIFICATION
