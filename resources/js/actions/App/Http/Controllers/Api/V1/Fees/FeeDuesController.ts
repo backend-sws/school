@@ -157,7 +157,7 @@ overdue.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     overdue.form = overdueForm
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeDuesController::sendReminder
- * @see app/Http/Controllers/Api/V1/Fees/FeeDuesController.php:415
+ * @see app/Http/Controllers/Api/V1/Fees/FeeDuesController.php:427
  * @route '/api/v1/fees/dues/send-reminder'
  */
 export const sendReminder = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -172,7 +172,7 @@ sendReminder.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeDuesController::sendReminder
- * @see app/Http/Controllers/Api/V1/Fees/FeeDuesController.php:415
+ * @see app/Http/Controllers/Api/V1/Fees/FeeDuesController.php:427
  * @route '/api/v1/fees/dues/send-reminder'
  */
 sendReminder.url = (options?: RouteQueryOptions) => {
@@ -181,7 +181,7 @@ sendReminder.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeDuesController::sendReminder
- * @see app/Http/Controllers/Api/V1/Fees/FeeDuesController.php:415
+ * @see app/Http/Controllers/Api/V1/Fees/FeeDuesController.php:427
  * @route '/api/v1/fees/dues/send-reminder'
  */
 sendReminder.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -191,7 +191,7 @@ sendReminder.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeDuesController::sendReminder
- * @see app/Http/Controllers/Api/V1/Fees/FeeDuesController.php:415
+ * @see app/Http/Controllers/Api/V1/Fees/FeeDuesController.php:427
  * @route '/api/v1/fees/dues/send-reminder'
  */
     const sendReminderForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -201,7 +201,7 @@ sendReminder.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeDuesController::sendReminder
- * @see app/Http/Controllers/Api/V1/Fees/FeeDuesController.php:415
+ * @see app/Http/Controllers/Api/V1/Fees/FeeDuesController.php:427
  * @route '/api/v1/fees/dues/send-reminder'
  */
         sendReminderForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

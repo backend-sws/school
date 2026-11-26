@@ -1032,10 +1032,21 @@ class FeeCollectionService
         if (isset($matrixResult['matrix'])) {
             $row = collect($matrixResult['matrix'])->firstWhere('month_key', $periodKey);
             if ($row) {
+                $totalPending = (float) ($matrixResult['total_pending'] ?? 0);
+                $rowBalance = (float) ($row['balance'] ?? 0);
+
+                // If student has no pending dues overall, all past months are settled.
+                // Otherwise, the effective balance for any period cannot exceed the net total pending dues.
+                if ($totalPending <= 0) {
+                    $effectiveBalance = 0.0;
+                } else {
+                    $effectiveBalance = min($rowBalance, $totalPending);
+                }
+
                 return [
                     'expected' => $row['monthly_total'],
                     'paid' => $row['paid_amount'],
-                    'balance' => $row['balance'],
+                    'balance' => $effectiveBalance,
                     'previous_dues' => $row['previous_dues'],
                     'total_payable' => $row['total_payable'],
                     'late_fee' => $row['late_fee'],
