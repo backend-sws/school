@@ -66,7 +66,7 @@ export function NewsTicker({ tickers = [], notices = [] }: NewsTickerProps) {
     const marqueeItems = useMemo(() => [...items, ...items], [items]);
 
     return (
-        <div className="relative z-40 border-b border-slate-200 dark:border-border bg-white dark:bg-card">
+        <div className="relative z-20 border-b border-slate-200 dark:border-border bg-white dark:bg-card">
             <div className="mx-auto max-w-[1440px] px-3 py-2 sm:px-4 md:px-8 flex items-center gap-3 min-w-0">
                 <div className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#DC2626] text-white text-[10px] font-bold uppercase tracking-wider shrink-0 select-none">
                     <span className="relative flex h-1.5 w-1.5">

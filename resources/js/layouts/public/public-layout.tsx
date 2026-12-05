@@ -49,7 +49,7 @@ export default function PublicLayout({
                 </Head>
             )}
             <div
-                className="flex h-full flex-col bg-background text-foreground selection:bg-primary/10 selection:text-primary relative overflow-y-auto"
+                className="flex h-full flex-col bg-background text-foreground selection:bg-primary/10 selection:text-primary relative overflow-y-auto overflow-x-hidden"
                 style={brandStyle as React.CSSProperties | undefined}
             >
                 <div className="print:hidden">

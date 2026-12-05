@@ -56,7 +56,7 @@ const STUDENT_ROLES = ["student", "candidate"];
 export function PublicHeader() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const { auth } = usePage<SharedData>().props;
-    const { name, locationLine, contact, established } = useInstitution();
+    const { name, locationLine, contact, established, logoUrl } = useInstitution();
     const { institutionType, navItems, ctaLabel, topBarTag, utilityLinks, importantLinks } = useLayoutContext();
     const isLoggedIn = Boolean(auth?.user);
 
@@ -195,8 +195,8 @@ export function PublicHeader() {
                             ))}
                         </div>
                     </div>
-                    <div className="flex items-center gap-3 sm:gap-4 font-medium shrink-0 text-slate-200">
-                        <Link href="/fee-payment" className="text-amber-300 hover:text-amber-200 font-semibold text-[11px] hidden sm:inline transition-colors">
+                    <div className="flex items-center gap-3 font-medium shrink-0 text-slate-200">
+                        <Link href="/fee-payment" className="text-amber-300 hover:text-amber-200 font-semibold text-[11px] transition-colors whitespace-nowrap">
                             Pay Fees Online
                         </Link>
                         {utilityLinks.map((link) => {
@@ -232,19 +232,25 @@ export function PublicHeader() {
             </div>
 
             {/* Clean Single-Row Main Header (matches sleek white school navbar) */}
-            <header className="sticky top-0 z-50 border-b border-slate-200 dark:border-border bg-white/95 dark:bg-card/95 backdrop-blur-md shadow-xs">
-                <div className="mx-auto max-w-[1440px] px-3 sm:px-4 md:px-8 h-18 sm:h-20 flex items-center justify-between gap-4 min-w-0">
+            <header className="sticky top-0 z-40 border-b border-slate-200 dark:border-border bg-white/95 dark:bg-card/95 backdrop-blur-md shadow-xs">
+                <div className="mx-auto max-w-[1440px] px-3 sm:px-4 md:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
                     {/* Brand Logo & Name */}
                     <Link
                         href="/"
-                        className="flex items-center gap-2.5 sm:gap-3 group min-w-0 shrink-0"
+                        className="flex items-center gap-2.5 sm:gap-3 group min-w-0 flex-1 xl:flex-none xl:shrink-0"
                     >
-                        <div className="p-1 rounded-lg border border-slate-200 dark:border-border bg-white shrink-0">
-                            <AppLogoIcon
-                                alt={`${name} Logo`}
-                                className="h-9 w-9 sm:h-11 sm:w-11 object-contain"
-                            />
-                        </div>
+                        {logoUrl ? (
+                            <div className="p-1 rounded-lg border border-slate-200 dark:border-border bg-white shrink-0">
+                                <AppLogoIcon
+                                    alt={`${name} Logo`}
+                                    className="h-9 w-9 sm:h-11 sm:w-11 object-contain"
+                                />
+                            </div>
+                        ) : (
+                            <div className="h-9 w-9 sm:h-11 sm:w-11 rounded-lg bg-[#DC2626] text-white font-extrabold text-sm sm:text-base flex items-center justify-center shrink-0">
+                                {(name || 'S').charAt(0).toUpperCase()}
+                            </div>
+                        )}
                         <div className="flex flex-col min-w-0">
                             <h1 className="text-sm sm:text-lg md:text-xl font-bold text-[#0F172A] dark:text-white leading-tight tracking-tight truncate">
                                 {leadingName}{' '}

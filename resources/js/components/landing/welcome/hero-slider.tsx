@@ -174,24 +174,24 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
                                 )}
                             </div>
 
-                            <div className="flex flex-wrap items-center gap-3 shrink-0">
+                            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 shrink-0 w-full lg:w-auto">
                                 <Button
                                     asChild
-                                    className="px-5 py-2.5 text-xs sm:text-sm font-bold bg-[#DC2626] hover:bg-[#B91C1C] text-white rounded-md shadow-xs h-auto"
+                                    className="px-4 py-2.5 text-xs sm:text-sm font-bold bg-[#DC2626] hover:bg-[#B91C1C] text-white rounded-md shadow-xs h-auto"
                                 >
-                                    <Link href={activeSlide?.ctaUrl || '/apply'} className="inline-flex items-center gap-2">
+                                    <Link href={activeSlide?.ctaUrl || '/apply'} className="inline-flex items-center justify-center gap-2">
                                         <span>{activeSlide?.ctaCaption || 'Apply Online'}</span>
-                                        <ArrowRight className="w-4 h-4" />
+                                        <ArrowRight className="w-4 h-4 shrink-0" />
                                     </Link>
                                 </Button>
                                 <Button
                                     asChild
                                     variant="outline"
-                                    className="px-5 py-2.5 text-xs sm:text-sm font-bold bg-white hover:bg-slate-100 text-[#0F172A] border-white rounded-md shadow-xs h-auto"
+                                    className="px-4 py-2.5 text-xs sm:text-sm font-bold bg-white hover:bg-slate-100 text-[#0F172A] border-white rounded-md shadow-xs h-auto"
                                 >
-                                    <Link href="/apply?tab=track" className="inline-flex items-center gap-2">
-                                        <Search className="w-4 h-4 text-[#DC2626]" />
-                                        <span>Track Application</span>
+                                    <Link href="/apply?tab=track" className="inline-flex items-center justify-center gap-2">
+                                        <Search className="w-4 h-4 text-[#DC2626] shrink-0" />
+                                        <span>Track Status</span>
                                     </Link>
                                 </Button>
                             </div>
@@ -200,7 +200,7 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
                 </>
             ) : (
                 /* Photographic Fallback Carousel (when no custom banner images are uploaded) */
-                <div className="relative w-full h-[410px] sm:h-[470px] md:h-[510px] overflow-hidden bg-[#0F172A]">
+                <div className="relative w-full min-h-[380px] sm:h-[470px] md:h-[510px] overflow-hidden bg-[#0F172A]">
                     {slides.map((slide, idx) => (
                         <div
                             key={idx}
@@ -310,15 +310,15 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
             )}
 
             {/* 4-Card Quick Strip */}
-            <div className={cn('relative z-30 mx-auto max-w-5xl px-3 sm:px-6', hasCustomSlides ? 'mt-5' : '-mt-10 sm:-mt-12')}>
-                <div className="bg-white dark:bg-card rounded-xl shadow-lg border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626] grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-border overflow-hidden">
+            <div className={cn('relative z-30 mx-auto max-w-5xl px-3 sm:px-6', hasCustomSlides ? 'mt-4 sm:mt-5' : '-mt-6 sm:-mt-12')}>
+                <div className="bg-slate-200 dark:bg-border rounded-xl shadow-lg border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626] grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden">
                     {QUICK_STRIP_ITEMS.map((item) => {
                         const Icon = item.icon;
                         return (
                             <Link
                                 key={item.title}
                                 href={item.href}
-                                className="group flex flex-col items-center justify-center text-center py-4 px-3 sm:py-5 sm:px-4 hover:bg-slate-50 dark:hover:bg-muted/40 transition-colors"
+                                className="group bg-white dark:bg-card flex flex-col items-center justify-center text-center py-4 px-3 sm:py-5 sm:px-4 hover:bg-slate-50 dark:hover:bg-muted/40 transition-colors"
                             >
                                 <div className="mb-2 p-2 rounded-lg bg-red-50 dark:bg-red-950/40 text-[#DC2626] group-hover:scale-105 transition-transform">
                                     <Icon className="w-5 h-5" />

@@ -9,7 +9,7 @@ import { type SharedData } from "@/types";
  * Public Footer — Clean Dark Slate + Crimson Red Institutional Footer.
  */
 export function PublicFooter() {
-    const { name, locationLine, contact, established } = useInstitution();
+    const { name, locationLine, contact, established, logoUrl } = useInstitution();
     const { props } = usePage<SharedData>();
     const branding = props.branding;
     const {
@@ -32,12 +32,18 @@ export function PublicFooter() {
                     {/* Brand Info */}
                     <div className="md:col-span-4 space-y-4">
                         <div className="flex items-center gap-3.5">
-                            <div className="p-2 rounded-lg bg-white border border-slate-200 shrink-0">
-                                <AppLogoIcon
-                                    alt={`${name} Logo`}
-                                    className="h-10 w-10 sm:h-11 sm:w-11 object-contain"
-                                />
-                            </div>
+                            {logoUrl ? (
+                                <div className="p-2 rounded-lg bg-white border border-slate-200 shrink-0">
+                                    <AppLogoIcon
+                                        alt={`${name} Logo`}
+                                        className="h-10 w-10 sm:h-11 sm:w-11 object-contain"
+                                    />
+                                </div>
+                            ) : (
+                                <div className="h-11 w-11 rounded-lg bg-[#DC2626] text-white font-extrabold text-lg flex items-center justify-center shrink-0">
+                                    {(name || 'S').charAt(0).toUpperCase()}
+                                </div>
+                            )}
                             <div className="min-w-0">
                                 <h4 className="font-bold text-base sm:text-lg text-white leading-tight tracking-tight">
                                     {name}
