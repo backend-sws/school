@@ -354,7 +354,7 @@ home.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     home.form = homeForm
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::aboutUs
- * @see app/Http/Controllers/Web/WebsiteController.php:184
+ * @see app/Http/Controllers/Web/WebsiteController.php:190
  * @route '/about-us'
  */
 export const aboutUs = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -369,7 +369,7 @@ aboutUs.definition = {
 
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::aboutUs
- * @see app/Http/Controllers/Web/WebsiteController.php:184
+ * @see app/Http/Controllers/Web/WebsiteController.php:190
  * @route '/about-us'
  */
 aboutUs.url = (options?: RouteQueryOptions) => {
@@ -378,7 +378,7 @@ aboutUs.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::aboutUs
- * @see app/Http/Controllers/Web/WebsiteController.php:184
+ * @see app/Http/Controllers/Web/WebsiteController.php:190
  * @route '/about-us'
  */
 aboutUs.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -387,7 +387,7 @@ aboutUs.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::aboutUs
- * @see app/Http/Controllers/Web/WebsiteController.php:184
+ * @see app/Http/Controllers/Web/WebsiteController.php:190
  * @route '/about-us'
  */
 aboutUs.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -397,7 +397,7 @@ aboutUs.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Web\WebsiteController::aboutUs
- * @see app/Http/Controllers/Web/WebsiteController.php:184
+ * @see app/Http/Controllers/Web/WebsiteController.php:190
  * @route '/about-us'
  */
     const aboutUsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -407,7 +407,7 @@ aboutUs.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Web\WebsiteController::aboutUs
- * @see app/Http/Controllers/Web/WebsiteController.php:184
+ * @see app/Http/Controllers/Web/WebsiteController.php:190
  * @route '/about-us'
  */
         aboutUsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -416,7 +416,7 @@ aboutUs.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Web\WebsiteController::aboutUs
- * @see app/Http/Controllers/Web/WebsiteController.php:184
+ * @see app/Http/Controllers/Web/WebsiteController.php:190
  * @route '/about-us'
  */
         aboutUsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -432,7 +432,7 @@ aboutUs.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     aboutUs.form = aboutUsForm
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::contact
- * @see app/Http/Controllers/Web/WebsiteController.php:251
+ * @see app/Http/Controllers/Web/WebsiteController.php:263
  * @route '/contact'
  */
 export const contact = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -447,7 +447,7 @@ contact.definition = {
 
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::contact
- * @see app/Http/Controllers/Web/WebsiteController.php:251
+ * @see app/Http/Controllers/Web/WebsiteController.php:263
  * @route '/contact'
  */
 contact.url = (options?: RouteQueryOptions) => {
@@ -456,7 +456,7 @@ contact.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::contact
- * @see app/Http/Controllers/Web/WebsiteController.php:251
+ * @see app/Http/Controllers/Web/WebsiteController.php:263
  * @route '/contact'
  */
 contact.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -465,7 +465,7 @@ contact.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::contact
- * @see app/Http/Controllers/Web/WebsiteController.php:251
+ * @see app/Http/Controllers/Web/WebsiteController.php:263
  * @route '/contact'
  */
 contact.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -475,7 +475,7 @@ contact.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Web\WebsiteController::contact
- * @see app/Http/Controllers/Web/WebsiteController.php:251
+ * @see app/Http/Controllers/Web/WebsiteController.php:263
  * @route '/contact'
  */
     const contactForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -485,7 +485,7 @@ contact.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Web\WebsiteController::contact
- * @see app/Http/Controllers/Web/WebsiteController.php:251
+ * @see app/Http/Controllers/Web/WebsiteController.php:263
  * @route '/contact'
  */
         contactForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -494,7 +494,7 @@ contact.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Web\WebsiteController::contact
- * @see app/Http/Controllers/Web/WebsiteController.php:251
+ * @see app/Http/Controllers/Web/WebsiteController.php:263
  * @route '/contact'
  */
         contactForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -510,7 +510,7 @@ contact.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     contact.form = contactForm
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::gallery
- * @see app/Http/Controllers/Web/WebsiteController.php:157
+ * @see app/Http/Controllers/Web/WebsiteController.php:163
  * @route '/gallery'
  */
 export const gallery = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -525,7 +525,7 @@ gallery.definition = {
 
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::gallery
- * @see app/Http/Controllers/Web/WebsiteController.php:157
+ * @see app/Http/Controllers/Web/WebsiteController.php:163
  * @route '/gallery'
  */
 gallery.url = (options?: RouteQueryOptions) => {
@@ -534,7 +534,7 @@ gallery.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::gallery
- * @see app/Http/Controllers/Web/WebsiteController.php:157
+ * @see app/Http/Controllers/Web/WebsiteController.php:163
  * @route '/gallery'
  */
 gallery.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -543,7 +543,7 @@ gallery.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::gallery
- * @see app/Http/Controllers/Web/WebsiteController.php:157
+ * @see app/Http/Controllers/Web/WebsiteController.php:163
  * @route '/gallery'
  */
 gallery.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -553,7 +553,7 @@ gallery.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Web\WebsiteController::gallery
- * @see app/Http/Controllers/Web/WebsiteController.php:157
+ * @see app/Http/Controllers/Web/WebsiteController.php:163
  * @route '/gallery'
  */
     const galleryForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -563,7 +563,7 @@ gallery.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Web\WebsiteController::gallery
- * @see app/Http/Controllers/Web/WebsiteController.php:157
+ * @see app/Http/Controllers/Web/WebsiteController.php:163
  * @route '/gallery'
  */
         galleryForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -572,7 +572,7 @@ gallery.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Web\WebsiteController::gallery
- * @see app/Http/Controllers/Web/WebsiteController.php:157
+ * @see app/Http/Controllers/Web/WebsiteController.php:163
  * @route '/gallery'
  */
         galleryForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -588,7 +588,7 @@ gallery.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     gallery.form = galleryForm
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::approval
- * @see app/Http/Controllers/Web/WebsiteController.php:260
+ * @see app/Http/Controllers/Web/WebsiteController.php:272
  * @route '/approval'
  */
 export const approval = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -603,7 +603,7 @@ approval.definition = {
 
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::approval
- * @see app/Http/Controllers/Web/WebsiteController.php:260
+ * @see app/Http/Controllers/Web/WebsiteController.php:272
  * @route '/approval'
  */
 approval.url = (options?: RouteQueryOptions) => {
@@ -612,7 +612,7 @@ approval.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::approval
- * @see app/Http/Controllers/Web/WebsiteController.php:260
+ * @see app/Http/Controllers/Web/WebsiteController.php:272
  * @route '/approval'
  */
 approval.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -621,7 +621,7 @@ approval.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::approval
- * @see app/Http/Controllers/Web/WebsiteController.php:260
+ * @see app/Http/Controllers/Web/WebsiteController.php:272
  * @route '/approval'
  */
 approval.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -631,7 +631,7 @@ approval.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Web\WebsiteController::approval
- * @see app/Http/Controllers/Web/WebsiteController.php:260
+ * @see app/Http/Controllers/Web/WebsiteController.php:272
  * @route '/approval'
  */
     const approvalForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -641,7 +641,7 @@ approval.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Web\WebsiteController::approval
- * @see app/Http/Controllers/Web/WebsiteController.php:260
+ * @see app/Http/Controllers/Web/WebsiteController.php:272
  * @route '/approval'
  */
         approvalForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -650,7 +650,7 @@ approval.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Web\WebsiteController::approval
- * @see app/Http/Controllers/Web/WebsiteController.php:260
+ * @see app/Http/Controllers/Web/WebsiteController.php:272
  * @route '/approval'
  */
         approvalForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -666,7 +666,7 @@ approval.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     approval.form = approvalForm
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::academics
- * @see app/Http/Controllers/Web/WebsiteController.php:270
+ * @see app/Http/Controllers/Web/WebsiteController.php:282
  * @route '/academics'
  */
 export const academics = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -681,7 +681,7 @@ academics.definition = {
 
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::academics
- * @see app/Http/Controllers/Web/WebsiteController.php:270
+ * @see app/Http/Controllers/Web/WebsiteController.php:282
  * @route '/academics'
  */
 academics.url = (options?: RouteQueryOptions) => {
@@ -690,7 +690,7 @@ academics.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::academics
- * @see app/Http/Controllers/Web/WebsiteController.php:270
+ * @see app/Http/Controllers/Web/WebsiteController.php:282
  * @route '/academics'
  */
 academics.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -699,7 +699,7 @@ academics.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::academics
- * @see app/Http/Controllers/Web/WebsiteController.php:270
+ * @see app/Http/Controllers/Web/WebsiteController.php:282
  * @route '/academics'
  */
 academics.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -709,7 +709,7 @@ academics.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Web\WebsiteController::academics
- * @see app/Http/Controllers/Web/WebsiteController.php:270
+ * @see app/Http/Controllers/Web/WebsiteController.php:282
  * @route '/academics'
  */
     const academicsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -719,7 +719,7 @@ academics.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Web\WebsiteController::academics
- * @see app/Http/Controllers/Web/WebsiteController.php:270
+ * @see app/Http/Controllers/Web/WebsiteController.php:282
  * @route '/academics'
  */
         academicsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -728,7 +728,7 @@ academics.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Web\WebsiteController::academics
- * @see app/Http/Controllers/Web/WebsiteController.php:270
+ * @see app/Http/Controllers/Web/WebsiteController.php:282
  * @route '/academics'
  */
         academicsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -744,7 +744,7 @@ academics.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     academics.form = academicsForm
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::departments
- * @see app/Http/Controllers/Web/WebsiteController.php:294
+ * @see app/Http/Controllers/Web/WebsiteController.php:465
  * @route '/departments'
  */
 export const departments = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -759,7 +759,7 @@ departments.definition = {
 
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::departments
- * @see app/Http/Controllers/Web/WebsiteController.php:294
+ * @see app/Http/Controllers/Web/WebsiteController.php:465
  * @route '/departments'
  */
 departments.url = (options?: RouteQueryOptions) => {
@@ -768,7 +768,7 @@ departments.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::departments
- * @see app/Http/Controllers/Web/WebsiteController.php:294
+ * @see app/Http/Controllers/Web/WebsiteController.php:465
  * @route '/departments'
  */
 departments.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -777,7 +777,7 @@ departments.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::departments
- * @see app/Http/Controllers/Web/WebsiteController.php:294
+ * @see app/Http/Controllers/Web/WebsiteController.php:465
  * @route '/departments'
  */
 departments.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -787,7 +787,7 @@ departments.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Web\WebsiteController::departments
- * @see app/Http/Controllers/Web/WebsiteController.php:294
+ * @see app/Http/Controllers/Web/WebsiteController.php:465
  * @route '/departments'
  */
     const departmentsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -797,7 +797,7 @@ departments.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Web\WebsiteController::departments
- * @see app/Http/Controllers/Web/WebsiteController.php:294
+ * @see app/Http/Controllers/Web/WebsiteController.php:465
  * @route '/departments'
  */
         departmentsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -806,7 +806,7 @@ departments.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Web\WebsiteController::departments
- * @see app/Http/Controllers/Web/WebsiteController.php:294
+ * @see app/Http/Controllers/Web/WebsiteController.php:465
  * @route '/departments'
  */
         departmentsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -822,7 +822,7 @@ departments.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     departments.form = departmentsForm
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::facilities
- * @see app/Http/Controllers/Web/WebsiteController.php:305
+ * @see app/Http/Controllers/Web/WebsiteController.php:476
  * @route '/facilities'
  */
 export const facilities = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -837,7 +837,7 @@ facilities.definition = {
 
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::facilities
- * @see app/Http/Controllers/Web/WebsiteController.php:305
+ * @see app/Http/Controllers/Web/WebsiteController.php:476
  * @route '/facilities'
  */
 facilities.url = (options?: RouteQueryOptions) => {
@@ -846,7 +846,7 @@ facilities.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::facilities
- * @see app/Http/Controllers/Web/WebsiteController.php:305
+ * @see app/Http/Controllers/Web/WebsiteController.php:476
  * @route '/facilities'
  */
 facilities.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -855,7 +855,7 @@ facilities.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::facilities
- * @see app/Http/Controllers/Web/WebsiteController.php:305
+ * @see app/Http/Controllers/Web/WebsiteController.php:476
  * @route '/facilities'
  */
 facilities.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -865,7 +865,7 @@ facilities.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Web\WebsiteController::facilities
- * @see app/Http/Controllers/Web/WebsiteController.php:305
+ * @see app/Http/Controllers/Web/WebsiteController.php:476
  * @route '/facilities'
  */
     const facilitiesForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -875,7 +875,7 @@ facilities.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Web\WebsiteController::facilities
- * @see app/Http/Controllers/Web/WebsiteController.php:305
+ * @see app/Http/Controllers/Web/WebsiteController.php:476
  * @route '/facilities'
  */
         facilitiesForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -884,7 +884,7 @@ facilities.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Web\WebsiteController::facilities
- * @see app/Http/Controllers/Web/WebsiteController.php:305
+ * @see app/Http/Controllers/Web/WebsiteController.php:476
  * @route '/facilities'
  */
         facilitiesForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -900,7 +900,7 @@ facilities.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     facilities.form = facilitiesForm
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::trainingPlacement
- * @see app/Http/Controllers/Web/WebsiteController.php:315
+ * @see app/Http/Controllers/Web/WebsiteController.php:486
  * @route '/training-placement'
  */
 export const trainingPlacement = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -915,7 +915,7 @@ trainingPlacement.definition = {
 
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::trainingPlacement
- * @see app/Http/Controllers/Web/WebsiteController.php:315
+ * @see app/Http/Controllers/Web/WebsiteController.php:486
  * @route '/training-placement'
  */
 trainingPlacement.url = (options?: RouteQueryOptions) => {
@@ -924,7 +924,7 @@ trainingPlacement.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::trainingPlacement
- * @see app/Http/Controllers/Web/WebsiteController.php:315
+ * @see app/Http/Controllers/Web/WebsiteController.php:486
  * @route '/training-placement'
  */
 trainingPlacement.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -933,7 +933,7 @@ trainingPlacement.get = (options?: RouteQueryOptions): RouteDefinition<'get'> =>
 })
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::trainingPlacement
- * @see app/Http/Controllers/Web/WebsiteController.php:315
+ * @see app/Http/Controllers/Web/WebsiteController.php:486
  * @route '/training-placement'
  */
 trainingPlacement.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -943,7 +943,7 @@ trainingPlacement.head = (options?: RouteQueryOptions): RouteDefinition<'head'> 
 
     /**
 * @see \App\Http\Controllers\Web\WebsiteController::trainingPlacement
- * @see app/Http/Controllers/Web/WebsiteController.php:315
+ * @see app/Http/Controllers/Web/WebsiteController.php:486
  * @route '/training-placement'
  */
     const trainingPlacementForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -953,7 +953,7 @@ trainingPlacement.head = (options?: RouteQueryOptions): RouteDefinition<'head'> 
 
             /**
 * @see \App\Http\Controllers\Web\WebsiteController::trainingPlacement
- * @see app/Http/Controllers/Web/WebsiteController.php:315
+ * @see app/Http/Controllers/Web/WebsiteController.php:486
  * @route '/training-placement'
  */
         trainingPlacementForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -962,7 +962,7 @@ trainingPlacement.head = (options?: RouteQueryOptions): RouteDefinition<'head'> 
         })
             /**
 * @see \App\Http\Controllers\Web\WebsiteController::trainingPlacement
- * @see app/Http/Controllers/Web/WebsiteController.php:315
+ * @see app/Http/Controllers/Web/WebsiteController.php:486
  * @route '/training-placement'
  */
         trainingPlacementForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1758,7 +1758,7 @@ admissionCertificateHead.head = (options?: RouteQueryOptions): RouteDefinition<'
     
     admissionCertificateHead.form = admissionCertificateHeadForm
 /**
- * @see routes/student.php:17
+ * @see routes/student.php:18
  * @route '/payment/success'
  */
 export const paymentSuccess = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1772,7 +1772,7 @@ paymentSuccess.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/student.php:17
+ * @see routes/student.php:18
  * @route '/payment/success'
  */
 paymentSuccess.url = (options?: RouteQueryOptions) => {
@@ -1780,7 +1780,7 @@ paymentSuccess.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/student.php:17
+ * @see routes/student.php:18
  * @route '/payment/success'
  */
 paymentSuccess.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1788,7 +1788,7 @@ paymentSuccess.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/student.php:17
+ * @see routes/student.php:18
  * @route '/payment/success'
  */
 paymentSuccess.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -1797,7 +1797,7 @@ paymentSuccess.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
 })
 
     /**
- * @see routes/student.php:17
+ * @see routes/student.php:18
  * @route '/payment/success'
  */
     const paymentSuccessForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1806,7 +1806,7 @@ paymentSuccess.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
     })
 
             /**
- * @see routes/student.php:17
+ * @see routes/student.php:18
  * @route '/payment/success'
  */
         paymentSuccessForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1814,7 +1814,7 @@ paymentSuccess.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
             method: 'get',
         })
             /**
- * @see routes/student.php:17
+ * @see routes/student.php:18
  * @route '/payment/success'
  */
         paymentSuccessForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1830,7 +1830,7 @@ paymentSuccess.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
     paymentSuccess.form = paymentSuccessForm
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::apply
- * @see app/Http/Controllers/Web/WebsiteController.php:341
+ * @see app/Http/Controllers/Web/WebsiteController.php:512
  * @route '/apply'
  */
 export const apply = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1845,7 +1845,7 @@ apply.definition = {
 
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::apply
- * @see app/Http/Controllers/Web/WebsiteController.php:341
+ * @see app/Http/Controllers/Web/WebsiteController.php:512
  * @route '/apply'
  */
 apply.url = (options?: RouteQueryOptions) => {
@@ -1854,7 +1854,7 @@ apply.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::apply
- * @see app/Http/Controllers/Web/WebsiteController.php:341
+ * @see app/Http/Controllers/Web/WebsiteController.php:512
  * @route '/apply'
  */
 apply.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1863,7 +1863,7 @@ apply.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::apply
- * @see app/Http/Controllers/Web/WebsiteController.php:341
+ * @see app/Http/Controllers/Web/WebsiteController.php:512
  * @route '/apply'
  */
 apply.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -1873,7 +1873,7 @@ apply.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Web\WebsiteController::apply
- * @see app/Http/Controllers/Web/WebsiteController.php:341
+ * @see app/Http/Controllers/Web/WebsiteController.php:512
  * @route '/apply'
  */
     const applyForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1883,7 +1883,7 @@ apply.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Web\WebsiteController::apply
- * @see app/Http/Controllers/Web/WebsiteController.php:341
+ * @see app/Http/Controllers/Web/WebsiteController.php:512
  * @route '/apply'
  */
         applyForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1892,7 +1892,7 @@ apply.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Web\WebsiteController::apply
- * @see app/Http/Controllers/Web/WebsiteController.php:341
+ * @see app/Http/Controllers/Web/WebsiteController.php:512
  * @route '/apply'
  */
         applyForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

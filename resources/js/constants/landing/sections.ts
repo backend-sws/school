@@ -20,16 +20,17 @@ export interface SectionMeta {
     layout: "full" | "hero-3col" | "2col" | "3col";
 }
 
-// ── School ───────────────────────────────────────────────────────
+// ── School (DAV / KVS / Navodaya authoritative rhythm) ──────────
 const SCHOOL_SECTIONS: SectionMeta[] = [
     { id: "hero", label: "Hero Slider", layout: "full" },
     { id: "school-trust-bar", label: "Trust Bar / Stats", layout: "full" },
-    { id: "why-choose-us", label: "Why Choose Us", layout: "full" },
-    { id: "classes-overview", label: "Classes Overview", layout: "full" },
-    { id: "principal", label: "Principal's Message", layout: "full" },
     { id: "notices", label: "Notice Board", layout: "3col" },
     { id: "parent-corner", label: "Parent Corner", layout: "3col" },
     { id: "student-zone", label: "Student Zone", layout: "3col" },
+    { id: "principal", label: "Principal's Message", layout: "full" },
+    { id: "classes-overview", label: "Classes Overview", layout: "full" },
+    { id: "facilities-highlight", label: "Campus Facilities", layout: "full" },
+    { id: "why-choose-us", label: "Why Choose Us", layout: "full" },
     { id: "academic-calendar", label: "Academic Calendar", layout: "full" },
     { id: "gallery", label: "Gallery Preview", layout: "full" },
     { id: "admissions-cta", label: "Admissions CTA", layout: "full" },

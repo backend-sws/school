@@ -1,10 +1,14 @@
-import { Users, MessageSquare, ArrowRight } from 'lucide-react';
+import { MessageSquare, ArrowRight } from 'lucide-react';
 import type { LandingSettings } from '@/types/website';
 import { htmlToPlainText } from '@/lib/utils';
+import { Link } from '@inertiajs/react';
 
 const DEFAULT_NAME = 'Prof. Name Surname';
-const DEFAULT_DESIGNATION = 'Senior Principal';
-const DEFAULT_MESSAGE = '"Our mission is to foster a learning environment that encourages critical thinking and innovation. We assume the responsibility of shaping the leaders of tomorrow with excellence."';
+const DEFAULT_DESIGNATION = 'Principal';
+const DEFAULT_MESSAGE =
+    '"Our mission is to cultivate a disciplined, inspiring learning atmosphere that builds strong academic foundations, competitive confidence, and lifelong character."';
+const DEFAULT_PRINCIPAL_PHOTO =
+    'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=600';
 
 interface PrincipalsDeskProps {
     landingSettings?: LandingSettings;
@@ -13,47 +17,58 @@ interface PrincipalsDeskProps {
 export function PrincipalsDesk({ landingSettings = {} }: PrincipalsDeskProps) {
     const name = htmlToPlainText(landingSettings.principal_name)?.trim() || DEFAULT_NAME;
     const message = htmlToPlainText(landingSettings.principal_message) || DEFAULT_MESSAGE;
-    const designation = DEFAULT_DESIGNATION;
+    const photo = landingSettings.principal_photo?.trim() || DEFAULT_PRINCIPAL_PHOTO;
 
     return (
-        <div className="min-h-[280px] h-auto md:h-[450px] relative rounded-2xl sm:rounded-3xl border border-border bg-card flex flex-col overflow-hidden transition-all duration-300">
-            <div className="p-4 sm:p-5 md:p-7 pb-3 sm:pb-4 shrink-0 relative z-10 flex items-center justify-between gap-3">
-                <div className="relative shrink-0">
-                    <div className="h-16 w-16 sm:h-20 sm:w-20 md:h-24 md:w-24 rounded-xl sm:rounded-2xl bg-muted border border-border p-1 sm:p-1.5 transition-colors group-hover:border-primary/30">
-                        <div className="h-full w-full rounded-lg sm:rounded-xl bg-muted-foreground/10 flex items-center justify-center overflow-hidden">
-                            <Users className="h-7 w-7 sm:h-8 sm:w-8 md:h-10 md:w-10 text-muted-foreground/40" />
+        <section className="py-5 sm:py-7">
+            <article className="bg-card rounded-xl border border-slate-200 dark:border-border border-l-4 border-l-[#DC2626] shadow-xs overflow-hidden">
+                <div className="p-5 sm:p-7 md:p-8 flex flex-col md:flex-row items-center md:items-start gap-6">
+                    {/* Framed Portrait Image */}
+                    <div className="shrink-0 flex flex-col items-center md:items-start">
+                        <div className="h-28 w-28 sm:h-32 sm:w-32 rounded-xl overflow-hidden border border-slate-200 dark:border-border shadow-sm bg-slate-100">
+                            <img
+                                src={photo}
+                                alt={name}
+                                className="h-full w-full object-cover"
+                            />
+                        </div>
+                        <div className="mt-3 text-center md:text-left">
+                            <p className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-tight">
+                                {name}
+                            </p>
+                            <p className="text-xs text-[#DC2626] font-semibold mt-0.5">
+                                {DEFAULT_DESIGNATION}
+                            </p>
                         </div>
                     </div>
-                    <div className="absolute -bottom-0.5 -right-0.5 sm:-bottom-1 sm:-right-1 p-1 sm:p-1.5 rounded-md sm:rounded-lg bg-primary text-white border border-white/10">
-                        <MessageSquare className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-                    </div>
-                </div>
-                <div className="text-right flex flex-col items-end min-w-0">
-                    <h3 className="text-base sm:text-lg font-bold text-foreground tracking-tight leading-none mb-1 sm:mb-2">Principal&apos;s Desk</h3>
-                    <div className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-primary/10 border border-primary/20">
-                        <span className="text-[8px] sm:text-[10px] font-bold text-primary uppercase tracking-widest">Leadership</span>
-                    </div>
-                </div>
-            </div>
-            <div className="flex-1 p-4 sm:p-5 md:p-7 pt-3 sm:pt-5 relative z-10 flex flex-col justify-between overflow-hidden min-h-0">
-                <div className="min-h-0 overflow-y-auto scrollbar-hide">
-                    <div className="flex flex-col mb-3 sm:mb-4">
-                        <p className="text-sm sm:text-base font-bold text-foreground leading-tight">{name}</p>
-                        <p className="text-[9px] sm:text-[11px] text-muted-foreground font-bold tracking-wider uppercase">{designation}</p>
-                    </div>
-                    <div className="relative">
-                        <p className="text-xs sm:text-sm md:text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed font-bold italic opacity-90 indent-4 sm:indent-6 line-clamp-4 sm:line-clamp-none">
+
+                    {/* Message Content */}
+                    <div className="flex-1 flex flex-col justify-between gap-4 min-w-0">
+                        <div className="flex items-center gap-2">
+                            <span className="p-1.5 rounded-md bg-red-50 dark:bg-red-950/40 text-[#DC2626]">
+                                <MessageSquare className="h-4 w-4" />
+                            </span>
+                            <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                                Message from the Principal&apos;s Desk
+                            </h3>
+                        </div>
+
+                        <blockquote className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed italic">
                             {message}
-                        </p>
+                        </blockquote>
+
+                        <div className="flex justify-end pt-1">
+                            <Link
+                                href="/about-us"
+                                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#DC2626] hover:text-[#B91C1C] uppercase tracking-wider transition-colors"
+                            >
+                                <span>Read Full Message</span>
+                                <ArrowRight className="h-3.5 w-3.5" />
+                            </Link>
+                        </div>
                     </div>
                 </div>
-                <div className="mt-6 border-t border-border pt-4">
-                    <a href="#" className="flex items-center justify-center gap-2 text-xs font-bold text-primary hover:text-primary/80 transition-colors uppercase tracking-widest">
-                        Read Full Message
-                        <ArrowRight className="h-3.5 w-3.5" />
-                    </a>
-                </div>
-            </div>
-        </div>
+            </article>
+        </section>
     );
 }

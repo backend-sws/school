@@ -762,60 +762,71 @@ export default function ApplyPage() {
         }
       `}</style>
 
-      <div className="bg-gradient-to-b from-primary/5 via-background to-background py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto space-y-8">
-          {/* Header Banner */}
-          <div className="text-center space-y-3 print:hidden">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary text-xs sm:text-sm font-semibold border border-primary/20">
-              <Sparkles className="w-4 h-4" />
-              <span>Admissions Open {options?.session?.name ? `• Session ${options.session.name}` : ""}</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-foreground tracking-tight">
-              Online Admission Application
-            </h1>
-            <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto">
-              Welcome to <span className="font-semibold text-foreground">{institution?.name || "our institution"}</span>.
-              Fill out this form to register your application. Our admission cell will review your details promptly.
-            </p>
+      {/* Hero Header Banner matching Landing Page */}
+      <section className="relative py-10 sm:py-14 bg-[#0F172A] border-b-[3px] border-[#DC2626] overflow-hidden print:hidden">
+        <img
+          src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2070&auto=format&fit=crop"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-25"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0F172A]/95 via-[#0F172A]/85 to-[#0F172A]/75" />
 
-            {/* Navigation Tabs (Apply vs Track) */}
-            <div className="flex justify-center pt-3">
-              <div className="inline-flex rounded-xl p-1 bg-muted border border-border shadow-inner">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab("apply");
-                    if (typeof window !== "undefined") {
-                      window.history.replaceState(null, "", "/apply");
-                    }
-                  }}
-                  className={`px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
-                    activeTab === "apply"
-                      ? "bg-card text-foreground shadow-sm"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  New Application
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab("track");
-                    if (typeof window !== "undefined") {
-                      window.history.replaceState(null, "", "/apply?tab=track");
-                    }
-                  }}
-                  className={`px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
-                    activeTab === "track"
-                      ? "bg-card text-foreground shadow-sm"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  Track Application Status
-                </button>
-              </div>
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#FACC15] text-[#0F172A] text-[10px] sm:text-xs font-extrabold uppercase tracking-wider">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Admissions Open {options?.session?.name ? `• Session ${options.session.name}` : ""}</span>
+          </div>
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Online Admission <span className="text-[#EF4444]">Portal</span>
+          </h1>
+          <p className="text-slate-200 text-xs sm:text-sm max-w-2xl mx-auto">
+            Welcome to <span className="font-semibold text-white">{institution?.name || "our institution"}</span>.
+            Submit a new admission application or track an existing application with Mobile &amp; OTP.
+          </p>
+
+          {/* Navigation Tabs (Apply vs Track) */}
+          <div className="flex justify-center pt-2">
+            <div className="inline-flex rounded-lg p-1 bg-white/10 border border-white/15 backdrop-blur-sm">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab("apply");
+                  if (typeof window !== "undefined") {
+                    window.history.replaceState(null, "", "/apply");
+                  }
+                }}
+                className={`px-5 py-2 rounded-md text-xs sm:text-sm font-bold transition-all ${
+                  activeTab === "apply"
+                    ? "bg-[#DC2626] text-white shadow-sm"
+                    : "text-slate-200 hover:text-white"
+                }`}
+              >
+                New Application
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab("track");
+                  if (typeof window !== "undefined") {
+                    window.history.replaceState(null, "", "/apply?tab=track");
+                  }
+                }}
+                className={`px-5 py-2 rounded-md text-xs sm:text-sm font-bold transition-all ${
+                  activeTab === "track"
+                    ? "bg-[#DC2626] text-white shadow-sm"
+                    : "text-slate-200 hover:text-white"
+                }`}
+              >
+                Track Application Status
+              </button>
             </div>
           </div>
+        </div>
+      </section>
+
+      <div className="bg-slate-50/70 dark:bg-background py-8 sm:py-10 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto space-y-8">
 
           {/* ═══════════════════════════════════════════════════════════════
               TAB 1: APPLY (NEW APPLICATION)
@@ -848,7 +859,7 @@ export default function ApplyPage() {
                       <Button
                         type="button"
                         onClick={triggerPrintSlip}
-                        className="h-10 px-4 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold gap-2 shadow-sm"
+                        className="h-10 px-4 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white font-semibold gap-2 shadow-sm"
                       >
                         <Printer className="w-4 h-4" />
                         Print Acknowledgement Slip
@@ -880,7 +891,7 @@ export default function ApplyPage() {
 
                   {/* Online Payment Card if applicable (Hidden during print) */}
                   {submissionSuccess.application_fee && submissionSuccess.application_fee > 0 && submissionSuccess.payment_status !== "paid" && submissionSuccess.gateway_enabled && submissionSuccess.razorpay_order && (
-                    <div className="p-4 rounded-2xl bg-primary/10 border border-primary/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 print:hidden">
+                    <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 print:hidden">
                       <div>
                         <p className="font-bold text-sm text-foreground">Application Processing Fee: ₹{submissionSuccess.application_fee}</p>
                         <p className="text-xs text-muted-foreground">Pay online now via UPI, Cards, NetBanking, or pay cash offline at school desk.</p>
@@ -1081,7 +1092,7 @@ export default function ApplyPage() {
                   <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader className="pb-4">
                       <div className="flex items-center gap-3">
-                        <div className="p-2 rounded-xl bg-primary/10 text-primary">
+                        <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-[#DC2626]">
                           <GraduationCap className="w-5 h-5" />
                         </div>
                         <div>
@@ -1134,7 +1145,7 @@ export default function ApplyPage() {
                                   <SelectItem key={s.id} value={String(s.id)}>
                                     <span className="font-semibold">{s.name}</span>
                                     {s.is_current ? (
-                                      <span className="ml-2 text-[11px] text-primary font-medium">(Current Session)</span>
+                                      <span className="ml-2 text-[11px] text-[#DC2626] font-medium">(Current Session)</span>
                                     ) : s.start_year && s.start_year >= 2026 ? (
                                       <span className="ml-2 text-[11px] text-muted-foreground font-medium">(Upcoming Session)</span>
                                     ) : null}
@@ -1160,14 +1171,14 @@ export default function ApplyPage() {
                         </div>
 
                         {options?.fee_settings?.fee_enabled && (
-                          <div className="md:col-span-2 p-3.5 rounded-xl border border-primary/20 bg-primary/5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                          <div className="md:col-span-2 p-3.5 rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50/70 dark:bg-red-950/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
-                              <Coins className="w-4 h-4 text-primary shrink-0" />
+                              <Coins className="w-4 h-4 text-[#DC2626] shrink-0" />
                               <span className="text-xs font-bold text-foreground">
                                 Application Processing Charge: ₹{options.fee_settings.fee_amount}
                               </span>
                             </div>
-                            <Badge variant="outline" className="text-[11px] font-semibold border-primary/30 text-primary w-fit">
+                            <Badge variant="outline" className="text-[11px] font-semibold border-[#DC2626]/30 text-[#DC2626] w-fit">
                               {options.fee_settings.gateway_enabled
                                 ? "Online Payment (Razorpay) Available"
                                 : "Payable Offline at School Counter"}
@@ -1182,7 +1193,7 @@ export default function ApplyPage() {
                   <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader className="pb-4">
                       <div className="flex items-center gap-3">
-                        <div className="p-2 rounded-xl bg-primary/10 text-primary">
+                        <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-[#DC2626]">
                           <User className="w-5 h-5" />
                         </div>
                         <div>
@@ -1345,7 +1356,7 @@ export default function ApplyPage() {
                   <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader className="pb-4">
                       <div className="flex items-center gap-3">
-                        <div className="p-2 rounded-xl bg-primary/10 text-primary">
+                        <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-[#DC2626]">
                           <Users className="w-5 h-5" />
                         </div>
                         <div>
@@ -1460,7 +1471,7 @@ export default function ApplyPage() {
                   <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader className="pb-4">
                       <div className="flex items-center gap-3">
-                        <div className="p-2 rounded-xl bg-primary/10 text-primary">
+                        <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-[#DC2626]">
                           <MapPin className="w-5 h-5" />
                         </div>
                         <div>
@@ -1625,7 +1636,7 @@ export default function ApplyPage() {
                   <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader className="pb-4">
                       <div className="flex items-center gap-3">
-                        <div className="p-2 rounded-xl bg-primary/10 text-primary">
+                        <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-[#DC2626]">
                           <FileText className="w-5 h-5" />
                         </div>
                         <div>
@@ -1695,7 +1706,7 @@ export default function ApplyPage() {
                   <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader className="pb-4">
                       <div className="flex items-center gap-3">
-                        <div className="p-2 rounded-xl bg-primary/10 text-primary">
+                        <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-[#DC2626]">
                           <Building className="w-5 h-5" />
                         </div>
                         <div>
@@ -1747,7 +1758,7 @@ export default function ApplyPage() {
                   <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader className="pb-4">
                       <div className="flex items-center gap-3">
-                        <div className="p-2 rounded-xl bg-primary/10 text-primary">
+                        <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-[#DC2626]">
                           <UploadCloud className="w-5 h-5" />
                         </div>
                         <div>
@@ -1812,7 +1823,7 @@ export default function ApplyPage() {
                   </Card>
 
                   {/* Declaration & Submission */}
-                  <Card className="rounded-2xl border-primary/20 bg-primary/5 shadow-sm">
+                  <Card className="rounded-xl border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626] bg-red-50/40 dark:bg-red-950/15 shadow-sm">
                     <CardContent className="p-6 space-y-4">
                       <div className="flex items-start space-x-3" id="field-declaration_accepted">
                         <Checkbox
@@ -1842,7 +1853,7 @@ export default function ApplyPage() {
                           type="submit"
                           size="lg"
                           disabled={isSubmitting}
-                          className="w-full sm:w-auto px-8 py-3 text-sm font-bold rounded-xl shadow-lg shadow-primary/20 hover:shadow-primary/30"
+                          className="w-full sm:w-auto px-8 py-3 text-sm font-bold rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-sm"
                         >
                           {isSubmitting ? (
                             <>
@@ -1871,9 +1882,9 @@ export default function ApplyPage() {
             <div className="max-w-3xl mx-auto space-y-6">
               {/* STEP 1: INPUT APPLICATION NO OR MOBILE */}
               {trackStep === "input" && (
-                <Card className="rounded-2xl border-border shadow-md animate-in fade-in-50">
+                <Card className="rounded-xl border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626] shadow-md animate-in fade-in-50">
                   <CardHeader className="text-center pb-4">
-                    <div className="w-14 h-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mx-auto mb-3">
+                    <div className="w-14 h-14 rounded-xl bg-red-50 dark:bg-red-950/40 text-[#DC2626] border border-red-100 dark:border-red-900/40 flex items-center justify-center mx-auto mb-3">
                       <Search className="w-7 h-7" />
                     </div>
                     <CardTitle className="text-xl sm:text-2xl font-black">
@@ -1903,7 +1914,7 @@ export default function ApplyPage() {
                       <Button
                         type="submit"
                         disabled={isSendingOtp}
-                        className="w-full h-11 rounded-xl font-bold shadow-md gap-2"
+                        className="w-full h-11 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold shadow-sm gap-2 transition-colors"
                       >
                         {isSendingOtp ? (
                           <>
@@ -1940,16 +1951,16 @@ export default function ApplyPage() {
                       A 6-digit OTP has been sent to{" "}
                       <span className="font-mono font-bold text-foreground">{maskedMobile}</span>
                       <br />
-                      Reference: <span className="font-mono font-bold text-primary">{resolvedAppNo}</span>
+                      Reference: <span className="font-mono font-bold text-[#DC2626]">{resolvedAppNo}</span>
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
                     <form onSubmit={handleVerifyOtp} className="space-y-5 max-w-sm mx-auto">
                       {/* Local Dev Demo OTP Note */}
                       {demoOtp && (
-                        <div className="p-2.5 rounded-xl bg-primary/10 border border-primary/20 text-center text-xs">
+                        <div className="p-2.5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 text-center text-xs">
                           <span className="text-muted-foreground">Demo Testing OTP: </span>
-                          <span className="font-mono font-bold text-primary">{demoOtp}</span>
+                          <span className="font-mono font-bold text-[#DC2626]">{demoOtp}</span>
                         </div>
                       )}
 
@@ -1984,7 +1995,7 @@ export default function ApplyPage() {
                           disabled={resendCooldown > 0 || isSendingOtp}
                           onClick={() => handleSendOtp()}
                           className={`font-semibold hover:underline ${
-                            resendCooldown > 0 ? "text-muted-foreground/60 cursor-not-allowed" : "text-primary"
+                            resendCooldown > 0 ? "text-muted-foreground/60 cursor-not-allowed" : "text-[#DC2626]"
                           }`}
                         >
                           {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : "Resend OTP"}
@@ -1994,7 +2005,7 @@ export default function ApplyPage() {
                       <Button
                         type="submit"
                         disabled={isVerifyingOtp || trackOtp.length < 6}
-                        className="w-full h-11 rounded-xl font-bold shadow-md gap-2"
+                        className="w-full h-11 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold shadow-sm gap-2 transition-colors"
                       >
                         {isVerifyingOtp ? (
                           <>
@@ -2226,7 +2237,7 @@ export default function ApplyPage() {
                                     : isWarning
                                     ? "bg-orange-500 text-white"
                                     : isCurrent
-                                    ? "bg-primary text-white animate-pulse"
+                                    ? "bg-[#DC2626] text-white animate-pulse"
                                     : "bg-muted text-muted-foreground border border-border"
                                 }`}
                               >
@@ -2312,7 +2323,7 @@ export default function ApplyPage() {
                               href={resolveAssetUrl(trackResult.application.document_marksheet_url)}
                               target="_blank"
                               rel="noreferrer"
-                              className="p-2.5 rounded-xl border border-border bg-card hover:bg-muted/50 flex items-center justify-between text-primary font-semibold"
+                              className="p-2.5 rounded-xl border border-border bg-card hover:bg-muted/50 flex items-center justify-between text-[#DC2626] font-semibold"
                             >
                               <span>Marksheet</span>
                               <ExternalLink className="w-3.5 h-3.5" />
@@ -2324,7 +2335,7 @@ export default function ApplyPage() {
                               href={resolveAssetUrl(trackResult.application.document_tc_url)}
                               target="_blank"
                               rel="noreferrer"
-                              className="p-2.5 rounded-xl border border-border bg-card hover:bg-muted/50 flex items-center justify-between text-primary font-semibold"
+                              className="p-2.5 rounded-xl border border-border bg-card hover:bg-muted/50 flex items-center justify-between text-[#DC2626] font-semibold"
                             >
                               <span>Transfer Cert</span>
                               <ExternalLink className="w-3.5 h-3.5" />
@@ -2336,7 +2347,7 @@ export default function ApplyPage() {
                               href={resolveAssetUrl(trackResult.application.document_aadhaar_url)}
                               target="_blank"
                               rel="noreferrer"
-                              className="p-2.5 rounded-xl border border-border bg-card hover:bg-muted/50 flex items-center justify-between text-primary font-semibold"
+                              className="p-2.5 rounded-xl border border-border bg-card hover:bg-muted/50 flex items-center justify-between text-[#DC2626] font-semibold"
                             >
                               <span>Aadhaar Card</span>
                               <ExternalLink className="w-3.5 h-3.5" />
@@ -2348,7 +2359,7 @@ export default function ApplyPage() {
                               href={resolveAssetUrl(trackResult.application.photo_url)}
                               target="_blank"
                               rel="noreferrer"
-                              className="p-2.5 rounded-xl border border-border bg-card hover:bg-muted/50 flex items-center justify-between text-primary font-semibold"
+                              className="p-2.5 rounded-xl border border-border bg-card hover:bg-muted/50 flex items-center justify-between text-[#DC2626] font-semibold"
                             >
                               <span>Student Photo</span>
                               <ExternalLink className="w-3.5 h-3.5" />
@@ -2379,7 +2390,7 @@ export default function ApplyPage() {
                           type="button"
                           onClick={() => triggerAdmitCardPrint("admit-card-print-area")}
                           size="sm"
-                          className="rounded-xl font-bold gap-1.5 bg-primary shadow-sm cursor-pointer"
+                          className="rounded-lg font-bold gap-1.5 bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-sm cursor-pointer"
                         >
                           <Printer className="w-4 h-4" />
                           Print Admit Card

@@ -46,8 +46,8 @@ export function LatestNewsSidebar({ newsPreview = [] }: LatestNewsSidebarProps) 
         <SectionCard
             title="Latest News"
             subtitle="Campus updates"
-            icon={<Newspaper className="h-5 w-5 sm:h-6 sm:w-6" />}
-            iconBgClass="bg-primary/10 text-primary"
+            icon={<Newspaper className="h-5 w-5" />}
+            accent="crimson"
             footerLabel="View All News"
             footerHref="#"
         >

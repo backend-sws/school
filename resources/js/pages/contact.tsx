@@ -2,6 +2,7 @@ import { useForm, usePage } from '@inertiajs/react';
 import { Phone, Mail, MapPin, Send, Facebook, Twitter, Instagram, Youtube, Loader2 } from 'lucide-react';
 import { useInstitution } from '@/hooks/use-institution';
 import PublicLayout from '@/layouts/public/public-layout';
+import { PublicPageHero } from '@/components/landing/public-page-hero';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -89,26 +90,26 @@ export default function Contact() {
             title: 'Phone',
             value: details.contact.phone || '',
             href: `tel:${details.contact.phone || ''}`,
-            color: 'text-primary',
-            bg: 'bg-primary/10',
-            border: 'border-primary/20'
+            color: 'text-[#DC2626]',
+            bg: 'bg-red-50 dark:bg-red-950/40',
+            border: 'border-red-100 dark:border-red-900/40'
         },
         {
             icon: Mail,
             title: 'Email',
             value: details.contact.email || '',
             href: `mailto:${details.contact.email || ''}`,
-            color: 'text-primary',
-            bg: 'bg-primary/10',
-            border: 'border-primary/20'
+            color: 'text-[#DC2626]',
+            bg: 'bg-red-50 dark:bg-red-950/40',
+            border: 'border-red-100 dark:border-red-900/40'
         },
         {
             icon: MapPin,
             title: 'Address',
             value: details.contact.address,
-            color: 'text-primary',
-            bg: 'bg-primary/10',
-            border: 'border-primary/20'
+            color: 'text-[#0F172A] dark:text-white',
+            bg: 'bg-slate-100 dark:bg-muted',
+            border: 'border-slate-200 dark:border-border'
         }
     ];
 
@@ -124,35 +125,16 @@ export default function Contact() {
             title={`Contact Us | ${institution.name}`}
             description={`Contact ${institution.name}, ${institution.location}. Phone, email, address, and office hours.`}
         >
-            {/* Hero Section */}
-            <section className="relative py-16 md:py-24 bg-background overflow-hidden">
-                <div className="absolute inset-0 z-0 select-none pointer-events-none">
-                    <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
-                </div>
-
-                <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
-                    <div className="inline-block px-4 py-1.5 mb-6 text-[10px] font-bold tracking-[0.2em] text-primary uppercase bg-primary/10 rounded-full border border-primary/20">
-                        Get In Touch
-                    </div>
-
-                    <h1 className="text-4xl md:text-6xl font-bold font-serif mb-6 text-foreground tracking-tight">
-                        Contact Us
-                    </h1>
-
-                    <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-                        Have questions? We're here to help. Send us a message and we'll respond as soon as possible.
-                    </p>
-
-                    <nav className="flex justify-center items-center space-x-3 text-xs font-bold uppercase tracking-widest text-muted-foreground/50">
-                        <a href="/" className="hover:text-primary transition-colors">Home</a>
-                        <span className="w-1 h-1 rounded-full bg-border" />
-                        <span className="text-foreground">Contact Us</span>
-                    </nav>
-                </div>
-            </section>
+            <PublicPageHero
+                badge="Get In Touch"
+                title="Contact"
+                highlight="Us"
+                description="Have questions about admissions, fees, or campus visits? Send us a message and our office will respond promptly."
+                breadcrumb="Contact Us"
+            />
 
             {/* Contact Grid */}
-            <section className="pb-20">
+            <section className="py-12 md:py-16">
                 <div className="mx-auto max-w-[1440px] px-4 md:px-8">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
 
@@ -208,7 +190,7 @@ export default function Contact() {
                                                 key={idx}
                                                 href={social.href}
                                                 aria-label={social.label}
-                                                className="w-11 h-11 rounded-full flex items-center justify-center border border-border bg-card hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300"
+                                                className="w-11 h-11 rounded-full flex items-center justify-center border border-slate-200 dark:border-border bg-card hover:bg-[#DC2626] hover:text-white hover:border-[#DC2626] transition-all duration-300"
                                             >
                                                 <Icon className="w-5 h-5" />
                                             </a>
@@ -220,8 +202,7 @@ export default function Contact() {
 
                         {/* Right Side: Contact Form */}
                         <div className="lg:col-span-7">
-                            <div className="natural-card bg-card p-8 md:p-10 rounded-3xl border border-border relative overflow-hidden group">
-                                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl group-hover:bg-primary/10 transition-colors" />
+                            <div className="bg-card p-8 md:p-10 rounded-xl border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626] shadow-xs relative overflow-hidden">
 
                                 <form onSubmit={handleSubmit} className="relative z-10 space-y-6">
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -256,7 +237,7 @@ export default function Contact() {
                                         {formErrors.message && <p className="text-xs text-destructive mt-1">{formErrors.message}</p>}
                                     </div>
 
-                                    <Button type="submit" disabled={isSubmitting} className="w-full h-14 rounded-xl text-sm font-bold uppercase tracking-widest flex items-center justify-center gap-2 group/btn relative overflow-hidden transition-all active:scale-[0.98]">
+                                    <Button type="submit" disabled={isSubmitting} className="w-full h-12 bg-[#DC2626] hover:bg-[#B91C1C] text-white rounded-lg text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2 group/btn transition-colors active:scale-[0.99]">
                                         <span className="relative z-10 flex items-center gap-2">
                                             {isSubmitting ? (
                                                 <Loader2 className="w-5 h-5 animate-spin" />

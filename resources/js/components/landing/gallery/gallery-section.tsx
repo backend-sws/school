@@ -16,19 +16,18 @@ export function GallerySection({ category, media }: GallerySectionProps) {
     return (
         <section id={category.id} className="scroll-mt-24">
             {/* Section Header */}
-            <div className="mb-10">
-                <div className="flex items-center gap-3 mb-3">
-                    <div className="h-[1px] w-10 bg-primary" />
-                    <span className="text-[10px] font-bold text-primary uppercase tracking-[0.2em]">
-                        {category.name}
-                    </span>
-                </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-3">
+            <div className="mb-8">
+                <span className="text-[11px] font-bold text-[#DC2626] uppercase tracking-widest block mb-1">
+                    {category.name}
+                </span>
+                <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2">
                     {category.name} Gallery
                 </h2>
-                <p className="text-muted-foreground max-w-3xl">
-                    {category.description}
-                </p>
+                {category.description && (
+                    <p className="text-sm text-muted-foreground max-w-3xl">
+                        {category.description}
+                    </p>
+                )}
             </div>
 
             {/* Images Grid */}

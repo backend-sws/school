@@ -25,6 +25,7 @@ import { ClassesOverview } from '@/components/landing/school/classes-overview';
 import { ParentCorner } from '@/components/landing/school/parent-corner';
 import { SchoolTrustBar } from '@/components/landing/school/school-trust-bar';
 import { WhyChooseUs } from '@/components/landing/school/why-choose-us';
+import { FacilitiesHighlight } from '@/components/landing/school/facilities-highlight';
 import { AcademicCalendar } from '@/components/landing/school/academic-calendar';
 import { AdmissionsCTA } from '@/components/landing/school/admissions-cta';
 
@@ -98,7 +99,12 @@ function renderSection(section: SectionMeta, props: SectionProps) {
             return <StudentZone />;
 
         case 'notices':
-            return <NoticeBoard />;
+            return (
+                <NoticeBoard
+                    newsPreview={props.newsPreview}
+                    upcomingEvents={props.upcomingEvents}
+                />
+            );
 
         case 'quick-links':
             return <QuickLinksGrid />;
@@ -123,6 +129,9 @@ function renderSection(section: SectionMeta, props: SectionProps) {
         // ── School-specific ──────────────────────────
         case 'classes-overview':
             return <ClassesOverview />;
+
+        case 'facilities-highlight':
+            return <FacilitiesHighlight />;
 
         case 'parent-corner':
             return <ParentCorner />;
@@ -251,7 +260,7 @@ export default function WelcomePage() {
 
             <NewsTicker tickers={tickers} notices={pageProps.newsPreview} />
 
-            <main id="main-content" className="relative z-10 flex-1 min-h-[60vh]">
+            <main id="main-content" className="relative z-10 flex-1 min-h-[60vh] school-page-canvas pb-6">
                 {/* Hero Section(s) */}
                 <Each
                     of={heroSections}

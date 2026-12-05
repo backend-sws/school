@@ -72,6 +72,9 @@ export interface InstitutionProfile {
   type_label?: string;
   profile_settings_title?: string;
   // Extra from settings table
+  affiliation?: string;
+  affiliation_no?: string;
+  trust_name?: string;
   short_name: string;
   motto: string;
   established: string;

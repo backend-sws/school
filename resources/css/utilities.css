@@ -391,3 +391,94 @@ body:has(.editor-lockdown) {
 .print-branding {
     display: none;
 }
+
+/* ── Institutional School Design Tokens (DAV / KVS / Navodaya inspired) ───── */
+:root {
+    --in-oklab: ;
+    --in-oklch: ;
+    --school-navy: #1B365D;
+    --school-navy-deep: #0F2342;
+    --school-crimson: #991B1B;
+    --school-crimson-vivid: #B91C1C;
+    --school-gold: #D97706;
+    --school-gold-soft: #FEF3C7;
+    --school-emerald: #0F766E;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+    :root {
+        --in-oklab: in oklab;
+        --in-oklch: in oklch;
+    }
+}
+
+/* Subtle institutional hero gradient (deep navy-crimson with subtle warm gold wash) */
+.school-hero-surface {
+    background-color: #1B365D;
+    background-image:
+        radial-gradient(circle at 85% 15%, rgba(217, 119, 6, 0.22), transparent 45%),
+        radial-gradient(circle at 12% 88%, rgba(185, 28, 28, 0.26), transparent 50%),
+        linear-gradient(135deg var(--in-oklab), #13284A 0%, #1B365D 55%, #243B6B 100%);
+}
+
+.school-page-canvas {
+    background-color: #F8FAFC;
+}
+
+.dark .school-page-canvas {
+    background-color: var(--background);
+    background-image: none;
+}
+
+/* Crisp Structured Institutional Box (no comic offsets) */
+.boxy-card {
+    border-radius: 0.5rem;
+    border-width: 1px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+}
+
+.boxy-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.1), 0 2px 6px -1px rgba(15, 23, 42, 0.05);
+}
+
+.dark .boxy-card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.dark .boxy-card:hover {
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+}
+
+.boxy-btn {
+    border-radius: 0.375rem;
+    border-width: 1px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.boxy-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.18);
+}
+
+.boxy-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+
+@media (forced-colors: active) {
+    .boxy-card,
+    .boxy-btn {
+        border: 1px solid ButtonText;
+        box-shadow: none;
+    }
+
+    .school-hero-surface,
+    .school-page-canvas {
+        background-image: none;
+        background-color: Canvas;
+        color: CanvasText;
+    }
+}

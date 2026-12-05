@@ -1,4 +1,4 @@
-import { Head, usePage } from '@inertiajs/react';
+import { usePage } from '@inertiajs/react';
 import { useInstitution } from '@/hooks/use-institution';
 import PublicLayout from '@/layouts/public/public-layout';
 import { AboutHero } from '@/components/landing/about-us/about-hero';
@@ -26,13 +26,15 @@ interface AboutSettings {
 
 interface CollegeDetails {
     name: string;
-    location: string;
-    affiliation: string;
-    established: string;
-    contact: {
-        phone: string;
-        email: string;
-        address: string;
+    location?: string;
+    affiliation?: string;
+    affiliation_no?: string;
+    trust_name?: string;
+    established?: string;
+    contact?: {
+        phone?: string;
+        email?: string;
+        address?: string;
     };
 }
 
@@ -44,12 +46,15 @@ interface PageProps {
 export default function AboutUs() {
     const { aboutSettings, collegeDetails } = usePage<{ props: PageProps }>().props as unknown as PageProps;
     const institution = useInstitution();
-    const details = { ...institution, ...collegeDetails };
+    const established = collegeDetails?.established || institution.established;
+    const affiliation = collegeDetails?.affiliation || institution.affiliation;
+    const affiliationNo = collegeDetails?.affiliation_no || institution.affiliationNo;
+    const trustName = collegeDetails?.trust_name || institution.trustName;
 
     return (
         <PublicLayout
             title={`About Us | ${institution.name}`}
-            description={`Learn about ${institution.name} – history, vision, mission, and leadership. ${institution.affiliation}. Established ${institution.established}.`}
+            description={`Learn about ${institution.name}${institution.location ? `, ${institution.location}` : ''} – history, vision, mission, leadership, and governance.${established ? ` Established ${established}.` : ''}`}
         >
             {/* Hero Section */}
             <AboutHero
@@ -58,48 +63,48 @@ export default function AboutUs() {
                 description={aboutSettings?.about_hero_description}
             />
 
-            {/* Narrative Flow Sections */}
-            <div className="space-y-0">
-                {/* Vision & Mission Grid */}
-                <div className="border-t border-border/50">
-                    <VisionMissionGrid
-                        vision={aboutSettings?.about_vision}
-                        mission={aboutSettings?.about_mission}
-                    />
-                </div>
+            {/* Vision & Mission Grid */}
+            <div className="border-t border-border/60">
+                <VisionMissionGrid
+                    vision={aboutSettings?.about_vision}
+                    mission={aboutSettings?.about_mission}
+                />
+            </div>
 
-                {/* History Narrative */}
-                <div className="border-t border-border/50 bg-muted/30">
-                    <HistorySection
-                        history={aboutSettings?.about_history}
-                        image={aboutSettings?.about_history_image}
-                        logo={aboutSettings?.college_logo}
-                        established={details.established}
-                    />
-                </div>
+            {/* History & Legacy */}
+            <div className="border-t border-border/60">
+                <HistorySection
+                    history={aboutSettings?.about_history}
+                    image={aboutSettings?.about_history_image}
+                    established={established}
+                />
+            </div>
 
-                {/* Principal's Message */}
-                <div className="border-t border-border/50">
-                    <AboutPrincipalsDesk
-                        name={aboutSettings?.about_principal_name}
-                        designation={aboutSettings?.about_principal_designation}
-                        message={aboutSettings?.about_principal_message}
-                        image={aboutSettings?.about_principal_image}
-                    />
-                </div>
+            {/* Principal's Message */}
+            <div className="border-t border-border/60">
+                <AboutPrincipalsDesk
+                    name={aboutSettings?.about_principal_name}
+                    designation={aboutSettings?.about_principal_designation}
+                    message={aboutSettings?.about_principal_message}
+                    image={aboutSettings?.about_principal_image}
+                />
+            </div>
 
-                {/* Administration & Affiliation */}
-                <div className="border-t border-border/50 bg-muted/30">
-                    <AdministrationAffiliation
-                        universityLogo={aboutSettings?.about_university_logo}
-                        collegeLogo={aboutSettings?.college_logo}
-                    />
-                </div>
+            {/* Governance, Affiliation & Faculty */}
+            <div className="border-t border-border/60">
+                <AdministrationAffiliation
+                    universityLogo={aboutSettings?.about_university_logo}
+                    collegeLogo={aboutSettings?.college_logo}
+                    affiliation={affiliation}
+                    affiliationNo={affiliationNo}
+                    trustName={trustName}
+                    established={established}
+                />
+            </div>
 
-                {/* Contact & Inquiry */}
-                <div className="border-t border-border/50">
-                    <AboutContact />
-                </div>
+            {/* Contact & Inquiry */}
+            <div className="border-t border-border/60">
+                <AboutContact />
             </div>
         </PublicLayout>
     );

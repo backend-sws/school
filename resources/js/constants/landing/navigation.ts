@@ -40,11 +40,12 @@ const SCHOOL_NAV: PublicNavItem[] = [
     {
         title: "Facilities",
         children: [
-            { title: "Library", href: "/facilities#library" },
-            { title: "Playground", href: "/facilities#playground" },
-            { title: "Computer Lab", href: "/facilities#computer-lab" },
+            { title: "Library", href: "/facilities#central-library" },
+            { title: "Playground & Sports", href: "/facilities#sports-facilities" },
+            { title: "Computer Lab", href: "/facilities#computer-center" },
             { title: "Science Lab", href: "/facilities#science-lab" },
             { title: "Transport", href: "/facilities#transport" },
+            { title: "Hostels", href: "/facilities#hostels" },
         ],
     },
     { title: "Gallery", href: "/gallery" },
@@ -55,29 +56,31 @@ const SCHOOL_FOOTER: FooterSection[] = [
     {
         title: "Quick Links",
         links: [
-            { title: "Admission", href: "/academics#admission" },
-            { title: "Fee Payment", href: "/fee-payment" },
-            { title: "PTM Calendar", href: "/academics#calendar" },
-            { title: "Exam Schedule", href: "/academics#syllabus" },
-            { title: "Downloads", href: "#" },
+            { title: "About School", href: "/about-us" },
+            { title: "Apply Online", href: "/apply" },
+            { title: "Track Application", href: "/apply?tab=track" },
+            { title: "Academic Calendar", href: "/academics#calendar" },
+            { title: "Contact Us", href: "/contact" },
         ],
     },
     {
-        title: "Classes",
+        title: "Campus & Portals",
         links: [
-            { title: "Primary", href: "/academics#primary" },
-            { title: "Middle School", href: "/academics#middle" },
-            { title: "Secondary", href: "/academics#secondary" },
-            { title: "Senior Secondary", href: "/academics#senior" },
+            { title: "Campus Facilities", href: "/facilities" },
+            { title: "Photo Gallery", href: "/gallery" },
+            { title: "Teaching Faculty", href: "/academics#staff" },
+            { title: "Parent / Fee Portal", href: "/login" },
+            { title: "School Policies", href: "/academics#policies" },
         ],
     },
     {
-        title: "Services",
+        title: "Facilities",
         links: [
-            { title: "Library", href: "/facilities#library" },
+            { title: "Central Library", href: "/facilities#central-library" },
             { title: "Transport", href: "/facilities#transport" },
-            { title: "Sports", href: "/facilities#playground" },
-            { title: "Computer Lab", href: "/facilities#computer-lab" },
+            { title: "Sports & Playground", href: "/facilities#sports-facilities" },
+            { title: "Computer Lab", href: "/facilities#computer-center" },
+            { title: "Science Labs", href: "/facilities#science-lab" },
         ],
     },
 ];
@@ -360,8 +363,8 @@ export const PUBLIC_IMPORTANT_LINKS: Record<InstitutionType, ImportantLink[]> = 
     school: [
         { title: "CBSE", url: "https://cbse.gov.in", description: "Central Board" },
         { title: "NCERT", url: "https://ncert.nic.in", description: "National Council" },
-        { title: "Fee Payment", url: "/fee-payment", description: "Online Fee" },
-        { title: "Results", url: "#", description: "Board Results" },
+        { title: "Track Application", url: "/apply?tab=track", description: "Admission Status" },
+        { title: "Parent & Fee Portal", url: "/login", description: "Online Login" },
         { title: "DigiLocker", url: "https://www.digilocker.gov.in/", description: "Digital Documents" },
     ],
     college: [

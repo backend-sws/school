@@ -9,16 +9,15 @@ interface AuthPageHeaderProps {
 
 /**
  * Standardized header for auth and onboarding pages.
- * Enforces consistent typography, size, and no-caps as per user request.
  */
 export function AuthPageHeader({ title, description, className }: AuthPageHeaderProps) {
     return (
-        <div className={cn("space-y-[var(--space-2)] border-l-4 border-primary pl-[var(--space-10)] -ml-4 lg:-ml-[var(--space-10)]", className)}>
-            <h1 className="text-xl sm:text-3xl font-black tracking-tighter text-foreground leading-none">
+        <div className={cn('space-y-1.5 border-l-4 border-[#DC2626] pl-4', className)}>
+            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
                 {title}
             </h1>
             {description && (
-                <p className="text-[10px] sm:text-sm font-semibold text-muted-foreground/80 leading-relaxed max-w-[280px] sm:max-w-none">
+                <p className="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-300 leading-relaxed">
                     {description}
                 </p>
             )}

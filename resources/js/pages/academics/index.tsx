@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { usePage } from '@inertiajs/react';
 import { useInstitution } from '@/hooks/use-institution';
 import PublicLayout from '@/layouts/public/public-layout';
+import { PublicPageHero } from '@/components/landing/public-page-hero';
 import { AcademicsTabs, ACADEMIC_TABS, type TabId } from '@/components/landing/academics/academics-tabs';
 import { AdmissionSection } from '@/components/landing/academics/admission-section';
 import { CalendarSection } from '@/components/landing/academics/calendar-section';
@@ -11,6 +12,7 @@ import { CoursesSection } from '@/components/landing/academics/courses-section';
 import { PoliciesSection } from '@/components/landing/academics/policies-section';
 
 interface AcademicsSettings {
+    current_session?: string;
     admission_steps?: any[];
     admission_dates?: any[];
     admission_downloads?: any[];
@@ -75,7 +77,12 @@ export default function Academics() {
                     />
                 );
             case 'calendar':
-                return <CalendarSection events={academicsSettings?.academic_events} />;
+                return (
+                    <CalendarSection
+                        events={academicsSettings?.academic_events}
+                        sessionName={academicsSettings?.current_session}
+                    />
+                );
             case 'syllabus':
                 return <SyllabusSection departments={academicsSettings?.syllabus_departments} />;
             case 'staff':
@@ -106,32 +113,14 @@ export default function Academics() {
             title={`Academics | ${name}`}
             description={`Academics at ${name} – admissions, courses, syllabus, faculty, and academic policies. ${affiliation}.`}
         >
-            {/* Hero Section */}
-            <section className="relative py-16 md:py-24 bg-background overflow-hidden">
-                <div className="absolute inset-0 z-0 select-none pointer-events-none">
-                    <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
-                </div>
-
-                <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
-                    <div className="inline-block px-4 py-1.5 mb-6 text-[10px] font-bold tracking-[0.2em] text-primary uppercase bg-primary/10 rounded-full border border-primary/20">
-                        Academic Excellence
-                    </div>
-
-                    <h1 className="text-4xl md:text-6xl font-bold font-serif mb-6 text-foreground tracking-tight">
-                        Academics
-                    </h1>
-
-                    <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-                        Everything you need to know about admissions, courses, faculty, and academic policies.
-                    </p>
-
-                    <nav className="flex justify-center items-center space-x-3 text-xs font-bold uppercase tracking-widest text-muted-foreground/50">
-                        <a href="/" className="hover:text-primary transition-colors">Home</a>
-                        <span className="w-1 h-1 rounded-full bg-border" />
-                        <span className="text-foreground">Academics</span>
-                    </nav>
-                </div>
-            </section>
+            <PublicPageHero
+                badge="Academic Excellence"
+                title="Academics &"
+                highlight="Curriculum"
+                description="Everything you need to know about admissions, classes, syllabus, faculty, and academic policies."
+                breadcrumb="Academics"
+                backgroundImage="https://images.unsplash.com/photo-1498243639359-2ceece460004?q=80&w=2070&auto=format&fit=crop"
+            />
 
             {/* Tabs Navigation */}
             <section ref={tabsSectionRef} className="sticky top-0 z-20 bg-background/95 backdrop-blur-sm border-b border-border/50">

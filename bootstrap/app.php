@@ -128,4 +128,23 @@ return Application::configure(basePath: dirname(__DIR__))
                 ], (int) $statusCode);
             }
         });
+
+        // Render branded Inertia error page on Inertia SPA requests for 403/404/419/429/503 (and 500 when debug is off)
+        $exceptions->respond(function (\Symfony\Component\HttpFoundation\Response $response, \Throwable $exception, \Illuminate\Http\Request $request) {
+            $status = $response->getStatusCode();
+            $handledStatuses = app()->environment('local') && config('app.debug')
+                ? [403, 404, 419, 429, 503]
+                : [403, 404, 419, 429, 500, 503];
+
+            if ($request->header('X-Inertia') && in_array($status, $handledStatuses, true)) {
+                return \Inertia\Inertia::render('errors/http-error', [
+                    'status' => $status,
+                    'message' => $status === 403 ? ($exception->getMessage() ?: null) : null,
+                ])
+                    ->toResponse($request)
+                    ->setStatusCode($status);
+            }
+
+            return $response;
+        });
     })->create();

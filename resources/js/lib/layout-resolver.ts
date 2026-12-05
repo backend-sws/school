@@ -111,9 +111,9 @@ export function useLayoutContext(): LayoutContextResult {
             importantLinks: nav.custom_important_links ?? PUBLIC_IMPORTANT_LINKS[type] ?? [],
             // Footer-specific config
             footerDescription: nav.footer_description ?? "",
-            privacyPolicyUrl: nav.privacy_policy_url ?? "#",
-            termsOfServiceUrl: nav.terms_of_service_url ?? "#",
-            sitemapUrl: nav.sitemap_url ?? "#",
+            privacyPolicyUrl: nav.privacy_policy_url || "/privacy",
+            termsOfServiceUrl: nav.terms_of_service_url || "/terms",
+            sitemapUrl: nav.sitemap_url || "/sitemap",
         }),
         [type, institution?.brand_theme, institution?.brand_font, institution?.brand_color, nav],
     );

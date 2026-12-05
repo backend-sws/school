@@ -1,72 +1,52 @@
-import ReactMarkdown from "react-markdown";
-import { AppBrand } from "@/components/AppBrand";
-import { Head, Link } from "@inertiajs/react";
-import { ArrowLeft } from "lucide-react";
-import { cn } from "@/lib/utils";
+import ReactMarkdown from 'react-markdown';
+import { cn } from '@/lib/utils';
+import PublicLayout from '@/layouts/public/public-layout';
+import { PublicPageHero } from '@/components/landing/public-page-hero';
+import { useInstitution } from '@/hooks/use-institution';
 
 interface LegalPageLayoutProps {
-  /** Page title for <Head> */
-  title: string;
-  /** Raw markdown string from the backend */
-  content: string;
-  /** Extra wrapper class */
-  className?: string;
+    /** Page title for <Head> */
+    title: string;
+    /** Raw markdown string from the backend */
+    content: string;
+    /** Extra wrapper class */
+    className?: string;
 }
 
 /**
- * Reusable layout for legal/policy pages.
- * Renders markdown content with proper typography styling.
+ * Reusable layout for legal/policy pages inside the full website PublicLayout.
  */
 export default function LegalPageLayout({
-  title,
-  content,
-  className,
+    title,
+    content,
+    className,
 }: LegalPageLayoutProps) {
-  return (
-    <div className="min-h-svh bg-gradient-to-br from-background via-background to-primary/[0.02]">
-      <Head title={title} />
+    const { name } = useInstitution();
+    const words = title.trim().split(/\s+/);
+    const lastWord = words.length > 1 ? words.pop() : undefined;
+    const leadingTitle = words.join(' ');
 
-      {/* Top bar */}
-      <header className="sticky top-0 z-50 border-b border-border/40 bg-background/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-3">
-          <Link
-            href="/"
-            className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            Back
-          </Link>
-          <AppBrand size="sm" />
-          <div className="w-16" /> {/* Spacer for centering */}
-        </div>
-      </header>
+    return (
+        <PublicLayout
+            title={`${title}${name ? ` | ${name}` : ''}`}
+            description={`${title} for ${name || 'our institution'}.`}
+        >
+            <PublicPageHero
+                badge="Legal & Policy"
+                title={leadingTitle}
+                highlight={lastWord}
+                breadcrumb={title}
+            />
 
-      {/* Content */}
-      <main
-        className={cn(
-          "mx-auto max-w-3xl px-6 py-10 sm:py-14",
-          className,
-        )}
-      >
-        <article className="prose prose-slate dark:prose-invert prose-headings:font-extrabold prose-headings:tracking-tight prose-h1:text-3xl prose-h1:mb-4 prose-h2:text-xl prose-h2:mt-10 prose-h2:mb-3 prose-h3:text-base prose-h3:mt-6 prose-p:text-sm prose-p:leading-relaxed prose-p:text-muted-foreground prose-li:text-sm prose-li:text-muted-foreground prose-strong:text-foreground prose-table:text-sm prose-th:text-left prose-th:py-2 prose-th:px-3 prose-th:font-semibold prose-td:py-2 prose-td:px-3 prose-hr:my-6 prose-hr:border-border/50 max-w-none">
-          <ReactMarkdown>{content}</ReactMarkdown>
-        </article>
-      </main>
-
-      {/* Footer */}
-      <footer className="border-t border-border/40 py-6">
-        <div className="mx-auto max-w-3xl px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] text-muted-foreground/60">
-          <p>&copy; {new Date().getFullYear()} PDS Education Technologies Pvt. Ltd.</p>
-          <div className="flex items-center gap-4">
-            <Link href="/terms" className="hover:text-foreground transition-colors">
-              Terms & Conditions
-            </Link>
-            <Link href="/privacy" className="hover:text-foreground transition-colors">
-              Privacy Policy
-            </Link>
-          </div>
-        </div>
-      </footer>
-    </div>
-  );
+            <section className={cn('py-10 sm:py-14 bg-slate-50/70 dark:bg-background', className)}>
+                <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
+                    <div className="bg-white dark:bg-card rounded-xl border border-slate-200 dark:border-border border-t-4 border-t-[#DC2626] shadow-xs p-6 sm:p-10">
+                        <article className="prose prose-slate dark:prose-invert prose-headings:font-extrabold prose-headings:tracking-tight prose-h1:text-2xl sm:prose-h1:text-3xl prose-h1:mb-4 prose-h2:text-lg sm:prose-h2:text-xl prose-h2:mt-8 prose-h2:mb-3 prose-h3:text-base prose-h3:mt-5 prose-p:text-sm prose-p:leading-relaxed prose-p:text-slate-600 dark:prose-p:text-slate-300 prose-li:text-sm prose-li:text-slate-600 dark:prose-li:text-slate-300 prose-strong:text-slate-900 dark:prose-strong:text-white prose-a:text-[#DC2626] max-w-none">
+                            <ReactMarkdown>{content}</ReactMarkdown>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </PublicLayout>
+    );
 }

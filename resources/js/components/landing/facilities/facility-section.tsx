@@ -1,12 +1,12 @@
-import { Check, Library, Monitor, Dumbbell, Building, Trophy, Wifi, type LucideIcon } from 'lucide-react';
+import { Check, Library, Monitor, Dumbbell, Building, Trophy, Wifi, Bus, FlaskConical, type LucideIcon } from 'lucide-react';
 
-// Facility interface for backend data
+// Facility interface for backend or static fallback data
 interface Facility {
     id: string;
     name: string;
-    icon: string;
+    icon: string | LucideIcon;
     description: string;
-    color: string;
+    color?: string;
     features?: string[];
 }
 
@@ -18,6 +18,8 @@ const iconMap: Record<string, LucideIcon> = {
     Building,
     Trophy,
     Wifi,
+    Bus,
+    FlaskConical,
 };
 
 interface FacilitySectionProps {
@@ -25,26 +27,20 @@ interface FacilitySectionProps {
 }
 
 export function FacilitySection({ facility }: FacilitySectionProps) {
-    const Icon = iconMap[facility.icon] || Library;
+    const Icon = typeof facility.icon === 'string'
+        ? (iconMap[facility.icon] || Library)
+        : (facility.icon || Library);
 
     return (
         <section id={facility.id} className="scroll-mt-24 h-full">
-            <div className="natural-card rounded-2xl h-full overflow-hidden group hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 hover:border-primary/30">
-                {/* Header with gradient accent */}
-                <div className={`h-1.5 w-full bg-gradient-to-r ${facility.color.includes('primary') ? 'from-primary to-primary/60' :
-                    facility.color.includes('info') ? 'from-blue-500 to-blue-400' :
-                        facility.color.includes('success') ? 'from-emerald-500 to-emerald-400' :
-                            facility.color.includes('warning') ? 'from-amber-500 to-amber-400' :
-                                facility.color.includes('destructive') ? 'from-rose-500 to-rose-400' : 'from-primary to-primary/60'
-                    }`} />
-
-                <div className="p-6 flex flex-col h-[calc(100%-6px)]">
+            <div className="bg-card rounded-xl border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626] h-full overflow-hidden group hover:shadow-md transition-all duration-200">
+                <div className="p-6 flex flex-col h-full">
                     {/* Icon and Title Row */}
                     <div className="flex items-center gap-4 mb-4">
-                        <div className={`w-14 h-14 rounded-xl ${facility.color} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300`}>
-                            <Icon className="w-7 h-7" />
+                        <div className="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-950/40 text-[#DC2626] flex items-center justify-center shrink-0">
+                            <Icon className="w-6 h-6" />
                         </div>
-                        <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+                        <h3 className="text-lg font-bold text-foreground group-hover:text-[#DC2626] transition-colors">
                             {facility.name}
                         </h3>
                     </div>

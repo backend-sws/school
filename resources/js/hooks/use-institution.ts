@@ -22,12 +22,15 @@ export function useInstitution() {
         address: institution?.address || '',
     };
     const established = institution?.established || '';
-    const affiliation = ''; // not in institution profile yet
+    const affiliation = institution?.affiliation || '';
+    const affiliationNo = institution?.affiliation_no || '';
+    const trustName = institution?.trust_name || '';
 
     return {
         institution: institution ?? null,
         name,
         shortName: institution?.short_name || '',
+        type: institution?.type ?? '',
         /** e.g. "School", "College", "University" for type-aware labels */
         typeLabel: institution?.type_label ?? '',
         profileSettingsTitle: institution?.profile_settings_title ?? '',
@@ -37,6 +40,8 @@ export function useInstitution() {
         contact,
         established,
         affiliation,
+        affiliationNo,
+        trustName,
         logoUrl: getInstitutionLogoSrc(institution?.logo_url),
         is_brand: !!institution?.is_brand,
     };

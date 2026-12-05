@@ -1,4 +1,5 @@
 import { Eye, Target, Award, CheckCircle2 } from 'lucide-react';
+import { useInstitution } from '@/hooks/use-institution';
 
 interface VisionMissionGridProps {
     vision?: string;
@@ -6,63 +7,81 @@ interface VisionMissionGridProps {
 }
 
 export function VisionMissionGrid({ vision, mission }: VisionMissionGridProps) {
-    const goals = [
-        "Promote student welfare and overall development.",
-        "Inculcate discipline and devotion for responsible citizenship.",
-        "Impart higher education to rural students of the region.",
-        "Prepare students for global competitive challenges."
-    ];
+    const { type } = useInstitution();
+    const isSchool = type === 'school' || !type;
 
-    // Default content
-    const defaultVision = "To be an institution of excellence, where youths can achieve full potential in their academics, creative, physical and social development so as to become empowered and worthy citizens capable of nurturing the society and nation as well.";
-    const defaultMission = "To be the best in imparting knowledge and skills to the students for the overall development of the nation. Our value system is based on dedication, teamwork, and honesty to achieve excellence in all walks of life.";
+    const goals = isSchool
+        ? [
+              'Build strong academic concepts and competitive readiness from the foundational years.',
+              'Inculcate discipline, moral values, and responsible citizenship.',
+              'Encourage holistic growth across academics, sports, and co-curricular activities.',
+              'Provide a safe, supportive campus for day scholars and residential learners.',
+          ]
+        : [
+              'Promote student welfare and holistic intellectual development.',
+              'Inculcate discipline and devotion for responsible citizenship.',
+              'Deliver quality education grounded in strong conceptual mastery.',
+              'Prepare students for competitive and career challenges ahead.',
+          ];
+
+    const defaultVision = isSchool
+        ? 'To nurture confident, disciplined, and curious young learners by combining strong foundational academics, character building, and competitive exam guidance in a caring school environment.'
+        : 'To be an institution of excellence where learners achieve their full academic, creative, and social potential as empowered and responsible citizens.';
+
+    const defaultMission = isSchool
+        ? 'To impart value-driven quality education with personal attention, structured mentoring, and modern teaching practices that help every child excel in school and beyond.'
+        : 'To impart knowledge and practical skills with dedication, teamwork, and integrity so students achieve excellence in every sphere of life.';
 
     return (
-        <section className="py-20 bg-background relative overflow-hidden">
+        <section className="py-12 md:py-16 bg-slate-50/70 dark:bg-background relative overflow-hidden">
             <div className="max-w-[1440px] mx-auto px-4 md:px-8">
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div className="max-w-2xl mb-8 md:mb-10">
+                    <span className="inline-block px-3 py-1 mb-3 text-[11px] font-bold uppercase tracking-wider text-[#DC2626] bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 rounded-md">
+                        Guiding Philosophy
+                    </span>
+                    <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                        Vision, Mission &amp; Core Goals
+                    </h2>
+                </div>
 
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     {/* Vision Card */}
-                    <div className="group p-10 bg-card border border-border rounded-3xl hover:border-primary/50 transition-all duration-300 relative overflow-hidden">
-                        <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:bg-primary/10 transition-colors" />
-                        <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-8 group-hover:scale-110 transition-transform duration-500">
-                            <Eye className="w-7 h-7" />
+                    <div className="group p-6 sm:p-8 bg-card border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626] rounded-xl shadow-xs hover:shadow-md transition-all">
+                        <div className="w-11 h-11 bg-red-50 dark:bg-red-950/40 border border-red-100 dark:border-red-900/40 rounded-lg flex items-center justify-center text-[#DC2626] mb-5">
+                            <Eye className="w-5 h-5" />
                         </div>
-                        <h3 className="text-2xl font-bold font-serif mb-6 text-foreground">Our Vision</h3>
-                        <p className="text-muted-foreground leading-relaxed">
+                        <h3 className="text-xl font-bold mb-3 text-slate-900 dark:text-white">Our Vision</h3>
+                        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                             {vision || defaultVision}
                         </p>
                     </div>
 
                     {/* Mission Card */}
-                    <div className="group p-10 bg-card border border-border rounded-3xl hover:border-primary/50 transition-all duration-300 relative overflow-hidden lg:translate-y-8">
-                        <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:bg-primary/10 transition-colors" />
-                        <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-8 group-hover:scale-110 transition-transform duration-500">
-                            <Target className="w-7 h-7" />
+                    <div className="group p-6 sm:p-8 bg-card border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626] rounded-xl shadow-xs hover:shadow-md transition-all">
+                        <div className="w-11 h-11 bg-red-50 dark:bg-red-950/40 border border-red-100 dark:border-red-900/40 rounded-lg flex items-center justify-center text-[#DC2626] mb-5">
+                            <Target className="w-5 h-5" />
                         </div>
-                        <h3 className="text-2xl font-bold font-serif mb-6 text-foreground">Our Mission</h3>
-                        <p className="text-muted-foreground leading-relaxed">
+                        <h3 className="text-xl font-bold mb-3 text-slate-900 dark:text-white">Our Mission</h3>
+                        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                             {mission || defaultMission}
                         </p>
                     </div>
 
                     {/* Goals Card */}
-                    <div className="group p-10 bg-card border border-border rounded-3xl hover:border-primary/50 transition-all duration-300 relative overflow-hidden lg:translate-y-16">
-                        <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:bg-primary/10 transition-colors" />
-                        <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-8 group-hover:scale-110 transition-transform duration-500">
-                            <Award className="w-7 h-7" />
+                    <div className="group p-6 sm:p-8 bg-card border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626] rounded-xl shadow-xs hover:shadow-md transition-all">
+                        <div className="w-11 h-11 bg-red-50 dark:bg-red-950/40 border border-red-100 dark:border-red-900/40 rounded-lg flex items-center justify-center text-[#DC2626] mb-5">
+                            <Award className="w-5 h-5" />
                         </div>
-                        <h3 className="text-2xl font-bold font-serif mb-6 text-foreground">Core Goals</h3>
-                        <ul className="space-y-4">
+                        <h3 className="text-xl font-bold mb-3 text-slate-900 dark:text-white">Core Goals</h3>
+                        <ul className="space-y-3">
                             {goals.map((goal, i) => (
-                                <li key={i} className="flex gap-3 text-muted-foreground leading-tight">
-                                    <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                                <li key={i} className="flex gap-2.5 text-sm text-slate-600 dark:text-slate-300 leading-snug">
+                                    <CheckCircle2 className="w-4 h-4 text-[#DC2626] shrink-0 mt-0.5" />
                                     <span>{goal}</span>
                                 </li>
                             ))}
                         </ul>
                     </div>
-
                 </div>
             </div>
         </section>

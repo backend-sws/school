@@ -11,7 +11,6 @@ import { useInstitution } from "@/hooks/use-institution";
 import AppLogoIcon from "@/components/app-logo-icon";
 import { ThemeSettings } from "@/components/theme-settings";
 import { login, dashboard, logout } from "@/routes";
-import { studentRegister } from "@/routes/student";
 import { type SharedData } from "@/types";
 import {
   ChevronDown,
@@ -223,7 +222,7 @@ export function WelcomeHeader() {
                           </div>
                         </Link>
                         <Link
-                          href={studentRegister()}
+                          href={login()}
                           className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-left hover:bg-muted/80 transition-colors focus:outline-none focus:bg-muted/80"
                         >
                           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
