@@ -593,6 +593,10 @@ class FeeCollectionService
             ->where('user_id', $student->id)
             ->get();
 
+        // FIFO credit buckets track which earlier payment(s) cover future months via advance/overpayment
+        $creditBuckets = [];
+        $paymentCoverage = [];
+
         for ($i = 0; $i < $periodCount; $i++) {
             $monthKey = $current->format('Y-m');
             $monthName = $frequency === 'quarterly'
@@ -860,10 +864,73 @@ class FeeCollectionService
             }
             
             $balance = $totalPayable - $paidInMonth;
-            
+
+            // Track credit settlement across periods for receipts & covered-month lookups
+            $netChargesThisPeriod = max(0.0, round($totalPayable - $accumulatedArrears, 2));
+            $creditCoveringPayment = null;
+            $creditConsumedThisMonth = 0.0;
+
+            if ($netChargesThisPeriod > 0.009 && !empty($creditBuckets)) {
+                $remainingToSettle = $netChargesThisPeriod;
+                foreach ($creditBuckets as &$bucket) {
+                    if ($remainingToSettle <= 0.009) {
+                        break;
+                    }
+                    if ($bucket['remaining'] <= 0.009) {
+                        continue;
+                    }
+                    $used = min($bucket['remaining'], $remainingToSettle);
+                    $bucket['remaining'] = round($bucket['remaining'] - $used, 2);
+                    $remainingToSettle = round($remainingToSettle - $used, 2);
+                    $creditConsumedThisMonth += $used;
+                    $creditCoveringPayment ??= $bucket['payment'];
+
+                    $pid = $bucket['payment']->id;
+                    $paymentCoverage[$pid]['covered_months'][] = [
+                        'month_key'  => $monthKey,
+                        'month_name' => $monthName,
+                        'amount'     => round($used, 2),
+                        'is_primary' => false,
+                    ];
+                }
+                unset($bucket);
+            }
+
+            if ($paidInMonth > 0.009) {
+                $dueBeforeMonthPayment = max(0.0, round($totalPayable, 2));
+                foreach ($actualPayments as $ap) {
+                    $apAmt = (float) ($ap->total_amount ?: $ap->amount);
+                    if ($apAmt <= 0.009) {
+                        continue;
+                    }
+                    $absorbed = min($apAmt, $dueBeforeMonthPayment);
+                    $dueBeforeMonthPayment = round($dueBeforeMonthPayment - $absorbed, 2);
+                    $excess = round($apAmt - $absorbed, 2);
+
+                    $paymentCoverage[$ap->id]['covered_months'][] = [
+                        'month_key'  => $monthKey,
+                        'month_name' => $monthName,
+                        'amount'     => round($absorbed, 2),
+                        'is_primary' => true,
+                    ];
+
+                    if ($excess > 0.009) {
+                        $creditBuckets[] = [
+                            'payment'   => $ap,
+                            'remaining' => $excess,
+                        ];
+                    }
+                }
+            }
+
             $firstActualPayment = $actualPayments->first();
             $primaryPayment = $firstActualPayment ?? $concessionPayments->first();
+            $isCreditSettled = ($primaryPayment === null && $creditCoveringPayment !== null && $balance <= 0.009);
+            $effectivePayment = $primaryPayment ?? ($isCreditSettled ? $creditCoveringPayment : null);
             $monthRemarks = $monthPayments->pluck('remarks')->filter()->unique()->implode(' | ');
+            if (!$monthRemarks && $isCreditSettled) {
+                $monthRemarks = 'Settled via advance from ' . ($creditCoveringPayment->receipt_no ?? $creditCoveringPayment->payment_id);
+            }
 
             $matrix[] = [
                 'month_key'            => $monthKey,
@@ -888,12 +955,13 @@ class FeeCollectionService
                 'total_payable'        => $totalPayable,
                 'paid_amount'          => $paidInMonth,
                 'balance'              => $balance,
-                'payment_id'           => $primaryPayment?->id,
-                'receipt_no'           => $primaryPayment?->receipt_no,
-                'payment_mode'         => $primaryPayment?->payment_mode,
-                'payment_date'         => $primaryPayment?->payment_date?->toDateString(),
+                'payment_id'           => $effectivePayment?->id,
+                'receipt_no'           => $effectivePayment?->receipt_no,
+                'payment_mode'         => $effectivePayment?->payment_mode,
+                'payment_date'         => $effectivePayment?->payment_date?->toDateString(),
+                'is_credit_settled'    => $isCreditSettled,
                 'remarks'              => $monthRemarks ?: null,
-                'is_advance'           => str_starts_with($primaryPayment?->payment_id ?? '', 'PAY-ADV-') || str_contains($monthRemarks ?? '', '[Advance:'),
+                'is_advance'           => str_starts_with($primaryPayment?->payment_id ?? '', 'PAY-ADV-') || str_contains($monthRemarks ?? '', '[Advance:') || $isCreditSettled,
                 'advance_batch_id'     => is_array($primaryPayment?->ledger_snapshot)
                     ? ($primaryPayment->ledger_snapshot['advance_batch_id'] ?? null)
                     : (
@@ -901,7 +969,7 @@ class FeeCollectionService
                             ? preg_replace('/-(?:D)?\d+$/', '', $primaryPayment?->receipt_no ?? '')
                             : null
                     ),
-                'status'               => $balance <= 0 ? 'paid' : ($paidInMonth > 0 || $monthlyConcession > 0 ? 'partial' : 'unpaid'),
+                'status'               => $balance <= 0 ? 'paid' : ($paidInMonth > 0 || $monthlyConcession > 0 || $creditConsumedThisMonth > 0 ? 'partial' : 'unpaid'),
                 'reverted_payments'    => $formattedCancelled->filter(fn($cp) => $cp['for_month'] === $monthKey)->values()->all(),
                 'ad_hoc_charges'       => $adHocCharges->map(fn($c) => [
                     'id'            => $c->id,
@@ -918,6 +986,16 @@ class FeeCollectionService
             $current = $frequency === 'quarterly' ? $current->addMonths(3) : $current->addMonth();
         }
 
+        foreach ($creditBuckets as $bucket) {
+            if ($bucket['remaining'] > 0.009) {
+                $pid = $bucket['payment']->id;
+                $paymentCoverage[$pid]['unallocated_credit'] = round(
+                    ($paymentCoverage[$pid]['unallocated_credit'] ?? 0.0) + $bucket['remaining'],
+                    2
+                );
+            }
+        }
+
         return [
             'class'               => $class,
             'frequency'           => $frequency,
@@ -926,11 +1004,42 @@ class FeeCollectionService
             'grossExpected'       => $grossExpected,
             'totalDiscount'       => $totalDiscount,
             'matrix'              => $matrix,
+            'payment_coverage'    => $paymentCoverage,
             'reverted_history'    => $formattedCancelled->values()->all(),
             'total_pending'       => $accumulatedArrears,
             'dues_breakdown'      => $this->calculateDuesBreakdown($matrix, $accumulatedArrears),
             'admission_summary'   => $admissionSummary,
             'one_time_charges'    => $oneTimeCharges,
+        ];
+    }
+
+    /**
+     * Resolve all ledger months covered by a specific FeePayment (direct + advance credit).
+     *
+     * @return array{covered_months: list<array{month_key: string, month_name: string, amount: float, is_primary: bool}>, unallocated_credit: float}
+     */
+    public function getPaymentCoverageSummary(User $student, FeePayment $payment): array
+    {
+        $institutionId = (int) ($payment->institution_id ?? $student->institution_id ?? 0);
+        if (!$institutionId) {
+            return ['covered_months' => [], 'unallocated_credit' => 0.0];
+        }
+
+        $sessionId = null;
+        if ($payment->payable_entity_type === 'admission_application' && $payment->payable_entity_id) {
+            $app = AdmissionApplication::withoutGlobalScopes()->find($payment->payable_entity_id);
+            $sessionId = $app?->session_id ?? $app?->admissionHead?->session_id;
+        }
+        $sessionId = $sessionId ?: $student->studentProfile?->session_id;
+
+        $effectiveStudent = $this->resolveEffectiveStudentUserForSession($student, $institutionId, $sessionId);
+        $matrixResult = $this->getStudentLedgerMatrix($effectiveStudent, $institutionId, $sessionId);
+
+        $coverage = $matrixResult['payment_coverage'][$payment->id] ?? [];
+
+        return [
+            'covered_months'     => $coverage['covered_months'] ?? [],
+            'unallocated_credit' => (float) ($coverage['unallocated_credit'] ?? 0.0),
         ];
     }
 
@@ -1578,6 +1687,7 @@ class FeeCollectionService
                 'receipt_no' => $row['receipt_no'] ?? $projected['receipt_no'] ?? null,
                 'payment_mode' => $row['payment_mode'] ?? $projected['payment_mode'] ?? null,
                 'payment_date' => $row['payment_date'] ?? $projected['payment_date'] ?? null,
+                'is_credit_settled' => $row['is_credit_settled'] ?? false,
                 'due_date' => $row['due_date'] ?? $projected['due_date'] ?? null,
                 'month_name' => $row['month_name'] ?? $projected['month_name'] ?? null,
                 'expected_particulars' => $row['expected_particulars'] ?? $projected['expected_particulars'] ?? [],

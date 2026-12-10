@@ -147,7 +147,7 @@ function PaidRowActions({ row, handlers }: { row: any; handlers: RowActionHandle
             onClick: () => handlers.downloadReceipt(row.payment_id)
         }] : []),
         { key: "link", icon: Link2, tooltip: "Copy Receipt Link", color: "hover:bg-slate-100 text-slate-600", onClick: () => handlers.copyLink(row.payment_id) },
-        ...(handlers.revertPayment && handlers.canRevertPayment !== false ? [{
+        ...(handlers.revertPayment && handlers.canRevertPayment !== false && !row.is_credit_settled ? [{
             key: "undo",
             icon: RotateCcw,
             tooltip: "Undo / Revert Payment (With Reason)",

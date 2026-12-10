@@ -99,7 +99,37 @@ final class AssembleFeePaymentReceipt implements FinancialDocumentAssemblerInter
             $classSec = (string) $studentSection;
         }
 
-        // 4. Resolve Payment Period
+        // 4. Resolve Payment Period & Covered Months (direct + advance credit + batch)
+        $coverage = $student
+            ? app(FeeCollectionService::class)->getPaymentCoverageSummary($student, $payment)
+            : ['covered_months' => [], 'unallocated_credit' => 0.0];
+        $coveredMonths = $coverage['covered_months'] ?? [];
+        $unallocatedCredit = (float) ($coverage['unallocated_credit'] ?? 0.0);
+
+        if (empty($coveredMonths) && !empty($snap['batch_months']) && is_string($snap['batch_months'])) {
+            foreach (array_filter(array_map('trim', explode(',', $snap['batch_months']))) as $mk) {
+                $mLabel = preg_match('/^\d{4}-\d{2}$/', $mk)
+                    ? Carbon::parse($mk . '-01')->format('M Y')
+                    : $mk;
+                $coveredMonths[] = [
+                    'month_key'  => $mk,
+                    'month_name' => $mLabel,
+                    'amount'     => 0.0,
+                    'is_primary' => true,
+                ];
+            }
+        }
+
+        $coveredMonthNames = array_values(array_unique(array_filter(array_column($coveredMonths, 'month_name'))));
+        $coveredRangeLabel = '';
+        if (count($coveredMonthNames) === 1) {
+            $coveredRangeLabel = $coveredMonthNames[0];
+        } elseif (count($coveredMonthNames) > 1) {
+            $firstMonthName = $coveredMonthNames[0];
+            $lastMonthName = $coveredMonthNames[count($coveredMonthNames) - 1];
+            $coveredRangeLabel = "{$firstMonthName} – {$lastMonthName} (" . count($coveredMonthNames) . " Months)";
+        }
+
         $period = $payment->for_month;
         if ($period && preg_match('/^\d{4}-\d{2}$/', $period)) {
             $period = Carbon::parse($period . '-01')->format('M Y');
@@ -111,6 +141,13 @@ final class AssembleFeePaymentReceipt implements FinancialDocumentAssemblerInter
             } elseif ($payment->payable_entity_type === 'admission_application' || str_starts_with((string) $receiptNo, 'RCP-ADM')) {
                 $period = 'Admission';
             }
+        }
+
+        if ($coveredRangeLabel !== '') {
+            $isAdmissionReceipt = $payment->payable_entity_type === 'admission_application' || str_starts_with((string) $receiptNo, 'RCP-ADM');
+            $period = $isAdmissionReceipt && $period
+                ? "{$period} • {$coveredRangeLabel}"
+                : $coveredRangeLabel;
         }
 
         $regNo = $student?->studentProfile?->reg_no ?? $student?->reg_no ?? $app?->application_id ?? '—';
@@ -179,7 +216,41 @@ final class AssembleFeePaymentReceipt implements FinancialDocumentAssemblerInter
             ];
         }
 
-        // 3. Late fee if any
+        // 3. Advance / future months covered by excess payment on this receipt
+        $advanceAddedAmount = 0.0;
+        if (count($feesList) > 0) {
+            $excessOverCurrentDue = max(0.0, round((float) $payment->total_amount - ($previousDues + $feesLineSum + $lateAmount), 2));
+            if ($excessOverCurrentDue > 0.009) {
+                $advanceMonths = array_values(array_filter(
+                    $coveredMonths,
+                    fn($m) => empty($m['is_primary']) && (float) ($m['amount'] ?? 0) > 0.009
+                ));
+                foreach ($advanceMonths as $advM) {
+                    $advAmt = min((float) $advM['amount'], max(0.0, round($excessOverCurrentDue - $advanceAddedAmount, 2)));
+                    if ($advAmt <= 0.009) {
+                        continue;
+                    }
+                    $lineRows[] = [
+                        'description' => 'Advance Fee — ' . $advM['month_name'],
+                        'amount'      => Money::inr($advAmt),
+                    ];
+                    $advanceAddedAmount = round($advanceAddedAmount + $advAmt, 2);
+                }
+
+                $remainingCreditLine = round($excessOverCurrentDue - $advanceAddedAmount, 2);
+                if ($remainingCreditLine > 0.009) {
+                    $lineRows[] = [
+                        'description' => $unallocatedCredit > 0.009
+                            ? 'Advance Fee Credit (Carried Forward)'
+                            : 'Advance / Excess Fee Adjustment',
+                        'amount'      => Money::inr($remainingCreditLine),
+                    ];
+                    $advanceAddedAmount = round($advanceAddedAmount + $remainingCreditLine, 2);
+                }
+            }
+        }
+
+        // 4. Late fee if any
         if ($lateAmount > 0.009) {
             $lineRows[] = [
                 'description' => 'Late Fee Applied',
@@ -215,7 +286,7 @@ final class AssembleFeePaymentReceipt implements FinancialDocumentAssemblerInter
         }
 
         $currentCycleFees = count($feesList) > 0 ? $feesLineSum : $baseAmount;
-        $totalBilled = $previousDues + $currentCycleFees + $lateAmount;
+        $totalBilled = $previousDues + $currentCycleFees + $advanceAddedAmount + $lateAmount;
         if (isset($snap['total_payable_before']) && (float) $snap['total_payable_before'] > $totalBilled) {
             $totalBilled = (float) $snap['total_payable_before'];
         }
@@ -266,6 +337,16 @@ final class AssembleFeePaymentReceipt implements FinancialDocumentAssemblerInter
         }
         if ($payment->online_transaction_id) {
             $kvRows[] = ['Transaction ID', (string) $payment->online_transaction_id];
+        }
+        if (!empty($coveredMonths)) {
+            $monthBreakup = array_map(function ($m) {
+                $amt = (float) ($m['amount'] ?? 0);
+                return $amt > 0.009 ? "{$m['month_name']} (" . Money::inr($amt) . ")" : $m['month_name'];
+            }, $coveredMonths);
+            $kvRows[] = ['Months Covered', implode(', ', $monthBreakup)];
+        }
+        if ($unallocatedCredit > 0.009) {
+            $kvRows[] = ['Remaining Advance Credit', Money::inr($unallocatedCredit)];
         }
         if ($payment->remarks) {
             $kvRows[] = ['Remarks', (string) $payment->remarks];
