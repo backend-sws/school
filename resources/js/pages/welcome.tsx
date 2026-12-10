@@ -208,15 +208,113 @@ function getSectionWrapper(layout: SectionMeta['layout']) {
 
 // ─── Main Welcome Page ───────────────────────────────────────────
 
+function isHeroSection(section: SectionMeta): boolean {
+    return section.layout === 'hero-3col' || section.id === 'hero';
+}
+
+function WelcomeContent({
+    sectionProps,
+    tickers,
+    newsPreview,
+}: {
+    sectionProps: SectionProps;
+    tickers: WelcomePageProps['tickers'];
+    newsPreview: WelcomePageProps['newsPreview'];
+}) {
+    // Section order comes from PublicWebsiteProvider inside PublicLayout
+    const { resolvedSections } = usePublicWebsite();
+
+    // Preserve exact DB ordering, splitting full-bleed hero bands and contained content bands
+    const bands = useMemo(() => {
+        const result: Array<
+            | { kind: 'hero'; section: SectionMeta }
+            | { kind: 'content'; groups: SectionGroup[] }
+        > = [];
+        let contentBuffer: SectionMeta[] = [];
+
+        const flushContent = () => {
+            if (contentBuffer.length > 0) {
+                result.push({ kind: 'content', groups: groupBySameLayout(contentBuffer) });
+                contentBuffer = [];
+            }
+        };
+
+        for (const section of resolvedSections) {
+            if (isHeroSection(section)) {
+                flushContent();
+                result.push({ kind: 'hero', section });
+            } else {
+                contentBuffer.push(section);
+            }
+        }
+        flushContent();
+        return result;
+    }, [resolvedSections]);
+
+    return (
+        <>
+            <link rel="preconnect" href="https://fonts.bunny.net" />
+            <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700|playfair-display:400,700|outfit:400,600,700" rel="stylesheet" />
+
+            <a href="#main-content" className="skip-link">Skip to main content</a>
+
+            {/* Background Decoration */}
+            <div className="fixed inset-0 z-0 pointer-events-none opacity-20">
+                <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/5 rounded-full" />
+                <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary/5 rounded-full" />
+            </div>
+
+            <NewsTicker tickers={tickers} notices={newsPreview} />
+
+            <main id="main-content" className="relative z-10 flex-1 min-h-[60vh] school-page-canvas pb-6">
+                {bands.map((band, bandIdx) => {
+                    if (band.kind === 'hero') {
+                        return (
+                            <div key={`hero-${band.section.id}-${bandIdx}`}>
+                                {renderSection(band.section, sectionProps)}
+                            </div>
+                        );
+                    }
+
+                    return (
+                        <div key={`content-${bandIdx}`} className="mx-auto max-w-[1440px] px-3 sm:px-4 md:px-6 lg:px-8">
+                            {band.groups.map((group, groupIdx) => {
+                                if (group.layout === '3col' || group.layout === '2col') {
+                                    return (
+                                        <section key={groupIdx} className="py-5 sm:py-8 md:py-12">
+                                            <div className={getSectionWrapper(group.layout)}>
+                                                <Each
+                                                    of={group.sections}
+                                                    keyExtractor={(section) => String(section.id)}
+                                                    render={(section, idx) => (
+                                                        <React.Fragment key={`${section.id}-${idx}`}>
+                                                            {renderSection(section, sectionProps)}
+                                                        </React.Fragment>
+                                                    )}
+                                                />
+                                            </div>
+                                        </section>
+                                    );
+                                }
+                                return group.sections.map((section, idx) => (
+                                    <React.Fragment key={`${section.id}-${idx}`}>
+                                        {renderSection(section, sectionProps)}
+                                    </React.Fragment>
+                                ));
+                            })}
+                        </div>
+                    );
+                })}
+            </main>
+        </>
+    );
+}
+
 export default function WelcomePage() {
     const { props: pageProps } = usePage<WelcomePageProps>();
     const { name, location, affiliation } = useInstitution();
     const { headDeskLabel, ctaLabel } = useLayoutContext();
 
-    // Section order comes from PublicWebsiteProvider (merged DB + defaults)
-    const { resolvedSections } = usePublicWebsite();
-
-    const sliders = pageProps.sliders ?? [];
     const tickers = pageProps.tickers ?? [];
 
     const sectionProps: SectionProps = {
@@ -231,74 +329,16 @@ export default function WelcomePage() {
         ctaLabel,
     };
 
-    // Separate hero sections from content sections
-    const heroSections = resolvedSections.filter(
-        (s) => s.layout === 'hero-3col' || s.id === 'hero'
-    );
-    const contentSections = resolvedSections.filter(
-        (s) => s.layout !== 'hero-3col' && s.id !== 'hero'
-    );
-
-    // Group consecutive sections with the same layout for grid wrapping
-    const groupedSections = groupBySameLayout(contentSections);
-
     return (
         <PublicLayout
             title={`${name}, ${location}`}
             description={`${name}, ${location}. ${affiliation}. Official website for admissions, academics, events, and campus life.`}
         >
-            <link rel="preconnect" href="https://fonts.bunny.net" />
-            <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700|playfair-display:400,700|outfit:400,600,700" rel="stylesheet" />
-
-            <a href="#main-content" className="skip-link">Skip to main content</a>
-
-            {/* Background Decoration */}
-            <div className="fixed inset-0 z-0 pointer-events-none opacity-20">
-                <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/5 rounded-full" />
-                <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary/5 rounded-full" />
-            </div>
-
-            <NewsTicker tickers={tickers} notices={pageProps.newsPreview} />
-
-            <main id="main-content" className="relative z-10 flex-1 min-h-[60vh] school-page-canvas pb-6">
-                {/* Hero Section(s) */}
-                <Each
-                    of={heroSections}
-                    keyExtractor={(section) => String(section.id)}
-                    render={(section) => (
-                        <div key={section.id}>{renderSection(section, sectionProps)}</div>
-                    )}
-                />
-
-                {/* Content Sections */}
-                <div className="mx-auto max-w-[1440px] px-3 sm:px-4 md:px-6 lg:px-8">
-                    {groupedSections.map((group, groupIdx) => {
-                        if (group.layout === '3col' || group.layout === '2col') {
-                            return (
-                                <section key={groupIdx} className="py-5 sm:py-8 md:py-12">
-                                    <div className={getSectionWrapper(group.layout)}>
-                                        <Each
-                                            of={group.sections}
-                                            keyExtractor={(section) => String(section.id)}
-                                            render={(section, idx) => (
-                                                <React.Fragment key={`${section.id}-${idx}`}>
-                                                    {renderSection(section, sectionProps)}
-                                                </React.Fragment>
-                                            )}
-                                        />
-                                    </div>
-                                </section>
-                            );
-                        }
-                        // Full-width sections render individually
-                        return group.sections.map((section, idx) => (
-                            <React.Fragment key={`${section.id}-${idx}`}>
-                                {renderSection(section, sectionProps)}
-                            </React.Fragment>
-                        ));
-                    })}
-                </div>
-            </main>
+            <WelcomeContent
+                sectionProps={sectionProps}
+                tickers={tickers}
+                newsPreview={pageProps.newsPreview}
+            />
         </PublicLayout>
     );
 }

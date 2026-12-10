@@ -102,23 +102,13 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
         <section className="relative pb-6 sm:pb-8">
             {hasCustomSlides ? (
                 <>
-                    {/* Uncropped, auto-adjusting responsive banner frame for CMS uploaded school banners */}
+                    {/* Full-width edge-to-edge uncropped responsive banner for CMS uploaded school banners */}
                     <div className="relative w-full bg-[#0F172A] overflow-hidden">
-                        {/* Subtle ambient fill behind narrower/different-ratio banners */}
                         <img
                             src={activeImageSrc}
-                            alt=""
-                            aria-hidden="true"
-                            className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-30 scale-105 pointer-events-none"
+                            alt={activeSlide?.title || `${name} Banner`}
+                            className="block w-full h-auto transition-opacity duration-500"
                         />
-
-                        <div className="relative z-10 mx-auto max-w-[1440px]">
-                            <img
-                                src={activeImageSrc}
-                                alt={activeSlide?.title || `${name} Banner`}
-                                className="block w-full h-auto max-h-[600px] object-contain mx-auto transition-opacity duration-500"
-                            />
-                        </div>
 
                         {/* Prev / Next Controls + Dots (when multiple CMS slides exist) */}
                         {slides.length > 1 && (

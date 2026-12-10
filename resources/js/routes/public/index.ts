@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../wayfinder'
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::feePayment
- * @see app/Http/Controllers/Web/WebsiteController.php:523
+ * @see app/Http/Controllers/Web/WebsiteController.php:527
  * @route '/fee-payment'
  */
 export const feePayment = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ feePayment.definition = {
 
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::feePayment
- * @see app/Http/Controllers/Web/WebsiteController.php:523
+ * @see app/Http/Controllers/Web/WebsiteController.php:527
  * @route '/fee-payment'
  */
 feePayment.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ feePayment.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::feePayment
- * @see app/Http/Controllers/Web/WebsiteController.php:523
+ * @see app/Http/Controllers/Web/WebsiteController.php:527
  * @route '/fee-payment'
  */
 feePayment.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ feePayment.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::feePayment
- * @see app/Http/Controllers/Web/WebsiteController.php:523
+ * @see app/Http/Controllers/Web/WebsiteController.php:527
  * @route '/fee-payment'
  */
 feePayment.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ feePayment.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Web\WebsiteController::feePayment
- * @see app/Http/Controllers/Web/WebsiteController.php:523
+ * @see app/Http/Controllers/Web/WebsiteController.php:527
  * @route '/fee-payment'
  */
     const feePaymentForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -54,7 +54,7 @@ feePayment.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Web\WebsiteController::feePayment
- * @see app/Http/Controllers/Web/WebsiteController.php:523
+ * @see app/Http/Controllers/Web/WebsiteController.php:527
  * @route '/fee-payment'
  */
         feePaymentForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -63,7 +63,7 @@ feePayment.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Web\WebsiteController::feePayment
- * @see app/Http/Controllers/Web/WebsiteController.php:523
+ * @see app/Http/Controllers/Web/WebsiteController.php:527
  * @route '/fee-payment'
  */
         feePaymentForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -79,7 +79,7 @@ feePayment.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     feePayment.form = feePaymentForm
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::sitemap
- * @see app/Http/Controllers/Web/WebsiteController.php:528
+ * @see app/Http/Controllers/Web/WebsiteController.php:532
  * @route '/sitemap'
  */
 export const sitemap = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -94,7 +94,7 @@ sitemap.definition = {
 
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::sitemap
- * @see app/Http/Controllers/Web/WebsiteController.php:528
+ * @see app/Http/Controllers/Web/WebsiteController.php:532
  * @route '/sitemap'
  */
 sitemap.url = (options?: RouteQueryOptions) => {
@@ -103,7 +103,7 @@ sitemap.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::sitemap
- * @see app/Http/Controllers/Web/WebsiteController.php:528
+ * @see app/Http/Controllers/Web/WebsiteController.php:532
  * @route '/sitemap'
  */
 sitemap.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -112,7 +112,7 @@ sitemap.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Web\WebsiteController::sitemap
- * @see app/Http/Controllers/Web/WebsiteController.php:528
+ * @see app/Http/Controllers/Web/WebsiteController.php:532
  * @route '/sitemap'
  */
 sitemap.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -122,7 +122,7 @@ sitemap.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Web\WebsiteController::sitemap
- * @see app/Http/Controllers/Web/WebsiteController.php:528
+ * @see app/Http/Controllers/Web/WebsiteController.php:532
  * @route '/sitemap'
  */
     const sitemapForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -132,7 +132,7 @@ sitemap.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Web\WebsiteController::sitemap
- * @see app/Http/Controllers/Web/WebsiteController.php:528
+ * @see app/Http/Controllers/Web/WebsiteController.php:532
  * @route '/sitemap'
  */
         sitemapForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -141,7 +141,7 @@ sitemap.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Web\WebsiteController::sitemap
- * @see app/Http/Controllers/Web/WebsiteController.php:528
+ * @see app/Http/Controllers/Web/WebsiteController.php:532
  * @route '/sitemap'
  */
         sitemapForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

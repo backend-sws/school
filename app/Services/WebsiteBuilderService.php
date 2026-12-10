@@ -153,13 +153,22 @@ class WebsiteBuilderService
      */
     public function toggleSection(string $pageSlug, string $sectionId, bool $visible): void
     {
-        WebsiteSectionOrder::updateOrCreate(
-            [
+        $existing = WebsiteSectionOrder::where('page_slug', $pageSlug)
+            ->where('section_id', $sectionId)
+            ->first();
+
+        if ($existing) {
+            $existing->update(['is_visible' => $visible]);
+        } else {
+            $nextOrder = (WebsiteSectionOrder::where('page_slug', $pageSlug)->max('sort_order') ?? -1) + 1;
+            WebsiteSectionOrder::create([
                 'page_slug'  => $pageSlug,
                 'section_id' => $sectionId,
-            ],
-            ['is_visible' => $visible]
-        );
+                'sort_order' => $nextOrder,
+                'is_visible' => $visible,
+            ]);
+        }
+
         \App\Http\Controllers\Api\V1\Organization\InstitutionProfileController::clearProfileCache();
     }
 

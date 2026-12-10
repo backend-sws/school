@@ -325,7 +325,7 @@ export const PUBLIC_FOOTER: Record<InstitutionType, FooterSection[]> = {
 // ── Top Bar Tag (left corner badge) ─────────────────────────────
 
 export const TOP_BAR_TAG: Record<InstitutionType, string> = {
-    school: "CBSE Affiliated",
+    school: "",
     college: "Govt. of Bihar",
     coaching: "Since 2010",
     university: "Estd. 1917",

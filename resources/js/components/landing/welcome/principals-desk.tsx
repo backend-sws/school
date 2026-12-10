@@ -1,6 +1,7 @@
 import { MessageSquare, ArrowRight } from 'lucide-react';
 import type { LandingSettings } from '@/types/website';
 import { htmlToPlainText } from '@/lib/utils';
+import R2Api from '@/lib/api/r2Api';
 import { Link } from '@inertiajs/react';
 
 const DEFAULT_NAME = 'Prof. Name Surname';
@@ -17,7 +18,8 @@ interface PrincipalsDeskProps {
 export function PrincipalsDesk({ landingSettings = {} }: PrincipalsDeskProps) {
     const name = htmlToPlainText(landingSettings.principal_name)?.trim() || DEFAULT_NAME;
     const message = htmlToPlainText(landingSettings.principal_message) || DEFAULT_MESSAGE;
-    const photo = landingSettings.principal_photo?.trim() || DEFAULT_PRINCIPAL_PHOTO;
+    const rawPhoto = landingSettings.principal_photo?.trim();
+    const photo = rawPhoto ? R2Api.imageSrc(rawPhoto) : DEFAULT_PRINCIPAL_PHOTO;
 
     return (
         <section className="py-5 sm:py-7">

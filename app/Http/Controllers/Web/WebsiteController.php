@@ -110,6 +110,10 @@ class WebsiteController extends Controller
             ->pluck('setting_value', 'setting_key')
             ->all();
 
+        if (!empty($landingSettings['principal_photo'])) {
+            $landingSettings['principal_photo'] = $this->getSignedUrl($landingSettings['principal_photo']);
+        }
+
         // Process dynamic stats JSON if it exists
         $stats = [];
         if (isset($landingSettings['stats'])) {

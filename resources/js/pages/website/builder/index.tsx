@@ -13,6 +13,8 @@ import {
     Lightbulb,
     Settings,
     Save,
+    ArrowUp,
+    ArrowDown,
 } from "lucide-react";
 import { MainPageHeader } from "@/components/shared/page/MainPageHeader";
 import { BUILDER_BREADCRUMBS } from "@/constants/page/admin/websiteBuilder";
@@ -95,13 +97,13 @@ export default function WebsiteBuilderPage() {
     // ── Fetch Themes ──────────────────────────────────────
     const { data: themesData, isLoading: themesLoading } = useQuery({
         queryKey: WebsiteBuilderQueryKeys.themes(),
-        queryFn: () => WebsiteBuilderApi.themes().then((r) => r.data),
+        queryFn: () => WebsiteBuilderApi.themes(),
     });
 
     // ── Fetch Section Order ──────────────────────────────
     const { data: sectionsData, isLoading: sectionsLoading } = useQuery({
         queryKey: WebsiteBuilderQueryKeys.sections("home"),
-        queryFn: () => WebsiteBuilderApi.sections("home").then((r) => r.data),
+        queryFn: () => WebsiteBuilderApi.sections("home"),
     });
 
     // ── Activate Theme Mutation ──────────────────────────
@@ -141,8 +143,13 @@ export default function WebsiteBuilderPage() {
     const toggleMutation = useMutation({
         mutationFn: ({ sectionId, isVisible }: { sectionId: string; isVisible: boolean }) =>
             WebsiteBuilderApi.toggleSection("home", sectionId, isVisible),
-        onSuccess: () => {
+        onSuccess: (_data, variables) => {
             queryClient.invalidateQueries({ queryKey: WebsiteBuilderQueryKeys.sections("home") });
+            toast.success(variables.isVisible ? "Section shown on homepage." : "Section hidden from homepage.");
+        },
+        onError: () => {
+            queryClient.invalidateQueries({ queryKey: WebsiteBuilderQueryKeys.sections("home") });
+            toast.error("Failed to update section visibility.");
         },
     });
 
@@ -150,9 +157,17 @@ export default function WebsiteBuilderPage() {
     const reorderMutation = useMutation({
         mutationFn: (sections: Array<{ section_id: string; sort_order: number; is_visible: boolean }>) =>
             WebsiteBuilderApi.reorderSections("home", sections),
-        onSuccess: () => {
+        onSuccess: (data) => {
+            if (data?.sections) {
+                queryClient.setQueryData(WebsiteBuilderQueryKeys.sections("home"), data);
+            } else {
+                queryClient.invalidateQueries({ queryKey: WebsiteBuilderQueryKeys.sections("home") });
+            }
+            toast.success("Homepage sections saved.");
+        },
+        onError: () => {
             queryClient.invalidateQueries({ queryKey: WebsiteBuilderQueryKeys.sections("home") });
-            toast.success("Section order saved.");
+            toast.error("Failed to save section changes.");
         },
     });
 
@@ -221,49 +236,98 @@ export default function WebsiteBuilderPage() {
         return groups;
     }, [themes, activeSlug]);
 
-    // ── Drag Handlers ───────────────────────────────────
-    const handleDragStart = useCallback((index: number) => {
-        setDraggedIndex(index);
-        setPendingSections([...mergedSections]);
-    }, [mergedSections]);
+    // ── Drag & Reorder Handlers ─────────────────────────
+    const persistOrder = useCallback(
+        (ordered: Array<SectionMeta & { sort_order: number; is_visible: boolean }>) => {
+            const payload = ordered.map((section, index) => ({
+                section_id: section.id,
+                sort_order: index,
+                is_visible: section.is_visible,
+            }));
+            queryClient.setQueryData(WebsiteBuilderQueryKeys.sections("home"), {
+                sections: payload.map((item) => ({ ...item, custom_props: null })),
+            });
+            reorderMutation.mutate(payload);
+        },
+        [queryClient, reorderMutation]
+    );
 
-    const handleDragOver = useCallback((e: React.DragEvent, index: number) => {
-        e.preventDefault();
-        if (draggedIndex === null || draggedIndex === index) return;
+    const handleDragStart = useCallback(
+        (e: React.DragEvent, index: number, sectionId: string) => {
+            e.dataTransfer.effectAllowed = "move";
+            e.dataTransfer.setData("text/plain", sectionId);
+            setDraggedIndex(index);
+            setPendingSections([...mergedSections]);
+        },
+        [mergedSections]
+    );
 
-        setPendingSections((prev) => {
-            const base = prev ?? mergedSections;
-            const updated = [...base];
-            const [dragged] = updated.splice(draggedIndex, 1);
-            updated.splice(index, 0, dragged);
-            return updated;
-        });
-        setDraggedIndex(index);
-    }, [draggedIndex, mergedSections]);
+    const handleDragOver = useCallback(
+        (e: React.DragEvent, index: number) => {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = "move";
+            if (draggedIndex === null || draggedIndex === index) return;
+
+            setPendingSections((prev) => {
+                const base = prev ?? mergedSections;
+                const updated = [...base];
+                const [dragged] = updated.splice(draggedIndex, 1);
+                updated.splice(index, 0, dragged);
+                return updated;
+            });
+            setDraggedIndex(index);
+        },
+        [draggedIndex, mergedSections]
+    );
 
     const handleDragEnd = useCallback(() => {
         if (pendingSections) {
             const changed = pendingSections.some((section, index) => section.id !== mergedSections[index]?.id);
             if (changed) {
-                reorderMutation.mutate(
-                    pendingSections.map((section, index) => ({
-                        section_id: section.id,
-                        sort_order: index,
-                        is_visible: section.is_visible,
-                    })),
-                );
+                persistOrder(pendingSections);
             }
         }
         setDraggedIndex(null);
         setPendingSections(null);
-    }, [pendingSections, mergedSections, reorderMutation]);
+    }, [pendingSections, mergedSections, persistOrder]);
+
+    const handleMove = useCallback(
+        (index: number, direction: -1 | 1) => {
+            const targetIndex = index + direction;
+            if (targetIndex < 0 || targetIndex >= mergedSections.length) return;
+            const updated = [...mergedSections];
+            const [moved] = updated.splice(index, 1);
+            updated.splice(targetIndex, 0, moved);
+            persistOrder(updated);
+        },
+        [mergedSections, persistOrder]
+    );
 
     // ── Toggle Handler ──────────────────────────────────
     const handleToggle = useCallback(
         (sectionId: string, currentlyVisible: boolean) => {
-            toggleMutation.mutate({ sectionId, isVisible: !currentlyVisible });
+            const nextVisible = !currentlyVisible;
+            // If DB does not yet hold all sections, persist full ordered snapshot so sort_order stays intact
+            if (dbSections.length < defaultSections.length) {
+                const updated = mergedSections.map((s) =>
+                    s.id === sectionId ? { ...s, is_visible: nextVisible } : s
+                );
+                persistOrder(updated);
+                return;
+            }
+
+            queryClient.setQueryData(WebsiteBuilderQueryKeys.sections("home"), (old: any) => {
+                const prevList: SectionOrderItem[] = old?.sections ?? [];
+                return {
+                    ...old,
+                    sections: prevList.map((item) =>
+                        item.section_id === sectionId ? { ...item, is_visible: nextVisible } : item
+                    ),
+                };
+            });
+            toggleMutation.mutate({ sectionId, isVisible: nextVisible });
         },
-        [toggleMutation]
+        [dbSections.length, defaultSections.length, mergedSections, persistOrder, queryClient, toggleMutation]
     );
 
     return (
@@ -399,8 +463,12 @@ export default function WebsiteBuilderPage() {
                                         <div
                                             key={section.id}
                                             draggable
-                                            onDragStart={() => handleDragStart(index)}
+                                            onDragStart={(e) => handleDragStart(e, index, section.id)}
                                             onDragOver={(e) => handleDragOver(e, index)}
+                                            onDrop={(e) => {
+                                                e.preventDefault();
+                                                handleDragEnd();
+                                            }}
                                             onDragEnd={handleDragEnd}
                                             className={`flex items-center gap-3 px-4 py-3 rounded-lg border bg-card transition-all duration-150 ${
                                                 draggedIndex === index
@@ -419,7 +487,35 @@ export default function WebsiteBuilderPage() {
                                                 </div>
                                             </div>
 
-                                            <div className="flex items-center gap-2 shrink-0">
+                                            <div
+                                                className="flex items-center gap-1.5 shrink-0"
+                                                onPointerDown={(e) => e.stopPropagation()}
+                                                onClick={(e) => e.stopPropagation()}
+                                            >
+                                                <Button
+                                                    type="button"
+                                                    variant="ghost"
+                                                    size="icon"
+                                                    className="h-7 w-7 text-muted-foreground hover:text-foreground"
+                                                    disabled={index === 0 || reorderMutation.isPending}
+                                                    onClick={() => handleMove(index, -1)}
+                                                    title="Move Up"
+                                                    aria-label={`Move ${section.label} up`}
+                                                >
+                                                    <ArrowUp className="h-3.5 w-3.5" />
+                                                </Button>
+                                                <Button
+                                                    type="button"
+                                                    variant="ghost"
+                                                    size="icon"
+                                                    className="h-7 w-7 text-muted-foreground hover:text-foreground mr-1"
+                                                    disabled={index === displaySections.length - 1 || reorderMutation.isPending}
+                                                    onClick={() => handleMove(index, 1)}
+                                                    title="Move Down"
+                                                    aria-label={`Move ${section.label} down`}
+                                                >
+                                                    <ArrowDown className="h-3.5 w-3.5" />
+                                                </Button>
                                                 {section.is_visible ? (
                                                     <Eye className="h-4 w-4 text-green-600" />
                                                 ) : (
@@ -470,7 +566,7 @@ function NavConfigEditor() {
 
     const { data: navData, isLoading: navLoading } = useQuery({
         queryKey: WebsiteBuilderQueryKeys.navConfig(),
-        queryFn: () => WebsiteBuilderApi.getNavConfig().then((r) => r.data),
+        queryFn: () => WebsiteBuilderApi.getNavConfig(),
     });
 
     const [form, setForm] = useState({
