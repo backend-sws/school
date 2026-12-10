@@ -1,32 +1,43 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from '@inertiajs/react';
+import { useLayoutContext } from '@/lib/layout-resolver';
 
 const CLASSES = [
     {
+        href: '/academics#nursery',
+        highestLabel: 'KG',
         name: 'Nursery & KG',
         grades: 'Nursery, LKG, UKG',
         students: '120+',
         image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=800&auto=format&fit=crop',
     },
     {
+        href: '/academics#primary',
+        highestLabel: 'Class V',
         name: 'Primary Wing',
         grades: 'Class 1 – 5',
         students: '350+',
         image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=800&auto=format&fit=crop',
     },
     {
+        href: '/academics#middle',
+        highestLabel: 'Class VIII',
         name: 'Middle School',
         grades: 'Class 6 – 8',
         students: '280+',
         image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=800&auto=format&fit=crop',
     },
     {
+        href: '/academics#secondary',
+        highestLabel: 'Class X',
         name: 'Secondary',
         grades: 'Class 9 – 10',
         students: '220+',
         image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=800&auto=format&fit=crop',
     },
     {
+        href: '/academics#senior',
+        highestLabel: 'Class XII',
         name: 'Senior Secondary',
         grades: 'Class 11 – 12',
         students: '180+',
@@ -35,9 +46,40 @@ const CLASSES = [
 ];
 
 /**
- * ClassesOverview — Visual 5-wing academic directory with classroom photos.
+ * ClassesOverview — Visual academic wing directory synced with Admin Navbar Classes config.
  */
 export function ClassesOverview() {
+    const { navItems } = useLayoutContext();
+
+    const classesNav = navItems.find(
+        (item) =>
+            item.title.trim().toLowerCase() === 'classes' ||
+            item.children?.some((c) => c.href.startsWith('/academics#'))
+    );
+
+    const visibleClasses = (() => {
+        if (!classesNav?.children?.length) return CLASSES;
+        const visibleHrefs = new Set(classesNav.children.map((c) => c.href));
+        const matched = CLASSES.filter((cls) => visibleHrefs.has(cls.href));
+        return matched.length > 0 ? matched : CLASSES;
+    })();
+
+    const firstWing = visibleClasses[0]?.name.startsWith('Nursery') ? 'Nursery' : visibleClasses[0]?.name;
+    const lastWing = visibleClasses[visibleClasses.length - 1]?.highestLabel || 'Class XII';
+    const headingText =
+        visibleClasses.length === 1
+            ? visibleClasses[0].name
+            : `Classes from ${firstWing} to ${lastWing}`;
+
+    const gridColsClass =
+        visibleClasses.length <= 2
+            ? 'grid-cols-1 sm:grid-cols-2'
+            : visibleClasses.length === 3
+            ? 'grid-cols-1 sm:grid-cols-3'
+            : visibleClasses.length === 4
+            ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
+            : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5';
+
     return (
         <section className="py-6 sm:py-8">
             <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
@@ -46,7 +88,7 @@ export function ClassesOverview() {
                         Academic Wings
                     </span>
                     <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                        Classes from Nursery to Class XII
+                        {headingText}
                     </h2>
                 </div>
                 <Link
@@ -58,8 +100,8 @@ export function ClassesOverview() {
                 </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-                {CLASSES.map((cls) => (
+            <div className={`grid ${gridColsClass} gap-4`}>
+                {visibleClasses.map((cls) => (
                     <article
                         key={cls.name}
                         className="group bg-card rounded-xl border border-slate-200 dark:border-border overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col"

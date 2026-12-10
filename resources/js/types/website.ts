@@ -46,6 +46,7 @@ export interface GalleryImagePayload {
   caption: string | null;
   media_type: string | null;
   sort_order?: number;
+  gallery_title?: string | null;
 }
 
 export interface GalleryPreviewPayload {

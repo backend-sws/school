@@ -1,6 +1,7 @@
 import { ZoomIn } from 'lucide-react';
 import type { GalleryPreviewPayload } from '@/types/website';
 import { htmlToPlainText } from '@/lib/utils';
+import R2Api from '@/lib/api/r2Api';
 import { ViewAllButton } from './view-all-button';
 import { Link } from '@inertiajs/react';
 
@@ -8,10 +9,10 @@ const GALLERY_URL = '/gallery';
 
 const DEFAULT_GALLERY_IMAGES = [
     { src: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1200&auto=format&fit=crop', alt: 'Main Academic Block & Campus', category: 'Campus' },
-    { src: 'https://images.unsplash.com/photo-1498243639359-2ceece460004?q=80&w=1200&auto=format&fit=crop', alt: 'Central Library & Reading Room', category: 'Library' },
+    { src: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=80&w=1200&auto=format&fit=crop', alt: 'Central Library & Reading Room', category: 'Library' },
     { src: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=1200&auto=format&fit=crop', alt: 'Annual Function & Cultural Day', category: 'Events' },
     { src: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200&auto=format&fit=crop', alt: 'Computer & Smart Learning Lab', category: 'Labs' },
-    { src: 'https://images.unsplash.com/photo-1592280771190-3e2e4d57c9e9?q=80&w=1200&auto=format&fit=crop', alt: 'Sports Ground & Assembly Area', category: 'Sports' },
+    { src: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop', alt: 'Sports Ground & Assembly Area', category: 'Sports' },
     { src: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=1200&auto=format&fit=crop', alt: 'Interactive Classroom Session', category: 'Academics' },
 ];
 
@@ -25,17 +26,14 @@ export function GalleryPreview({ galleryPreview = null }: GalleryPreviewProps) {
             ? galleryPreview.images
                   .filter((img) => Boolean(img.image_url))
                   .map((img) => ({
-                      src: img.image_url ?? '',
-                      alt: htmlToPlainText(img.caption ?? galleryPreview.title ?? 'Campus Photo'),
-                      category: htmlToPlainText(galleryPreview.title ?? 'Gallery'),
+                      src: R2Api.imageSrc(img.image_url ?? ''),
+                      alt: htmlToPlainText(img.caption ?? img.gallery_title ?? galleryPreview.title ?? 'Campus Photo'),
+                      category: htmlToPlainText(img.gallery_title ?? galleryPreview.title ?? 'Gallery'),
                   }))
             : [];
 
-    // Show up to 6 images on the homepage: CMS images first, padded cleanly with curated campus photos
-    const images =
-        cmsImages.length >= 6
-            ? cmsImages.slice(0, 6)
-            : [...cmsImages, ...DEFAULT_GALLERY_IMAGES.slice(0, 6 - cmsImages.length)];
+    // Show uploaded CMS gallery images when present (no static stock padding); otherwise show curated defaults
+    const images = cmsImages.length > 0 ? cmsImages.slice(0, 6) : DEFAULT_GALLERY_IMAGES;
 
     return (
         <section className="py-6 sm:py-10">

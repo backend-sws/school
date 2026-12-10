@@ -5,6 +5,7 @@ import { cn, htmlToPlainText } from '@/lib/utils';
 import { Link } from '@inertiajs/react';
 import R2Api from '@/lib/api/r2Api';
 import { useInstitution } from '@/hooks/use-institution';
+import { useLayoutContext } from '@/lib/layout-resolver';
 import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, GraduationCap, Image as ImageIcon, Search } from 'lucide-react';
 
 const DEFAULT_SLIDES = [
@@ -74,6 +75,10 @@ const QUICK_STRIP_ITEMS = [
 
 export function HeroSlider({ sliders = [] }: HeroSliderProps) {
     const { name } = useInstitution();
+    const { isAdmissionOpen } = useLayoutContext();
+    const quickStripItems = isAdmissionOpen
+        ? QUICK_STRIP_ITEMS
+        : QUICK_STRIP_ITEMS.filter((item) => item.href !== '/apply');
     const currentYear = new Date().getFullYear();
     const nextYearShort = String(currentYear + 1).slice(-2);
 
@@ -151,9 +156,11 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
                     <div className="bg-[#0F172A] border-t border-slate-800 border-b-[3px] border-b-[#DC2626] text-white">
                         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10 py-4 sm:py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                             <div className="space-y-1.5 min-w-0">
-                                <span className="inline-block px-2.5 py-0.5 rounded bg-[#FACC15] text-[#0F172A] text-[10px] font-extrabold uppercase tracking-wider">
-                                    Admissions Open {currentYear}–{nextYearShort}
-                                </span>
+                                {isAdmissionOpen && (
+                                    <span className="inline-block px-2.5 py-0.5 rounded bg-[#FACC15] text-[#0F172A] text-[10px] font-extrabold uppercase tracking-wider">
+                                        Admissions Open {currentYear}–{nextYearShort}
+                                    </span>
+                                )}
                                 <h2 className="text-lg sm:text-xl md:text-2xl font-extrabold text-white tracking-tight leading-snug">
                                     {activeSlide?.title || name}
                                 </h2>
@@ -164,16 +171,21 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
                                 )}
                             </div>
 
-                            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 shrink-0 w-full lg:w-auto">
-                                <Button
-                                    asChild
-                                    className="px-4 py-2.5 text-xs sm:text-sm font-bold bg-[#DC2626] hover:bg-[#B91C1C] text-white rounded-md shadow-xs h-auto"
-                                >
-                                    <Link href={activeSlide?.ctaUrl || '/apply'} className="inline-flex items-center justify-center gap-2">
-                                        <span>{activeSlide?.ctaCaption || 'Apply Online'}</span>
-                                        <ArrowRight className="w-4 h-4 shrink-0" />
-                                    </Link>
-                                </Button>
+                            <div className={cn(
+                                'grid gap-2.5 sm:gap-3 shrink-0 w-full lg:w-auto sm:flex sm:flex-wrap items-center',
+                                isAdmissionOpen ? 'grid-cols-2' : 'grid-cols-1'
+                            )}>
+                                {isAdmissionOpen && (
+                                    <Button
+                                        asChild
+                                        className="px-4 py-2.5 text-xs sm:text-sm font-bold bg-[#DC2626] hover:bg-[#B91C1C] text-white rounded-md shadow-xs h-auto"
+                                    >
+                                        <Link href={activeSlide?.ctaUrl || '/apply'} className="inline-flex items-center justify-center gap-2">
+                                            <span>{activeSlide?.ctaCaption || 'Apply Online'}</span>
+                                            <ArrowRight className="w-4 h-4 shrink-0" />
+                                        </Link>
+                                    </Button>
+                                )}
                                 <Button
                                     asChild
                                     variant="outline"
@@ -211,9 +223,11 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
 
                     <div className="relative z-20 mx-auto max-w-[1440px] h-full px-4 sm:px-6 md:px-10 flex flex-col justify-center pb-12 sm:pb-16">
                         <div className="max-w-2xl space-y-3 sm:space-y-4">
-                            <span className="inline-block px-3 py-1 rounded bg-[#FACC15] text-[#0F172A] text-[10px] sm:text-xs font-extrabold uppercase tracking-wider">
-                                Admissions Open {currentYear}–{nextYearShort}
-                            </span>
+                            {isAdmissionOpen && (
+                                <span className="inline-block px-3 py-1 rounded bg-[#FACC15] text-[#0F172A] text-[10px] sm:text-xs font-extrabold uppercase tracking-wider">
+                                    Admissions Open {currentYear}–{nextYearShort}
+                                </span>
+                            )}
 
                             {activeSlide?.title ? (
                                 <>
@@ -239,15 +253,17 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
                             )}
 
                             <div className="flex flex-wrap items-center gap-3 pt-2">
-                                <Button
-                                    asChild
-                                    className="px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-bold bg-[#DC2626] hover:bg-[#B91C1C] text-white rounded-md shadow-md h-auto"
-                                >
-                                    <Link href={activeSlide?.ctaUrl || '/apply'} className="inline-flex items-center gap-2">
-                                        <span>{activeSlide?.ctaCaption || 'Apply Online'}</span>
-                                        <ArrowRight className="w-4 h-4" />
-                                    </Link>
-                                </Button>
+                                {isAdmissionOpen && (
+                                    <Button
+                                        asChild
+                                        className="px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-bold bg-[#DC2626] hover:bg-[#B91C1C] text-white rounded-md shadow-md h-auto"
+                                    >
+                                        <Link href={activeSlide?.ctaUrl || '/apply'} className="inline-flex items-center gap-2">
+                                            <span>{activeSlide?.ctaCaption || 'Apply Online'}</span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </Link>
+                                    </Button>
+                                )}
                                 <Button
                                     asChild
                                     variant="outline"
@@ -301,8 +317,11 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
 
             {/* 4-Card Quick Strip */}
             <div className={cn('relative z-30 mx-auto max-w-5xl px-3 sm:px-6', hasCustomSlides ? 'mt-4 sm:mt-5' : '-mt-6 sm:-mt-12')}>
-                <div className="bg-slate-200 dark:bg-border rounded-xl shadow-lg border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626] grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden">
-                    {QUICK_STRIP_ITEMS.map((item) => {
+                <div className={cn(
+                    'bg-slate-200 dark:bg-border rounded-xl shadow-lg border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626] grid gap-px overflow-hidden',
+                    isAdmissionOpen ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-1 sm:grid-cols-3'
+                )}>
+                    {quickStripItems.map((item) => {
                         const Icon = item.icon;
                         return (
                             <Link

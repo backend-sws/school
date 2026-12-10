@@ -1,6 +1,7 @@
 import { CalendarCheck, CreditCard, Bus, Phone, Search, ArrowRight, Users } from 'lucide-react';
 import { Link } from '@inertiajs/react';
 import { SectionCard } from '@/components/landing/welcome/section-card';
+import { useLayoutContext } from '@/lib/layout-resolver';
 
 const PARENT_ACTIONS = [
     {
@@ -39,14 +40,16 @@ const PARENT_ACTIONS = [
  * ParentCorner — Unified clean quick-service hub for parents.
  */
 export function ParentCorner() {
+    const { isAdmissionOpen } = useLayoutContext();
+
     return (
         <SectionCard
             title="Parent Corner"
             subtitle="Admissions, fees & transport"
             icon={<Users className="h-5 w-5" />}
             accent="crimson"
-            footerLabel="Apply for Admission"
-            footerHref="/apply"
+            footerLabel={isAdmissionOpen ? "Apply for Admission" : "Track Admission Status"}
+            footerHref={isAdmissionOpen ? "/apply" : "/apply?tab=track"}
         >
             <div className="p-2 space-y-2">
                 {PARENT_ACTIONS.map((action) => {

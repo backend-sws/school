@@ -122,24 +122,47 @@ class WebsiteController extends Controller
                 : json_decode($landingSettings['stats'], true);
         }
 
-        $galleryPreview = Gallery::query()
+        $publishedGalleries = Gallery::query()
             ->where('status', PublishStatus::PUBLISHED)
-            ->with(['images' => fn($q) => $q->orderBy('sort_order')->limit(6)])
-            ->orderBy('created_at', 'desc')
-            ->first();
+            ->with([
+                'images' => fn($q) => $q
+                    ->where(fn($mq) => $mq->where('media_type', 'image')->orWhereNull('media_type'))
+                    ->orderBy('sort_order')
+                    ->orderBy('id'),
+            ])
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->limit(12)
+            ->get();
 
-        $galleryPreviewPayload = null;
-        if ($galleryPreview) {
-            $galleryPreviewPayload = [
-                'id' => $galleryPreview->id,
-                'title' => $galleryPreview->title,
-                'description' => $galleryPreview->description,
-                'images' => $galleryPreview->images->map(fn($img) => [
+        $previewImages = [];
+        $primaryGallery = null;
+        foreach ($publishedGalleries as $gallery) {
+            foreach ($gallery->images as $img) {
+                if (empty($img->image_url)) {
+                    continue;
+                }
+                $primaryGallery ??= $gallery;
+                $previewImages[] = [
                     'id' => $img->id,
                     'image_url' => $this->getSignedUrl($img->image_url),
                     'caption' => $img->caption,
                     'media_type' => $img->media_type,
-                ])->all(),
+                    'gallery_title' => $gallery->title,
+                ];
+                if (count($previewImages) >= 6) {
+                    break 2;
+                }
+            }
+        }
+
+        $galleryPreviewPayload = null;
+        if ($primaryGallery && !empty($previewImages)) {
+            $galleryPreviewPayload = [
+                'id' => $primaryGallery->id,
+                'title' => $primaryGallery->title,
+                'description' => $primaryGallery->description,
+                'images' => $previewImages,
             ];
         }
 

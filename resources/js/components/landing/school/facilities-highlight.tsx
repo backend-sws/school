@@ -1,5 +1,6 @@
-import { Library, Monitor, FlaskConical, Bus, Trophy, Home, ArrowRight } from 'lucide-react';
+import { Library, Monitor, FlaskConical, Bus, Trophy, Home, ArrowRight, Sparkles } from 'lucide-react';
 import { Link } from '@inertiajs/react';
+import { useLayoutContext } from '@/lib/layout-resolver';
 
 const CAMPUS_FACILITIES = [
     {
@@ -41,9 +42,35 @@ const CAMPUS_FACILITIES = [
 ];
 
 /**
- * FacilitiesHighlight — School Landing Page campus facilities grid linking to /facilities sections.
+ * FacilitiesHighlight — School Landing Page campus facilities grid synced with Admin Navbar Facilities config.
  */
 export function FacilitiesHighlight() {
+    const { navItems } = useLayoutContext();
+
+    const facilitiesNav = navItems.find(
+        (item) =>
+            item.title.trim().toLowerCase() === 'facilities' ||
+            item.children?.some((c) => c.href.startsWith('/facilities#'))
+    );
+
+    const visibleFacilities = (() => {
+        if (!facilitiesNav?.children?.length) return CAMPUS_FACILITIES;
+        const byHref = new Map(CAMPUS_FACILITIES.map((f) => [f.href, f]));
+        const items = facilitiesNav.children.map((child) => {
+            const preset = byHref.get(child.href);
+            if (preset) {
+                return { ...preset, title: child.title || preset.title };
+            }
+            return {
+                title: child.title,
+                subtitle: 'Campus facility and student support infrastructure',
+                icon: Sparkles,
+                href: child.href || '/facilities',
+            };
+        });
+        return items.length > 0 ? items : CAMPUS_FACILITIES;
+    })();
+
     return (
         <section className="py-6 sm:py-8">
             <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
@@ -65,7 +92,7 @@ export function FacilitiesHighlight() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {CAMPUS_FACILITIES.map((item) => {
+                {visibleFacilities.map((item) => {
                     const Icon = item.icon;
                     return (
                         <Link

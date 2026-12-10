@@ -4,10 +4,17 @@ import type { ComponentType } from "react";
 export type InstitutionType = "school" | "college" | "coaching" | "university";
 
 // ── Public Navigation ────────────────────────────────────────────
+export interface PublicNavChildItem {
+    title: string;
+    href: string;
+    is_visible?: boolean;
+}
+
 export interface PublicNavItem {
     title: string;
     href?: string;
-    children?: { title: string; href: string }[];
+    is_visible?: boolean;
+    children?: PublicNavChildItem[];
 }
 
 export interface FooterSection {

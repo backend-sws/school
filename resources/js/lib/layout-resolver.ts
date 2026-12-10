@@ -37,6 +37,7 @@ interface WebsiteNavConfig {
     privacy_policy_url?: string;
     terms_of_service_url?: string;
     sitemap_url?: string;
+    online_admission_open?: boolean;
     custom_nav_items?: PublicNavItem[];
     custom_footer_sections?: FooterSection[];
     custom_utility_links?: UtilityLink[];
@@ -66,6 +67,8 @@ export interface LayoutContextResult {
     brandColor: string | null;
     /** Primary CTA label (e.g. 'Apply Now', 'Enroll Now') */
     ctaLabel: string;
+    /** Whether online admissions are open (controls Apply CTA visibility) */
+    isAdmissionOpen: boolean;
     /** Top bar left badge (e.g. 'CBSE Affiliated', 'Govt. of Bihar') */
     topBarTag: string;
     /** Top-right utility links (Feedback, Grievance, etc.) */
@@ -92,29 +95,46 @@ export function useLayoutContext(): LayoutContextResult {
     const nav: WebsiteNavConfig = websiteNav ?? {};
 
     return useMemo(
-        () => ({
-            institutionType: type,
-            // DB custom → static defaults per type
-            navItems: nav.custom_nav_items ?? PUBLIC_NAV[type] ?? PUBLIC_NAV.college,
-            footerSections: nav.custom_footer_sections ?? PUBLIC_FOOTER[type] ?? PUBLIC_FOOTER.college,
-            landingSections: LANDING_SECTIONS[type] ?? LANDING_SECTIONS.college,
-            groupLabelOverrides: GROUP_LABEL_OVERRIDES[type] ?? {},
-            headLabel: HEAD_LABEL[type] ?? "Principal",
-            headDeskLabel: HEAD_DESK_LABEL[type] ?? "Principal's Desk",
-            // Prefer DB brand tokens → type-level defaults
-            defaultTheme: institution?.brand_theme ?? DEFAULT_THEME[type] ?? "royal",
-            defaultFont: institution?.brand_font ?? DEFAULT_FONT[type],
-            brandColor: institution?.brand_color ?? null,
-            ctaLabel: PRIMARY_CTA_LABEL[type] ?? "Apply Now",
-            topBarTag: nav.top_bar_tag ?? TOP_BAR_TAG[type] ?? "",
-            utilityLinks: nav.custom_utility_links ?? PUBLIC_UTILITY_LINKS[type] ?? [],
-            importantLinks: nav.custom_important_links ?? PUBLIC_IMPORTANT_LINKS[type] ?? [],
-            // Footer-specific config
-            footerDescription: nav.footer_description ?? "",
-            privacyPolicyUrl: nav.privacy_policy_url || "/privacy",
-            termsOfServiceUrl: nav.terms_of_service_url || "/terms",
-            sitemapUrl: nav.sitemap_url || "/sitemap",
-        }),
+        () => {
+            const rawNavItems =
+                nav.custom_nav_items && nav.custom_nav_items.length > 0
+                    ? nav.custom_nav_items
+                    : (PUBLIC_NAV[type] ?? PUBLIC_NAV.college);
+
+            const navItems = rawNavItems
+                .filter((item) => item.is_visible !== false)
+                .map((item) =>
+                    item.children
+                        ? { ...item, children: item.children.filter((c) => c.is_visible !== false) }
+                        : item
+                )
+                .filter((item) => !item.children || item.children.length > 0 || Boolean(item.href));
+
+            return {
+                institutionType: type,
+                // DB custom (visibility-filtered) → static defaults per type
+                navItems,
+                footerSections: nav.custom_footer_sections ?? PUBLIC_FOOTER[type] ?? PUBLIC_FOOTER.college,
+                landingSections: LANDING_SECTIONS[type] ?? LANDING_SECTIONS.college,
+                groupLabelOverrides: GROUP_LABEL_OVERRIDES[type] ?? {},
+                headLabel: HEAD_LABEL[type] ?? "Principal",
+                headDeskLabel: HEAD_DESK_LABEL[type] ?? "Principal's Desk",
+                // Prefer DB brand tokens → type-level defaults
+                defaultTheme: institution?.brand_theme ?? DEFAULT_THEME[type] ?? "royal",
+                defaultFont: institution?.brand_font ?? DEFAULT_FONT[type],
+                brandColor: institution?.brand_color ?? null,
+                ctaLabel: PRIMARY_CTA_LABEL[type] ?? "Apply Now",
+                isAdmissionOpen: nav.online_admission_open ?? true,
+                topBarTag: nav.top_bar_tag ?? TOP_BAR_TAG[type] ?? "",
+                utilityLinks: nav.custom_utility_links ?? PUBLIC_UTILITY_LINKS[type] ?? [],
+                importantLinks: nav.custom_important_links ?? PUBLIC_IMPORTANT_LINKS[type] ?? [],
+                // Footer-specific config
+                footerDescription: nav.footer_description ?? "",
+                privacyPolicyUrl: nav.privacy_policy_url || "/privacy",
+                termsOfServiceUrl: nav.terms_of_service_url || "/terms",
+                sitemapUrl: nav.sitemap_url || "/sitemap",
+            };
+        },
         [type, institution?.brand_theme, institution?.brand_font, institution?.brand_color, nav],
     );
 }

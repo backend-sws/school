@@ -57,7 +57,7 @@ export function PublicHeader() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const { auth } = usePage<SharedData>().props;
     const { name, locationLine, contact, established, logoUrl } = useInstitution();
-    const { institutionType, navItems, ctaLabel, topBarTag, utilityLinks, importantLinks } = useLayoutContext();
+    const { institutionType, navItems, ctaLabel, isAdmissionOpen, topBarTag, utilityLinks, importantLinks } = useLayoutContext();
     const isLoggedIn = Boolean(auth?.user);
 
     const [feedbackOpen, setFeedbackOpen] = useState(false);
@@ -266,7 +266,7 @@ export function PublicHeader() {
                     <nav className="hidden xl:flex items-center gap-1">
                         {navItems.map((item) => (
                             <div key={item.title} className="relative group">
-                                {item.children ? (
+                                {item.children && item.children.length > 0 ? (
                                     <>
                                         <Button
                                             variant="ghost"
@@ -291,7 +291,7 @@ export function PublicHeader() {
                                     </>
                                 ) : (
                                     <Link
-                                        href={item.href}
+                                        href={item.href || "#"}
                                         className="flex items-center px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-[#DC2626] rounded-md transition-colors whitespace-nowrap"
                                     >
                                         {item.title}
@@ -313,14 +313,16 @@ export function PublicHeader() {
                                 <span>Track Status</span>
                             </Link>
                         </Button>
-                        <Button
-                            asChild
-                            className="bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold px-4 py-2 text-xs rounded-md h-auto uppercase tracking-wider shadow-xs"
-                        >
-                            <Link href="/apply">
-                                {ctaLabel || 'Apply Now'}
-                            </Link>
-                        </Button>
+                        {isAdmissionOpen && (
+                            <Button
+                                asChild
+                                className="bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold px-4 py-2 text-xs rounded-md h-auto uppercase tracking-wider shadow-xs"
+                            >
+                                <Link href="/apply">
+                                    {ctaLabel || 'Apply Now'}
+                                </Link>
+                            </Button>
+                        )}
                         <div className="relative group">
                             {isLoggedIn ? (
                                 <>

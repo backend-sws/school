@@ -234,6 +234,12 @@ class WebsiteBuilderService
             }
         }
 
+        // Sync online admission open/closed state with OnlineAdmission settings
+        $admissionOpen = Setting::where('setting_group', 'online_admission')
+            ->where('setting_key', 'online_admission_open')
+            ->value('setting_value');
+        $settings['online_admission_open'] = ($admissionOpen ?? '1') === '1';
+
         return $settings;
     }
 
@@ -242,10 +248,30 @@ class WebsiteBuilderService
      */
     public function saveNavConfig(array $data): void
     {
+        if (array_key_exists('online_admission_open', $data)) {
+            $isOpen = filter_var($data['online_admission_open'], FILTER_VALIDATE_BOOLEAN);
+            Setting::updateOrCreate(
+                [
+                    'setting_group' => 'online_admission',
+                    'setting_key'   => 'online_admission_open',
+                ],
+                [
+                    'setting_value' => $isOpen ? '1' : '0',
+                ]
+            );
+        }
+
         $allowed = array_flip(self::NAV_SETTING_KEYS);
 
         foreach ($data as $key => $value) {
             if (!isset($allowed[$key])) continue;
+
+            if ($value === null) {
+                Setting::where('setting_group', self::NAV_SETTINGS_GROUP)
+                    ->where('setting_key', $key)
+                    ->delete();
+                continue;
+            }
 
             // Encode arrays/objects as JSON
             $storedValue = is_array($value) ? json_encode($value) : (string) $value;

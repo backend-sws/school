@@ -26,7 +26,7 @@ interface MobileNavProps {
 
 export function MobileNav({ isOpen, onClose }: MobileNavProps) {
     const { auth } = usePage<SharedData>().props;
-    const { navItems } = useLayoutContext();
+    const { navItems, isAdmissionOpen } = useLayoutContext();
     const { name, logoUrl } = useInstitution();
     const isLoggedIn = Boolean(auth?.user);
     const dashboardHref =
@@ -73,14 +73,16 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
             <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 pb-8 space-y-5">
                 {/* Quick Actions */}
                 <div className="space-y-2.5">
-                    <Link
-                        href="/apply"
-                        onClick={onClose}
-                        className="flex items-center justify-between min-h-[46px] px-4 py-3 rounded-lg bg-[#DC2626] text-white text-sm font-bold tracking-wide hover:bg-[#B91C1C] shadow-xs"
-                    >
-                        <span>Apply Online for Admission</span>
-                        <ArrowRight className="h-4 w-4 shrink-0" />
-                    </Link>
+                    {isAdmissionOpen && (
+                        <Link
+                            href="/apply"
+                            onClick={onClose}
+                            className="flex items-center justify-between min-h-[46px] px-4 py-3 rounded-lg bg-[#DC2626] text-white text-sm font-bold tracking-wide hover:bg-[#B91C1C] shadow-xs"
+                        >
+                            <span>Apply Online for Admission</span>
+                            <ArrowRight className="h-4 w-4 shrink-0" />
+                        </Link>
+                    )}
                     <div className="grid grid-cols-2 gap-2">
                         <Link
                             href="/apply?tab=track"
@@ -112,7 +114,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
                     <ul className="rounded-xl border border-slate-200 dark:border-border bg-card overflow-hidden divide-y divide-border shadow-xs">
                         {navItems.map((item, idx) => (
                             <li key={idx}>
-                                {item.children ? (
+                                {item.children && item.children.length > 0 ? (
                                     <details className="group">
                                         <summary className="flex items-center justify-between min-h-[48px] px-4 py-3 text-sm font-bold text-foreground cursor-pointer list-none select-none touch-manipulation active:bg-muted/50">
                                             {item.title}
