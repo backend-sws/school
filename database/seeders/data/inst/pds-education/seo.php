@@ -5,7 +5,7 @@
  */
 return [
     'meta_title' => 'Premier School Management',
-    'meta_description' => 'PDS Education provides world-class education with modern facilities, expert educators, and a focus on holistic development.',
+    'meta_description' => 'Education provides world-class education with modern facilities, expert educators, and a focus on holistic development.',
     'favicon_url' => '/favicon.svg',
     'og_image' => '',
 ];
