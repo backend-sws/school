@@ -234,7 +234,6 @@ export const IdCardFront = forwardRef<HTMLDivElement, IdCardFaceProps>(
                                 <img
                                     src={logoUrl}
                                     alt={`${institutionName || "Institution"} logo`}
-                                    crossOrigin="anonymous"
                                     className="size-full object-contain p-1"
                                     onError={() => setLogoError(true)}
                                 />
@@ -265,7 +264,6 @@ export const IdCardFront = forwardRef<HTMLDivElement, IdCardFaceProps>(
                                 <img
                                     src={R2Api.imageSrc(s.photo_url)}
                                     alt={s.name}
-                                    crossOrigin="anonymous"
                                     className="absolute inset-0 size-full object-cover"
                                     onError={(e) => {
                                         e.currentTarget.style.display = "none";

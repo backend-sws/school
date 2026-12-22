@@ -291,12 +291,17 @@ class IdCardService
         ])->findOrFail($id);
 
         if ($card->user) {
+            $existing = is_array($card->snapshot_data) ? $card->snapshot_data : [];
+            $mergedSnapshot = array_merge(
+                array_filter($this->buildSnapshot($card->user, $card->card_type), fn ($v) => $v !== null && $v !== ''),
+                array_filter($existing, fn ($v) => $v !== null && $v !== '')
+            );
             $card->update([
                 'snapshot_data' => $this->enrichSnapshotWithBranding(
-                    $this->buildSnapshot($card->user, $card->card_type),
+                    $mergedSnapshot,
                     $card->template ?? IdCardTemplate::findOrFail($card->template_id),
                 ),
-                'photo_url'     => $card->user->photo_url ?? $card->photo_url,
+                'photo_url'     => $card->photo_url ?: $card->user->photo_url,
                 'generated_at'  => now(),
                 'status'        => 'generated',
             ]);
