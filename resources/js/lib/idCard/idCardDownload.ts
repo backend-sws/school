@@ -8,26 +8,36 @@ export interface IdCardExportOptions {
     format?: "cr80" | "a4";
 }
 
+const TRANSPARENT_PIXEL =
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
+
 /**
  * Capture an HTML element as a high-resolution PNG data URL (3x pixel ratio for 300+ DPI crispness)
  */
 export async function captureElementToPng(element: HTMLElement): Promise<string> {
     // Wait briefly to ensure all images and fonts are rendered
-    await new Promise((resolve) => setTimeout(resolve, 100));
+    await new Promise((resolve) => setTimeout(resolve, 120));
 
-    return await toPng(element, {
+    const commonOptions = {
         pixelRatio: 3,
         quality: 1.0,
-        cacheBust: true,
+        cacheBust: false,
         backgroundColor: "#ffffff",
+        imagePlaceholder: TRANSPARENT_PIXEL,
         filter: (node: HTMLElement) => {
-            // Exclude elements marked with data-no-export
             if (node.getAttribute && node.getAttribute("data-no-export") === "true") {
                 return false;
             }
             return true;
         },
-    });
+    };
+
+    try {
+        return await toPng(element, commonOptions);
+    } catch {
+        // Retry skipping external stylesheets/fonts in case of cross-origin CSSStyleSheet SecurityError
+        return await toPng(element, { ...commonOptions, skipFonts: true });
+    }
 }
 
 /**

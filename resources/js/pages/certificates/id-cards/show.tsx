@@ -508,7 +508,6 @@ const ShowCard = ({ id }: { id: number }) => {
                         position: "fixed",
                         top: 0,
                         left: "-9999px",
-                        opacity: 0,
                         pointerEvents: "none",
                         zIndex: -9999,
                     }}
