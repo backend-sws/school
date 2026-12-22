@@ -115,6 +115,20 @@ export const BackFieldRow = ({
     </div>
 );
 
+const ALLOWED_FIELDS_BY_TYPE: Record<string, Set<string>> = {
+    student: new Set([
+        "roll_no", "stream", "department", "session", "dob", "blood_group",
+        "father_name", "mother_name", "address", "mobile", "valid_until",
+    ]),
+    staff: new Set([
+        "employee_id", "designation", "department", "session", "joining_date",
+        "dob", "blood_group", "mobile", "email", "address", "valid_until",
+    ]),
+    temporary: new Set([
+        "organization", "purpose", "host_name", "mobile", "email", "address", "valid_until",
+    ]),
+};
+
 const FRONT_FIELD_LABELS: Record<string, string> = {
     stream: "Class / Stream",
     designation: "Designation",
@@ -185,8 +199,16 @@ export const IdCardFront = forwardRef<HTMLDivElement, IdCardFaceProps>(
             ? { ...EMPTY_CARD_DATA, ...studentData }
             : { ...ID_CARD_PLACEHOLDER };
 
+        const allowedSet = ALLOWED_FIELDS_BY_TYPE[data.card_type || "student"] ?? ALLOWED_FIELDS_BY_TYPE.student;
         const hasField = (key: string) => selectedFields.includes(key);
-        const frontOrderedKeys = selectedFields.filter((key) => key in FRONT_FIELD_LABELS);
+        const frontOrderedKeys = selectedFields.filter((key) => {
+            if (!(key in FRONT_FIELD_LABELS) || !allowedSet.has(key)) return false;
+            if (studentData) {
+                const val = (s as Record<string, string | undefined>)[key];
+                return Boolean(val && String(val).trim());
+            }
+            return true;
+        });
 
         return (
             <div
@@ -317,8 +339,16 @@ export const IdCardBack = forwardRef<HTMLDivElement, IdCardFaceProps>(
             ? { ...EMPTY_CARD_DATA, ...studentData }
             : { ...ID_CARD_PLACEHOLDER };
 
+        const allowedSet = ALLOWED_FIELDS_BY_TYPE[card_type || "student"] ?? ALLOWED_FIELDS_BY_TYPE.student;
         const hasField = (key: string) => selectedFields.includes(key);
-        const backOrderedKeys = selectedFields.filter((key) => key in BACK_FIELD_LABELS);
+        const backOrderedKeys = selectedFields.filter((key) => {
+            if (!(key in BACK_FIELD_LABELS) || !allowedSet.has(key)) return false;
+            if (studentData) {
+                const val = (s as Record<string, string | undefined>)[key];
+                return Boolean(val && String(val).trim());
+            }
+            return true;
+        });
 
         useEffect(() => {
             const rawQr = verificationUrl || (s.reg_no ? `VERIFY-ID:${s.reg_no}` : "");

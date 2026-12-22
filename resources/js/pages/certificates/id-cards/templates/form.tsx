@@ -250,6 +250,21 @@ const TemplateForm = ({ mode, id, breadcrumbs }: TemplateFormProps) => {
             }));
     }, [cardType, scopeType]);
 
+    // Clean out fields that don't belong to the selected card_type (e.g. roll_no/stream on staff)
+    useEffect(() => {
+        const validKeys = new Set(placeholders.map((p) => p.key));
+        const currentFront = (getValues("front_layout") as string[]) || [];
+        const currentBack = (getValues("back_layout") as string[]) || [];
+        const filteredFront = currentFront.filter((k) => validKeys.has(k));
+        const filteredBack = currentBack.filter((k) => validKeys.has(k));
+        if (filteredFront.length !== currentFront.length) {
+            setValue("front_layout", filteredFront, { shouldDirty: true });
+        }
+        if (filteredBack.length !== currentBack.length) {
+            setValue("back_layout", filteredBack, { shouldDirty: true });
+        }
+    }, [placeholders, getValues, setValue]);
+
     // ── Mutation ──────────────────────────────────────────────────────────
     const mutation = useMutation({
         mutationFn: (data: IdCardTemplateFormData) =>
