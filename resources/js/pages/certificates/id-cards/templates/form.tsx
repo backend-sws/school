@@ -30,6 +30,11 @@ import {
     Lock,
     PanelTop,
     PanelBottom,
+    ArrowUp,
+    ArrowDown,
+    GripVertical,
+    Type,
+    RotateCcw,
     type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -57,13 +62,33 @@ const GENERAL_FIELDS = TEMPLATE_FORM_FIELDS.filter(
     (f) => f.type !== "checkbox" && f.name !== "background_color",
 );
 
+const DEFAULT_FONT_SIZES = {
+    header_font_size: 10,
+    name_font_size: 16,
+    label_font_size: 8,
+    value_font_size: 10,
+};
+
+const FONT_SIZE_CONTROLS = [
+    { name: "header_font_size", label: "Header / School Name", min: 7, max: 18, defaultVal: 10 },
+    { name: "name_font_size", label: "Holder Name", min: 10, max: 24, defaultVal: 16 },
+    { name: "label_font_size", label: "Field Labels", min: 6, max: 14, defaultVal: 8 },
+    { name: "value_font_size", label: "Field Values", min: 8, max: 16, defaultVal: 10 },
+] as const;
+
 const DEFAULT_VALUES: IdCardTemplateFormData = {
     name: "",
     card_type: "student",
     background_color: "#1a237e",
     is_default: false,
     is_active: true,
-    color_scheme: { primary: "#1a237e", secondary: "#ffffff", text: "#ffffff", bg: "#f8fafc" },
+    color_scheme: {
+        primary: "#1a237e",
+        secondary: "#ffffff",
+        text: "#ffffff",
+        bg: "#f8fafc",
+        ...DEFAULT_FONT_SIZES,
+    },
     front_layout: ["reg_no", "name", "photo", "institution_name", "institution_logo"],
     back_layout: ["qr_code"],
 };
@@ -162,7 +187,7 @@ const TemplateForm = ({ mode, id, breadcrumbs }: TemplateFormProps) => {
     const template = useMemo(() => templateData?.data, [templateData]);
 
     // ── Form ──────────────────────────────────────────────────────────────
-    const { control, handleSubmit, reset, formState: { isSubmitting } } = useForm<IdCardTemplateFormData>({
+    const { control, handleSubmit, reset, setValue, formState: { isSubmitting } } = useForm<IdCardTemplateFormData>({
         resolver: zodResolver(idCardTemplateSchema),
         mode: "onChange",
         defaultValues: DEFAULT_VALUES,
@@ -176,7 +201,10 @@ const TemplateForm = ({ mode, id, breadcrumbs }: TemplateFormProps) => {
                 background_color: template.background_color || "#1a237e",
                 is_default: template.is_default,
                 is_active: template.is_active,
-                color_scheme: template.color_scheme || DEFAULT_VALUES.color_scheme,
+                color_scheme: {
+                    ...DEFAULT_VALUES.color_scheme,
+                    ...(template.color_scheme || {}),
+                },
                 front_layout: template.front_layout || [],
                 back_layout: template.back_layout || [],
             });
@@ -190,12 +218,25 @@ const TemplateForm = ({ mode, id, breadcrumbs }: TemplateFormProps) => {
     const schemeSecondary = useWatch({ control, name: "color_scheme.secondary" as any });
     const schemeText = useWatch({ control, name: "color_scheme.text" as any });
     const schemeBg = useWatch({ control, name: "color_scheme.bg" as any });
+    const headerFontSize = useWatch({ control, name: "color_scheme.header_font_size" as any });
+    const nameFontSize = useWatch({ control, name: "color_scheme.name_font_size" as any });
+    const labelFontSize = useWatch({ control, name: "color_scheme.label_font_size" as any });
+    const valueFontSize = useWatch({ control, name: "color_scheme.value_font_size" as any });
 
     const previewData = useMemo(() => ({
         card_type: cardType,
         background_color: bgColor,
-        color_scheme: { primary: schemePrimary, secondary: schemeSecondary, text: schemeText, bg: schemeBg },
-    }), [cardType, bgColor, schemePrimary, schemeSecondary, schemeText, schemeBg]);
+        color_scheme: {
+            primary: schemePrimary,
+            secondary: schemeSecondary,
+            text: schemeText,
+            bg: schemeBg,
+            header_font_size: headerFontSize,
+            name_font_size: nameFontSize,
+            label_font_size: labelFontSize,
+            value_font_size: valueFontSize,
+        },
+    }), [cardType, bgColor, schemePrimary, schemeSecondary, schemeText, schemeBg, headerFontSize, nameFontSize, labelFontSize, valueFontSize]);
 
     const placeholders = useMemo(() => {
         const all = PLACEHOLDER_MAP[cardType] ?? STUDENT_CARD_PLACEHOLDERS;
@@ -265,6 +306,70 @@ const TemplateForm = ({ mode, id, breadcrumbs }: TemplateFormProps) => {
                         )}
                     />
                 </div>
+                {/* Typography / Font Size Controls */}
+                <div className="p-4 rounded-xl bg-muted/40 border border-border/60 space-y-3">
+                    <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                            <Type className="size-4 text-primary" />
+                            <span className="text-xs font-bold uppercase tracking-wider text-foreground">
+                                Font Sizes (px)
+                            </span>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setValue("color_scheme.header_font_size" as any, DEFAULT_FONT_SIZES.header_font_size, { shouldDirty: true });
+                                setValue("color_scheme.name_font_size" as any, DEFAULT_FONT_SIZES.name_font_size, { shouldDirty: true });
+                                setValue("color_scheme.label_font_size" as any, DEFAULT_FONT_SIZES.label_font_size, { shouldDirty: true });
+                                setValue("color_scheme.value_font_size" as any, DEFAULT_FONT_SIZES.value_font_size, { shouldDirty: true });
+                            }}
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-muted-foreground hover:text-foreground transition-colors"
+                        >
+                            <RotateCcw className="size-3" />
+                            Reset
+                        </button>
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        {FONT_SIZE_CONTROLS.map((fc) => (
+                            <Controller
+                                key={fc.name}
+                                control={control}
+                                name={`color_scheme.${fc.name}` as any}
+                                render={({ field: { value, onChange } }) => {
+                                    const current = Number(value) || fc.defaultVal;
+                                    return (
+                                        <div className="space-y-1.5 bg-background p-2.5 rounded-lg border border-border/60">
+                                            <Label className="text-[11px] font-semibold text-muted-foreground block truncate">
+                                                {fc.label}
+                                            </Label>
+                                            <div className="flex items-center justify-between gap-1">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => onChange(Math.max(fc.min, current - 1))}
+                                                    className="size-7 rounded-md border border-border flex items-center justify-center text-sm font-bold hover:bg-muted"
+                                                    aria-label={`Decrease ${fc.label}`}
+                                                >
+                                                    -
+                                                </button>
+                                                <span className="text-xs font-bold tabular-nums">
+                                                    {current}px
+                                                </span>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => onChange(Math.min(fc.max, current + 1))}
+                                                    className="size-7 rounded-md border border-border flex items-center justify-center text-sm font-bold hover:bg-muted"
+                                                    aria-label={`Increase ${fc.label}`}
+                                                >
+                                                    +
+                                                </button>
+                                            </div>
+                                        </div>
+                                    );
+                                }}
+                            />
+                        ))}
+                    </div>
+                </div>
                 <div className="grid gap-4 sm:grid-cols-2 p-3 rounded-xl bg-muted/50 border border-border/50">
                     <Controller
                         control={control}
@@ -320,6 +425,24 @@ fields: () => {
                             : [...selected, key],
                     );
                 };
+                const orderableKeys = selected.filter((key) => {
+                    const ph = sideFieldsMap[side].find((p) => p.key === key);
+                    if (!ph) return false;
+                    // Structural pinned elements (logo, school name, photo, name, reg_no, qr_code) have fixed positions
+                    return !["institution_logo", "institution_name", "photo", "name", "reg_no", "qr_code"].includes(key);
+                });
+
+                const moveOrder = (key: string, direction: -1 | 1) => {
+                    const idx = orderableKeys.indexOf(key);
+                    const targetIdx = idx + direction;
+                    if (idx < 0 || targetIdx < 0 || targetIdx >= orderableKeys.length) return;
+                    const reordered = [...orderableKeys];
+                    const [moved] = reordered.splice(idx, 1);
+                    reordered.splice(targetIdx, 0, moved);
+                    const pinned = selected.filter((k) => !orderableKeys.includes(k));
+                    onChange([...pinned, ...reordered]);
+                };
+
                 return (
                     <div className={cn(cardSide !== side && "hidden")}>
                         {/* Selected count */}
@@ -361,6 +484,57 @@ fields: () => {
                                     );
                                 }}
                             />
+
+                            {/* Field Ordering */}
+                            {orderableKeys.length > 1 && (
+                                <div className="pt-3 border-t border-border/60 space-y-2.5">
+                                    <div className="flex items-center justify-between">
+                                        <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/70">
+                                            Field Order (Top to Bottom)
+                                        </span>
+                                        <span className="text-[11px] text-muted-foreground">
+                                            Use arrows to reorder
+                                        </span>
+                                    </div>
+                                    <div className="space-y-1.5">
+                                        {orderableKeys.map((key, idx) => {
+                                            const ph = sideFieldsMap[side].find((p) => p.key === key);
+                                            return (
+                                                <div
+                                                    key={key}
+                                                    className="flex items-center justify-between px-3 py-2 rounded-lg border border-border/60 bg-muted/30"
+                                                >
+                                                    <div className="flex items-center gap-2 text-xs font-semibold">
+                                                        <GripVertical className="size-3.5 text-muted-foreground/60" />
+                                                        <span className="text-muted-foreground w-4">{idx + 1}.</span>
+                                                        <span>{ph?.label || key}</span>
+                                                    </div>
+                                                    <div className="flex items-center gap-1">
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => moveOrder(key, -1)}
+                                                            disabled={idx === 0}
+                                                            className="size-7 rounded-md border border-border bg-background flex items-center justify-center hover:bg-muted disabled:opacity-40"
+                                                            aria-label={`Move ${ph?.label || key} up`}
+                                                        >
+                                                            <ArrowUp className="size-3.5" />
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => moveOrder(key, 1)}
+                                                            disabled={idx === orderableKeys.length - 1}
+                                                            className="size-7 rounded-md border border-border bg-background flex items-center justify-center hover:bg-muted disabled:opacity-40"
+                                                            aria-label={`Move ${ph?.label || key} down`}
+                                                        >
+                                                            <ArrowDown className="size-3.5" />
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            )}
                         </div>
                     </div>
                 );

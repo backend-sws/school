@@ -46,6 +46,10 @@ export interface IdCardFaceProps {
             secondary?: string;
             text?: string;
             bg?: string;
+            header_font_size?: number;
+            name_font_size?: number;
+            label_font_size?: number;
+            value_font_size?: number;
         };
     };
     selectedFields?: string[];
@@ -56,26 +60,100 @@ export interface IdCardFaceProps {
     style?: React.CSSProperties;
 }
 
-export const FieldRow = ({ label, value }: { label: string; value?: string }) => (
+export const FieldRow = ({
+    label,
+    value,
+    labelSize = 8,
+    valueSize = 10,
+}: {
+    label: string;
+    value?: string;
+    labelSize?: number;
+    valueSize?: number;
+}) => (
     <div className="flex flex-col items-center">
-        <span className="text-[8px] uppercase font-black tracking-widest text-muted-foreground/40 leading-none mb-0.5">
+        <span
+            className="uppercase font-black tracking-widest text-muted-foreground/40 leading-none mb-0.5"
+            style={{ fontSize: `${labelSize}px` }}
+        >
             {label}
         </span>
-        <span className="text-[10px] font-bold text-foreground leading-tight tracking-tight text-center">
+        <span
+            className="font-bold text-foreground leading-tight tracking-tight text-center"
+            style={{ fontSize: `${valueSize}px` }}
+        >
             {value}
         </span>
     </div>
 );
 
-export const BackFieldRow = ({ label, value }: { label: string; value?: string }) => (
+export const BackFieldRow = ({
+    label,
+    value,
+    labelSize = 8,
+    valueSize = 12,
+}: {
+    label: string;
+    value?: string;
+    labelSize?: number;
+    valueSize?: number;
+}) => (
     <div className="flex flex-col gap-0.5">
-        <span className="text-[8px] uppercase font-black tracking-widest text-muted-foreground/40">
+        <span
+            className="uppercase font-black tracking-widest text-muted-foreground/40"
+            style={{ fontSize: `${labelSize}px` }}
+        >
             {label}
         </span>
-        <span className="text-xs font-semibold text-foreground">{value}</span>
+        <span
+            className="font-semibold text-foreground leading-tight"
+            style={{ fontSize: `${valueSize}px` }}
+        >
+            {value}
+        </span>
         <div className="h-px bg-border/50 mt-1" />
     </div>
 );
+
+const FRONT_FIELD_LABELS: Record<string, string> = {
+    stream: "Class / Stream",
+    designation: "Designation",
+    employee_id: "Employee ID",
+    purpose: "Purpose",
+    organization: "Organization",
+    blood_group: "Blood Group",
+    dob: "Date of Birth",
+    mobile: "Contact",
+    email: "Email",
+    session: "Session",
+    department: "Department",
+    valid_until: "Valid Until",
+    father_name: "Father's Name",
+    mother_name: "Mother's Name",
+    joining_date: "Joining Date",
+    host_name: "Host",
+    address: "Address",
+};
+
+const BACK_FIELD_LABELS: Record<string, string> = {
+    father_name: "Father's Name",
+    mother_name: "Mother's Name",
+    address: "Address",
+    mobile: "Contact",
+    email: "Email",
+    department: "Department",
+    session: "Session",
+    joining_date: "Joining Date",
+    host_name: "Host",
+    stream: "Class / Stream",
+    designation: "Designation",
+    employee_id: "Employee ID",
+    blood_group: "Blood Group",
+    dob: "Date of Birth",
+    valid_until: "Valid Until",
+    purpose: "Purpose",
+    organization: "Organization",
+};
 
 /**
  * Pixel-perfect FRONT FACE of the ID Card
@@ -96,12 +174,17 @@ export const IdCardFront = forwardRef<HTMLDivElement, IdCardFaceProps>(
         const primaryColor = color_scheme?.primary || background_color || "#1a237e";
         const textColor = color_scheme?.text || "#ffffff";
         const bgColor = color_scheme?.bg || "#f8fafc";
+        const headerFontSize = Number(color_scheme?.header_font_size) || 10;
+        const nameFontSize = Number(color_scheme?.name_font_size) || 16;
+        const labelFontSize = Number(color_scheme?.label_font_size) || 8;
+        const valueFontSize = Number(color_scheme?.value_font_size) || 10;
 
         const s = studentData
             ? { ...EMPTY_CARD_DATA, ...studentData }
             : { ...ID_CARD_PLACEHOLDER };
 
         const hasField = (key: string) => selectedFields.includes(key);
+        const frontOrderedKeys = selectedFields.filter((key) => key in FRONT_FIELD_LABELS);
 
         return (
             <div
@@ -138,7 +221,10 @@ export const IdCardFront = forwardRef<HTMLDivElement, IdCardFaceProps>(
                     )}
 
                     {hasField("institution_name") && (
-                        <div className="font-black text-[10px] uppercase tracking-[0.2em] leading-tight px-1">
+                        <div
+                            className="font-black uppercase tracking-[0.2em] leading-tight px-1"
+                            style={{ fontSize: `${headerFontSize}px` }}
+                        >
                             {institutionName || "Institution Name"}
                         </div>
                     )}
@@ -167,30 +253,33 @@ export const IdCardFront = forwardRef<HTMLDivElement, IdCardFaceProps>(
 
                     <div className="mt-3 flex flex-col items-center w-full grow overflow-hidden">
                         {hasField("name") && (
-                            <div className="font-black text-base tracking-tight text-center leading-none mb-0.5 text-foreground truncate max-w-full px-2">
+                            <div
+                                className="font-black tracking-tight text-center leading-none mb-0.5 text-foreground truncate max-w-full px-2"
+                                style={{ fontSize: `${nameFontSize}px` }}
+                            >
                                 {s.name}
                             </div>
                         )}
 
                         {hasField("reg_no") && (
-                            <div className="text-[9px] font-bold text-muted-foreground/60 tracking-[0.15em] mb-3 uppercase truncate max-w-full">
+                            <div
+                                className="font-bold text-muted-foreground/60 tracking-[0.15em] mb-3 uppercase truncate max-w-full"
+                                style={{ fontSize: `${Math.max(7, labelFontSize + 1)}px` }}
+                            >
                                 {s.reg_no}
                             </div>
                         )}
 
                         <div className="w-full space-y-1.5 mt-1 overflow-hidden">
-                            {hasField("stream") && <FieldRow label="Class / Stream" value={s.stream} />}
-                            {hasField("designation") && <FieldRow label="Designation" value={s.designation} />}
-                            {hasField("employee_id") && <FieldRow label="Employee ID" value={s.employee_id} />}
-                            {hasField("purpose") && <FieldRow label="Purpose" value={s.purpose} />}
-                            {hasField("organization") && <FieldRow label="Organization" value={s.organization} />}
-                            {hasField("blood_group") && <FieldRow label="Blood Group" value={s.blood_group} />}
-                            {hasField("dob") && <FieldRow label="Date of Birth" value={s.dob} />}
-                            {hasField("mobile") && <FieldRow label="Contact" value={s.mobile} />}
-                            {hasField("email") && <FieldRow label="Email" value={s.email} />}
-                            {hasField("session") && <FieldRow label="Session" value={s.session} />}
-                            {hasField("department") && <FieldRow label="Department" value={s.department} />}
-                            {hasField("valid_until") && <FieldRow label="Valid Until" value={s.valid_until} />}
+                            {frontOrderedKeys.map((key) => (
+                                <FieldRow
+                                    key={key}
+                                    label={FRONT_FIELD_LABELS[key]}
+                                    value={(s as Record<string, string | undefined>)[key]}
+                                    labelSize={labelFontSize}
+                                    valueSize={valueFontSize}
+                                />
+                            ))}
                         </div>
                     </div>
 
@@ -218,12 +307,16 @@ export const IdCardBack = forwardRef<HTMLDivElement, IdCardFaceProps>(
         const primaryColor = color_scheme?.primary || background_color || "#1a237e";
         const textColor = color_scheme?.text || "#ffffff";
         const bgColor = color_scheme?.bg || "#f8fafc";
+        const headerFontSize = Number(color_scheme?.header_font_size) || 10;
+        const labelFontSize = Number(color_scheme?.label_font_size) || 8;
+        const valueFontSize = Number(color_scheme?.value_font_size) || 11;
 
         const s = studentData
             ? { ...EMPTY_CARD_DATA, ...studentData }
             : { ...ID_CARD_PLACEHOLDER };
 
         const hasField = (key: string) => selectedFields.includes(key);
+        const backOrderedKeys = selectedFields.filter((key) => key in BACK_FIELD_LABELS);
 
         useEffect(() => {
             const rawQr = verificationUrl || (s.reg_no ? `VERIFY-ID:${s.reg_no}` : "");
@@ -260,22 +353,25 @@ export const IdCardBack = forwardRef<HTMLDivElement, IdCardFaceProps>(
                     style={{ backgroundColor: primaryColor, color: textColor }}
                 >
                     <div className="absolute top-0 left-0 w-20 h-20 bg-white/10 rounded-full -ml-10 -mt-10 blur-xl pointer-events-none" />
-                    <span className="text-[10px] font-black uppercase tracking-[0.25em] opacity-90 text-center">
+                    <span
+                        className="font-black uppercase tracking-[0.25em] opacity-90 text-center"
+                        style={{ fontSize: `${headerFontSize}px` }}
+                    >
                         {getCardDetailsHeaderLabel(card_type)}
                     </span>
                 </div>
 
                 {/* Back content */}
                 <div className="flex-1 p-5 flex flex-col gap-3 overflow-hidden">
-                    {hasField("father_name") && <BackFieldRow label="Father's Name" value={s.father_name} />}
-                    {hasField("mother_name") && <BackFieldRow label="Mother's Name" value={s.mother_name} />}
-                    {hasField("address") && <BackFieldRow label="Address" value={s.address} />}
-                    {hasField("mobile") && <BackFieldRow label="Contact" value={s.mobile} />}
-                    {hasField("email") && <BackFieldRow label="Email" value={s.email} />}
-                    {hasField("department") && <BackFieldRow label="Department" value={s.department} />}
-                    {hasField("session") && <BackFieldRow label="Session" value={s.session} />}
-                    {hasField("joining_date") && <BackFieldRow label="Joining Date" value={s.joining_date} />}
-                    {hasField("host_name") && <BackFieldRow label="Host" value={s.host_name} />}
+                    {backOrderedKeys.map((key) => (
+                        <BackFieldRow
+                            key={key}
+                            label={BACK_FIELD_LABELS[key]}
+                            value={(s as Record<string, string | undefined>)[key]}
+                            labelSize={labelFontSize}
+                            valueSize={valueFontSize}
+                        />
+                    ))}
 
                     <div className="mt-auto flex flex-col items-center gap-3 shrink-0">
                         {hasField("qr_code") && (
@@ -313,6 +409,10 @@ interface IdCardPreviewProps {
             secondary?: string;
             text?: string;
             bg?: string;
+            header_font_size?: number;
+            name_font_size?: number;
+            label_font_size?: number;
+            value_font_size?: number;
         };
     };
     selectedFields?: string[];

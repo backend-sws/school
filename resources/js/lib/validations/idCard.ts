@@ -19,6 +19,10 @@ export const idCardTemplateSchema = z.object({
             secondary: z.string().optional(),
             text: z.string().optional(),
             bg: z.string().optional(),
+            header_font_size: z.coerce.number().min(6).max(24).optional(),
+            name_font_size: z.coerce.number().min(8).max(28).optional(),
+            label_font_size: z.coerce.number().min(6).max(16).optional(),
+            value_font_size: z.coerce.number().min(7).max(20).optional(),
         })
         .optional(),
     is_default: z.boolean().optional(),
