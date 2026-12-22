@@ -107,9 +107,9 @@ export default function CoScholasticEntry({
     });
     setData("entries", next);
     if (filled > 0) {
-      toast.success("Attendance records se empty fields auto-fill ho gaye.");
+      toast.success("Empty attendance fields auto-filled from attendance records.");
     } else {
-      toast.info("Is class ke liye attendance records nahi mile.");
+      toast.info("No attendance records found for this class.");
     }
   };
 
