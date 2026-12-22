@@ -110,21 +110,22 @@ const ShowCard = ({ id }: { id: number }) => {
             name: template.name,
             card_type: template.card_type,
             background_color: template.background_color,
+            logo_url: card?.institution_logo_data_uri || template.logo_url,
             color_scheme: template.color_scheme,
         };
-    }, [template]);
+    }, [template, card?.institution_logo_data_uri]);
 
     const holderData = useMemo<IdCardHolderData | null>(() => {
         if (!snapshot || Object.keys(snapshot).length === 0) return null;
         return {
             ...(snapshot as IdCardHolderData),
-            photo_url: card?.photo_url || String(snapshot.photo_url ?? ""),
+            photo_url: card?.photo_data_uri || card?.photo_url || String(snapshot.photo_url ?? ""),
             session: String(snapshot.session ?? card?.session?.name ?? ""),
             valid_until: String(
                 snapshot.valid_until ?? (card?.valid_until ? formatDate(card.valid_until) : ""),
             ),
         };
-    }, [snapshot, card?.photo_url, card?.session?.name, card?.valid_until]);
+    }, [snapshot, card?.photo_data_uri, card?.photo_url, card?.session?.name, card?.valid_until]);
 
     const regenerateMutation = useMutation({
         mutationFn: () => IdCardApi.regenerate(id),

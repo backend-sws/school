@@ -75,9 +75,69 @@ class IdCardService
             'institution',
         ])->findOrFail($id);
 
-        $card->setAttribute('display_snapshot', $this->resolveDisplaySnapshot($card));
+        $displaySnapshot = $this->resolveDisplaySnapshot($card);
+        $card->setAttribute('display_snapshot', $displaySnapshot);
+
+        $rawPhoto = $card->photo_url ?: ($displaySnapshot['photo_url'] ?? null);
+        $card->setAttribute('photo_data_uri', $this->resolveImageToDataUri($rawPhoto));
+        $card->setAttribute('institution_logo_data_uri', $this->getInstitutionLogoDataUri($card->institution_id));
 
         return $card;
+    }
+
+    /**
+     * Convert an image URL or R2 storage path into a base64 data URI for CORS-free frontend export.
+     */
+    protected function resolveImageToDataUri(?string $rawPath): ?string
+    {
+        if (empty($rawPath)) {
+            return null;
+        }
+        if (str_starts_with($rawPath, 'data:')) {
+            return $rawPath;
+        }
+
+        try {
+            if (str_starts_with($rawPath, 'http://') || str_starts_with($rawPath, 'https://')) {
+                $urlPath = parse_url($rawPath, PHP_URL_PATH);
+                if ($urlPath && str_starts_with($urlPath, '/storage/')) {
+                    $localPath = public_path(substr($urlPath, 1));
+                    if (file_exists($localPath)) {
+                        $mime = @mime_content_type($localPath) ?: 'image/jpeg';
+                        return 'data:' . $mime . ';base64,' . base64_encode(file_get_contents($localPath));
+                    }
+                }
+
+                $ctx = stream_context_create([
+                    'ssl' => ['verify_peer' => false, 'verify_peer_name' => false],
+                    'http' => ['timeout' => 8],
+                ]);
+                $bytes = @file_get_contents($rawPath, false, $ctx);
+                if ($bytes !== false && $bytes !== '') {
+                    $finfo = new \finfo(FILEINFO_MIME_TYPE);
+                    $mime = $finfo->buffer($bytes) ?: 'image/jpeg';
+                    return 'data:' . $mime . ';base64,' . base64_encode($bytes);
+                }
+            } else {
+                $cleanPath = ltrim($rawPath, '/');
+                if (\Storage::disk('r2')->exists($cleanPath)) {
+                    $bytes = \Storage::disk('r2')->get($cleanPath);
+                    $finfo = new \finfo(FILEINFO_MIME_TYPE);
+                    $mime = $finfo->buffer($bytes) ?: 'image/jpeg';
+                    return 'data:' . $mime . ';base64,' . base64_encode($bytes);
+                }
+                if (\Storage::disk('public')->exists($cleanPath)) {
+                    $bytes = \Storage::disk('public')->get($cleanPath);
+                    $finfo = new \finfo(FILEINFO_MIME_TYPE);
+                    $mime = $finfo->buffer($bytes) ?: 'image/jpeg';
+                    return 'data:' . $mime . ';base64,' . base64_encode($bytes);
+                }
+            }
+        } catch (\Throwable) {
+            return null;
+        }
+
+        return null;
     }
 
     /**

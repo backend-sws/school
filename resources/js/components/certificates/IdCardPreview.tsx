@@ -41,6 +41,7 @@ export interface IdCardFaceProps {
         name?: string;
         card_type?: string;
         background_color?: string;
+        logo_url?: string;
         color_scheme?: {
             primary?: string;
             secondary?: string;
@@ -176,8 +177,9 @@ const BACK_FIELD_LABELS: Record<string, string> = {
  */
 export const IdCardFront = forwardRef<HTMLDivElement, IdCardFaceProps>(
     ({ data, selectedFields = [], studentData, noShadow = false, className, style }, ref) => {
-        const { color_scheme, background_color } = data;
-        const { name: institutionName, logoUrl } = useInstitution();
+        const { color_scheme, background_color, logo_url: templateLogoUrl } = data;
+        const { name: institutionName, logoUrl: contextLogoUrl } = useInstitution();
+        const logoUrl = templateLogoUrl || contextLogoUrl;
         const [logoError, setLogoError] = useState(false);
 
         const showLogoImage = !!logoUrl && !logoError;
