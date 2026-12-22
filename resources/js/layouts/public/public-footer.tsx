@@ -23,7 +23,7 @@ export function PublicFooter() {
 
     const description =
         footerDescription ||
-        `${name} â€” committed to academic discipline, holistic child development, and lifelong learning.`;
+        `${name} — committed to academic discipline, holistic child development, and lifelong learning.`;
 
     return (
         <footer className="relative bg-[#0F172A] text-slate-100 mt-10 border-t-[3px] border-primary">
@@ -167,7 +167,7 @@ export function PublicFooter() {
                 {/* Bottom Bar */}
                 <div className="pt-5 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-[11px] text-slate-400 font-medium tracking-wide text-center md:text-left">
                     <p>
-                        Â© {new Date().getFullYear()} {name}. All Rights Reserved.
+                        &copy; {new Date().getFullYear()} {name}. All Rights Reserved.
                         {branding?.powered_by && (
                             <>
                                 <span className="mx-2 text-slate-700">|</span>
