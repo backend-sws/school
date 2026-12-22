@@ -6,17 +6,18 @@
     <style>
         @page {
             size: A4 portrait;
-            margin: 10mm 14mm;
+            margin: 7mm 9mm;
         }
         * {
             box-sizing: border-box;
         }
         body {
             font-family: DejaVu Sans, Arial, Helvetica, sans-serif;
-            font-size: 11px;
-            color: #111827;
+            font-size: 13px;
+            color: #000000;
             margin: 0;
             padding: 0;
+            line-height: 1.3;
         }
         .invoice-page {
             page-break-after: always;
@@ -26,54 +27,58 @@
             page-break-after: auto;
         }
         .header-box {
-            border-bottom: 1.5px solid #1f2937;
-            padding-bottom: 8px;
-            margin-bottom: 12px;
+            border-bottom: 2px solid #000000;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
         }
         .header-table {
             width: 100%;
             border-collapse: collapse;
         }
         .school-name {
-            font-size: 16px;
+            font-size: 20px;
             font-weight: bold;
             text-transform: uppercase;
-            color: #111827;
+            color: #000000;
             margin: 0;
         }
         .school-meta {
-            font-size: 9.5px;
-            color: #4b5563;
+            font-size: 11.5px;
+            font-weight: bold;
+            color: #111827;
             margin-top: 2px;
         }
         .doc-badge {
             text-align: right;
-            font-size: 10px;
-            color: #374151;
-        }
-        .doc-title {
             font-size: 12px;
             font-weight: bold;
+            color: #000000;
+        }
+        .doc-title {
+            font-size: 15px;
+            font-weight: bold;
             text-transform: uppercase;
-            color: #111827;
+            color: #000000;
         }
         .invoice-to-box {
-            background: #f9fafb;
-            border: 1px solid #d1d5db;
+            background: #f3f4f6;
+            border: 1.5px solid #000000;
             border-radius: 4px;
-            padding: 8px 12px;
-            margin-bottom: 12px;
+            padding: 8px 10px;
+            margin-bottom: 10px;
         }
         .invoice-to-title {
-            font-size: 11px;
+            font-size: 13px;
             font-weight: bold;
-            color: #111827;
+            color: #000000;
             margin-bottom: 4px;
+            text-transform: uppercase;
         }
         .student-meta-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 10.5px;
+            font-size: 13px;
+            color: #000000;
         }
         .student-meta-table td {
             padding: 2px 4px;
@@ -82,31 +87,33 @@
         .fees-table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
         .fees-table th {
-            background-color: #f3f4f6;
-            color: #111827;
+            background-color: #e5e7eb;
+            color: #000000;
             font-weight: bold;
             text-align: left;
-            padding: 6px 8px;
-            border-top: 1.5px solid #374151;
-            border-bottom: 1.5px solid #374151;
-            font-size: 10px;
+            padding: 6px 6px;
+            border-top: 2px solid #000000;
+            border-bottom: 2px solid #000000;
+            font-size: 12px;
             text-transform: uppercase;
         }
         .fees-table td {
-            padding: 5px 8px;
-            border-bottom: 1px solid #e5e7eb;
-            font-size: 10.5px;
+            padding: 4.5px 6px;
+            border-bottom: 1px solid #9ca3af;
+            font-size: 12.5px;
+            color: #000000;
         }
         .fees-table tr.total-row td {
-            border-top: 1.5px solid #374151;
-            border-bottom: 1.5px solid #374151;
-            background-color: #f9fafb;
+            border-top: 2px solid #000000;
+            border-bottom: 2px solid #000000;
+            background-color: #e5e7eb;
             font-weight: bold;
-            font-size: 11px;
-            padding: 7px 8px;
+            font-size: 14px;
+            padding: 7px 6px;
+            color: #000000;
         }
         .text-right {
             text-align: right !important;
@@ -115,11 +122,12 @@
             text-align: center !important;
         }
         .footer-note {
-            margin-top: 18px;
+            margin-top: 14px;
             width: 100%;
             border-collapse: collapse;
-            font-size: 9.5px;
-            color: #4b5563;
+            font-size: 11.5px;
+            font-weight: bold;
+            color: #000000;
         }
     </style>
 </head>
