@@ -79,7 +79,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\Examination\ExamAdmitCardController::bulkPrint
- * @see app/Http/Controllers/Examination/ExamAdmitCardController.php:154
+ * @see app/Http/Controllers/Examination/ExamAdmitCardController.php:157
  * @route '/examination/admit-cards/bulk-print'
  */
 export const bulkPrint = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -94,7 +94,7 @@ bulkPrint.definition = {
 
 /**
 * @see \App\Http\Controllers\Examination\ExamAdmitCardController::bulkPrint
- * @see app/Http/Controllers/Examination/ExamAdmitCardController.php:154
+ * @see app/Http/Controllers/Examination/ExamAdmitCardController.php:157
  * @route '/examination/admit-cards/bulk-print'
  */
 bulkPrint.url = (options?: RouteQueryOptions) => {
@@ -103,7 +103,7 @@ bulkPrint.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Examination\ExamAdmitCardController::bulkPrint
- * @see app/Http/Controllers/Examination/ExamAdmitCardController.php:154
+ * @see app/Http/Controllers/Examination/ExamAdmitCardController.php:157
  * @route '/examination/admit-cards/bulk-print'
  */
 bulkPrint.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -112,7 +112,7 @@ bulkPrint.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Examination\ExamAdmitCardController::bulkPrint
- * @see app/Http/Controllers/Examination/ExamAdmitCardController.php:154
+ * @see app/Http/Controllers/Examination/ExamAdmitCardController.php:157
  * @route '/examination/admit-cards/bulk-print'
  */
 bulkPrint.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -121,7 +121,7 @@ bulkPrint.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 })
 /**
 * @see \App\Http\Controllers\Examination\ExamAdmitCardController::bulkPrint
- * @see app/Http/Controllers/Examination/ExamAdmitCardController.php:154
+ * @see app/Http/Controllers/Examination/ExamAdmitCardController.php:157
  * @route '/examination/admit-cards/bulk-print'
  */
 bulkPrint.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -131,7 +131,7 @@ bulkPrint.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Examination\ExamAdmitCardController::bulkPrint
- * @see app/Http/Controllers/Examination/ExamAdmitCardController.php:154
+ * @see app/Http/Controllers/Examination/ExamAdmitCardController.php:157
  * @route '/examination/admit-cards/bulk-print'
  */
     const bulkPrintForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -141,7 +141,7 @@ bulkPrint.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Examination\ExamAdmitCardController::bulkPrint
- * @see app/Http/Controllers/Examination/ExamAdmitCardController.php:154
+ * @see app/Http/Controllers/Examination/ExamAdmitCardController.php:157
  * @route '/examination/admit-cards/bulk-print'
  */
         bulkPrintForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -150,7 +150,7 @@ bulkPrint.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Examination\ExamAdmitCardController::bulkPrint
- * @see app/Http/Controllers/Examination/ExamAdmitCardController.php:154
+ * @see app/Http/Controllers/Examination/ExamAdmitCardController.php:157
  * @route '/examination/admit-cards/bulk-print'
  */
         bulkPrintForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -159,7 +159,7 @@ bulkPrint.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Examination\ExamAdmitCardController::bulkPrint
- * @see app/Http/Controllers/Examination/ExamAdmitCardController.php:154
+ * @see app/Http/Controllers/Examination/ExamAdmitCardController.php:157
  * @route '/examination/admit-cards/bulk-print'
  */
         bulkPrintForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

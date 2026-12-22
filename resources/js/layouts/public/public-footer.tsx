@@ -1,4 +1,4 @@
-﻿import { useLayoutContext } from "@/lib/layout-resolver";
+import { useLayoutContext } from "@/lib/layout-resolver";
 import { useInstitution } from "@/hooks/use-institution";
 import AppLogoIcon from "@/components/app-logo-icon";
 import { Building, Phone, Mail, ExternalLink, ArrowRight, MapPin } from "lucide-react";

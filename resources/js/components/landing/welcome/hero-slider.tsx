@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import type { Slider } from '@/types/website';
 import { cn, htmlToPlainText } from '@/lib/utils';

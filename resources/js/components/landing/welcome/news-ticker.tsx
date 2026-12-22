@@ -1,4 +1,4 @@
-﻿import { useMemo } from 'react';
+import { useMemo } from 'react';
 import type { Ticker, NewsPreview } from '@/types/website';
 import { htmlToPlainText } from '@/lib/utils';
 import { Link } from '@inertiajs/react';

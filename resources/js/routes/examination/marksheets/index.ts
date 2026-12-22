@@ -1,10 +1,10 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Examination\ExamResultController::bulkPrint
- * @see app/Http/Controllers/Examination/ExamResultController.php:84
+ * @see app/Http/Controllers/Examination/ExamResultController.php:86
  * @route '/examination/exams/{exam}/marksheets/bulk-print'
  */
-export const bulkPrint = (args: { exam: string | number | { id: string | number } } | [exam: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const bulkPrint = (args: { exam: number | { id: number } } | [exam: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: bulkPrint.url(args, options),
     method: 'post',
 })
@@ -16,10 +16,10 @@ bulkPrint.definition = {
 
 /**
 * @see \App\Http\Controllers\Examination\ExamResultController::bulkPrint
- * @see app/Http/Controllers/Examination/ExamResultController.php:84
+ * @see app/Http/Controllers/Examination/ExamResultController.php:86
  * @route '/examination/exams/{exam}/marksheets/bulk-print'
  */
-bulkPrint.url = (args: { exam: string | number | { id: string | number } } | [exam: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+bulkPrint.url = (args: { exam: number | { id: number } } | [exam: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { exam: args }
     }
@@ -49,30 +49,30 @@ bulkPrint.url = (args: { exam: string | number | { id: string | number } } | [ex
 
 /**
 * @see \App\Http\Controllers\Examination\ExamResultController::bulkPrint
- * @see app/Http/Controllers/Examination/ExamResultController.php:84
+ * @see app/Http/Controllers/Examination/ExamResultController.php:86
  * @route '/examination/exams/{exam}/marksheets/bulk-print'
  */
-bulkPrint.post = (args: { exam: string | number | { id: string | number } } | [exam: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+bulkPrint.post = (args: { exam: number | { id: number } } | [exam: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: bulkPrint.url(args, options),
     method: 'post',
 })
 
     /**
 * @see \App\Http\Controllers\Examination\ExamResultController::bulkPrint
- * @see app/Http/Controllers/Examination/ExamResultController.php:84
+ * @see app/Http/Controllers/Examination/ExamResultController.php:86
  * @route '/examination/exams/{exam}/marksheets/bulk-print'
  */
-    const bulkPrintForm = (args: { exam: string | number | { id: string | number } } | [exam: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const bulkPrintForm = (args: { exam: number | { id: number } } | [exam: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: bulkPrint.url(args, options),
         method: 'post',
     })
 
             /**
 * @see \App\Http\Controllers\Examination\ExamResultController::bulkPrint
- * @see app/Http/Controllers/Examination/ExamResultController.php:84
+ * @see app/Http/Controllers/Examination/ExamResultController.php:86
  * @route '/examination/exams/{exam}/marksheets/bulk-print'
  */
-        bulkPrintForm.post = (args: { exam: string | number | { id: string | number } } | [exam: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        bulkPrintForm.post = (args: { exam: number | { id: number } } | [exam: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: bulkPrint.url(args, options),
             method: 'post',
         })

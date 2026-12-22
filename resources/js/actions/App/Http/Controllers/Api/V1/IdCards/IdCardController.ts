@@ -56,7 +56,7 @@ generate.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     generate.form = generateForm
 /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::bulkDownload
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:118
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:119
  * @route '/api/v1/id-cards/bulk-download'
  */
 export const bulkDownload = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -71,7 +71,7 @@ bulkDownload.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::bulkDownload
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:118
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:119
  * @route '/api/v1/id-cards/bulk-download'
  */
 bulkDownload.url = (options?: RouteQueryOptions) => {
@@ -80,7 +80,7 @@ bulkDownload.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::bulkDownload
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:118
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:119
  * @route '/api/v1/id-cards/bulk-download'
  */
 bulkDownload.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -89,7 +89,7 @@ bulkDownload.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::bulkDownload
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:118
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:119
  * @route '/api/v1/id-cards/bulk-download'
  */
 bulkDownload.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -99,7 +99,7 @@ bulkDownload.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::bulkDownload
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:118
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:119
  * @route '/api/v1/id-cards/bulk-download'
  */
     const bulkDownloadForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -109,7 +109,7 @@ bulkDownload.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::bulkDownload
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:118
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:119
  * @route '/api/v1/id-cards/bulk-download'
  */
         bulkDownloadForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -118,7 +118,7 @@ bulkDownload.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::bulkDownload
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:118
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:119
  * @route '/api/v1/id-cards/bulk-download'
  */
         bulkDownloadForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -134,7 +134,7 @@ bulkDownload.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     bulkDownload.form = bulkDownloadForm
 /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::regenerate
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:81
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:82
  * @route '/api/v1/id-cards/{id}/regenerate'
  */
 export const regenerate = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -149,7 +149,7 @@ regenerate.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::regenerate
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:81
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:82
  * @route '/api/v1/id-cards/{id}/regenerate'
  */
 regenerate.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -177,7 +177,7 @@ regenerate.url = (args: { id: string | number } | [id: string | number ] | strin
 
 /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::regenerate
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:81
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:82
  * @route '/api/v1/id-cards/{id}/regenerate'
  */
 regenerate.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -187,7 +187,7 @@ regenerate.post = (args: { id: string | number } | [id: string | number ] | stri
 
     /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::regenerate
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:81
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:82
  * @route '/api/v1/id-cards/{id}/regenerate'
  */
     const regenerateForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -197,7 +197,7 @@ regenerate.post = (args: { id: string | number } | [id: string | number ] | stri
 
             /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::regenerate
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:81
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:82
  * @route '/api/v1/id-cards/{id}/regenerate'
  */
         regenerateForm.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -208,7 +208,7 @@ regenerate.post = (args: { id: string | number } | [id: string | number ] | stri
     regenerate.form = regenerateForm
 /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::revoke
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:90
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:91
  * @route '/api/v1/id-cards/{id}/revoke'
  */
 export const revoke = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -223,7 +223,7 @@ revoke.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::revoke
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:90
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:91
  * @route '/api/v1/id-cards/{id}/revoke'
  */
 revoke.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -251,7 +251,7 @@ revoke.url = (args: { id: string | number } | [id: string | number ] | string | 
 
 /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::revoke
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:90
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:91
  * @route '/api/v1/id-cards/{id}/revoke'
  */
 revoke.patch = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -261,7 +261,7 @@ revoke.patch = (args: { id: string | number } | [id: string | number ] | string 
 
     /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::revoke
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:90
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:91
  * @route '/api/v1/id-cards/{id}/revoke'
  */
     const revokeForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -276,7 +276,7 @@ revoke.patch = (args: { id: string | number } | [id: string | number ] | string 
 
             /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::revoke
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:90
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:91
  * @route '/api/v1/id-cards/{id}/revoke'
  */
         revokeForm.patch = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -292,7 +292,7 @@ revoke.patch = (args: { id: string | number } | [id: string | number ] | string 
     revoke.form = revokeForm
 /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::download
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:99
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:100
  * @route '/api/v1/id-cards/{id}/download'
  */
 export const download = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -307,7 +307,7 @@ download.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::download
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:99
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:100
  * @route '/api/v1/id-cards/{id}/download'
  */
 download.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -335,7 +335,7 @@ download.url = (args: { id: string | number } | [id: string | number ] | string 
 
 /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::download
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:99
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:100
  * @route '/api/v1/id-cards/{id}/download'
  */
 download.get = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -344,7 +344,7 @@ download.get = (args: { id: string | number } | [id: string | number ] | string 
 })
 /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::download
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:99
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:100
  * @route '/api/v1/id-cards/{id}/download'
  */
 download.head = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -354,7 +354,7 @@ download.head = (args: { id: string | number } | [id: string | number ] | string
 
     /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::download
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:99
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:100
  * @route '/api/v1/id-cards/{id}/download'
  */
     const downloadForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -364,7 +364,7 @@ download.head = (args: { id: string | number } | [id: string | number ] | string
 
             /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::download
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:99
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:100
  * @route '/api/v1/id-cards/{id}/download'
  */
         downloadForm.get = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -373,7 +373,7 @@ download.head = (args: { id: string | number } | [id: string | number ] | string
         })
             /**
 * @see \App\Http\Controllers\Api\V1\IdCards\IdCardController::download
- * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:99
+ * @see app/Http/Controllers/Api/V1/IdCards/IdCardController.php:100
  * @route '/api/v1/id-cards/{id}/download'
  */
         downloadForm.head = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
