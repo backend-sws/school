@@ -118,7 +118,7 @@ export default function Login({
           {canResetPassword && (
             <TextLink
               href="/forgot-password"
-              className="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-[#DC2626]"
+              className="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary"
             >
               Forgot password?
             </TextLink>
@@ -128,7 +128,7 @@ export default function Login({
         <Button
           type="submit"
           size="lg"
-          className="w-full h-11 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold rounded-lg shadow-xs transition-colors"
+          className="w-full h-11 bg-primary hover:bg-primary/90 text-primary-foreground font-bold rounded-lg shadow-xs transition-colors"
           isLoading={mutation.isPending}
           loadingText="Signing in..."
           data-test="login-button"
@@ -140,18 +140,18 @@ export default function Login({
       <div className="text-center text-sm text-slate-600 dark:text-slate-300 mt-4 space-y-2.5">
         <div>
           Pending account activation?{" "}
-          <TextLink href="/verify-account" className="font-semibold text-[#DC2626] hover:underline">
+          <TextLink href="/verify-account" className="font-semibold text-primary hover:underline">
             Verify via OTP
           </TextLink>
         </div>
 
         {!is_brand && (
           <div className="pt-2.5 border-t border-slate-100 dark:border-border flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs">
-            <Link href="/apply" className="font-semibold text-slate-700 dark:text-slate-200 hover:text-[#DC2626] transition-colors">
+            <Link href="/apply" className="font-semibold text-slate-700 dark:text-slate-200 hover:text-primary transition-colors">
               New Admission
             </Link>
             <span className="text-slate-300">|</span>
-            <Link href="/apply?tab=track" className="font-semibold text-slate-700 dark:text-slate-200 hover:text-[#DC2626] transition-colors">
+            <Link href="/apply?tab=track" className="font-semibold text-slate-700 dark:text-slate-200 hover:text-primary transition-colors">
               Track Status
             </Link>
           </div>

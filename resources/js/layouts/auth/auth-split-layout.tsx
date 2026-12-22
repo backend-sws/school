@@ -3,8 +3,10 @@ import { AppBrand } from '@/components/AppBrand';
 import { home } from '@/routes';
 import { type SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
-import { type PropsWithChildren } from 'react';
+import { type PropsWithChildren, useMemo } from 'react';
 import { AUTH_FALLBACK_QUOTE } from '@/constants';
+import { useLayoutContext } from '@/lib/layout-resolver';
+import { brandColorOverrides } from '@/lib/utils/color';
 import {
     ArrowLeft,
     BarChart3,
@@ -45,6 +47,11 @@ export default function AuthSplitLayout({
     description,
 }: PropsWithChildren<AuthLayoutProps>) {
     const { name: appName, quote, institution } = usePage<SharedData>().props;
+    const { brandColor } = useLayoutContext();
+    const brandStyle = useMemo(
+        () => (brandColor ? brandColorOverrides(brandColor) : undefined),
+        [brandColor],
+    );
     const isBrand = !!institution?.is_brand;
     const institutionName = isBrand
         ? appName
@@ -59,11 +66,14 @@ export default function AuthSplitLayout({
         : (authPanel?.quote?.author ?? quote?.author ?? AUTH_FALLBACK_QUOTE.author);
 
     return (
-        <div className="h-full w-full overflow-y-auto bg-slate-50 dark:bg-background text-slate-900 dark:text-white flex flex-col lg:grid lg:grid-cols-12">
-            {/* Left Side: Institutional Navy & Crimson Panel */}
-            <aside className="hidden lg:flex lg:col-span-5 xl:col-span-6 bg-[#0F172A] text-white border-r-[3px] border-r-[#DC2626] flex-col justify-between p-10 xl:p-14 relative overflow-hidden">
+        <div
+            className="h-full w-full overflow-y-auto bg-slate-50 dark:bg-background text-slate-900 dark:text-white flex flex-col lg:grid lg:grid-cols-12"
+            style={brandStyle as React.CSSProperties | undefined}
+        >
+            {/* Left Side: Institutional Navy & Primary Accent Panel */}
+            <aside className="hidden lg:flex lg:col-span-5 xl:col-span-6 bg-[#0F172A] text-white border-r-[3px] border-r-primary flex-col justify-between p-10 xl:p-14 relative overflow-hidden">
                 {/* Subtle radial accent */}
-                <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#DC2626]/10 pointer-events-none" />
+                <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-primary/10 pointer-events-none" />
                 <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#FACC15]/5 pointer-events-none" />
 
                 {/* Top Branding */}
@@ -98,7 +108,7 @@ export default function AuthSplitLayout({
 
                 {/* Middle Content: Quote + Highlights */}
                 <div className="relative z-10 max-w-xl my-auto py-8 space-y-8">
-                    <blockquote className="pl-5 border-l-4 border-[#DC2626]">
+                    <blockquote className="pl-5 border-l-4 border-primary">
                         <p className="text-xl xl:text-2xl font-bold leading-snug text-white">
                             &ldquo;{quoteMessage}&rdquo;
                         </p>
@@ -114,7 +124,7 @@ export default function AuthSplitLayout({
                                     key={feat.label}
                                     className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/80 p-3.5"
                                 >
-                                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#DC2626]/20 text-[#EF4444]">
+                                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/20 text-primary">
                                         <feat.icon className="h-4 w-4" />
                                     </div>
                                     <span className="text-xs font-semibold text-slate-200 leading-tight">
@@ -131,7 +141,7 @@ export default function AuthSplitLayout({
                                     className="rounded-xl border border-slate-800 bg-slate-900/75 p-4"
                                 >
                                     <div className="flex items-center gap-2.5 mb-1.5">
-                                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#DC2626]/20 text-[#EF4444]">
+                                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/20 text-primary">
                                             <item.icon className="h-4 w-4" />
                                         </div>
                                         <h3 className="text-xs font-bold text-white leading-tight">
@@ -173,7 +183,7 @@ export default function AuthSplitLayout({
                 <div className="flex items-center justify-between gap-4 max-w-md w-full mx-auto">
                     <Link
                         href={isBrand ? '/' : home()}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-[#DC2626] transition-colors"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-primary transition-colors"
                     >
                         <ArrowLeft className="w-3.5 h-3.5" />
                         Back to Website
@@ -195,7 +205,7 @@ export default function AuthSplitLayout({
 
                 {/* Centered Elevated Auth Card */}
                 <div className="w-full max-w-md mx-auto my-auto py-6">
-                    <div className="bg-white dark:bg-card rounded-xl border border-slate-200 dark:border-border border-t-4 border-t-[#DC2626] shadow-md p-6 sm:p-8 space-y-6">
+                    <div className="bg-white dark:bg-card rounded-xl border border-slate-200 dark:border-border border-t-4 border-t-primary shadow-md p-6 sm:p-8 space-y-6">
                         <AuthPageHeader title={title || ''} description={description} />
 
                         <div className="space-y-4">
