@@ -158,7 +158,7 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
                             <div className="space-y-1.5 min-w-0">
                                 {isAdmissionOpen && (
                                     <span className="inline-block px-2.5 py-0.5 rounded bg-[#FACC15] text-[#0F172A] text-[10px] font-extrabold uppercase tracking-wider">
-                                        Admissions Open {currentYear}â€“{nextYearShort}
+                                        Admissions Open {currentYear}&ndash;{nextYearShort}
                                     </span>
                                 )}
                                 <h2 className="text-lg sm:text-xl md:text-2xl font-extrabold text-white tracking-tight leading-snug">
@@ -225,7 +225,7 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
                         <div className="max-w-2xl space-y-3 sm:space-y-4">
                             {isAdmissionOpen && (
                                 <span className="inline-block px-3 py-1 rounded bg-[#FACC15] text-[#0F172A] text-[10px] sm:text-xs font-extrabold uppercase tracking-wider">
-                                    Admissions Open {currentYear}â€“{nextYearShort}
+                                    Admissions Open {currentYear}&ndash;{nextYearShort}
                                 </span>
                             )}
 

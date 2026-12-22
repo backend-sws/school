@@ -1,4 +1,4 @@
-﻿import type { PropsWithChildren } from "react";
+import type { PropsWithChildren } from "react";
 import { useMemo } from "react";
 import { PublicHeader } from "./public-header";
 import { PublicFooter } from "./public-footer";
@@ -49,15 +49,17 @@ export default function PublicLayout({
                 </Head>
             )}
             <div
-                className="flex min-h-screen flex-col bg-background text-foreground selection:bg-primary/10 selection:text-primary relative overflow-x-hidden"
+                className="h-full overflow-y-auto overflow-x-hidden bg-background text-foreground selection:bg-primary/10 selection:text-primary relative"
                 style={brandStyle as React.CSSProperties | undefined}
             >
-                <div className="print:hidden">
-                    <PublicHeader />
-                </div>
-                <main className="flex-1 relative">{children}</main>
-                <div className="print:hidden">
-                    <PublicFooter />
+                <div className="min-h-full flex flex-col">
+                    <div className="print:hidden">
+                        <PublicHeader />
+                    </div>
+                    <main className="flex-1 relative">{children}</main>
+                    <div className="print:hidden">
+                        <PublicFooter />
+                    </div>
                 </div>
 
                 {/* Floating Quick Contact Actions (WhatsApp + Call) */}

@@ -44,7 +44,7 @@ export function NewsTicker({ tickers = [], notices = [] }: NewsTickerProps) {
             list.push(
                 {
                     id: 'fallback-admission',
-                    text: 'Admissions Open for Academic Session 2026â€“2027 (Nursery to Class XII) â€¢ Apply Online Today',
+                    text: 'Admissions Open for Academic Session 2026–2027 (Nursery to Class XII) • Apply Online Today',
                     badge: 'Admissions',
                 },
                 {
@@ -90,7 +90,7 @@ export function NewsTicker({ tickers = [], notices = [] }: NewsTickerProps) {
                                 <span className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 group-hover:text-primary transition-colors">
                                     {item.text}
                                 </span>
-                                <span className="text-slate-300 dark:text-slate-600 text-xs select-none pl-2">â€¢</span>
+                                <span className="text-slate-300 dark:text-slate-600 text-xs select-none pl-2">&bull;</span>
                             </div>
                         ))}
                     </div>

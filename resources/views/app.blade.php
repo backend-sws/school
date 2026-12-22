@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 @php
     $theme = \App\Models\Setting::getBranding('brand_theme') ?? config('ems.default_brand_theme', 'royal');
     $font = \App\Models\Setting::getBranding('brand_font') ?? 'sans';
