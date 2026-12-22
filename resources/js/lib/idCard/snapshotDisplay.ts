@@ -80,8 +80,11 @@ export function getSnapshotDisplayFields(
     backLayout: string[] = [],
 ): SnapshotDisplayField[] {
     const type = cardType ?? "student";
+    const allowedKeys = new Set(
+        (PLACEHOLDERS_BY_TYPE[type] ?? STUDENT_CARD_PLACEHOLDERS).map((p) => p.key),
+    );
     const layoutKeys = [...new Set([...frontLayout, ...backLayout])].filter(
-        (key) => !HIDDEN_SNAPSHOT_KEYS.has(key),
+        (key) => !HIDDEN_SNAPSHOT_KEYS.has(key) && allowedKeys.has(key),
     );
 
     const keys = [...new Set(["name", "reg_no", ...layoutKeys])];

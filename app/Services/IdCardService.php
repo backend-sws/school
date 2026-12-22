@@ -156,6 +156,16 @@ class IdCardService
             $user = User::with(['studentProfile.stream', 'staffProfile'])->findOrFail($payload['user_id']);
             $baseSnapshot = $this->buildSnapshot($user, $cardType);
             $snapshot = array_merge($baseSnapshot, array_filter($snapshot, fn ($v) => $v !== null && $v !== ''));
+            if (empty($snapshot['reg_no'])) {
+                $roleKey = match ($cardType) {
+                    'staff' => 'staff',
+                    'temporary' => 'temporary',
+                    default => 'student',
+                };
+                $snapshot['reg_no'] = $cardType === 'staff'
+                    ? ('EMP-' . str_pad((string) $user->id, 3, '0', STR_PAD_LEFT))
+                    : $this->regNoService->generate($institutionId, $roleKey);
+            }
         } else {
             if (empty($snapshot['reg_no'])) {
                 $roleKey = match ($cardType) {
