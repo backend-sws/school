@@ -84,14 +84,16 @@ export function PublicWebsiteProvider({ children }: Props) {
 
         const seen = new Set<string>();
         const result: SectionMeta[] = [];
+        const orderedDbSections = [...sectionOrder].sort((a, b) => a.sort_order - b.sort_order);
 
-        // DB-ordered sections first (filtered by visibility)
-        for (const dbItem of sectionOrder) {
-            if (!dbItem.is_visible) continue;
+        // DB-ordered sections first (filtered by visibility, tracking hidden ones in `seen`)
+        for (const dbItem of orderedDbSections) {
             const meta = landingSections.find((s) => s.id === dbItem.section_id);
             if (meta) {
-                result.push(meta);
                 seen.add(dbItem.section_id);
+                if (dbItem.is_visible) {
+                    result.push(meta);
+                }
             }
         }
 

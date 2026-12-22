@@ -1,5 +1,5 @@
 import React from "react";
-import { useFormContext } from "react-hook-form";
+import { useFormContext, useWatch } from "react-hook-form";
 import { StepCard } from "../StepCard";
 import { StepNavFooter } from "../StepNavFooter";
 import { SectionHeader } from "../SectionHeader";
@@ -30,6 +30,7 @@ export function IdentityStep({
   onContinue,
 }: IdentityStepProps) {
   const { control } = useFormContext<ApplicationDeskFormValues>();
+  const applicationId = useWatch({ control, name: "application_id" });
   const content = useInstitutionContent();
   const contentMap = content as unknown as Record<string, string>;
   const stepLabel =
@@ -52,7 +53,22 @@ export function IdentityStep({
         />
       }
     >
-      <div className="space-y-8">
+      <div className="space-y-6">
+        {applicationId && (
+          <div className="flex items-center justify-between p-3.5 rounded-xl bg-purple-500/10 border border-purple-500/20 text-xs">
+            <div className="flex items-center gap-2">
+              <span className="font-mono font-bold px-2 py-0.5 rounded bg-purple-600 text-white text-[11px]">
+                {applicationId}
+              </span>
+              <span className="font-semibold text-purple-900 dark:text-purple-200">
+                Application Number Preserved from Online Desk
+              </span>
+            </div>
+            <span className="text-muted-foreground text-[11px] hidden sm:inline">
+              Pre-filled Data • Review and Click Continue
+            </span>
+          </div>
+        )}
         <FormFieldsFromConfig<ApplicationDeskFormValues>
           control={control}
           fields={fields}

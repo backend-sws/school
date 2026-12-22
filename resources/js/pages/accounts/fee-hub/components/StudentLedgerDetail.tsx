@@ -147,7 +147,7 @@ function PaidRowActions({ row, handlers }: { row: any; handlers: RowActionHandle
             onClick: () => handlers.downloadReceipt(row.payment_id)
         }] : []),
         { key: "link", icon: Link2, tooltip: "Copy Receipt Link", color: "hover:bg-slate-100 text-slate-600", onClick: () => handlers.copyLink(row.payment_id) },
-        ...(handlers.revertPayment && handlers.canRevertPayment !== false ? [{
+        ...(handlers.revertPayment && handlers.canRevertPayment !== false && !row.is_credit_settled ? [{
             key: "undo",
             icon: RotateCcw,
             tooltip: "Undo / Revert Payment (With Reason)",
@@ -1282,7 +1282,7 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
                                         render={(row: any) => (
                                             <TableRow className="group border-b last:border-0 hover:bg-muted/30 transition-colors">
                                                 {/* Month */}
-                                                <TableCell className="sticky left-0 z-20 w-[150px] min-w-[150px] max-w-[150px] bg-background group-hover:bg-muted/50 px-4 py-4 border-r border-b shadow-[3px_0_8px_-2px_rgba(0,0,0,0.08)] transition-colors">
+                                                <TableCell className="sticky left-0 z-20 w-[150px] min-w-[150px] max-w-[150px] bg-background group-hover:bg-slate-50 dark:group-hover:bg-slate-900 px-4 py-4 border-r border-b shadow-[3px_0_8px_-2px_rgba(0,0,0,0.08)] transition-colors">
                                                     <div className="font-bold text-sm">{row.month_name}</div>
                                                     {row.due_date && (
                                                         <div className="text-[9px] font-bold text-muted-foreground uppercase opacity-60">Due: {row.due_date}</div>
@@ -1574,7 +1574,7 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
 
                                                         const COLUMN_RENDERERS: Record<string, () => React.ReactNode> = {
                                                             receipts: () => (
-                                                                <TableCell className="sticky right-[110px] z-20 w-[160px] min-w-[160px] max-w-[160px] bg-background group-hover:bg-muted/50 text-center py-4 border-l border-r border-b shadow-[-3px_0_8px_-2px_rgba(0,0,0,0.08)] transition-colors">
+                                                                <TableCell className="sticky right-[110px] z-20 w-[160px] min-w-[160px] max-w-[160px] bg-background group-hover:bg-slate-50 dark:group-hover:bg-slate-900 text-center py-4 border-l border-r border-b shadow-[-3px_0_8px_-2px_rgba(0,0,0,0.08)] transition-colors">
                                                                     <div className="flex items-center justify-center gap-1.5">
                                                                         {isStudentPortal ? (
                                                                             row.payment_id ? (
@@ -1607,7 +1607,7 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
                                                                 const canPay = !hasPayment && Number(row.balance || 0) > 0;
 
                                                                 return (
-                                                                    <TableCell className="sticky right-0 z-20 w-[110px] min-w-[110px] max-w-[110px] bg-background group-hover:bg-muted/50 text-center py-4 border-b transition-colors">
+                                                                    <TableCell className="sticky right-0 z-20 w-[110px] min-w-[110px] max-w-[110px] bg-background group-hover:bg-slate-50 dark:group-hover:bg-slate-900 text-center py-4 border-b transition-colors">
                                                                         {canPay ? (
                                                                             isStudentPortal ? (
                                                                                 <Button
@@ -1821,7 +1821,7 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
                                     />
                                     {/* Grand Total Row */}
                                     <TableRow className="bg-muted/80 hover:bg-muted/80 border-t-2">
-                                        <TableCell className="sticky left-0 z-20 w-[150px] min-w-[150px] max-w-[150px] bg-muted/95 group-hover:bg-muted px-4 py-4 font-black text-sm border-r border-b shadow-[3px_0_8px_-2px_rgba(0,0,0,0.08)]">
+                                        <TableCell className="sticky left-0 z-20 w-[150px] min-w-[150px] max-w-[150px] bg-slate-100 dark:bg-slate-900 group-hover:bg-slate-100 dark:group-hover:bg-slate-900 px-4 py-4 font-black text-sm border-r border-b shadow-[3px_0_8px_-2px_rgba(0,0,0,0.08)]">
                                             Grand Total
                                         </TableCell>
                                         <TableCell className="text-right py-4 tabular-nums text-sm font-bold border-r border-b bg-amber-500/[0.02]">—</TableCell>
@@ -1886,8 +1886,8 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
                                                             className={cn(
                                                                 "py-4 border-b",
                                                                 col.key !== "action" && "border-r",
-                                                                isAction && "sticky right-0 z-20 w-[110px] min-w-[110px] max-w-[110px] bg-muted/95 group-hover:bg-muted",
-                                                                isReceipts && "sticky right-[110px] z-20 w-[160px] min-w-[160px] max-w-[160px] bg-muted/95 group-hover:bg-muted border-l border-r shadow-[-3px_0_8px_-2px_rgba(0,0,0,0.08)]"
+                                                                isAction && "sticky right-0 z-20 w-[110px] min-w-[110px] max-w-[110px] bg-slate-100 dark:bg-slate-900 group-hover:bg-slate-100 dark:group-hover:bg-slate-900",
+                                                                isReceipts && "sticky right-[110px] z-20 w-[160px] min-w-[160px] max-w-[160px] bg-slate-100 dark:bg-slate-900 group-hover:bg-slate-100 dark:group-hover:bg-slate-900 border-l border-r shadow-[-3px_0_8px_-2px_rgba(0,0,0,0.08)]"
                                                             )}
                                                         />
                                                     );

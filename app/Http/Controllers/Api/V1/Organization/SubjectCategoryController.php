@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Api\V1\Organization;
 
 use Illuminate\Http\Request;
 use App\Models\SubjectCategory;
+use App\Support\InstitutionContext;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Api\V1\BaseController;
+use Illuminate\Validation\Rule;
 
 /**
  * @OA\Tag(name="Subject Categories", description="Manage Categories like MJC, MIC, AEC, etc.")
@@ -75,10 +77,18 @@ class SubjectCategoryController extends BaseController
      */
     public function store(Request $request)
     {
+        $institutionId = InstitutionContext::getActiveInstitutionId($request->user());
         $validated = $request->validate([
             'name' => 'required|string|max:100',
-            'code' => 'required|string|max:20|unique:subject_categories,code',
+            'code' => [
+                'required', 'string', 'max:20',
+                Rule::unique('subject_categories', 'code')->where('institution_id', $institutionId),
+            ],
         ]);
+
+        if ($institutionId) {
+            $validated['institution_id'] = $institutionId;
+        }
 
         return $this->created(SubjectCategory::create($validated));
     }
@@ -127,9 +137,13 @@ class SubjectCategoryController extends BaseController
      */
     public function update(Request $request, SubjectCategory $subjectCategory)
     {
+        $institutionId = $subjectCategory->institution_id ?: InstitutionContext::getActiveInstitutionId($request->user());
         $validated = $request->validate([
             'name' => 'sometimes|string|max:100',
-            'code' => 'sometimes|string|max:20|unique:subject_categories,code,' . $subjectCategory->id,
+            'code' => [
+                'sometimes', 'string', 'max:20',
+                Rule::unique('subject_categories', 'code')->where('institution_id', $institutionId)->ignore($subjectCategory->id),
+            ],
         ]);
 
         $subjectCategory->update($validated);

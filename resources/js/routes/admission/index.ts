@@ -218,6 +218,77 @@ heads.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     heads.form = headsForm
 /**
  * @see routes/web.php:326
+ * @route '/admission/online-applications'
+ */
+export const onlineApplications = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: onlineApplications.url(options),
+    method: 'get',
+})
+
+onlineApplications.definition = {
+    methods: ["get","head"],
+    url: '/admission/online-applications',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+ * @see routes/web.php:326
+ * @route '/admission/online-applications'
+ */
+onlineApplications.url = (options?: RouteQueryOptions) => {
+    return onlineApplications.definition.url + queryParams(options)
+}
+
+/**
+ * @see routes/web.php:326
+ * @route '/admission/online-applications'
+ */
+onlineApplications.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: onlineApplications.url(options),
+    method: 'get',
+})
+/**
+ * @see routes/web.php:326
+ * @route '/admission/online-applications'
+ */
+onlineApplications.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: onlineApplications.url(options),
+    method: 'head',
+})
+
+    /**
+ * @see routes/web.php:326
+ * @route '/admission/online-applications'
+ */
+    const onlineApplicationsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: onlineApplications.url(options),
+        method: 'get',
+    })
+
+            /**
+ * @see routes/web.php:326
+ * @route '/admission/online-applications'
+ */
+        onlineApplicationsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: onlineApplications.url(options),
+            method: 'get',
+        })
+            /**
+ * @see routes/web.php:326
+ * @route '/admission/online-applications'
+ */
+        onlineApplicationsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: onlineApplications.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    onlineApplications.form = onlineApplicationsForm
+/**
+ * @see routes/web.php:327
  * @route '/admission/applications'
  */
 export const applications = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -231,7 +302,7 @@ applications.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:326
+ * @see routes/web.php:327
  * @route '/admission/applications'
  */
 applications.url = (options?: RouteQueryOptions) => {
@@ -239,7 +310,7 @@ applications.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:326
+ * @see routes/web.php:327
  * @route '/admission/applications'
  */
 applications.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -247,7 +318,7 @@ applications.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/web.php:326
+ * @see routes/web.php:327
  * @route '/admission/applications'
  */
 applications.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -256,7 +327,7 @@ applications.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
     /**
- * @see routes/web.php:326
+ * @see routes/web.php:327
  * @route '/admission/applications'
  */
     const applicationsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -265,7 +336,7 @@ applications.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     })
 
             /**
- * @see routes/web.php:326
+ * @see routes/web.php:327
  * @route '/admission/applications'
  */
         applicationsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -273,7 +344,7 @@ applications.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
             method: 'get',
         })
             /**
- * @see routes/web.php:326
+ * @see routes/web.php:327
  * @route '/admission/applications'
  */
         applicationsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -288,7 +359,7 @@ applications.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     
     applications.form = applicationsForm
 /**
- * @see routes/web.php:333
+ * @see routes/web.php:334
  * @route '/admission/promotions'
  */
 export const promotions = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -302,7 +373,7 @@ promotions.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:333
+ * @see routes/web.php:334
  * @route '/admission/promotions'
  */
 promotions.url = (options?: RouteQueryOptions) => {
@@ -310,7 +381,7 @@ promotions.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:333
+ * @see routes/web.php:334
  * @route '/admission/promotions'
  */
 promotions.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -318,7 +389,7 @@ promotions.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/web.php:333
+ * @see routes/web.php:334
  * @route '/admission/promotions'
  */
 promotions.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -327,7 +398,7 @@ promotions.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
     /**
- * @see routes/web.php:333
+ * @see routes/web.php:334
  * @route '/admission/promotions'
  */
     const promotionsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -336,7 +407,7 @@ promotions.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     })
 
             /**
- * @see routes/web.php:333
+ * @see routes/web.php:334
  * @route '/admission/promotions'
  */
         promotionsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -344,7 +415,7 @@ promotions.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
             method: 'get',
         })
             /**
- * @see routes/web.php:333
+ * @see routes/web.php:334
  * @route '/admission/promotions'
  */
         promotionsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -359,7 +430,7 @@ promotions.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     
     promotions.form = promotionsForm
 /**
- * @see routes/web.php:334
+ * @see routes/web.php:335
  * @route '/admission/readmissions'
  */
 export const readmissions = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -373,7 +444,7 @@ readmissions.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:334
+ * @see routes/web.php:335
  * @route '/admission/readmissions'
  */
 readmissions.url = (options?: RouteQueryOptions) => {
@@ -381,7 +452,7 @@ readmissions.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:334
+ * @see routes/web.php:335
  * @route '/admission/readmissions'
  */
 readmissions.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -389,7 +460,7 @@ readmissions.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/web.php:334
+ * @see routes/web.php:335
  * @route '/admission/readmissions'
  */
 readmissions.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -398,7 +469,7 @@ readmissions.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
     /**
- * @see routes/web.php:334
+ * @see routes/web.php:335
  * @route '/admission/readmissions'
  */
     const readmissionsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -407,7 +478,7 @@ readmissions.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     })
 
             /**
- * @see routes/web.php:334
+ * @see routes/web.php:335
  * @route '/admission/readmissions'
  */
         readmissionsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -415,7 +486,7 @@ readmissions.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
             method: 'get',
         })
             /**
- * @see routes/web.php:334
+ * @see routes/web.php:335
  * @route '/admission/readmissions'
  */
         readmissionsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -504,6 +575,7 @@ const admission = {
     stats: Object.assign(stats, stats),
 manageCourse: Object.assign(manageCourse, manageCourse),
 heads: Object.assign(heads, headsC7aea8),
+onlineApplications: Object.assign(onlineApplications, onlineApplications),
 applications: Object.assign(applications, applications17f98b),
 promotions: Object.assign(promotions, promotions),
 readmissions: Object.assign(readmissions, readmissions9e9812),

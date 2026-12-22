@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1\Organization;
 
 use App\Models\Session;
 use App\Services\AcademicCalendarService;
+use App\Support\InstitutionContext;
 use App\Traits\BelongsToDefaultInstitution;
 use App\Traits\Filterable;
 use Illuminate\Http\Request;
@@ -45,7 +46,14 @@ class SessionController extends BaseController
      */
    public function index(Request $request): JsonResponse
     {
+        $institutionId = $request->input('institution_id')
+            ?: InstitutionContext::getActiveInstitutionId($request->user());
+
         $query = Session::query();
+
+        if ($institutionId) {
+            $query->where('academic_sessions.institution_id', $institutionId);
+        }
 
         // Filter by Stream's duration if stream_id provided
         $query->when($request->filled('stream_id'), function ($q) use ($request) {
@@ -62,18 +70,27 @@ class SessionController extends BaseController
     }
 
 
-    public function publicIndex(){
-        $data = Session::where('status', 1)->get();
-        return $this->success($data);
+    public function publicIndex(Request $request): JsonResponse
+    {
+        $institutionId = $request->input('institution_id')
+            ?: InstitutionContext::getActiveInstitutionId();
+
+        $query = Session::where('status', 1);
+        if ($institutionId) {
+            $query->where('institution_id', $institutionId);
+        }
+
+        return $this->success($query->get());
     }
 
     /**
      * Return the current academic session for the institution (is_current = true, status active).
      * Used by Application Desk and other flows that require a single "current" session.
      */
-    public function current(): JsonResponse
+    public function current(Request $request): JsonResponse
     {
-        $institutionId = self::getActiveInstitutionId(auth()->user());
+        $institutionId = $request->input('institution_id')
+            ?: self::getActiveInstitutionId(auth()->user() ?? $request->user());
 
         $session = $institutionId
             ? $this->academicCalendarService->resolveCurrentSession($institutionId)
@@ -91,12 +108,13 @@ class SessionController extends BaseController
      */
     public function suggestedYears(Request $request): JsonResponse
     {
-        $institutionId = self::getActiveInstitutionId($request->user());
+        $institutionId = $request->input('institution_id')
+            ?: self::getActiveInstitutionId($request->user());
         if (!$institutionId) {
             return $this->error('Institution context required.', 422);
         }
 
-        $durationYears = max(1, (int) $request->query('duration_years', 4));
+        $durationYears = max(1, (int) $request->query('duration_years', 1));
 
         return $this->success(
             $this->academicCalendarService->suggestSessionForDuration($institutionId, $durationYears)
@@ -123,7 +141,15 @@ class SessionController extends BaseController
      */
     public function store(Request $request): JsonResponse
     {
-        // 1. Strict Validation
+        $institutionId = $request->input('institution_id')
+            ?: InstitutionContext::getActiveInstitutionId($request->user());
+
+        if (!$institutionId && !config('ems.multi_institution_mode')) {
+            $defaultId = config('ems.default_institution_id');
+            $institutionId = ($defaultId !== null && $defaultId !== '') ? (int) $defaultId : null;
+        }
+
+        // 1. Strict Validation scoped to institution
         $validated = $request->validate([
             'institution_id' => 'nullable|exists:institutions,id',
             'start_year' => [
@@ -131,31 +157,29 @@ class SessionController extends BaseController
                 'integer',
                 'min:1900',
                 'max:2100',
-                // Multi-column unique check: College + Start + End
-                Rule::unique('academic_sessions')->where(function ($query) use ($request) {
-                    return $query->where('end_year', $request->end_year);
+                // Multi-column unique check: Institution + Start + End
+                Rule::unique('academic_sessions', 'start_year')->where(function ($query) use ($request, $institutionId) {
+                    $query->where('end_year', $request->end_year);
+                    if ($institutionId) {
+                        $query->where('institution_id', $institutionId);
+                    } else {
+                        $query->whereNull('institution_id');
+                    }
+                    return $query;
                 }),
             ],
             'end_year' => 'required|integer|min:1900|max:2100|gte:start_year',
         ], [
             'end_year.gte' => 'End year must be greater than or equal to start year.',
-            'start_year.unique' => "The session {$request->start_year}-{$request->end_year} already exists for this college.",
+            'start_year.unique' => "The session {$request->start_year}-{$request->end_year} already exists for this institution.",
         ]);
 
         // 2. Data Preparation
+        $validated['institution_id'] = $institutionId;
         $validated['name'] = $validated['start_year'] . '-' . $validated['end_year'];
         $validated['duration_months'] = ($validated['end_year'] - $validated['start_year']) * 12;
 
-        // 3. Optional: Future is_current logic (abhi commented hai)
-        /*
-        if ($request->is_current ?? false) {
-            Session::where('institution_id', $validated['institution_id'] ?? null)
-                   ->update(['is_current' => false]);
-            $validated['is_current'] = true;
-        }
-        */
-
-        // 4. Create Session
+        // 3. Create Session
         $session = Session::create($validated);
 
         return $this->created($session, "Academic session {$session->name} created with {$session->duration} years duration.");
@@ -196,6 +220,9 @@ class SessionController extends BaseController
      */
     public function update(Request $request, Session $session): JsonResponse
     {
+        $institutionId = $request->input('institution_id')
+            ?: ($session->institution_id ?: InstitutionContext::getActiveInstitutionId($request->user()));
+
         $validated = $request->validate([
             'status' => 'sometimes|integer|in:0,1',
             'start_year' => [
@@ -203,17 +230,23 @@ class SessionController extends BaseController
                 'integer',
                 'min:1900',
                 'max:2100',
-                // Unique check: College + Start + End excluding current
-                Rule::unique('academic_sessions')->where(function ($query) use ($request, $session) {
+                // Unique check: Institution + Start + End excluding current
+                Rule::unique('academic_sessions', 'start_year')->where(function ($query) use ($request, $session, $institutionId) {
                     $start = $request->start_year ?? $session->start_year;
                     $end = $request->end_year ?? $session->end_year;
-                    return $query->where('start_year', $start)
+                    $query->where('start_year', $start)
                         ->where('end_year', $end);
+                    if ($institutionId) {
+                        $query->where('institution_id', $institutionId);
+                    } else {
+                        $query->whereNull('institution_id');
+                    }
+                    return $query;
                 })->ignore($session->id),
             ],
             'end_year' => 'sometimes|integer|min:1900|max:2100|gte:start_year',
         ], [
-            'start_year.unique' => 'This session combination already exists.',
+            'start_year.unique' => 'This session combination already exists for this institution.',
         ]);
 
         // 1. Auto Update Name and Duration if start_year or end_year changed
@@ -224,14 +257,6 @@ class SessionController extends BaseController
             $validated['name'] = $start . '-' . $end;
             $validated['duration_months'] = ($end - $start) * 12;
         }
-
-        // 2. Is Current logic 
-        // if ($request->is_current ?? false) {
-        //     Session::where('institution_id', $session->institution_id)
-        //            ->where('id', '!=', $session->id)
-        //            ->update(['is_current' => false]);
-        //     $validated['is_current'] = true;
-        // }
 
         $session->update($validated);
 

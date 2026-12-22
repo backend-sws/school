@@ -19,8 +19,12 @@ interface AcademicsTabsProps {
 }
 
 import { Button } from '@/components/ui/button';
+import { useInstitution } from '@/hooks/use-institution';
 
 export function AcademicsTabs({ activeTab, onTabChange }: AcademicsTabsProps) {
+    const { type } = useInstitution();
+    const isSchool = type === 'school' || !type;
+
     return (
         <div className="w-full overflow-x-auto scrollbar-thin">
             <div className="flex gap-2 p-1 bg-muted/50 rounded-xl border border-border/50 min-w-max">
@@ -30,13 +34,15 @@ export function AcademicsTabs({ activeTab, onTabChange }: AcademicsTabsProps) {
                         variant={activeTab === tab.id ? 'default' : 'ghost'}
                         onClick={() => onTabChange(tab.id)}
                         className={`
-                            flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium
+                            flex items-center gap-2 px-4 py-2 rounded-md text-xs sm:text-sm font-semibold
                             transition-all duration-200 whitespace-nowrap h-auto
-                            ${activeTab !== tab.id && 'text-muted-foreground hover:text-foreground hover:bg-accent/50'}
+                            ${activeTab === tab.id
+                                ? 'bg-[#DC2626] hover:bg-[#B91C1C] text-white'
+                                : 'text-slate-600 dark:text-muted-foreground hover:text-[#DC2626] hover:bg-white dark:hover:bg-muted'}
                         `}
                     >
                         <span className="text-base">{tab.icon}</span>
-                        <span>{tab.label}</span>
+                        <span>{tab.id === 'courses' && isSchool ? 'Classes' : tab.label}</span>
                     </Button>
                 ))}
             </div>

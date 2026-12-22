@@ -18,6 +18,7 @@ import type { LayoutKey } from "./layout-factory";
 export const PAGE_LAYOUT_MAP: Record<string, LayoutKey> = {
     // ── Auth ─────────────────────────────────────────
     "auth/":                "auth",
+    "student-portal/auth/": "auth",
 
     // ── Onboarding ───────────────────────────────────
     "Onboarding/":          "onboarding",
@@ -26,13 +27,23 @@ export const PAGE_LAYOUT_MAP: Record<string, LayoutKey> = {
     "student-portal/":      "admin",
 
     // ── Public / Landing ─────────────────────────────
-    "Landing/":             "public",
-    "main-landing":         "public",
-    "welcome":              "public",
-    "about-us":             "public",
-    "contact":              "public",
-    "gallery":              "public",
-    "academics/index":      "public",
+    "Landing/":                 "public",
+    "main-landing":             "public",
+    "welcome":                  "public",
+    "about-us":                 "public",
+    "contact":                  "public",
+    "gallery":                  "public",
+    "academics/index":          "public",
+    "approval":                 "public",
+    "departments/index":        "public",
+    "facilities/index":         "public",
+    "training-placement/index": "public",
+    "apply":                    "public",
+    "public-fee-payment":       "public",
+    "sitemap":                  "public",
+
+    // ── Errors (Public header + footer) ──────────────
+    "errors/":                  "public",
 
     // ── Legal / Policy ───────────────────────────────
     "Legal/":               "legal",
@@ -73,12 +84,9 @@ export const PAGE_LAYOUT_MAP: Record<string, LayoutKey> = {
     "examination/":         "admin",
     "admission/":           "admin",
     "analytics/":           "admin",
-    "approval":             "admin",
     "attendance/":          "admin",
     "billing/":             "admin",
     "certificates/":        "admin",
-    "departments/":         "admin",
-    "facilities/":          "admin",
     "fee-payment/":         "admin",
     "grievances/":          "admin",
     "inventory/":           "admin",
@@ -91,7 +99,6 @@ export const PAGE_LAYOUT_MAP: Record<string, LayoutKey> = {
     "question-bank/":       "admin",
     "students/":            "admin",
     "timetable/":           "admin",
-    "training-placement/":  "admin",
     "transport/":           "admin",
     "hostel/":              "admin",
     "gate-security/":       "admin",

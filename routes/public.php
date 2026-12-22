@@ -23,3 +23,6 @@ Route::get('/departments', [WebsiteController::class, 'departments'])->name('dep
 Route::get('/facilities', [WebsiteController::class, 'facilities'])->name('facilities');
 Route::get('/training-placement', [WebsiteController::class, 'trainingPlacement'])->name('training-placement');
 Route::get('/apply', [WebsiteController::class, 'apply'])->name('apply');
+Route::get('/track', fn() => redirect('/apply?tab=track'))->name('track');
+Route::get('/fee-payment', [WebsiteController::class, 'feePayment'])->name('public.fee-payment');
+Route::get('/sitemap', [WebsiteController::class, 'sitemap'])->name('public.sitemap');

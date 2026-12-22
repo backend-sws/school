@@ -19,7 +19,18 @@ const setCookie = (name: string, value: string, days = 365) => {
     document.cookie = `${name}=${value};path=/;max-age=${maxAge};SameSite=Lax`;
 };
 
-const applyTheme = (appearance: Appearance) => {
+export const getStoredAppearance = (): Appearance => {
+    if (typeof window === 'undefined') return 'light';
+    try {
+        const stored = (localStorage.getItem('appearance') || localStorage.getItem('app-mode')) as Appearance | null;
+        if (stored === 'dark' || stored === 'light' || stored === 'system') {
+            return stored;
+        }
+    } catch (e) {}
+    return 'light'; // Default to light mode for school management portal
+};
+
+export const applyTheme = (appearance: Appearance) => {
     const isDark =
         appearance === 'dark' || (appearance === 'system' && prefersDark());
 
@@ -36,48 +47,43 @@ const mediaQuery = () => {
 };
 
 const handleSystemThemeChange = () => {
-    const currentAppearance = localStorage.getItem('appearance') as Appearance;
-    applyTheme(currentAppearance || 'system');
+    const currentAppearance = getStoredAppearance();
+    if (currentAppearance === 'system') {
+        applyTheme('system');
+    }
 };
 
 export function initializeTheme() {
-    const savedAppearance =
-        (localStorage.getItem('appearance') as Appearance) || 'system';
-
+    const savedAppearance = getStoredAppearance();
     applyTheme(savedAppearance);
 
-    // Add the event listener for system theme changes...
     mediaQuery()?.addEventListener('change', handleSystemThemeChange);
 }
 
 export function useAppearance() {
-    const [appearance, setAppearance] = useState<Appearance>('system');
+    const [appearance, setAppearance] = useState<Appearance>(() => getStoredAppearance());
 
     const updateAppearance = useCallback((mode: Appearance) => {
         setAppearance(mode);
 
-        // Store in localStorage for client-side persistence...
-        localStorage.setItem('appearance', mode);
+        try {
+            // Keep both keys in sync for complete consistency across app
+            localStorage.setItem('appearance', mode);
+            localStorage.setItem('app-mode', mode === 'dark' ? 'dark' : 'light');
+        } catch (e) {}
 
-        // Store in cookie for SSR...
         setCookie('appearance', mode);
-
         applyTheme(mode);
     }, []);
 
     useEffect(() => {
-        const savedAppearance = localStorage.getItem(
-            'appearance',
-        ) as Appearance | null;
+        const saved = getStoredAppearance();
+        updateAppearance(saved);
 
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        updateAppearance(savedAppearance || 'system');
+        const mq = mediaQuery();
+        mq?.addEventListener('change', handleSystemThemeChange);
 
-        return () =>
-            mediaQuery()?.removeEventListener(
-                'change',
-                handleSystemThemeChange,
-            );
+        return () => mq?.removeEventListener('change', handleSystemThemeChange);
     }, [updateAppearance]);
 
     return { appearance, updateAppearance } as const;

@@ -1,6 +1,7 @@
 import { Phone, Mail, MapPin, FileText, Users, Briefcase, Target, Award } from 'lucide-react';
 import { useInstitution } from '@/hooks/use-institution';
 import PublicLayout from '@/layouts/public/public-layout';
+import { PublicPageHero } from '@/components/landing/public-page-hero';
 import { cn } from '@/lib/utils';
 
 // Types for backend props
@@ -61,32 +62,12 @@ export default function TrainingPlacement({
             title={`Training & Placement | ${name}`}
             description={`Training & Placement Cell at ${name}. Internships, industry partnerships, placement support, and career guidance. ${affiliation}.`}
         >
-            {/* Hero Section */}
-            <section className="relative py-16 md:py-24 bg-background overflow-hidden">
-                <div className="absolute inset-0 z-0 select-none pointer-events-none">
-                    <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
-                </div>
-
-                <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
-                    <div className="inline-block px-4 py-1.5 mb-6 text-[10px] font-bold tracking-[0.2em] text-primary uppercase bg-primary/10 rounded-full border border-primary/20">
-                        {placementAbout?.subtitle || 'Bridging Academics and Industry'}
-                    </div>
-
-                    <h1 className="text-4xl md:text-6xl font-bold font-serif mb-6 text-foreground tracking-tight">
-                        {placementAbout?.title || 'Training & Placement Cell'}
-                    </h1>
-
-                    <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-                        {placementAbout?.mission || 'Empowering students with skills and opportunities.'}
-                    </p>
-
-                    <nav className="flex justify-center items-center space-x-3 text-xs font-bold uppercase tracking-widest text-muted-foreground/50">
-                        <a href="/" className="hover:text-primary transition-colors">Home</a>
-                        <span className="w-1 h-1 rounded-full bg-border" />
-                        <span className="text-foreground">Training & Placement</span>
-                    </nav>
-                </div>
-            </section>
+            <PublicPageHero
+                badge={placementAbout?.subtitle || 'Bridging Academics & Career'}
+                title={placementAbout?.title || 'Training & Placement Cell'}
+                description={placementAbout?.mission || 'Empowering students with practical guidance, mentorship, and career opportunities.'}
+                breadcrumb="Training & Placement"
+            />
 
             {/* Content Container */}
             <div className="mx-auto max-w-[1440px] px-4 md:px-8">

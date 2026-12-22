@@ -7,6 +7,8 @@ function buildSessionParams(filter: Record<string, any> = {}) {
   const params: Record<string, any> = {};
   if (filter.page != null) params.page = filter.page;
   if (filter.perPage != null) params.per_page = filter.perPage;
+  if (filter.institution_id != null) params.institution_id = filter.institution_id;
+  if (filter.stream_id != null) params.stream_id = filter.stream_id;
 
   const searchVal = typeof filter.search === "string" ? filter.search : "";
   if (searchVal && searchVal !== "__all__") {

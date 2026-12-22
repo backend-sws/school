@@ -15,8 +15,8 @@ export function QuickLinksGrid() {
         <SectionCard
             title="Quick Links"
             subtitle="Important resources & portals"
-            icon={<LinkIcon className="h-6 w-6" />}
-            iconBgClass="bg-primary/10 text-primary"
+            icon={<LinkIcon className="h-5 w-5" />}
+            accent="indigo"
             footerLabel="Explore All Portals"
             footerHref="#"
         >

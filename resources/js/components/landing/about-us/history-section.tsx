@@ -1,97 +1,112 @@
 import { History, Milestone, CalendarDays } from 'lucide-react';
 import { useInstitution } from '@/hooks/use-institution';
+import { htmlToPlainText } from '@/lib/utils';
 
 interface HistorySectionProps {
     history?: string;
     image?: string;
-    logo?: string;
     established?: string;
 }
 
-export function HistorySection({ history, image, logo, established = '1978' }: HistorySectionProps) {
-    const { name: institutionName } = useInstitution();
-    const yearsSince = new Date().getFullYear() - parseInt(established);
+export function HistorySection({ history, image, established }: HistorySectionProps) {
+    const { name: institutionName, type, location } = useInstitution();
+    const isSchool = type === 'school' || !type;
+    const estYear = established ? parseInt(established, 10) : NaN;
+    const yearsSince = !Number.isNaN(estYear) && estYear > 1800 ? Math.max(1, new Date().getFullYear() - estYear) : null;
+    const customHistory = htmlToPlainText(history)?.trim();
+
+    const milestones = [
+        {
+            icon: History,
+            title: 'Strong Foundations',
+            body: `${established ? `Established in ${established}, ` : ''}${institutionName || 'our institution'}${location ? ` in ${location}` : ''} was founded with a commitment to disciplined academics and character formation.`,
+        },
+        {
+            icon: Milestone,
+            title: isSchool ? 'Academic & Entrance Excellence' : 'Academic Evolution',
+            body: isSchool
+                ? 'Alongside core school curricula, our structured mentoring prepares students for prestigious entrance examinations while nurturing confident communication and analytical thinking.'
+                : 'Over the years, the institution has expanded its programs, faculty expertise, and student support systems to promote academic distinction.',
+        },
+        {
+            icon: CalendarDays,
+            title: 'Modern Learning Environment',
+            body: 'Today, we blend interactive classrooms, digital campus management, and attentive mentorship while staying grounded in strong values and personal care.',
+        },
+    ];
 
     return (
-        <section className="py-24 bg-background overflow-hidden">
+        <section className="py-12 md:py-16 bg-white dark:bg-card overflow-hidden">
             <div className="max-w-[1440px] mx-auto px-4 md:px-8">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     {/* Content Column */}
-                    <div className="order-2 lg:order-1">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-primary/10 border border-primary/20 text-primary text-[10px] font-bold uppercase tracking-widest mb-6">
-                            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                    <div className="lg:col-span-7 order-2 lg:order-1">
+                        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 text-[#DC2626] text-[11px] font-bold uppercase tracking-wider mb-4">
                             Our Journey
-                        </div>
+                        </span>
 
-                        <h2 className="text-4xl md:text-5xl font-bold font-serif mb-8 text-foreground leading-tight">
-                            A Legacy of Knowledge <br />
-                            <span className="text-primary italic">Since {established}</span>
+                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-4 text-slate-900 dark:text-white tracking-tight leading-tight">
+                            A Legacy of Learning{' '}
+                            {established && (
+                                <span className="text-[#DC2626]">Since {established}</span>
+                            )}
                         </h2>
 
-                        <div className="space-y-8 text-muted-foreground leading-relaxed">
-                            <div className="flex gap-6">
-                                <div className="shrink-0 w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mt-1">
-                                    <History className="w-6 h-6" />
-                                </div>
-                                <div>
-                                    <h4 className="text-lg font-bold text-foreground mb-2">Historical Foundations</h4>
-                                    <p>
-                                        Established in {established}, {institutionName || 'our institution'} was founded with a vision to provide quality education to the youth of the region.
-                                    </p>
-                                </div>
-                            </div>
+                        {customHistory && (
+                            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-6 p-4 rounded-xl bg-slate-50 dark:bg-muted/40 border border-slate-200 dark:border-border">
+                                {customHistory}
+                            </p>
+                        )}
 
-                            <div className="flex gap-6">
-                                <div className="shrink-0 w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mt-1">
-                                    <Milestone className="w-6 h-6" />
-                                </div>
-                                <div>
-                                    <h4 className="text-lg font-bold text-foreground mb-2">Academic Evolution</h4>
-                                    <p>
-                                        From its humble beginnings, the institution has evolved into a premier educational unit, offering diverse programs and fostering academic excellence.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div className="flex gap-6">
-                                <div className="shrink-0 w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mt-1">
-                                    <CalendarDays className="w-6 h-6" />
-                                </div>
-                                <div>
-                                    <h4 className="text-lg font-bold text-foreground mb-2">Modern Era</h4>
-                                    <p>
-                                        Today, we stand as a beacon of modern learning, integrating digital resources and contemporary teaching methodologies while remaining steadfast in our cultural roots.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Image Column/Decoration */}
-                    <div className="order-1 lg:order-2">
-                        <div className="relative">
-                            {/* Decorative Background Elements */}
-                            <div className="absolute -top-10 -right-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10" />
-                            <div className="absolute -bottom-10 -left-10 w-64 h-64 bg-primary/10 rounded-full blur-3xl -z-10" />
-
-                            {/* Multi-image/Styled Image Holder */}
-                            <div className="relative rounded-3xl overflow-hidden border border-border shadow-2xl bg-muted">
-                                <img
-                                    src={image || "https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1466&auto=format&fit=crop"}
-                                    alt="College History"
-                                    className="w-full aspect-[4/3] object-cover opacity-80"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-10">
-                                    <div className="text-white">
-                                        <div className="text-4xl font-bold font-serif mb-1">{yearsSince}+ Years</div>
-                                        <div className="text-sm font-bold uppercase tracking-widest opacity-80">Of Educational Service</div>
+                        <div className="space-y-4 mt-6">
+                            {milestones.map((item) => {
+                                const Icon = item.icon;
+                                return (
+                                    <div
+                                        key={item.title}
+                                        className="flex gap-4 p-4 sm:p-5 rounded-xl bg-slate-50/70 dark:bg-muted/30 border border-slate-200 dark:border-border border-l-4 border-l-[#DC2626]"
+                                    >
+                                        <div className="shrink-0 w-10 h-10 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-100 dark:border-red-900/40 flex items-center justify-center text-[#DC2626]">
+                                            <Icon className="w-5 h-5" />
+                                        </div>
+                                        <div>
+                                            <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1">
+                                                {item.title}
+                                            </h3>
+                                            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                                {item.body}
+                                            </p>
+                                        </div>
                                     </div>
+                                );
+                            })}
+                        </div>
+                    </div>
+
+                    {/* Image Column */}
+                    <div className="lg:col-span-5 order-1 lg:order-2">
+                        <div className="relative rounded-xl overflow-hidden border border-slate-200 dark:border-border border-b-4 border-b-[#DC2626] shadow-md bg-slate-900">
+                            <img
+                                src={
+                                    image ||
+                                    'https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=80&w=1466&auto=format&fit=crop'
+                                }
+                                alt={`${institutionName || 'Campus'} Journey`}
+                                className="w-full aspect-[4/3] object-cover"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/90 via-[#0F172A]/25 to-transparent flex flex-col justify-end p-6 sm:p-8">
+                                <span className="inline-block w-fit px-2.5 py-1 mb-2 text-[10px] font-extrabold uppercase tracking-wider bg-[#FACC15] text-[#0F172A] rounded">
+                                    {established ? `Estd. ${established}` : 'Academic Excellence'}
+                                </span>
+                                <div className="text-2xl sm:text-3xl font-extrabold text-white">
+                                    {yearsSince ? `${yearsSince}+ Years of Dedication` : 'Shaping Bright Futures'}
+                                </div>
+                                <div className="text-xs sm:text-sm font-medium text-slate-200 mt-1">
+                                    Discipline, Values &amp; All-Round Student Growth
                                 </div>
                             </div>
                         </div>
                     </div>
-
                 </div>
             </div>
         </section>

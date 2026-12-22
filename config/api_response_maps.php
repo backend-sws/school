@@ -313,6 +313,8 @@ return [
             'receipt_no',
             'payment_mode',
             'payment_date',
+            'is_credit_settled',
+            'remarks',
             'status',
             'reverted_payments',
             'ad_hoc_charges',

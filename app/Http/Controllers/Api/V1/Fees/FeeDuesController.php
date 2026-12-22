@@ -376,6 +376,13 @@ class FeeDuesController extends BaseController
                 if (isset($matrixResult['error'])) {
                     continue;
                 }
+
+                // If student has no overall pending dues (fee paid in full or credit), do not list as overdue!
+                $totalPending = (float) ($matrixResult['total_pending'] ?? 0);
+                if ($totalPending <= 0) {
+                    continue;
+                }
+
                 $expected = (float) ($matrixResult['periodExpected'] ?? 0);
                 $frequency = $matrixResult['frequency'] ?? null;
                 $dueDate = $this->feeCollectionService->getDueDateForPeriod($institutionId, $periodKey, $frequency);
@@ -385,6 +392,11 @@ class FeeDuesController extends BaseController
 
                 $periodDues = $this->feeCollectionService->getPeriodDuesForStudent($student, $periodKey, $expected, $matrixResult);
                 if ($periodDues['balance'] <= 0) {
+                    continue;
+                }
+
+                $displayBalance = min((float) $periodDues['balance'], $totalPending);
+                if ($displayBalance <= 0) {
                     continue;
                 }
 
@@ -398,7 +410,7 @@ class FeeDuesController extends BaseController
                     'due_date' => $dueDate->toDateString(),
                     'expected_amount' => $periodDues['expected'],
                     'paid_amount' => $periodDues['paid'],
-                    'balance' => $periodDues['balance'],
+                    'balance' => $displayBalance,
                 ];
             }
         }
@@ -473,6 +485,13 @@ class FeeDuesController extends BaseController
             if (isset($matrixResult['error'])) {
                 continue;
             }
+
+            // If student has no overall pending dues (fee paid in full or credit), NEVER send reminder!
+            $totalPending = (float) ($matrixResult['total_pending'] ?? 0);
+            if ($totalPending <= 0) {
+                continue;
+            }
+
             $expected = (float) ($matrixResult['periodExpected'] ?? 0);
             $periodDues = $this->feeCollectionService->getPeriodDuesForStudent($student, $periodKey, $expected, $matrixResult);
             $dueDate = $this->feeCollectionService->getDueDateForPeriod($institutionId, $periodKey, $matrixResult['frequency'] ?? null);
@@ -480,6 +499,13 @@ class FeeDuesController extends BaseController
             if ($periodDues['balance'] <= 0) {
                 continue;
             }
+
+            // True balance to notify cannot exceed current total pending dues
+            $notifyBalance = min((float) $periodDues['balance'], $totalPending);
+            if ($notifyBalance <= 0) {
+                continue;
+            }
+            $periodDues['balance'] = $notifyBalance;
 
             $recipients = $this->recipientResolver->recipientsForStudent($student);
 
@@ -492,7 +518,7 @@ class FeeDuesController extends BaseController
                             $periodKey,
                             $dueDate,
                             $periodDues['expected'],
-                            $periodDues['balance'],
+                            $notifyBalance,
                             $institutionId,
                             $ledger,
                         ));
@@ -502,7 +528,7 @@ class FeeDuesController extends BaseController
                             $periodKey,
                             $dueDate,
                             $periodDues['expected'],
-                            $periodDues['balance'],
+                            $notifyBalance,
                             $institutionId,
                             $ledger,
                             $payBeforeDate,

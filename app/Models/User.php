@@ -225,7 +225,11 @@ class User extends Authenticatable
      */
     public function isGlobal(): bool
     {
-        return $this->roles()->whereHas('roleScopes', fn($q) => $q->where('scope_type', 'global'))->exists();
+        return \Illuminate\Support\Facades\DB::table('user_roles')
+            ->join('role_scopes', 'user_roles.role_id', '=', 'role_scopes.role_id')
+            ->where('user_roles.user_id', $this->id)
+            ->where('role_scopes.scope_type', 'global')
+            ->exists();
     }
 
     /**

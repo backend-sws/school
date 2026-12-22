@@ -54,7 +54,7 @@ export const HEAD_DESK_LABEL: Record<InstitutionType, string> = {
 // Institution admin can override via Settings → Theme
 
 export const DEFAULT_THEME: Record<InstitutionType, string> = {
-    school: "royal",
+    school: "pdseducation",
     college: "royal",
     coaching: "energy",
     university: "oxford",

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::restoreDefaults
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:146
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:176
  * @route '/api/v1/fee-types/restore-defaults'
  */
 export const restoreDefaults = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ restoreDefaults.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::restoreDefaults
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:146
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:176
  * @route '/api/v1/fee-types/restore-defaults'
  */
 restoreDefaults.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ restoreDefaults.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::restoreDefaults
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:146
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:176
  * @route '/api/v1/fee-types/restore-defaults'
  */
 restoreDefaults.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ restoreDefaults.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =>
 
     /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::restoreDefaults
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:146
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:176
  * @route '/api/v1/fee-types/restore-defaults'
  */
     const restoreDefaultsForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -45,7 +45,7 @@ restoreDefaults.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =>
 
             /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::restoreDefaults
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:146
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:176
  * @route '/api/v1/fee-types/restore-defaults'
  */
         restoreDefaultsForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -134,7 +134,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::store
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:66
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:72
  * @route '/api/v1/fee-types'
  */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -149,7 +149,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::store
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:66
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:72
  * @route '/api/v1/fee-types'
  */
 store.url = (options?: RouteQueryOptions) => {
@@ -158,7 +158,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::store
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:66
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:72
  * @route '/api/v1/fee-types'
  */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -168,7 +168,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::store
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:66
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:72
  * @route '/api/v1/fee-types'
  */
     const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -178,7 +178,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::store
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:66
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:72
  * @route '/api/v1/fee-types'
  */
         storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -189,10 +189,10 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::show
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:93
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:105
  * @route '/api/v1/fee-types/{fee_type}'
  */
-export const show = (args: { fee_type: number | { id: number } } | [fee_type: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const show = (args: { fee_type: string | number | { id: string | number } } | [fee_type: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -204,10 +204,10 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::show
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:93
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:105
  * @route '/api/v1/fee-types/{fee_type}'
  */
-show.url = (args: { fee_type: number | { id: number } } | [fee_type: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+show.url = (args: { fee_type: string | number | { id: string | number } } | [fee_type: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { fee_type: args }
     }
@@ -237,48 +237,48 @@ show.url = (args: { fee_type: number | { id: number } } | [fee_type: number | { 
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::show
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:93
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:105
  * @route '/api/v1/fee-types/{fee_type}'
  */
-show.get = (args: { fee_type: number | { id: number } } | [fee_type: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+show.get = (args: { fee_type: string | number | { id: string | number } } | [fee_type: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::show
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:93
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:105
  * @route '/api/v1/fee-types/{fee_type}'
  */
-show.head = (args: { fee_type: number | { id: number } } | [fee_type: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+show.head = (args: { fee_type: string | number | { id: string | number } } | [fee_type: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: show.url(args, options),
     method: 'head',
 })
 
     /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::show
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:93
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:105
  * @route '/api/v1/fee-types/{fee_type}'
  */
-    const showForm = (args: { fee_type: number | { id: number } } | [fee_type: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const showForm = (args: { fee_type: string | number | { id: string | number } } | [fee_type: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: show.url(args, options),
         method: 'get',
     })
 
             /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::show
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:93
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:105
  * @route '/api/v1/fee-types/{fee_type}'
  */
-        showForm.get = (args: { fee_type: number | { id: number } } | [fee_type: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        showForm.get = (args: { fee_type: string | number | { id: string | number } } | [fee_type: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: show.url(args, options),
             method: 'get',
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::show
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:93
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:105
  * @route '/api/v1/fee-types/{fee_type}'
  */
-        showForm.head = (args: { fee_type: number | { id: number } } | [fee_type: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        showForm.head = (args: { fee_type: string | number | { id: string | number } } | [fee_type: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: show.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -291,10 +291,10 @@ show.head = (args: { fee_type: number | { id: number } } | [fee_type: number | {
     show.form = showForm
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::update
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:106
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:124
  * @route '/api/v1/fee-types/{fee_type}'
  */
-export const update = (args: { fee_type: number | { id: number } } | [fee_type: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+export const update = (args: { fee_type: string | number | { id: string | number } } | [fee_type: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
@@ -306,10 +306,10 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::update
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:106
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:124
  * @route '/api/v1/fee-types/{fee_type}'
  */
-update.url = (args: { fee_type: number | { id: number } } | [fee_type: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+update.url = (args: { fee_type: string | number | { id: string | number } } | [fee_type: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { fee_type: args }
     }
@@ -339,29 +339,29 @@ update.url = (args: { fee_type: number | { id: number } } | [fee_type: number | 
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::update
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:106
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:124
  * @route '/api/v1/fee-types/{fee_type}'
  */
-update.put = (args: { fee_type: number | { id: number } } | [fee_type: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+update.put = (args: { fee_type: string | number | { id: string | number } } | [fee_type: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::update
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:106
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:124
  * @route '/api/v1/fee-types/{fee_type}'
  */
-update.patch = (args: { fee_type: number | { id: number } } | [fee_type: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+update.patch = (args: { fee_type: string | number | { id: string | number } } | [fee_type: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: update.url(args, options),
     method: 'patch',
 })
 
     /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::update
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:106
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:124
  * @route '/api/v1/fee-types/{fee_type}'
  */
-    const updateForm = (args: { fee_type: number | { id: number } } | [fee_type: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const updateForm = (args: { fee_type: string | number | { id: string | number } } | [fee_type: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: update.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'PUT',
@@ -373,10 +373,10 @@ update.patch = (args: { fee_type: number | { id: number } } | [fee_type: number 
 
             /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::update
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:106
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:124
  * @route '/api/v1/fee-types/{fee_type}'
  */
-        updateForm.put = (args: { fee_type: number | { id: number } } | [fee_type: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        updateForm.put = (args: { fee_type: string | number | { id: string | number } } | [fee_type: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: update.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PUT',
@@ -387,10 +387,10 @@ update.patch = (args: { fee_type: number | { id: number } } | [fee_type: number 
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::update
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:106
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:124
  * @route '/api/v1/fee-types/{fee_type}'
  */
-        updateForm.patch = (args: { fee_type: number | { id: number } } | [fee_type: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        updateForm.patch = (args: { fee_type: string | number | { id: string | number } } | [fee_type: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: update.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PATCH',
@@ -403,10 +403,10 @@ update.patch = (args: { fee_type: number | { id: number } } | [fee_type: number 
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::destroy
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:130
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:154
  * @route '/api/v1/fee-types/{fee_type}'
  */
-export const destroy = (args: { fee_type: number | { id: number } } | [fee_type: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const destroy = (args: { fee_type: string | number | { id: string | number } } | [fee_type: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -418,10 +418,10 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::destroy
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:130
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:154
  * @route '/api/v1/fee-types/{fee_type}'
  */
-destroy.url = (args: { fee_type: number | { id: number } } | [fee_type: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+destroy.url = (args: { fee_type: string | number | { id: string | number } } | [fee_type: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { fee_type: args }
     }
@@ -451,20 +451,20 @@ destroy.url = (args: { fee_type: number | { id: number } } | [fee_type: number |
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::destroy
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:130
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:154
  * @route '/api/v1/fee-types/{fee_type}'
  */
-destroy.delete = (args: { fee_type: number | { id: number } } | [fee_type: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+destroy.delete = (args: { fee_type: string | number | { id: string | number } } | [fee_type: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
 
     /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::destroy
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:130
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:154
  * @route '/api/v1/fee-types/{fee_type}'
  */
-    const destroyForm = (args: { fee_type: number | { id: number } } | [fee_type: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const destroyForm = (args: { fee_type: string | number | { id: string | number } } | [fee_type: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: destroy.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'DELETE',
@@ -476,10 +476,10 @@ destroy.delete = (args: { fee_type: number | { id: number } } | [fee_type: numbe
 
             /**
 * @see \App\Http\Controllers\Api\V1\Fees\FeeTypeController::destroy
- * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:130
+ * @see app/Http/Controllers/Api/V1/Fees/FeeTypeController.php:154
  * @route '/api/v1/fee-types/{fee_type}'
  */
-        destroyForm.delete = (args: { fee_type: number | { id: number } } | [fee_type: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        destroyForm.delete = (args: { fee_type: string | number | { id: string | number } } | [fee_type: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: destroy.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'DELETE',

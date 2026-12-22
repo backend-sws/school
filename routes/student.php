@@ -12,7 +12,8 @@ use Inertia\Inertia;
 // Student Login & Register Pages
 
 Route::prefix('student-portal')->name('student.')->group(function () {
-    Route::get('/register', fn() => Inertia::render('student-portal/auth/register'))->name('student-register');
+    // Student self-registration is temporarily hidden; redirect cleanly to login
+    Route::get('/register', fn() => redirect()->route('login'))->name('student-register');
 });
 Route::get('/payment/success', function () {
     return Inertia::render('payment/success', [

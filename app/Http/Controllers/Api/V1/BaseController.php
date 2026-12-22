@@ -142,7 +142,11 @@ abstract class BaseController extends Controller
      */
     protected function successWithMap(mixed $resource, string $mapName, string $message = 'Success', int $code = 200): JsonResponse
     {
-        $data = (new ConfigurableResource($resource, $mapName))->resolve();
+        if ($resource instanceof \Illuminate\Support\Collection || (is_array($resource) && array_is_list($resource))) {
+            $data = app(ApiResponseMapService::class)->filterCollection($resource, $mapName);
+        } else {
+            $data = (new ConfigurableResource($resource, $mapName))->resolve();
+        }
 
         return response()->json([
             'success' => true,

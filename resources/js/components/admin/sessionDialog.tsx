@@ -14,6 +14,7 @@ import {
 import SessionApi from "@/lib/api/sessionApi";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { sessionDialogFormSchema } from "@/lib/validations/session";
+import { useInstitution } from "@/hooks/use-institution";
 
 interface SessionProps {
   open: boolean;
@@ -22,6 +23,7 @@ interface SessionProps {
 }
 
 export function SessionDialog({ open, onClose, data }: SessionProps) {
+  const { institution } = useInstitution();
   const {
     register,
     handleSubmit,
@@ -39,7 +41,7 @@ export function SessionDialog({ open, onClose, data }: SessionProps) {
   const dataId = data?.id;
 
   const { data: suggestedYears } = useQuery({
-    queryKey: ["sessions-suggested-years"],
+    queryKey: ["sessions-suggested-years", institution?.id],
     queryFn: () => SessionApi.getSuggestedYears(1),
     enabled: open && !isEditMode,
   });
@@ -85,8 +87,10 @@ export function SessionDialog({ open, onClose, data }: SessionProps) {
   const { mutate: handleMutation, isPending: isSaving } = useMutation({
     mutationFn: (submitData: any) => {
       const payload = {
+        ...submitData,
         start_year: Number(submitData.start_year),
         end_year: Number(submitData.end_year),
+        ...(institution?.id ? { institution_id: institution.id } : {}),
       };
       return isEditMode
         ? SessionApi.updateSession(dataId, payload)

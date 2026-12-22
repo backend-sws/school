@@ -20,6 +20,8 @@ export const APPLICATION_TYPE_OPTIONS = [
 
 /** Default form values for the one-go application form */
 export const APPLICATION_DESK_FORM_DEFAULT_VALUES = {
+  application_id: "",
+  online_application_id: "" as string | number,
   application_type: "new" as ApplicationDeskType,
   student_id: "" as string | number,
   user_id: "" as string | number,

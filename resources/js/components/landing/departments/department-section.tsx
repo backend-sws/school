@@ -20,14 +20,14 @@ export function DepartmentSection({ category, departments }: DepartmentSectionPr
         <section id={category.id} className="scroll-mt-24">
             {/* Section Header */}
             <div className="mb-6">
-                <div className="section-title-label">{category.description}</div>
-                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2 flex items-center gap-3">
-                    <span className={`w-10 h-10 rounded-xl ${category.color} flex items-center justify-center text-lg`}>
+                <div className="text-[11px] font-bold text-[#DC2626] uppercase tracking-widest mb-1">{category.description}</div>
+                <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mb-2 flex items-center gap-3">
+                    <span className="w-10 h-10 rounded-lg bg-red-50 dark:bg-red-950/40 text-[#DC2626] flex items-center justify-center text-lg">
                         {category.icon}
                     </span>
                     {category.name}
                 </h2>
-                <p className="text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                     Explore subjects and faculty members in the {category.name.toLowerCase()}.
                 </p>
             </div>
@@ -37,7 +37,7 @@ export function DepartmentSection({ category, departments }: DepartmentSectionPr
                 {departments.map((dept) => (
                     <div
                         key={dept.id}
-                        className="natural-card rounded-xl overflow-hidden transition-all duration-200 hover:border-primary/30"
+                        className="bg-card rounded-xl border border-slate-200 dark:border-border overflow-hidden transition-all duration-200 hover:border-[#DC2626]/40 shadow-xs"
                     >
                         {/* Accordion Header */}
                         <Button
@@ -48,7 +48,7 @@ export function DepartmentSection({ category, departments }: DepartmentSectionPr
                             aria-controls={`dept-content-${dept.id}`}
                         >
                             <div className="flex items-center gap-3">
-                                <div className={`w-10 h-10 rounded-lg ${category.color} flex items-center justify-center`}>
+                                <div className="w-10 h-10 rounded-lg bg-red-50 dark:bg-red-950/40 text-[#DC2626] flex items-center justify-center">
                                     <GraduationCap className="w-5 h-5" />
                                 </div>
                                 <div>

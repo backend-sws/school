@@ -78,7 +78,7 @@ export const unifiedSidebarConfig: SidebarConfig = {
         {
             label: "Admission & Registry",
             items: [
-                // { title: "Candidates", href: "/students/candidate", icon: UserPlus, permission: "view_candidates", feature: "admissions" },
+                { title: "Online Applications", href: "/admission/online-applications", icon: Globe, permission: "view_applications", feature: "admissions" },
                 { title: "Applications", href: "/admission/applications", icon: FileSignatureIcon, permission: "view_applications", feature: "admissions" },
                 { title: "Students", href: "/students/manage", icon: Users, permission: "view_students", feature: "core" },
                 { title: "My Applications", href: "/student-portal/my-applications", icon: File, permission: "student_portal_applications", feature: "admissions" },

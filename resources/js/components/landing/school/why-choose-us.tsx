@@ -11,77 +11,70 @@ const USP_ITEMS = [
     {
         icon: BookOpen,
         title: 'Academic Excellence',
-        description: 'Proven track record of outstanding board results and academic achievements.',
-        color: 'bg-primary/10 text-primary border-primary/20',
+        description: 'Structured CBSE-aligned instruction with strong board results and entrance exam guidance.',
     },
     {
         icon: Shield,
-        title: 'Safe & Secure Campus',
-        description: 'CCTV-monitored premises with trained security and child-safety protocols.',
-        color: 'bg-primary/10 text-primary border-primary/20',
+        title: 'Safe Residential Campus',
+        description: 'CCTV-monitored campus and supervised boarding hostel with strict child-safety protocols.',
     },
     {
         icon: Monitor,
-        title: 'Smart Classrooms',
-        description: 'Interactive boards, digital learning tools, and technology-integrated teaching.',
-        color: 'bg-primary/10 text-primary border-primary/20',
+        title: 'Smart Classrooms & Labs',
+        description: 'Interactive teaching aids alongside well-equipped science, math, and computer labs.',
     },
     {
         icon: Trophy,
-        title: 'Sports & Fitness',
-        description: 'Dedicated sports coaches, playgrounds, and inter-school competitions.',
-        color: 'bg-primary/10 text-primary border-primary/20',
+        title: 'Sports & Discipline',
+        description: 'Daily physical training, dedicated sports coaches, and inter-school athletic events.',
     },
     {
         icon: Users,
         title: 'Experienced Faculty',
-        description: 'Passionate teachers with years of experience and continuous training.',
-        color: 'bg-primary/10 text-primary border-primary/20',
+        description: 'Qualified mentors offering personal attention to both Day Scholars and Boarders.',
     },
     {
         icon: Heart,
-        title: 'Holistic Development',
-        description: 'Focus on arts, music, personality development, and life skills beyond academics.',
-        color: 'bg-primary/10 text-primary border-primary/20',
+        title: 'Values & Holistic Growth',
+        description: 'Balanced focus on moral values, cultural activities, arts, and leadership skills.',
     },
 ];
 
 /**
- * WhyChooseUs — School-specific landing section.
- * Shows 6 USP cards that speak directly to parents' concerns:
- * safety, academics, facilities, faculty, sports, holistic growth.
+ * WhyChooseUs — Clean unified feature cards.
  */
 export function WhyChooseUs() {
     return (
-        <section className="py-6 sm:py-10 md:py-14">
-            <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
-                <div className="h-[1px] w-6 sm:w-8 bg-primary" />
-                <span className="text-[9px] sm:text-[10px] font-bold text-primary uppercase tracking-[0.15em] sm:tracking-[0.2em]">
+        <section className="py-6 sm:py-8">
+            <div className="mb-5">
+                <span className="text-[11px] font-bold text-[#DC2626] uppercase tracking-widest block mb-1">
                     Why Choose Us
                 </span>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                    Everything Your Child Needs to Thrive
+                </h2>
             </div>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground tracking-tight mb-6 sm:mb-8">
-                Everything Your Child Needs to Thrive
-            </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {USP_ITEMS.map((item) => {
                     const Icon = item.icon;
                     return (
-                        <div
+                        <article
                             key={item.title}
-                            className="group rounded-2xl sm:rounded-3xl border border-border bg-card p-5 sm:p-6 md:p-7 hover:shadow-lg hover:border-primary/20 transition-all duration-300"
+                            className="bg-card rounded-xl border border-slate-200 dark:border-border p-5 flex items-start gap-3.5 shadow-xs hover:shadow-md hover:border-[#DC2626]/30 transition-all"
                         >
-                            <div className={`inline-flex p-3 rounded-xl border ${item.color} mb-4 transition-transform group-hover:scale-110 duration-300`}>
-                                <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
+                            <div className="p-2.5 rounded-lg bg-red-50 dark:bg-red-950/40 text-[#DC2626] shrink-0">
+                                <Icon className="h-5 w-5" />
                             </div>
-                            <h3 className="text-sm sm:text-base font-bold text-foreground mb-1.5 tracking-tight">
-                                {item.title}
-                            </h3>
-                            <p className="text-xs sm:text-[13px] text-muted-foreground font-medium leading-relaxed">
-                                {item.description}
-                            </p>
-                        </div>
+                            <div className="min-w-0">
+                                <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white mb-1 tracking-tight">
+                                    {item.title}
+                                </h3>
+                                <p className="text-xs sm:text-[13px] text-slate-600 dark:text-muted-foreground font-normal leading-relaxed">
+                                    {item.description}
+                                </p>
+                            </div>
+                        </article>
                     );
                 })}
             </div>

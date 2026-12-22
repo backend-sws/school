@@ -13,6 +13,15 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { FileUpload } from "@/components/ui/file-upload";
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { EntranceExamAdmitCard, triggerAdmitCardPrint } from "@/components/admission/EntranceExamAdmitCard";
+import {
   Select,
   SelectContent,
   SelectItem,
@@ -42,6 +51,15 @@ import {
   Sparkles,
   Loader2,
   AlertCircle,
+  IndianRupee,
+  CreditCard,
+  Lock,
+  KeyRound,
+  Coins,
+  FileBadge,
+  Download,
+  AlertTriangle,
+  ExternalLink,
 } from "lucide-react";
 
 interface OptionStream {
@@ -54,8 +72,16 @@ interface OptionStream {
 interface OptionSession {
   id: number;
   name: string;
+  is_current?: boolean;
   start_year?: number;
   end_year?: number;
+}
+
+interface FeeSettings {
+  fee_enabled: boolean;
+  fee_amount: number;
+  gateway_enabled: boolean;
+  razorpay_key: string | null;
 }
 
 interface AdmissionOptions {
@@ -65,8 +91,17 @@ interface AdmissionOptions {
     code?: string;
     city?: string;
     state?: string;
+    address?: string;
+    phone?: string;
+    email?: string;
+    logo_url?: string | null;
+    header_url?: string | null;
   };
+  header_url?: string | null;
   session: OptionSession | null;
+  sessions?: OptionSession[];
+  fee_settings?: FeeSettings;
+  admission_open?: boolean;
   streams: OptionStream[];
   categories: string[];
   genders: string[];
@@ -75,30 +110,116 @@ interface AdmissionOptions {
 }
 
 interface SubmissionSuccessData {
-  application_id: string;
+  application_no?: string;
+  application_id?: string;
   applicant_name: string;
+  father_name?: string;
+  mother_name?: string;
+  dob?: string;
+  gender?: string;
+  category?: string;
   stream_name: string;
   session_name: string;
   mobile: string;
+  email?: string;
+  application_fee?: number;
+  payment_status?: string;
+  gateway_enabled?: boolean;
+  razorpay_order?: any;
   submitted_at: string;
-  process_status: string;
+  process_status?: string;
+  header_url?: string | null;
 }
 
-interface TrackData {
-  application_id: string;
+interface TrackTimelineStep {
+  title: string;
+  description: string;
+  date?: string;
+  status: "completed" | "current" | "upcoming" | "failed" | "warning";
+}
+
+interface AdmitCardData {
+  institution_name: string;
+  institution_code?: string;
+  institution_address?: string;
+  institution_logo?: string;
+  header_url?: string | null;
+  footer_url?: string | null;
+  signature_url?: string | null;
+  application_no: string;
+  roll_no: string;
   applicant_name: string;
-  course: string;
-  session: string;
-  process_status: "pending" | "approved" | "rejected" | string;
-  payment_status: string;
-  remarks?: string;
-  submitted_at?: string;
-  processed_at?: string;
+  father_name: string;
+  mother_name?: string;
+  dob: string;
+  gender: string;
+  category?: string;
+  class_name: string;
+  session_name: string;
+  photo_url?: string;
+  exam_title: string;
+  exam_center: string;
+  exam_datetime: string;
+  exam_reporting_time: string;
+  exam_instructions?: string;
+}
+
+const R2_BASE_URL = "https://pub-c69ddc385fea45b58138acee59287fd4.r2.dev";
+
+function formatDisplayDate(val?: string | null): string {
+  if (!val) return "—";
+  try {
+    const clean = val.includes("T") ? val : val.replace(" ", "T");
+    const d = new Date(clean);
+    if (!isNaN(d.getTime())) {
+      const day = String(d.getDate()).padStart(2, "0");
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const year = d.getFullYear();
+      return `${day}/${month}/${year}`;
+    }
+  } catch (e) {}
+  return val;
+}
+
+function resolveAssetUrl(src?: string | null): string {
+  if (!src) return "";
+  const s = String(src).trim();
+  if (
+    s.startsWith("http://") ||
+    s.startsWith("https://") ||
+    s.startsWith("data:") ||
+    s.startsWith("blob:")
+  ) {
+    return s;
+  }
+  return `${R2_BASE_URL}/${s.replace(/^\/+/, "")}`;
 }
 
 export default function ApplyPage() {
   const institution = useInstitution();
-  const [activeTab, setActiveTab] = useState<"apply" | "track">("apply");
+  const [activeTab, setActiveTab] = useState<"apply" | "track">(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("tab") === "track" || window.location.hash === "#track") {
+        return "track";
+      }
+    }
+    return "apply";
+  });
+
+  // Listen to popstate or direct URL changes
+  useEffect(() => {
+    const handleUrlTab = () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("tab") === "track" || window.location.hash === "#track") {
+        setActiveTab("track");
+      } else if (params.get("tab") === "apply") {
+        setActiveTab("apply");
+      }
+    };
+    window.addEventListener("popstate", handleUrlTab);
+    return () => window.removeEventListener("popstate", handleUrlTab);
+  }, []);
 
   // Options from API
   const [options, setOptions] = useState<AdmissionOptions | null>(null);
@@ -176,13 +297,47 @@ export default function ApplyPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [submissionSuccess, setSubmissionSuccess] = useState<SubmissionSuccessData | null>(null);
+  const [slipHeaderFailed, setSlipHeaderFailed] = useState(false);
 
-  // Tracking State
-  const [trackAppId, setTrackAppId] = useState("");
-  const [trackMobile, setTrackMobile] = useState("");
-  const [isTracking, setIsTracking] = useState(false);
-  const [trackResult, setTrackResult] = useState<TrackData | null>(null);
-  const [trackError, setTrackError] = useState<string | null>(null);
+  // Resolved header banner URL for the Acknowledgement Slip
+  const rawSlipHeader =
+    submissionSuccess?.header_url ||
+    options?.institution?.header_url ||
+    (options as any)?.header_url;
+  const resolvedSlipHeaderUrl = !slipHeaderFailed && rawSlipHeader ? resolveAssetUrl(rawSlipHeader) : null;
+
+  // Tracking Flow State
+  const [trackStep, setTrackStep] = useState<"input" | "otp" | "dashboard">("input");
+  const [trackQuery, setTrackQuery] = useState("");
+  const [trackOtp, setTrackOtp] = useState("");
+  const [maskedMobile, setMaskedMobile] = useState("");
+  const [resolvedAppNo, setResolvedAppNo] = useState("");
+  const [demoOtp, setDemoOtp] = useState<string | null>(null);
+  const [isSendingOtp, setIsSendingOtp] = useState(false);
+  const [isVerifyingOtp, setIsVerifyingOtp] = useState(false);
+  const [otpTimer, setOtpTimer] = useState(600);
+  const [resendCooldown, setResendCooldown] = useState(0);
+
+  // Track Result & Modal
+  const [trackResult, setTrackResult] = useState<any>(null);
+  const [showAdmitCardModal, setShowAdmitCardModal] = useState(false);
+
+  // Countdown timer for OTP
+  useEffect(() => {
+    let interval: any = null;
+    if (trackStep === "otp" && otpTimer > 0) {
+      interval = setInterval(() => setOtpTimer((t) => t - 1), 1000);
+    }
+    return () => clearInterval(interval);
+  }, [trackStep, otpTimer]);
+
+  useEffect(() => {
+    let interval: any = null;
+    if (resendCooldown > 0) {
+      interval = setInterval(() => setResendCooldown((t) => t - 1), 1000);
+    }
+    return () => clearInterval(interval);
+  }, [resendCooldown]);
 
   // Load admission options
   useEffect(() => {
@@ -193,8 +348,9 @@ export default function ApplyPage() {
         if (!isMounted) return;
         const data = res.data?.data as AdmissionOptions;
         setOptions(data);
-        if (data?.session?.id) {
-          setForm((prev) => ({ ...prev, session_id: String(data.session?.id) }));
+        const defaultSessionId = data?.session?.id || data?.sessions?.[0]?.id;
+        if (defaultSessionId) {
+          setForm((prev) => ({ ...prev, session_id: String(defaultSessionId) }));
         }
       })
       .catch((err) => {
@@ -240,6 +396,7 @@ export default function ApplyPage() {
       errors.email = "Please enter a valid email address.";
     }
     if (!form.stream_id) errors.stream_id = "Please select the class or course applying for.";
+    if (!form.session_id) errors.session_id = "Please select an academic session.";
     if (!form.address_line1.trim()) errors.address_line1 = "Address line 1 is required.";
     if (!form.city.trim()) errors.city = "City is required.";
     if (!form.state.trim()) errors.state = "State is required.";
@@ -289,6 +446,13 @@ export default function ApplyPage() {
       });
 
       const successData = res.data?.data as SubmissionSuccessData;
+      successData.application_id = successData.application_no || successData.application_id || "";
+      successData.father_name = successData.father_name || form.father_name;
+      successData.mother_name = successData.mother_name || form.mother_name;
+      successData.dob = successData.dob || form.dob;
+      successData.gender = successData.gender || form.gender;
+      successData.category = successData.category || form.category;
+      successData.email = successData.email || form.email;
       setSubmissionSuccess(successData);
       toast.success("Application submitted successfully!");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -311,39 +475,262 @@ export default function ApplyPage() {
     }
   };
 
-  // Track Application
-  const handleTrack = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!trackAppId.trim() || !trackMobile.trim()) {
-      toast.error("Please enter both Application ID and registered Mobile number.");
+  // Launch Razorpay Checkout
+  const handleRazorpayPay = (data: SubmissionSuccessData) => {
+    const key = options?.fee_settings?.razorpay_key;
+    if (!key) {
+      toast.error("Razorpay gateway is not enabled by the institution.");
       return;
     }
 
-    setIsTracking(true);
-    setTrackError(null);
-    setTrackResult(null);
+    const appNo = data.application_no || data.application_id || "";
+    const amount = Number(data.application_fee || options?.fee_settings?.fee_amount || 0);
 
-    try {
-      const res = await axios.get("/api/v1/public/admission/track", {
-        params: {
-          application_id: trackAppId.trim(),
-          mobile: trackMobile.trim(),
+    const launch = () => {
+      const razorpayOptions = {
+        key: key,
+        amount: data.razorpay_order?.amount || Math.round(amount * 100),
+        currency: "INR",
+        name: institution?.name || "School Admission",
+        description: `Admission Application Fee - ${appNo}`,
+        order_id: data.razorpay_order?.order_id,
+        prefill: {
+          name: data.applicant_name,
+          contact: data.mobile,
         },
-      });
-      setTrackResult(res.data?.data as TrackData);
-    } catch (err: any) {
-      const msg = err.response?.data?.message || "No application found matching these details.";
-      setTrackError(msg);
-      toast.error(msg);
-    } finally {
-      setIsTracking(false);
+        theme: {
+          color: "#2563eb",
+        },
+        handler: async (response: any) => {
+          try {
+            await axios.post("/api/v1/public/admission/verify-payment", {
+              application_no: appNo,
+              razorpay_order_id: response.razorpay_order_id || data.razorpay_order?.order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+            });
+
+            toast.success("Payment verified successfully! Application fee received.");
+            setSubmissionSuccess((prev) => (prev ? { ...prev, payment_status: "paid" } : null));
+          } catch (err: any) {
+            toast.error(err.response?.data?.message || "Payment verification failed. Please check with school counter.");
+          }
+        },
+        modal: {
+          ondismiss: () => {
+            toast.info("Payment window closed. You can pay later at the school admission counter.");
+          },
+        },
+      };
+
+      const rzp = new (window as any).Razorpay(razorpayOptions);
+      rzp.open();
+    };
+
+    if (typeof (window as any).Razorpay === "undefined") {
+      const script = document.createElement("script");
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
+      script.async = true;
+      script.onload = launch;
+      script.onerror = () => toast.error("Could not load Razorpay checkout SDK.");
+      document.body.appendChild(script);
+    } else {
+      launch();
     }
   };
 
+  // Send OTP
+  const handleSendOtp = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (!trackQuery.trim()) {
+      toast.error("Please enter your Application Reference ID or registered Mobile number.");
+      return;
+    }
+
+    setIsSendingOtp(true);
+    try {
+      const res = await axios.post("/api/v1/public/admission/track/send-otp", {
+        query: trackQuery.trim(),
+      });
+
+      const data = res.data?.data;
+      setMaskedMobile(data?.mobile_masked || "");
+      setResolvedAppNo(data?.application_no || trackQuery.trim());
+      setDemoOtp(data?.demo_otp || null);
+      setTrackStep("otp");
+      setOtpTimer(600);
+      setResendCooldown(60);
+      toast.success(res.data?.message || "OTP sent successfully to registered mobile.");
+    } catch (err: any) {
+      toast.error(err.response?.data?.message || "No application found matching these details.");
+    } finally {
+      setIsSendingOtp(false);
+    }
+  };
+
+  // Verify OTP
+  const handleVerifyOtp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!trackOtp.trim() || trackOtp.trim().length < 6) {
+      toast.error("Please enter the 6-digit verification OTP.");
+      return;
+    }
+
+    setIsVerifyingOtp(true);
+    try {
+      const res = await axios.post("/api/v1/public/admission/track/verify-otp", {
+        application_no: resolvedAppNo,
+        otp: trackOtp.trim(),
+      });
+
+      setTrackResult(res.data?.data);
+      setTrackStep("dashboard");
+      toast.success("Identity verified! Application details loaded.");
+    } catch (err: any) {
+      toast.error(err.response?.data?.message || "Invalid or expired OTP. Please try again.");
+    } finally {
+      setIsVerifyingOtp(false);
+    }
+  };
+
+  const handleResetTrack = () => {
+    setTrackStep("input");
+    setTrackQuery("");
+    setTrackOtp("");
+    setMaskedMobile("");
+    setResolvedAppNo("");
+    setDemoOtp(null);
+    setTrackResult(null);
+  };
+
   const copyAppId = () => {
-    if (submissionSuccess?.application_id) {
-      navigator.clipboard.writeText(submissionSuccess.application_id);
-      toast.success("Application ID copied to clipboard!");
+    const id = submissionSuccess?.application_no || submissionSuccess?.application_id;
+    if (id) {
+      navigator.clipboard.writeText(id);
+      toast.success("Application Reference ID copied to clipboard!");
+    }
+  };
+
+  // Isolated iframe-based printing function for Application Acknowledgement Slip
+  const triggerPrintSlip = () => {
+    const elem = document.getElementById("admission-acknowledgement-slip");
+    if (!elem) {
+      window.print();
+      return;
+    }
+
+    const existingFrame = document.getElementById("admission-slip-print-frame");
+    if (existingFrame) existingFrame.remove();
+
+    const iframe = document.createElement("iframe");
+    iframe.id = "admission-slip-print-frame";
+    iframe.style.position = "fixed";
+    iframe.style.right = "0";
+    iframe.style.bottom = "0";
+    iframe.style.width = "0";
+    iframe.style.height = "0";
+    iframe.style.border = "0";
+    iframe.style.zIndex = "-9999";
+    document.body.appendChild(iframe);
+
+    const doc = iframe.contentWindow?.document;
+    if (!doc) {
+      window.print();
+      return;
+    }
+
+    // Collect stylesheets
+    const styles = Array.from(document.querySelectorAll("link[rel='stylesheet'], style"))
+      .map((s) => s.outerHTML)
+      .join("\n");
+
+    doc.open();
+    doc.write(`
+      <!DOCTYPE html>
+      <html lang="en">
+        <head>
+          <meta charset="utf-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          <title>Admission_Acknowledgement_${submissionSuccess?.application_id || "Slip"}</title>
+          ${styles}
+          <style>
+            @page {
+              size: A4 portrait;
+              margin: 8mm 10mm;
+            }
+            *, *::before, *::after {
+              box-sizing: border-box;
+              -webkit-print-color-adjust: exact !important;
+              print-color-adjust: exact !important;
+            }
+            html, body {
+              margin: 0 !important;
+              padding: 0 !important;
+              background: #ffffff !important;
+              color: #0f172a !important;
+              font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            }
+            #print-slip-root {
+              width: 100% !important;
+              max-width: 100% !important;
+              margin: 0 auto !important;
+              padding: 0 !important;
+              background: #ffffff !important;
+            }
+            .print\\:hidden, button {
+              display: none !important;
+            }
+          </style>
+        </head>
+        <body>
+          <div id="print-slip-root">
+            ${elem.outerHTML}
+          </div>
+        </body>
+      </html>
+    `);
+    doc.close();
+
+    const doPrint = () => {
+      try {
+        iframe.contentWindow?.focus();
+        iframe.contentWindow?.print();
+      } catch (e) {
+        console.error("Print slip frame error:", e);
+        window.print();
+      }
+    };
+
+    const images = iframe.contentWindow?.document.querySelectorAll("img") || [];
+    let loadedCount = 0;
+    const totalImages = images.length;
+
+    if (totalImages === 0) {
+      setTimeout(doPrint, 250);
+    } else {
+      let fired = false;
+      const onImgDone = () => {
+        loadedCount++;
+        if (loadedCount >= totalImages && !fired) {
+          fired = true;
+          setTimeout(doPrint, 150);
+        }
+      };
+      images.forEach((img: any) => {
+        if (img.complete) {
+          onImgDone();
+        } else {
+          img.onload = onImgDone;
+          img.onerror = onImgDone;
+        }
+      });
+      // Safety timeout if an image stalls
+      setTimeout(() => {
+        if (!fired) {
+          fired = true;
+          doPrint();
+        }
+      }, 750);
     }
   };
 
@@ -352,50 +739,94 @@ export default function ApplyPage() {
       title={`Online Admission Form | ${institution?.name || "School ERP"}`}
       description="Apply online for school/college admission. Fast, paperless application submission."
     >
-      <div className="bg-gradient-to-b from-primary/5 via-background to-background py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto space-y-8">
-          {/* Header Banner */}
-          <div className="text-center space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary text-xs sm:text-sm font-semibold border border-primary/20">
-              <Sparkles className="w-4 h-4" />
-              <span>Admissions Open {options?.session?.name ? `• Session ${options.session.name}` : ""}</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-foreground tracking-tight">
-              Online Admission Application
-            </h1>
-            <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto">
-              Welcome to <span className="font-semibold text-foreground">{institution?.name || "our institution"}</span>.
-              Fill out this form to register your application. Our admission cell will review your details promptly.
-            </p>
+      <style>{`
+        @media print {
+          /* Hide all headers, navigation, tabs, hero banner, buttons and footers from printing */
+          header, nav, footer, .public-header, .site-header, .site-footer, .print\\:hidden {
+            display: none !important;
+          }
+          body {
+            background: #ffffff !important;
+            color: #000000 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+          }
+          #admission-acknowledgement-slip {
+            border: 2px solid #0f172a !important;
+            box-shadow: none !important;
+            margin: 0 !important;
+            width: 100% !important;
+            padding: 16px !important;
+            background: #ffffff !important;
+          }
+        }
+      `}</style>
 
-            {/* Navigation Tabs (Apply vs Track) */}
-            <div className="flex justify-center pt-3">
-              <div className="inline-flex rounded-xl p-1 bg-muted border border-border shadow-inner">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("apply")}
-                  className={`px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
-                    activeTab === "apply"
-                      ? "bg-card text-foreground shadow-sm"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  New Application
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("track")}
-                  className={`px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
-                    activeTab === "track"
-                      ? "bg-card text-foreground shadow-sm"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  Track Application Status
-                </button>
-              </div>
+      {/* Hero Header Banner matching Landing Page */}
+      <section className="relative py-10 sm:py-14 bg-[#0F172A] border-b-[3px] border-[#DC2626] overflow-hidden print:hidden">
+        <img
+          src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2070&auto=format&fit=crop"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-25"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0F172A]/95 via-[#0F172A]/85 to-[#0F172A]/75" />
+
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#FACC15] text-[#0F172A] text-[10px] sm:text-xs font-extrabold uppercase tracking-wider">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Admissions Open {options?.session?.name ? `• Session ${options.session.name}` : ""}</span>
+          </div>
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Online Admission <span className="text-[#EF4444]">Portal</span>
+          </h1>
+          <p className="text-slate-200 text-xs sm:text-sm max-w-2xl mx-auto">
+            Welcome to <span className="font-semibold text-white">{institution?.name || "our institution"}</span>.
+            Submit a new admission application or track an existing application with Mobile &amp; OTP.
+          </p>
+
+          {/* Navigation Tabs (Apply vs Track) */}
+          <div className="flex justify-center pt-2">
+            <div className="inline-flex rounded-lg p-1 bg-white/10 border border-white/15 backdrop-blur-sm">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab("apply");
+                  if (typeof window !== "undefined") {
+                    window.history.replaceState(null, "", "/apply");
+                  }
+                }}
+                className={`px-5 py-2 rounded-md text-xs sm:text-sm font-bold transition-all ${
+                  activeTab === "apply"
+                    ? "bg-[#DC2626] text-white shadow-sm"
+                    : "text-slate-200 hover:text-white"
+                }`}
+              >
+                New Application
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab("track");
+                  if (typeof window !== "undefined") {
+                    window.history.replaceState(null, "", "/apply?tab=track");
+                  }
+                }}
+                className={`px-5 py-2 rounded-md text-xs sm:text-sm font-bold transition-all ${
+                  activeTab === "track"
+                    ? "bg-[#DC2626] text-white shadow-sm"
+                    : "text-slate-200 hover:text-white"
+                }`}
+              >
+                Track Application Status
+              </button>
             </div>
           </div>
+        </div>
+      </section>
+
+      <div className="bg-slate-50/70 dark:bg-background py-8 sm:py-10 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto space-y-8">
 
           {/* ═══════════════════════════════════════════════════════════════
               TAB 1: APPLY (NEW APPLICATION)
@@ -403,97 +834,39 @@ export default function ApplyPage() {
           {activeTab === "apply" && (
             <>
               {submissionSuccess ? (
-                /* Success Acknowledgment Card */
-                <Card className="border-green-500/30 bg-green-50/40 dark:bg-green-950/20 shadow-xl rounded-2xl overflow-hidden">
-                  <div className="p-6 sm:p-10 text-center space-y-6">
-                    <div className="w-16 h-16 sm:w-20 sm:h-20 bg-green-500 text-white rounded-full flex items-center justify-center mx-auto shadow-lg shadow-green-500/25 animate-in zoom-in-75 duration-300">
-                      <CheckCircle2 className="w-10 h-10 sm:w-12 sm:h-12" />
-                    </div>
-
-                    <div className="space-y-2">
-                      <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground">
-                        Application Submitted Successfully!
-                      </h2>
-                      <p className="text-muted-foreground text-sm sm:text-base max-w-lg mx-auto">
-                        Your admission form has been received and registered under{" "}
-                        <Badge variant="outline" className="text-amber-600 border-amber-300 bg-amber-50 dark:bg-amber-950/40">
-                          Pending Review
-                        </Badge>
-                      </p>
-                    </div>
-
-                    {/* Application ID Highlight */}
-                    <div className="bg-card border border-border/80 rounded-xl p-5 max-w-md mx-auto shadow-sm space-y-2">
-                      <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">
-                        Your Application Reference ID
-                      </span>
-                      <div className="flex items-center justify-center gap-3">
-                        <span className="text-2xl sm:text-3xl font-mono font-black text-primary tracking-wider">
-                          {submissionSuccess.application_id}
-                        </span>
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="icon"
-                          onClick={copyAppId}
-                          title="Copy Application ID"
-                          className="h-9 w-9 text-muted-foreground hover:text-foreground"
-                        >
-                          <Copy className="w-4 h-4" />
-                        </Button>
-                      </div>
-                      <p className="text-[11px] text-muted-foreground">
-                        Please save or screenshot this ID. You will need it to track your application status.
-                      </p>
-                    </div>
-
-                    {/* Summary Info */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto text-left text-sm bg-background/60 p-4 rounded-xl border border-border/50">
-                      <div>
-                        <span className="text-xs text-muted-foreground block">Applicant Name</span>
-                        <span className="font-semibold text-foreground">{submissionSuccess.applicant_name}</span>
+                <div className="space-y-6">
+                  {/* Action Toolbar on Screen (Hidden during print) */}
+                  <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-card border border-border shadow-sm print:hidden">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
+                        <CheckCircle2 className="w-6 h-6" />
                       </div>
                       <div>
-                        <span className="text-xs text-muted-foreground block">Class / Course</span>
-                        <span className="font-semibold text-foreground">{submissionSuccess.stream_name}</span>
-                      </div>
-                      <div>
-                        <span className="text-xs text-muted-foreground block">Academic Session</span>
-                        <span className="font-semibold text-foreground">{submissionSuccess.session_name || "Current"}</span>
-                      </div>
-                      <div>
-                        <span className="text-xs text-muted-foreground block">Contact Mobile</span>
-                        <span className="font-semibold text-foreground">{submissionSuccess.mobile}</span>
+                        <h3 className="font-bold text-sm text-foreground">Application Registered Successfully!</h3>
+                        <p className="text-xs text-muted-foreground">Print or download your official admission acknowledgement slip below.</p>
                       </div>
                     </div>
-
-                    {/* Next Steps Info */}
-                    <div className="bg-primary/5 border border-primary/15 rounded-xl p-4 max-w-lg mx-auto text-left flex items-start gap-3">
-                      <ShieldCheck className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                      <div className="text-xs sm:text-sm text-foreground/80 space-y-1">
-                        <p className="font-semibold text-foreground">What happens next?</p>
-                        <p className="text-muted-foreground">
-                          1. Our admission team will review your application and documents.
-                        </p>
-                        <p className="text-muted-foreground">
-                          2. Once approved, you will receive an SMS/email with your enrollment confirmation and fee payment instructions.
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Action Buttons */}
-                    <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <Button
                         type="button"
-                        onClick={() => window.print()}
+                        onClick={copyAppId}
                         variant="outline"
-                        className="gap-2"
+                        className="h-10 px-3.5 rounded-xl text-xs font-semibold gap-1.5"
                       >
-                        <Printer className="w-4 h-4" />
-                        Print Acknowledgement
+                        <Copy className="w-3.5 h-3.5" />
+                        Copy Reference ID
                       </Button>
                       <Button
                         type="button"
+                        onClick={triggerPrintSlip}
+                        className="h-10 px-4 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white font-semibold gap-2 shadow-sm"
+                      >
+                        <Printer className="w-4 h-4" />
+                        Print Acknowledgement Slip
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
                         onClick={() => {
                           setSubmissionSuccess(null);
                           setForm((prev) => ({
@@ -508,14 +881,210 @@ export default function ApplyPage() {
                             previous_marks: "",
                           }));
                         }}
-                        className="gap-2"
+                        className="h-10 px-3.5 rounded-xl text-xs font-semibold gap-1.5 text-muted-foreground hover:text-foreground"
                       >
-                        Submit Another Application
-                        <ArrowRight className="w-4 h-4" />
+                        Submit Another
+                        <ArrowRight className="w-3.5 h-3.5" />
                       </Button>
                     </div>
                   </div>
-                </Card>
+
+                  {/* Online Payment Card if applicable (Hidden during print) */}
+                  {submissionSuccess.application_fee && submissionSuccess.application_fee > 0 && submissionSuccess.payment_status !== "paid" && submissionSuccess.gateway_enabled && submissionSuccess.razorpay_order && (
+                    <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 print:hidden">
+                      <div>
+                        <p className="font-bold text-sm text-foreground">Application Processing Fee: ₹{submissionSuccess.application_fee}</p>
+                        <p className="text-xs text-muted-foreground">Pay online now via UPI, Cards, NetBanking, or pay cash offline at school desk.</p>
+                      </div>
+                      <Button
+                        type="button"
+                        onClick={() => handleRazorpayPay(submissionSuccess)}
+                        className="h-10 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold gap-2 shadow-md shrink-0"
+                      >
+                        <CreditCard className="w-4 h-4" />
+                        Pay ₹{submissionSuccess.application_fee} Online Now
+                      </Button>
+                    </div>
+                  )}
+
+                  {/* ══════════════════════════════════════════════════════════
+                      THE OFFICIAL PRINTABLE APPLICATION ACKNOWLEDGEMENT SLIP
+                     ══════════════════════════════════════════════════════════ */}
+                  <div
+                    id="admission-acknowledgement-slip"
+                    className="bg-white text-slate-900 border-2 border-slate-900 rounded-none p-6 sm:p-8 font-sans shadow-md relative max-w-4xl mx-auto space-y-6"
+                    style={{ color: "#0f172a" }}
+                  >
+                    {/* Watermark */}
+                    <div className="absolute inset-0 pointer-events-none flex items-center justify-center opacity-[0.03] overflow-hidden select-none z-0">
+                      <span className="text-6xl sm:text-7xl font-black uppercase tracking-widest text-slate-900 -rotate-25 whitespace-nowrap">
+                        {institution?.name || "OFFICIAL ACKNOWLEDGEMENT"}
+                      </span>
+                    </div>
+
+                    {/* 1. Header / Letterhead */}
+                    {resolvedSlipHeaderUrl ? (
+                      <div className="relative z-10 space-y-3">
+                        <div className="w-full border-b-2 border-slate-900 pb-2 bg-white">
+                          <img
+                            src={resolvedSlipHeaderUrl}
+                            alt={institution?.name || "Institution Letterhead"}
+                            className="w-full h-auto block rounded-none"
+                            onError={() => setSlipHeaderFailed(true)}
+                          />
+                        </div>
+                        <div className="text-center">
+                          <div className="inline-block bg-slate-900 text-white text-[11px] font-black uppercase tracking-widest px-4 py-1">
+                            ONLINE ADMISSION APPLICATION ACKNOWLEDGEMENT SLIP • {submissionSuccess.session_name || options?.session?.name || "2026-2027"}
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="relative z-10 text-center pb-4 border-b-2 border-slate-900 space-y-1">
+                        <h1 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-slate-950">
+                          {institution?.name || "PRADYUMAN DREAMNEST SCHOOL"}
+                        </h1>
+                        <div className="text-[11px] font-semibold text-slate-600 flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5">
+                          {institution?.code && <span>Affiliation / Code: {institution.code}</span>}
+                          {institution?.city && <span>Campus: {institution.city}, {institution.state}</span>}
+                          {institution?.phone && <span>Helpline: {institution.phone}</span>}
+                          {institution?.email && <span>Email: {institution.email}</span>}
+                        </div>
+                        <div className="pt-2">
+                          <div className="inline-block bg-slate-900 text-white text-[11px] font-black uppercase tracking-widest px-4 py-1">
+                            ONLINE ADMISSION APPLICATION ACKNOWLEDGEMENT SLIP • {submissionSuccess.session_name || options?.session?.name || "2026-2027"}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* 2. Application Reference Banner Box */}
+                    <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 bg-slate-50 border border-slate-300 text-xs">
+                      <div className="sm:col-span-2 space-y-1">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+                          Application Reference Number (Form ID)
+                        </span>
+                        <div className="flex items-center gap-3">
+                          <span className="text-xl sm:text-2xl font-mono font-black text-slate-950 tracking-wider">
+                            {submissionSuccess.application_id || submissionSuccess.application_no}
+                          </span>
+                          <span className="inline-block px-2 py-0.5 bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-bold rounded">
+                            PROVISIONAL • PENDING REVIEW
+                          </span>
+                        </div>
+                        <p className="text-[10px] text-slate-500">
+                          Quote this Application ID for tracking status and entrance assessment admit card.
+                        </p>
+                      </div>
+                      <div className="sm:border-l border-slate-200 sm:pl-3 space-y-1 sm:text-right">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+                          Submission Date & Time
+                        </span>
+                        <span className="text-xs font-semibold text-slate-900 block font-mono">
+                          {submissionSuccess.submitted_at || new Date().toLocaleString()}
+                        </span>
+                        <span className="text-[10px] text-slate-500 block">
+                          Submission Mode: Online Public Portal
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* 3. Candidate & Academic Particulars Table */}
+                    <div className="relative z-10 space-y-1.5">
+                      <span className="text-[10.5px] font-black uppercase text-slate-900 tracking-wider block">
+                        Candidate & Academic Registration Details
+                      </span>
+                      <table className="w-full border-collapse border border-slate-300 text-xs">
+                        <tbody>
+                          <tr className="border-b border-slate-200">
+                            <td className="w-1/4 p-2 bg-slate-100 font-bold text-slate-700">Candidate Full Name:</td>
+                            <td className="w-1/4 p-2 font-black text-slate-900 uppercase">{submissionSuccess.applicant_name}</td>
+                            <td className="w-1/4 p-2 bg-slate-100 font-bold text-slate-700">Applying For Class / Stream:</td>
+                            <td className="w-1/4 p-2 font-bold text-slate-900">{submissionSuccess.stream_name}</td>
+                          </tr>
+                          <tr className="border-b border-slate-200">
+                            <td className="p-2 bg-slate-100 font-bold text-slate-700">Academic Session:</td>
+                            <td className="p-2 font-bold text-slate-900">{submissionSuccess.session_name || options?.session?.name || "2026-2027"}</td>
+                            <td className="p-2 bg-slate-100 font-bold text-slate-700">Registered Mobile:</td>
+                            <td className="p-2 font-mono font-bold text-slate-900">{submissionSuccess.mobile}</td>
+                          </tr>
+                          <tr className="border-b border-slate-200">
+                            <td className="p-2 bg-slate-100 font-bold text-slate-700">Father / Guardian Name:</td>
+                            <td className="p-2 font-semibold text-slate-900">{submissionSuccess.father_name || form.father_name || "—"}</td>
+                            <td className="p-2 bg-slate-100 font-bold text-slate-700">Mother's Name:</td>
+                            <td className="p-2 font-semibold text-slate-900">{submissionSuccess.mother_name || form.mother_name || "—"}</td>
+                          </tr>
+                          <tr className="border-b border-slate-200">
+                            <td className="p-2 bg-slate-100 font-bold text-slate-700">Date of Birth & Gender:</td>
+                            <td className="p-2 font-semibold text-slate-900">
+                              {formatDisplayDate(submissionSuccess.dob || form.dob)}
+                              {(submissionSuccess.gender || form.gender) ? ` • ${submissionSuccess.gender || form.gender}` : ""}
+                            </td>
+                            <td className="p-2 bg-slate-100 font-bold text-slate-700">Social Category / Email:</td>
+                            <td className="p-2 font-semibold text-slate-900">
+                              {submissionSuccess.category || form.category || "General"}
+                              {(submissionSuccess.email || form.email) ? ` • ${submissionSuccess.email || form.email}` : ""}
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    {/* 4. Application Processing Fee Summary */}
+                    <div className="relative z-10 p-3 bg-slate-50 border border-slate-300 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="font-bold text-slate-700">Application Processing Fee:</span>
+                        <span className="font-black text-sm text-slate-900">
+                          {submissionSuccess.application_fee && submissionSuccess.application_fee > 0
+                            ? `₹${submissionSuccess.application_fee}`
+                            : "Free (No Fee Applicable)"}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-bold text-slate-700">Fee Status:</span>
+                        {submissionSuccess.payment_status === "paid" ? (
+                          <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold text-[10px] rounded">
+                            PAID (ONLINE TRANSACTION VERIFIED)
+                          </span>
+                        ) : submissionSuccess.application_fee && submissionSuccess.application_fee > 0 ? (
+                          <span className="px-2 py-0.5 bg-amber-100 text-amber-800 border border-amber-300 font-bold text-[10px] rounded">
+                            PAYABLE AT SCHOOL ADMISSION COUNTER
+                          </span>
+                        ) : (
+                          <span className="px-2 py-0.5 bg-slate-200 text-slate-800 font-bold text-[10px] rounded">
+                            EXEMPTED / FREE
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* 5. Instructions & Important Notes */}
+                    <div className="relative z-10 p-3 bg-slate-50 border border-slate-300 space-y-1">
+                      <span className="text-[10px] font-black uppercase text-slate-900 tracking-wider block underline">
+                        Important Instructions for Candidate / Guardian:
+                      </span>
+                      <ol className="text-[10px] text-slate-700 list-decimal pl-4 space-y-1 leading-relaxed">
+                        <li>
+                          This acknowledgement confirms provisional online submission of your admission application for Session <strong>{submissionSuccess.session_name || "2026-2027"}</strong>.
+                        </li>
+                        <li>
+                          Please preserve this slip and quote <strong>Application ID {submissionSuccess.application_id || submissionSuccess.application_no}</strong> for all queries, status tracking, entrance test, and interview.
+                        </li>
+                        <li>
+                          Produce original documents (Date of Birth proof, Aadhaar Card, Previous Class Marksheet, Transfer Certificate) along with 2 recent passport-size photographs during physical counseling/verification.
+                        </li>
+                        <li>
+                          Submission of this form does not guarantee confirmed admission. Admission is strictly subject to merit, seat quota, and institutional verification guidelines.
+                        </li>
+                      </ol>
+                    </div>
+
+                    {/* Footer note */}
+                    <div className="relative z-10 text-center pt-3 border-t border-slate-200 text-[9.5px] text-slate-500">
+                      * This is an official computer-generated provisional acknowledgement issued by {institution?.name || "Institution Admission Portal"}.
+                    </div>
+                  </div>
+                </div>
               ) : (
                 /* The Online Application Form */
                 <form onSubmit={handleSubmit} className="space-y-6">
@@ -523,7 +1092,7 @@ export default function ApplyPage() {
                   <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader className="pb-4">
                       <div className="flex items-center gap-3">
-                        <div className="p-2 rounded-xl bg-primary/10 text-primary">
+                        <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-[#DC2626]">
                           <GraduationCap className="w-5 h-5" />
                         </div>
                         <div>
@@ -559,15 +1128,63 @@ export default function ApplyPage() {
                           )}
                         </div>
 
-                        <div className="space-y-1.5">
-                          <Label className="text-xs font-semibold">Academic Session</Label>
-                          <Input
-                            value={options?.session?.name || "Current Academic Session"}
-                            readOnly
-                            disabled
-                            className="h-11 rounded-xl bg-muted/50 cursor-not-allowed font-medium"
-                          />
+                        <div className="space-y-1.5" id="field-session_id">
+                          <Label className="text-xs font-semibold">
+                            Academic Session <span className="text-destructive">*</span>
+                          </Label>
+                          <Select
+                            value={form.session_id ? String(form.session_id) : ""}
+                            onValueChange={(val) => handleChange("session_id", val)}
+                          >
+                            <SelectTrigger className="h-11 rounded-xl text-xs font-medium">
+                              <SelectValue placeholder="Select Academic Session" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {options?.sessions && options.sessions.length > 0 ? (
+                                options.sessions.map((s) => (
+                                  <SelectItem key={s.id} value={String(s.id)}>
+                                    <span className="font-semibold">{s.name}</span>
+                                    {s.is_current ? (
+                                      <span className="ml-2 text-[11px] text-[#DC2626] font-medium">(Current Session)</span>
+                                    ) : s.start_year && s.start_year >= 2026 ? (
+                                      <span className="ml-2 text-[11px] text-muted-foreground font-medium">(Upcoming Session)</span>
+                                    ) : null}
+                                  </SelectItem>
+                                ))
+                              ) : options?.session ? (
+                                <SelectItem value={String(options.session.id)}>
+                                  <span className="font-semibold">{options.session.name}</span>
+                                  {options.session.is_current ? (
+                                    <span className="ml-2 text-[11px] text-primary font-medium">(Current Session)</span>
+                                  ) : null}
+                                </SelectItem>
+                              ) : (
+                                <SelectItem value="none" disabled>
+                                  No Active Sessions Found
+                                </SelectItem>
+                              )}
+                            </SelectContent>
+                          </Select>
+                          {formErrors.session_id && (
+                            <p className="text-xs text-destructive">{formErrors.session_id}</p>
+                          )}
                         </div>
+
+                        {options?.fee_settings?.fee_enabled && (
+                          <div className="md:col-span-2 p-3.5 rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50/70 dark:bg-red-950/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div className="flex items-center gap-2">
+                              <Coins className="w-4 h-4 text-[#DC2626] shrink-0" />
+                              <span className="text-xs font-bold text-foreground">
+                                Application Processing Charge: ₹{options.fee_settings.fee_amount}
+                              </span>
+                            </div>
+                            <Badge variant="outline" className="text-[11px] font-semibold border-[#DC2626]/30 text-[#DC2626] w-fit">
+                              {options.fee_settings.gateway_enabled
+                                ? "Online Payment (Razorpay) Available"
+                                : "Payable Offline at School Counter"}
+                            </Badge>
+                          </div>
+                        )}
                       </div>
                     </CardContent>
                   </Card>
@@ -576,7 +1193,7 @@ export default function ApplyPage() {
                   <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader className="pb-4">
                       <div className="flex items-center gap-3">
-                        <div className="p-2 rounded-xl bg-primary/10 text-primary">
+                        <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-[#DC2626]">
                           <User className="w-5 h-5" />
                         </div>
                         <div>
@@ -613,7 +1230,12 @@ export default function ApplyPage() {
                             type="date"
                             value={form.dob}
                             onChange={(e) => handleChange("dob", e.target.value)}
-                            className="h-11 rounded-xl"
+                            onClick={(e) => {
+                              try {
+                                (e.currentTarget as any).showPicker?.();
+                              } catch (err) {}
+                            }}
+                            className="h-11 rounded-xl cursor-pointer"
                             required
                           />
                           {formErrors.dob && (
@@ -734,7 +1356,7 @@ export default function ApplyPage() {
                   <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader className="pb-4">
                       <div className="flex items-center gap-3">
-                        <div className="p-2 rounded-xl bg-primary/10 text-primary">
+                        <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-[#DC2626]">
                           <Users className="w-5 h-5" />
                         </div>
                         <div>
@@ -849,7 +1471,7 @@ export default function ApplyPage() {
                   <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader className="pb-4">
                       <div className="flex items-center gap-3">
-                        <div className="p-2 rounded-xl bg-primary/10 text-primary">
+                        <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-[#DC2626]">
                           <MapPin className="w-5 h-5" />
                         </div>
                         <div>
@@ -1014,7 +1636,7 @@ export default function ApplyPage() {
                   <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader className="pb-4">
                       <div className="flex items-center gap-3">
-                        <div className="p-2 rounded-xl bg-primary/10 text-primary">
+                        <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-[#DC2626]">
                           <FileText className="w-5 h-5" />
                         </div>
                         <div>
@@ -1084,7 +1706,7 @@ export default function ApplyPage() {
                   <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader className="pb-4">
                       <div className="flex items-center gap-3">
-                        <div className="p-2 rounded-xl bg-primary/10 text-primary">
+                        <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-[#DC2626]">
                           <Building className="w-5 h-5" />
                         </div>
                         <div>
@@ -1136,7 +1758,7 @@ export default function ApplyPage() {
                   <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader className="pb-4">
                       <div className="flex items-center gap-3">
-                        <div className="p-2 rounded-xl bg-primary/10 text-primary">
+                        <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-[#DC2626]">
                           <UploadCloud className="w-5 h-5" />
                         </div>
                         <div>
@@ -1201,7 +1823,7 @@ export default function ApplyPage() {
                   </Card>
 
                   {/* Declaration & Submission */}
-                  <Card className="rounded-2xl border-primary/20 bg-primary/5 shadow-sm">
+                  <Card className="rounded-xl border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626] bg-red-50/40 dark:bg-red-950/15 shadow-sm">
                     <CardContent className="p-6 space-y-4">
                       <div className="flex items-start space-x-3" id="field-declaration_accepted">
                         <Checkbox
@@ -1231,7 +1853,7 @@ export default function ApplyPage() {
                           type="submit"
                           size="lg"
                           disabled={isSubmitting}
-                          className="w-full sm:w-auto px-8 py-3 text-sm font-bold rounded-xl shadow-lg shadow-primary/20 hover:shadow-primary/30"
+                          className="w-full sm:w-auto px-8 py-3 text-sm font-bold rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-sm"
                         >
                           {isSubmitting ? (
                             <>
@@ -1254,156 +1876,550 @@ export default function ApplyPage() {
           )}
 
           {/* ═══════════════════════════════════════════════════════════════
-              TAB 2: TRACK STATUS
+              TAB 2: TRACK STATUS (OTP-SECURED + TIMELINE + ADMIT CARD)
              ═══════════════════════════════════════════════════════════════ */}
           {activeTab === "track" && (
-            <div className="max-w-2xl mx-auto space-y-6">
-              <Card className="rounded-2xl border-border shadow-md">
-                <CardHeader className="text-center pb-4">
-                  <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mx-auto mb-2">
-                    <Search className="w-6 h-6" />
-                  </div>
-                  <CardTitle className="text-xl">Track Application Status</CardTitle>
-                  <CardDescription>
-                    Enter your Application ID (e.g. APP2026000001) and registered mobile number
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <form onSubmit={handleTrack} className="space-y-4">
-                    <div className="space-y-1.5">
-                      <Label htmlFor="track_app_id" className="text-xs font-semibold">
-                        Application ID <span className="text-destructive">*</span>
-                      </Label>
-                      <Input
-                        id="track_app_id"
-                        placeholder="e.g. APP2026000001"
-                        value={trackAppId}
-                        onChange={(e) => setTrackAppId(e.target.value)}
-                        className="h-11 rounded-xl uppercase font-mono tracking-wider"
-                        required
-                      />
+            <div className="max-w-3xl mx-auto space-y-6">
+              {/* STEP 1: INPUT APPLICATION NO OR MOBILE */}
+              {trackStep === "input" && (
+                <Card className="rounded-xl border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626] shadow-md animate-in fade-in-50">
+                  <CardHeader className="text-center pb-4">
+                    <div className="w-14 h-14 rounded-xl bg-red-50 dark:bg-red-950/40 text-[#DC2626] border border-red-100 dark:border-red-900/40 flex items-center justify-center mx-auto mb-3">
+                      <Search className="w-7 h-7" />
                     </div>
-
-                    <div className="space-y-1.5">
-                      <Label htmlFor="track_mobile" className="text-xs font-semibold">
-                        Registered Mobile Number <span className="text-destructive">*</span>
-                      </Label>
-                      <Input
-                        id="track_mobile"
-                        placeholder="Mobile number used while applying"
-                        value={trackMobile}
-                        onChange={(e) => setTrackMobile(e.target.value)}
-                        className="h-11 rounded-xl"
-                        required
-                      />
-                    </div>
-
-                    <Button
-                      type="submit"
-                      disabled={isTracking}
-                      className="w-full h-11 rounded-xl font-bold shadow-md"
-                    >
-                      {isTracking ? (
-                        <>
-                          <Loader2 className="w-4 h-4 animate-spin mr-2" />
-                          Searching...
-                        </>
-                      ) : (
-                        <>
-                          <Search className="w-4 h-4 mr-2" />
-                          Check Status
-                        </>
-                      )}
-                    </Button>
-                  </form>
-                </CardContent>
-              </Card>
-
-              {/* Track Result Display */}
-              {trackResult && (
-                <Card className="rounded-2xl border-border shadow-md overflow-hidden animate-in fade-in-50">
-                  <div className="p-6 space-y-5">
-                    <div className="flex items-center justify-between pb-3 border-b border-border">
-                      <div>
-                        <span className="text-xs text-muted-foreground block">Application Number</span>
-                        <span className="text-lg font-mono font-bold text-foreground">
-                          {trackResult.application_id}
-                        </span>
+                    <CardTitle className="text-xl sm:text-2xl font-black">
+                      Track Application Status
+                    </CardTitle>
+                    <CardDescription className="text-xs sm:text-sm">
+                      Enter your Application Reference ID (e.g. APP2026000001) or your 10-digit registered mobile number.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <form onSubmit={handleSendOtp} className="space-y-4 max-w-md mx-auto">
+                      <div className="space-y-1.5">
+                        <Label htmlFor="track_query" className="text-xs font-bold text-foreground">
+                          Application ID or Registered Mobile <span className="text-destructive">*</span>
+                        </Label>
+                        <Input
+                          id="track_query"
+                          placeholder="e.g. APP2026000001 or 9876543210"
+                          value={trackQuery}
+                          onChange={(e) => setTrackQuery(e.target.value)}
+                          className="h-11 rounded-xl text-center font-mono text-base font-semibold tracking-wider"
+                          required
+                          autoFocus
+                        />
                       </div>
-                      <div>
-                        {trackResult.process_status === "approved" ? (
-                          <Badge className="bg-green-600 text-white gap-1 px-3 py-1">
-                            <CheckCircle2 className="w-3.5 h-3.5" /> Approved
-                          </Badge>
-                        ) : trackResult.process_status === "rejected" ? (
-                          <Badge variant="destructive" className="gap-1 px-3 py-1">
-                            <XCircle className="w-3.5 h-3.5" /> Rejected
-                          </Badge>
+
+                      <Button
+                        type="submit"
+                        disabled={isSendingOtp}
+                        className="w-full h-11 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold shadow-sm gap-2 transition-colors"
+                      >
+                        {isSendingOtp ? (
+                          <>
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                            Sending Verification OTP...
+                          </>
                         ) : (
-                          <Badge className="bg-amber-500 text-white gap-1 px-3 py-1">
-                            <Clock className="w-3.5 h-3.5" /> Pending Review
-                          </Badge>
+                          <>
+                            <KeyRound className="w-4 h-4" />
+                            Send Verification OTP
+                          </>
                         )}
-                      </div>
-                    </div>
+                      </Button>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                      <div>
-                        <span className="text-xs text-muted-foreground block">Applicant Name</span>
-                        <span className="font-semibold text-foreground">{trackResult.applicant_name}</span>
-                      </div>
-                      <div>
-                        <span className="text-xs text-muted-foreground block">Applied Course / Class</span>
-                        <span className="font-semibold text-foreground">{trackResult.course}</span>
-                      </div>
-                      <div>
-                        <span className="text-xs text-muted-foreground block">Session</span>
-                        <span className="font-semibold text-foreground">{trackResult.session}</span>
-                      </div>
-                      <div>
-                        <span className="text-xs text-muted-foreground block">Submitted Date</span>
-                        <span className="font-semibold text-foreground">{trackResult.submitted_at || "—"}</span>
-                      </div>
-                    </div>
-
-                    {/* Status Remarks / Next Action Banner */}
-                    {trackResult.process_status === "approved" && (
-                      <div className="p-4 rounded-xl bg-green-500/10 border border-green-500/20 text-xs sm:text-sm text-green-800 dark:text-green-300 space-y-1">
-                        <p className="font-bold flex items-center gap-1.5">
-                          <CheckCircle2 className="w-4 h-4 text-green-600" /> Admission Approved!
-                        </p>
-                        <p>
-                          Congratulations! Your admission has been approved by the institution desk. Please contact or visit the admission counter with your documents to complete fee settlement and collect your class schedule.
-                        </p>
-                        {trackResult.remarks && (
-                          <p className="pt-1 italic text-muted-foreground">Note: {trackResult.remarks}</p>
-                        )}
-                      </div>
-                    )}
-
-                    {trackResult.process_status === "rejected" && (
-                      <div className="p-4 rounded-xl bg-destructive/10 border border-destructive/20 text-xs sm:text-sm text-destructive space-y-1">
-                        <p className="font-bold flex items-center gap-1.5">
-                          <XCircle className="w-4 h-4" /> Application Not Approved
-                        </p>
-                        <p>
-                          Reason / Remarks: {trackResult.remarks || "Eligibility criteria not fulfilled or required documents were missing."}
-                        </p>
-                      </div>
-                    )}
-
-                    {trackResult.process_status === "pending" && (
-                      <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs sm:text-sm text-amber-800 dark:text-amber-300 space-y-1">
-                        <p className="font-bold flex items-center gap-1.5">
-                          <Clock className="w-4 h-4 text-amber-600" /> Application Under Review
-                        </p>
-                        <p>
-                          Our admission desk is currently reviewing submitted applications. You will be notified as soon as a decision is made.
-                        </p>
-                      </div>
-                    )}
-                  </div>
+                      <p className="text-[11px] text-muted-foreground text-center">
+                        For security and privacy, a 6-digit OTP will be sent to the applicant's mobile number.
+                      </p>
+                    </form>
+                  </CardContent>
                 </Card>
+              )}
+
+              {/* STEP 2: ENTER & VERIFY OTP */}
+              {trackStep === "otp" && (
+                <Card className="rounded-2xl border-border shadow-md animate-in zoom-in-95 duration-200">
+                  <CardHeader className="text-center pb-4">
+                    <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center mx-auto mb-3">
+                      <ShieldCheck className="w-7 h-7" />
+                    </div>
+                    <CardTitle className="text-xl sm:text-2xl font-black">
+                      Verify OTP
+                    </CardTitle>
+                    <CardDescription className="text-xs sm:text-sm">
+                      A 6-digit OTP has been sent to{" "}
+                      <span className="font-mono font-bold text-foreground">{maskedMobile}</span>
+                      <br />
+                      Reference: <span className="font-mono font-bold text-[#DC2626]">{resolvedAppNo}</span>
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <form onSubmit={handleVerifyOtp} className="space-y-5 max-w-sm mx-auto">
+                      {/* Local Dev Demo OTP Note */}
+                      {demoOtp && (
+                        <div className="p-2.5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 text-center text-xs">
+                          <span className="text-muted-foreground">Demo Testing OTP: </span>
+                          <span className="font-mono font-bold text-[#DC2626]">{demoOtp}</span>
+                        </div>
+                      )}
+
+                      <div className="space-y-1.5 text-center">
+                        <Label htmlFor="track_otp" className="text-xs font-bold text-foreground block">
+                          Enter 6-Digit Code
+                        </Label>
+                        <Input
+                          id="track_otp"
+                          type="text"
+                          maxLength={6}
+                          placeholder="••••••"
+                          value={trackOtp}
+                          onChange={(e) => setTrackOtp(e.target.value.replace(/\D/g, ""))}
+                          className="h-12 rounded-xl text-center font-mono text-2xl font-black tracking-widest"
+                          required
+                          autoFocus
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-between text-xs text-muted-foreground px-1">
+                        <span>
+                          Expires in:{" "}
+                          <strong className="text-foreground font-mono">
+                            {Math.floor(otpTimer / 60)}:
+                            {("0" + (otpTimer % 60)).slice(-2)}
+                          </strong>
+                        </span>
+
+                        <button
+                          type="button"
+                          disabled={resendCooldown > 0 || isSendingOtp}
+                          onClick={() => handleSendOtp()}
+                          className={`font-semibold hover:underline ${
+                            resendCooldown > 0 ? "text-muted-foreground/60 cursor-not-allowed" : "text-[#DC2626]"
+                          }`}
+                        >
+                          {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : "Resend OTP"}
+                        </button>
+                      </div>
+
+                      <Button
+                        type="submit"
+                        disabled={isVerifyingOtp || trackOtp.length < 6}
+                        className="w-full h-11 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold shadow-sm gap-2 transition-colors"
+                      >
+                        {isVerifyingOtp ? (
+                          <>
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                            Verifying...
+                          </>
+                        ) : (
+                          <>
+                            <CheckCircle2 className="w-4 h-4" />
+                            Verify & View Status
+                          </>
+                        )}
+                      </Button>
+
+                      <div className="text-center pt-1">
+                        <button
+                          type="button"
+                          onClick={handleResetTrack}
+                          className="text-xs text-muted-foreground hover:text-foreground font-medium"
+                        >
+                          ← Change Application ID or Mobile
+                        </button>
+                      </div>
+                    </form>
+                  </CardContent>
+                </Card>
+              )}
+
+              {/* STEP 3: VERIFIED DASHBOARD & TIMELINE */}
+              {trackStep === "dashboard" && trackResult && (
+                <div className="space-y-6 animate-in fade-in-50">
+                  {/* Top Bar with Reset button */}
+                  <div className="flex items-center justify-between pb-2 border-b border-border flex-wrap gap-2">
+                    <span className="text-xs font-semibold text-muted-foreground">
+                      Tracking Application: <strong className="text-foreground font-mono">{trackResult.application?.application_no}</strong>
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => {
+                          const app = trackResult.application;
+                          if (app) {
+                            setSubmissionSuccess({
+                              application_no: app.application_no,
+                              application_id: app.application_no,
+                              applicant_name: app.applicant_name,
+                              father_name: app.father_name,
+                              mother_name: app.mother_name,
+                              dob: app.dob,
+                              gender: app.gender,
+                              category: app.category,
+                              stream_name: app.class_name,
+                              session_name: app.session_name,
+                              mobile: app.mobile,
+                              email: app.email,
+                              application_fee: Number(app.application_fee || 0),
+                              payment_status: app.payment_status,
+                              submitted_at: app.submitted_at,
+                              header_url: app.header_url || trackResult.header_url || trackResult.admit_card?.header_url || options?.institution?.header_url,
+                            });
+                            setActiveTab("apply");
+                            window.scrollTo({ top: 0, behavior: "smooth" });
+                          }
+                        }}
+                        className="text-xs gap-1.5 h-8 rounded-lg font-semibold"
+                      >
+                        <Printer className="w-3.5 h-3.5" />
+                        Print Acknowledgement Slip
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={handleResetTrack}
+                        className="text-xs gap-1.5 h-8 rounded-lg"
+                      >
+                        <RefreshCw className="w-3.5 h-3.5" />
+                        Search Another
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Header Summary Card */}
+                  <Card className="rounded-2xl border-border shadow-md overflow-hidden bg-card">
+                    <div className="p-6 space-y-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-border">
+                        <div>
+                          <span className="text-xs text-muted-foreground block font-bold uppercase tracking-wider">
+                            Applicant Profile
+                          </span>
+                          <h2 className="text-xl sm:text-2xl font-black text-foreground">
+                            {trackResult.application?.applicant_name}
+                          </h2>
+                          <p className="text-xs text-muted-foreground">
+                            Applied For: <strong className="text-foreground">{trackResult.application?.class_name}</strong> • Session {trackResult.application?.session_name}
+                          </p>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2">
+                          {/* Screening Badge */}
+                          {trackResult.application?.screening_status === "admitted" ? (
+                            <Badge className="bg-teal-600 text-white text-xs px-3 py-1">
+                              Formally Admitted
+                            </Badge>
+                          ) : trackResult.application?.screening_status === "selected" ? (
+                            <Badge className="bg-emerald-600 text-white text-xs px-3 py-1">
+                              Selected in Merit List
+                            </Badge>
+                          ) : trackResult.application?.screening_status === "waitlisted" ? (
+                            <Badge className="bg-orange-500 text-white text-xs px-3 py-1">
+                              Waitlisted
+                            </Badge>
+                          ) : trackResult.application?.screening_status === "admit_card_issued" ? (
+                            <Badge className="bg-purple-600 text-white text-xs px-3 py-1">
+                              Exam Scheduled
+                            </Badge>
+                          ) : trackResult.application?.screening_status === "verified" ? (
+                            <Badge className="bg-blue-600 text-white text-xs px-3 py-1">
+                              Documents Verified
+                            </Badge>
+                          ) : trackResult.application?.screening_status === "rejected" ? (
+                            <Badge variant="destructive" className="text-xs px-3 py-1">
+                              Application Declined
+                            </Badge>
+                          ) : (
+                            <Badge variant="outline" className="text-amber-600 border-amber-300 bg-amber-50 text-xs px-3 py-1">
+                              Pending Review
+                            </Badge>
+                          )}
+
+                          {/* Payment Badge */}
+                          {trackResult.application?.payment_status === "paid" ? (
+                            <Badge className="bg-emerald-600 text-white text-xs">Fee Paid</Badge>
+                          ) : trackResult.application?.application_fee > 0 ? (
+                            <Badge variant="outline" className="text-amber-600 border-amber-300 bg-amber-50 text-xs">
+                              Counter Fee Due: ₹{trackResult.application?.application_fee}
+                            </Badge>
+                          ) : null}
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+                        <div>
+                          <span className="text-muted-foreground block text-[11px]">Application No</span>
+                          <span className="font-mono font-bold text-foreground text-sm">
+                            {trackResult.application?.application_no}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="text-muted-foreground block text-[11px]">Entrance Roll No</span>
+                          <span className="font-mono font-bold text-purple-600 text-sm">
+                            {trackResult.application?.roll_no || "Awaiting Schedule"}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="text-muted-foreground block text-[11px]">Date of Birth</span>
+                          <span className="font-semibold text-foreground">
+                            {trackResult.application?.dob || "—"}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="text-muted-foreground block text-[11px]">Submitted On</span>
+                          <span className="font-semibold text-foreground">
+                            {trackResult.application?.submitted_at || "—"}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </Card>
+
+                  {/* ADMIT CARD DOWNLOAD / PRINT CARD (If Issued) */}
+                  {trackResult.can_download_admit_card && trackResult.admit_card && (
+                    <Card className="rounded-2xl border-purple-500/30 bg-purple-50/40 dark:bg-purple-950/20 shadow-md overflow-hidden">
+                      <div className="p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div className="space-y-1 text-center sm:text-left">
+                          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-700 dark:text-purple-300 text-xs font-bold">
+                            <Sparkles className="w-3.5 h-3.5" />
+                            Admit Card Available
+                          </div>
+                          <h3 className="text-lg font-black text-foreground">
+                            Entrance Exam Admit Card Ready
+                          </h3>
+                          <p className="text-xs text-muted-foreground max-w-md">
+                            Roll Number: <strong className="font-mono text-purple-700 dark:text-purple-300">{trackResult.admit_card.roll_no}</strong> • Venue: {trackResult.admit_card.exam_center} • Date: {trackResult.admit_card.exam_datetime}
+                          </p>
+                        </div>
+
+                        <Button
+                          type="button"
+                          onClick={() => setShowAdmitCardModal(true)}
+                          className="h-11 px-6 rounded-xl font-bold bg-purple-600 hover:bg-purple-700 text-white shadow-md gap-2 shrink-0"
+                        >
+                          <Printer className="w-4 h-4" />
+                          View / Print Admit Card
+                        </Button>
+                      </div>
+                    </Card>
+                  )}
+
+                  {/* 5-STEP TIMELINE STEPPER */}
+                  <Card className="rounded-2xl border-border shadow-sm">
+                    <CardHeader className="pb-3 border-b border-border/60">
+                      <CardTitle className="text-base font-bold">
+                        Application Progress Timeline
+                      </CardTitle>
+                      <CardDescription className="text-xs">
+                        Track each stage of your admission process from form verification to final enrollment.
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent className="pt-6">
+                      <div className="space-y-6">
+                        {trackResult.timeline?.map((step: TrackTimelineStep, idx: number) => {
+                          const isCompleted = step.status === "completed";
+                          const isFailed = step.status === "failed";
+                          const isWarning = step.status === "warning";
+                          const isCurrent = step.status === "current";
+
+                          return (
+                            <div key={idx} className="flex items-start gap-4">
+                              {/* Step Icon Badge */}
+                              <div
+                                className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 shadow-sm ${
+                                  isCompleted
+                                    ? "bg-emerald-600 text-white"
+                                    : isFailed
+                                    ? "bg-destructive text-white"
+                                    : isWarning
+                                    ? "bg-orange-500 text-white"
+                                    : isCurrent
+                                    ? "bg-[#DC2626] text-white animate-pulse"
+                                    : "bg-muted text-muted-foreground border border-border"
+                                }`}
+                              >
+                                {isCompleted ? (
+                                  <CheckCircle2 className="w-5 h-5" />
+                                ) : isFailed ? (
+                                  <XCircle className="w-5 h-5" />
+                                ) : isWarning ? (
+                                  <AlertTriangle className="w-5 h-5" />
+                                ) : isCurrent ? (
+                                  <Clock className="w-5 h-5" />
+                                ) : (
+                                  <span className="text-xs font-bold font-mono">{idx + 1}</span>
+                                )}
+                              </div>
+
+                              {/* Step Details */}
+                              <div className="flex-1 space-y-0.5">
+                                <div className="flex items-center justify-between">
+                                  <h4 className="text-sm font-bold text-foreground">
+                                    {step.title}
+                                  </h4>
+                                  {step.date && (
+                                    <span className="text-[11px] text-muted-foreground font-medium">
+                                      {step.date}
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="text-xs text-muted-foreground">
+                                  {step.description}
+                                </p>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Personal & Document Snapshot */}
+                  <Card className="rounded-2xl border-border shadow-sm">
+                    <CardHeader className="pb-3 border-b border-border/60">
+                      <CardTitle className="text-base font-bold">
+                        Submitted Application Details
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="pt-4 space-y-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
+                        <div>
+                          <span className="text-muted-foreground block text-[11px]">Father / Guardian</span>
+                          <span className="font-semibold text-foreground">{trackResult.application?.father_name}</span>
+                        </div>
+                        <div>
+                          <span className="text-muted-foreground block text-[11px]">Mother's Name</span>
+                          <span className="font-semibold text-foreground">{trackResult.application?.mother_name}</span>
+                        </div>
+                        <div>
+                          <span className="text-muted-foreground block text-[11px]">Mobile Number</span>
+                          <span className="font-mono font-semibold text-foreground">{trackResult.application?.mobile}</span>
+                        </div>
+                        <div>
+                          <span className="text-muted-foreground block text-[11px]">Email</span>
+                          <span className="font-semibold text-foreground truncate block">{trackResult.application?.email}</span>
+                        </div>
+                        <div>
+                          <span className="text-muted-foreground block text-[11px]">Gender</span>
+                          <span className="font-semibold text-foreground">{trackResult.application?.gender}</span>
+                        </div>
+                        <div>
+                          <span className="text-muted-foreground block text-[11px]">Category</span>
+                          <span className="font-semibold text-foreground">{trackResult.application?.category || "General"}</span>
+                        </div>
+                      </div>
+
+                      {/* Documents Section */}
+                      <div className="pt-2 border-t border-border/60 space-y-2">
+                        <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
+                          Uploaded Documents
+                        </span>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                          {trackResult.application?.document_marksheet_url && (
+                            <a
+                              href={resolveAssetUrl(trackResult.application.document_marksheet_url)}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="p-2.5 rounded-xl border border-border bg-card hover:bg-muted/50 flex items-center justify-between text-[#DC2626] font-semibold"
+                            >
+                              <span>Marksheet</span>
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </a>
+                          )}
+
+                          {trackResult.application?.document_tc_url && (
+                            <a
+                              href={resolveAssetUrl(trackResult.application.document_tc_url)}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="p-2.5 rounded-xl border border-border bg-card hover:bg-muted/50 flex items-center justify-between text-[#DC2626] font-semibold"
+                            >
+                              <span>Transfer Cert</span>
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </a>
+                          )}
+
+                          {trackResult.application?.document_aadhaar_url && (
+                            <a
+                              href={resolveAssetUrl(trackResult.application.document_aadhaar_url)}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="p-2.5 rounded-xl border border-border bg-card hover:bg-muted/50 flex items-center justify-between text-[#DC2626] font-semibold"
+                            >
+                              <span>Aadhaar Card</span>
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </a>
+                          )}
+
+                          {trackResult.application?.photo_url && (
+                            <a
+                              href={resolveAssetUrl(trackResult.application.photo_url)}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="p-2.5 rounded-xl border border-border bg-card hover:bg-muted/50 flex items-center justify-between text-[#DC2626] font-semibold"
+                            >
+                              <span>Student Photo</span>
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              )}
+
+              {/* ADMIT CARD PRINT DIALOG MODAL */}
+              {showAdmitCardModal && trackResult?.admit_card && (
+                <Dialog open={showAdmitCardModal} onOpenChange={setShowAdmitCardModal}>
+                  <DialogContent className="max-w-4xl max-h-[94vh] overflow-y-auto rounded-2xl p-0 print:p-0 print:border-none print:shadow-none print:max-w-none">
+                    <DialogHeader className="p-4 border-b border-border flex flex-row items-center justify-between sticky top-0 bg-background/95 backdrop-blur z-20 print:hidden">
+                      <div>
+                        <DialogTitle className="text-base font-bold">
+                          Entrance Examination Admit Card
+                        </DialogTitle>
+                        <DialogDescription className="text-xs">
+                          Print or save as PDF to present at the examination venue.
+                        </DialogDescription>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Button
+                          type="button"
+                          onClick={() => triggerAdmitCardPrint("admit-card-print-area")}
+                          size="sm"
+                          className="rounded-lg font-bold gap-1.5 bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-sm cursor-pointer"
+                        >
+                          <Printer className="w-4 h-4" />
+                          Print Admit Card
+                        </Button>
+                      </div>
+                    </DialogHeader>
+
+                    {/* Official Admit Card Printable Sheet */}
+                    <div className="p-4 sm:p-6 bg-slate-100/70 print:p-0 print:bg-white flex justify-center">
+                      <div className="w-full max-w-3xl">
+                        <EntranceExamAdmitCard
+                          admitCard={trackResult.admit_card}
+                          branding={{
+                            header_url: trackResult.admit_card.header_url,
+                            footer_url: trackResult.admit_card.footer_url,
+                            signature_url: trackResult.admit_card.signature_url,
+                            logo_url: trackResult.admit_card.institution_logo,
+                            institution_name: trackResult.admit_card.institution_name,
+                            trust_name: trackResult.admit_card.trust_name,
+                            affiliation_no: trackResult.admit_card.affiliation_no,
+                            udise_code: trackResult.admit_card.udise_code,
+                            address: trackResult.admit_card.institution_address,
+                            phone: trackResult.admit_card.institution_phone,
+                          }}
+                        />
+                      </div>
+                    </div>
+                  </DialogContent>
+                </Dialog>
               )}
             </div>
           )}

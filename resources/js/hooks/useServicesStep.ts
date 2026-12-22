@@ -89,6 +89,7 @@ export function useServicesStep() {
     queryKey: [...FeeProfileQueryKeys.list(), selectedSessionId],
     queryFn: () => feeProfilesApi.index({
       session_id: selectedSessionId && selectedSessionId !== "all" ? selectedSessionId : undefined,
+      per_page: 100,
     }),
     enabled: !!selectedSessionId,
   });
@@ -98,15 +99,42 @@ export function useServicesStep() {
     [feeProfilesRes],
   );
 
-  /** Auto-select default profile on mount / remount */
+  const toClassName = watch("_to_class_name");
+
+  /** Auto-select matching profile for student's class, or default profile on mount / remount */
   useEffect(() => {
-    if (feeProfiles.length === 0 || selectedProfileId) return;
-    const defaultProfile = feeProfiles.find((p) => p.is_default) ?? feeProfiles[0];
-    if (defaultProfile) {
-      setSelectedProfileId(String(defaultProfile.id));
-      setValue("fee_regulation_profile_id", defaultProfile.id);
+    if (feeProfiles.length === 0) return;
+
+    // If selectedProfileId is already valid in current feeProfiles list, keep it
+    if (selectedProfileId) {
+      const exists = feeProfiles.some((p) => String(p.id) === String(selectedProfileId));
+      if (exists) return;
     }
-  }, [feeProfiles, selectedProfileId, setValue]);
+
+    // Try to match student's class name with fee profile name
+    const normalizedClassName = (toClassName || "").toLowerCase().trim();
+    let matchedProfile = feeProfiles.find((p) => {
+      const pName = p.name.toLowerCase().trim();
+      if (!pName || !normalizedClassName) return false;
+      return (
+        pName === normalizedClassName ||
+        normalizedClassName.startsWith(pName) ||
+        normalizedClassName.includes(` ${pName} `) ||
+        normalizedClassName.includes(`class ${pName}`) ||
+        normalizedClassName.includes(` ${pName}-`) ||
+        normalizedClassName.endsWith(` ${pName}`)
+      );
+    });
+
+    if (!matchedProfile) {
+      matchedProfile = feeProfiles.find((p) => p.is_default) ?? feeProfiles[0];
+    }
+
+    if (matchedProfile) {
+      setSelectedProfileId(String(matchedProfile.id));
+      setValue("fee_regulation_profile_id", matchedProfile.id);
+    }
+  }, [feeProfiles, selectedProfileId, toClassName, setValue]);
 
   /** Populate fee table when profile detail loads (ONLY for initial auto-load on mount) */
   useEffect(() => {

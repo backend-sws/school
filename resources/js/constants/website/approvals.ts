@@ -63,15 +63,15 @@ export const APPROVAL_SECTIONS: ApprovalSection[] = [
     },
     {
         id: 'university',
-        name: 'University Affiliation',
-        shortName: 'University',
-        description: 'Patliputra University affiliation and recognition documents.',
-        fullDescription: 'As a constituent unit of Patliputra University, Patna, our college adheres to the academic guidelines and standards set by the university. This section lists the official university recognitions and letters that authorize our degree programs.',
+        name: 'Academic Affiliation',
+        shortName: 'Affiliation',
+        description: 'Official academic affiliation and institutional recognition records.',
+        fullDescription: 'Our institution adheres to recognized academic guidelines and examination standards. This section lists official recognition letters and course authorizations.',
         icon: '🏛️',
         color: 'bg-amber-500/10 text-amber-500',
         documents: [
-            { title: 'University Recognition Letter', date: 'Jan 20, 2024', size: '1.1 MB', url: '#' },
-            { title: 'Degree Course Authorization', date: 'May 15, 2023', size: '2.3 MB', url: '#' },
+            { title: 'Institutional Recognition Letter', date: 'Jan 20, 2024', size: '1.1 MB', url: '#' },
+            { title: 'Program Authorization Record', date: 'May 15, 2023', size: '2.3 MB', url: '#' },
         ]
     },
     {

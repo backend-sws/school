@@ -35,12 +35,23 @@ trait BelongsToDefaultInstitution
                 }
             }
 
-            return static::getDefaultInstitutionId($user);
+            $default = static::getDefaultInstitutionId($user);
+            if ($default !== null) {
+                return $default;
+            }
+
+            // Fallback for authenticated users if no role/profile institution is resolved
+            $configId = config('ems.default_institution_id');
+            if ($configId !== null && $configId !== '') {
+                return (int) $configId;
+            }
+
+            return Institution::value('id');
         }
 
         // Unauthenticated: subdomain config (public pages like landing, admission forms)
         $id = config('ems.default_institution_id');
-        return $id !== null && $id !== '' ? (int) $id : null;
+        return $id !== null && $id !== '' ? (int) $id : Institution::value('id');
     }
 
     /**
@@ -66,12 +77,13 @@ trait BelongsToDefaultInstitution
     public static function getDefaultInstitutionId(User $user): ?int
     {
         // Primary: user_roles with institution_id
-        $role = $user->roles()->withoutGlobalScope('institution_scope')
-            ->whereNotNull('user_roles.institution_id')
-            ->first();
+        $roleInstitutionId = DB::table('user_roles')
+            ->where('user_id', $user->id)
+            ->whereNotNull('institution_id')
+            ->value('institution_id');
 
-        if ($role && $role->pivot->institution_id !== null) {
-            return (int) $role->pivot->institution_id;
+        if ($roleInstitutionId !== null) {
+            return (int) $roleInstitutionId;
         }
 
         // Fallback: student_profiles (for students without explicit role scope)
@@ -90,7 +102,18 @@ trait BelongsToDefaultInstitution
             return (int) $staffInstitutionId;
         }
 
-        return null;
+        // Fallback: direct institution_id on user record
+        if (!empty($user->institution_id)) {
+            return (int) $user->institution_id;
+        }
+
+        // Fallback: default institution config
+        $configId = config('ems.default_institution_id');
+        if ($configId !== null && $configId !== '') {
+            return (int) $configId;
+        }
+
+        return DB::table('institutions')->value('id');
     }
 
     /**
@@ -100,10 +123,22 @@ trait BelongsToDefaultInstitution
      */
     public static function allowedInstitutionIds(User $user): array
     {
-        // From roles: institution_id NOT NULL
-        $fromRoles = $user->roles()->withoutGlobalScope('institution_scope')
-            ->whereNotNull('user_roles.institution_id')
-            ->pluck('user_roles.institution_id')
+        // Global admin / super admin with global role scope can access all institutions
+        $hasGlobalScope = DB::table('user_roles')
+            ->join('role_scopes', 'user_roles.role_id', '=', 'role_scopes.role_id')
+            ->where('user_roles.user_id', $user->id)
+            ->where('role_scopes.scope_type', 'global')
+            ->exists();
+
+        if ($hasGlobalScope) {
+            return DB::table('institutions')->pluck('id')->map(fn($id) => (int) $id)->all();
+        }
+
+        // From user_roles: institution_id NOT NULL
+        $fromRoles = DB::table('user_roles')
+            ->where('user_id', $user->id)
+            ->whereNotNull('institution_id')
+            ->pluck('institution_id')
             ->map(fn($id) => (int) $id)
             ->unique()
             ->values()
@@ -127,7 +162,17 @@ trait BelongsToDefaultInstitution
             ->values()
             ->all();
 
-        return array_values(array_unique(array_merge($fromRoles, $fromStudent, $fromStaff)));
+        $merged = array_values(array_unique(array_merge($fromRoles, $fromStudent, $fromStaff)));
+
+        if (empty($merged)) {
+            $configId = config('ems.default_institution_id');
+            if ($configId !== null && $configId !== '') {
+                return [(int) $configId];
+            }
+            return DB::table('institutions')->pluck('id')->map(fn($id) => (int) $id)->all();
+        }
+
+        return $merged;
     }
 
     /**
@@ -233,7 +278,11 @@ trait BelongsToDefaultInstitution
 
             $user = request()->user() ?? auth()->user();
             if ($user !== null) {
-                $isGlobal = $user->roles()->withoutGlobalScope('institution_scope')->whereHas('roleScopes', fn($q) => $q->where('scope_type', 'global'))->exists();
+                $isGlobal = DB::table('user_roles')
+                    ->join('role_scopes', 'user_roles.role_id', '=', 'role_scopes.role_id')
+                    ->where('user_roles.user_id', $user->id)
+                    ->where('role_scopes.scope_type', 'global')
+                    ->exists();
 
                 if ($isGlobal) {
                     return;

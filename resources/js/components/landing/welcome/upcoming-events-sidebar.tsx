@@ -52,8 +52,8 @@ export function UpcomingEventsSidebar({ upcomingEvents = [] }: UpcomingEventsSid
         <SectionCard
             title="Upcoming Events"
             subtitle="Campus calendar"
-            icon={<Calendar className="h-5 w-5 sm:h-6 sm:w-6" />}
-            iconBgClass="bg-primary/10 text-primary"
+            icon={<Calendar className="h-5 w-5" />}
+            accent="indigo"
             footerLabel="View Full Calendar"
             footerHref="#"
         >

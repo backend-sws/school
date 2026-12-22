@@ -22,6 +22,7 @@ import {
     LayoutDashboard,
     LogOut,
     Loader2,
+    Search,
 } from "lucide-react";
 import {
     Dialog,
@@ -55,8 +56,8 @@ const STUDENT_ROLES = ["student", "candidate"];
 export function PublicHeader() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const { auth } = usePage<SharedData>().props;
-    const { name, locationLine, contact } = useInstitution();
-    const { navItems, ctaLabel, topBarTag, utilityLinks, importantLinks } = useLayoutContext();
+    const { name, locationLine, contact, established, logoUrl } = useInstitution();
+    const { institutionType, navItems, ctaLabel, isAdmissionOpen, topBarTag, utilityLinks, importantLinks } = useLayoutContext();
     const isLoggedIn = Boolean(auth?.user);
 
     const [feedbackOpen, setFeedbackOpen] = useState(false);
@@ -166,27 +167,38 @@ export function PublicHeader() {
         },
     ];
 
+    const schoolWords = name ? name.trim().split(/\s+/) : [];
+    const lastWord = schoolWords.length > 1 ? schoolWords.pop() : '';
+    const leadingName = schoolWords.join(' ');
+
     return (
         <>
-            {/* Top Bar */}
-            <div className="relative z-20 bg-primary text-primary-foreground text-xs py-1.5 sm:py-2">
+            {/* Top Bar — Clean Dark Slate Strip */}
+            <div className="relative z-20 bg-[#0F172A] text-slate-200 text-xs py-1.5 border-b border-slate-800">
                 <div className="mx-auto max-w-[1440px] px-3 sm:px-4 md:px-8 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
-                    <div className="flex items-center gap-2 sm:gap-6 font-medium min-w-0">
+                    <div className="flex items-center gap-3 font-medium min-w-0">
                         {topBarTag && (
-                            <span className="bg-white/10 px-2 sm:px-3 py-0.5 sm:py-1 rounded text-[9px] font-bold tracking-[0.1em] uppercase shrink-0">
+                            <span className="text-amber-300 font-semibold tracking-wide shrink-0">
                                 {topBarTag}
                             </span>
                         )}
-                        {topBarTag && <span className="opacity-20 hidden sm:inline">|</span>}
-                        <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-                            {contactLinks.map((link) => (
-                                <IconLink key={link.label} href={link.href} icon={link.icon}>
+                        {established && (
+                            <span className="text-slate-300 hidden sm:inline shrink-0">
+                                Estd. {established}
+                            </span>
+                        )}
+                        <div className="hidden md:flex items-center gap-4 min-w-0 text-slate-300">
+                            {contactLinks.filter((l) => l.value).map((link) => (
+                                <IconLink key={link.label} href={link.href} icon={link.icon} className="text-slate-300 hover:text-white">
                                     {link.value}
                                 </IconLink>
                             ))}
                         </div>
                     </div>
-                    <div className="flex items-center gap-2 sm:gap-4 font-medium shrink-0">
+                    <div className="flex items-center gap-3 font-medium shrink-0 text-slate-200">
+                        <Link href="/fee-payment" className="text-amber-300 hover:text-amber-200 font-semibold text-[11px] transition-colors whitespace-nowrap">
+                            Pay Fees Online
+                        </Link>
                         {utilityLinks.map((link) => {
                             const isFeedback = link.label === "Feedback";
                             const isGrievance = link.label === "Grievance";
@@ -195,6 +207,7 @@ export function PublicHeader() {
                                     key={link.label}
                                     href={isFeedback || isGrievance ? "#" : link.href}
                                     icon={link.icon}
+                                    className="text-slate-300 hover:text-white"
                                     onClick={
                                         isFeedback
                                             ? (e) => {
@@ -213,81 +226,103 @@ export function PublicHeader() {
                                 </IconLink>
                             );
                         })}
-                        <span className="opacity-30 hidden sm:inline">|</span>
                         <ThemeSettings />
                     </div>
                 </div>
             </div>
 
-            {/* Important Links Bar — hidden when config is empty */}
-            {importantLinks.length > 0 && (
-                <div className="relative z-20 bg-white dark:bg-card border-b border-border py-2 hidden md:block">
-                    <div className="mx-auto max-w-[1440px] px-4 md:px-8">
-                        <div className="flex items-center gap-4">
-                            <div className="flex items-center gap-2 shrink-0">
-                                <span className="text-[10px] font-bold text-primary uppercase tracking-widest">
-                                    Important Links
-                                </span>
-                            </div>
-                            <div className="flex items-center gap-5 overflow-x-auto scrollbar-hide">
-                                {importantLinks.map((link, idx) => (
-                                    <div key={link.title} className="flex items-center gap-5">
-                                        <a
-                                            href={link.url}
-                                            target={link.url.startsWith('/') ? undefined : '_blank'}
-                                            rel={link.url.startsWith('/') ? undefined : 'noopener noreferrer'}
-                                            className="inline-flex items-center gap-1.5 text-[10px] font-bold text-muted-foreground hover:text-primary whitespace-nowrap transition-colors uppercase tracking-wider"
-                                        >
-                                            {link.title}
-                                            {!link.url.startsWith('/') && (
-                                                <ExternalLink className="h-2.5 w-2.5 opacity-40 group-hover:opacity-100" />
-                                            )}
-                                        </a>
-                                        {idx < importantLinks.length - 1 && (
-                                            <span className="h-3 w-[1px] bg-border" />
-                                        )}
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            )}
-
-            {/* Main Header */}
-            <header className="sticky top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
-                <div className="mx-auto max-w-[1440px] px-3 sm:px-4 md:px-8 h-18 sm:h-22 flex items-center justify-between gap-3 sm:gap-6 min-w-0">
+            {/* Clean Single-Row Main Header (matches sleek white school navbar) */}
+            <header className="sticky top-0 z-40 border-b border-slate-200 dark:border-border bg-white/95 dark:bg-card/95 backdrop-blur-md shadow-xs">
+                <div className="mx-auto max-w-[1440px] px-3 sm:px-4 md:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
+                    {/* Brand Logo & Name */}
                     <Link
                         href="/"
-                        className="flex items-center gap-2 sm:gap-4 group min-w-0 shrink"
+                        className="flex items-center gap-2.5 sm:gap-3 group min-w-0 flex-1 xl:flex-none xl:shrink-0"
                     >
-                        <div className="p-1 sm:p-1.5 rounded-lg border border-border bg-white dark:bg-card shrink-0">
-                            <AppLogoIcon
-                                alt={`${name} Logo`}
-                                className="h-9 w-9 sm:h-12 sm:w-12 object-contain"
-                            />
-                        </div>
+                        {logoUrl ? (
+                            <div className="p-1 rounded-lg border border-slate-200 dark:border-border bg-white shrink-0">
+                                <AppLogoIcon
+                                    alt={`${name} Logo`}
+                                    className="h-9 w-9 sm:h-11 sm:w-11 object-contain"
+                                />
+                            </div>
+                        ) : (
+                            <div className="h-9 w-9 sm:h-11 sm:w-11 rounded-lg bg-[#DC2626] text-white font-extrabold text-sm sm:text-base flex items-center justify-center shrink-0">
+                                {(name || 'S').charAt(0).toUpperCase()}
+                            </div>
+                        )}
                         <div className="flex flex-col min-w-0">
-                            <h1 className="text-base sm:text-lg md:text-xl font-bold text-foreground leading-tight tracking-tight truncate">
-                                {name}
+                            <h1 className="text-sm sm:text-lg md:text-xl font-bold text-[#0F172A] dark:text-white leading-tight tracking-tight truncate">
+                                {leadingName}{' '}
+                                {lastWord && <span className="text-[#DC2626]">{lastWord}</span>}
                             </h1>
-                            <span className="text-[10px] sm:text-xs text-muted-foreground font-medium mt-0.5 uppercase truncate">
-                                {locationLine}
+                            <span className="text-[9px] sm:text-[10px] text-slate-500 dark:text-muted-foreground font-semibold mt-0.5 uppercase tracking-widest truncate">
+                                {locationLine || 'Shaping Future Leaders'}
                             </span>
                         </div>
                     </Link>
 
-                    {/* Desktop Login/Account */}
-                    <div className="hidden xl:flex items-center gap-3 shrink-0">
+                    {/* Desktop Single-Row Navigation */}
+                    <nav className="hidden xl:flex items-center gap-1">
+                        {navItems.map((item) => (
+                            <div key={item.title} className="relative group">
+                                {item.children && item.children.length > 0 ? (
+                                    <>
+                                        <Button
+                                            variant="ghost"
+                                            className="flex items-center gap-1 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-[#DC2626] hover:bg-slate-50 dark:hover:bg-muted rounded-md h-auto whitespace-nowrap"
+                                        >
+                                            {item.title}
+                                            <ChevronDown className="h-3.5 w-3.5 opacity-60" />
+                                        </Button>
+                                        <div className="absolute top-full left-0 pt-1.5 w-52 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+                                            <div className="bg-card rounded-lg border border-slate-200 dark:border-border shadow-lg p-1.5 flex flex-col gap-0.5">
+                                                {item.children.map((child) => (
+                                                    <Link
+                                                        key={child.title}
+                                                        href={child.href}
+                                                        className="block px-3 py-2 text-xs font-medium text-slate-700 dark:text-foreground hover:text-[#DC2626] hover:bg-red-50/60 dark:hover:bg-muted rounded transition-colors"
+                                                    >
+                                                        {child.title}
+                                                    </Link>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    </>
+                                ) : (
+                                    <Link
+                                        href={item.href || "#"}
+                                        className="flex items-center px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-[#DC2626] rounded-md transition-colors whitespace-nowrap"
+                                    >
+                                        {item.title}
+                                    </Link>
+                                )}
+                            </div>
+                        ))}
+                    </nav>
+
+                    {/* Desktop Actions & Account */}
+                    <div className="hidden xl:flex items-center gap-2 shrink-0">
                         <Button
                             asChild
                             variant="outline"
-                            className="border-primary/60 text-primary hover:bg-primary hover:text-primary-foreground font-semibold px-4 py-2 text-xs sm:text-sm rounded-lg h-auto transition-all shadow-sm"
+                            className="border-slate-300 dark:border-border text-slate-700 dark:text-slate-200 hover:border-[#DC2626] hover:text-[#DC2626] font-semibold px-3 py-2 text-xs rounded-md h-auto flex items-center gap-1.5"
                         >
-                            <Link href="/apply">
-                                Apply Online
+                            <Link href="/apply?tab=track">
+                                <Search className="w-3.5 h-3.5" />
+                                <span>Track Status</span>
                             </Link>
                         </Button>
+                        {isAdmissionOpen && (
+                            <Button
+                                asChild
+                                className="bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold px-4 py-2 text-xs rounded-md h-auto uppercase tracking-wider shadow-xs"
+                            >
+                                <Link href="/apply">
+                                    {ctaLabel || 'Apply Now'}
+                                </Link>
+                            </Button>
+                        )}
                         <div className="relative group">
                             {isLoggedIn ? (
                                 <>
@@ -295,24 +330,25 @@ export function PublicHeader() {
                                         type="button"
                                         aria-haspopup="true"
                                         aria-expanded="false"
-                                        className="inline-flex items-center gap-2 rounded-lg bg-primary text-primary-foreground px-5 py-2.5 text-sm font-semibold shadow-sm hover:bg-primary/90 hover:shadow transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background h-auto"
+                                        variant="outline"
+                                        className="inline-flex items-center gap-1.5 rounded-md border-slate-300 px-3 py-2 text-xs font-semibold h-auto"
                                     >
-                                        {auth.user.name}
-                                        <ChevronDown className="h-4 w-4 opacity-90 transition-transform duration-200 group-hover:rotate-180" />
+                                        <span className="max-w-[100px] truncate">{auth.user.name}</span>
+                                        <ChevronDown className="h-3.5 w-3.5 opacity-70 transition-transform duration-200 group-hover:rotate-180" />
                                     </Button>
                                     <div className="absolute top-full right-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 scale-95 group-hover:scale-100 origin-top-right">
-                                        <div className="bg-card rounded-xl border border-border shadow-xl shadow-black/5 min-w-[220px] overflow-hidden">
-                                            <div className="px-3 py-2 border-b border-border bg-muted/30">
-                                                <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                                        <div className="bg-card rounded-lg border border-border shadow-xl min-w-[220px] overflow-hidden">
+                                            <div className="px-3 py-2 border-b border-border bg-muted/40">
+                                                <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                                                     Account
                                                 </p>
                                             </div>
                                             <div className="p-1.5">
                                                 <Link
                                                     href={dashboardHref}
-                                                    className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-left hover:bg-muted/80 transition-colors focus:outline-none focus:bg-muted/80"
+                                                    className="flex items-center gap-3 px-3 py-2.5 rounded-md text-left hover:bg-muted transition-colors"
                                                 >
-                                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-red-50 text-[#DC2626]">
                                                         <LayoutDashboard className="h-4 w-4" />
                                                     </span>
                                                     <div className="min-w-0">
@@ -328,9 +364,9 @@ export function PublicHeader() {
                                                     type="button"
                                                     variant="ghost"
                                                     onClick={() => router.post(logout.url())}
-                                                    className="flex w-full items-center justify-start gap-3 px-3 py-2.5 rounded-lg text-left hover:bg-muted/80 transition-colors focus:outline-none focus:bg-muted/80 text-foreground h-auto"
+                                                    className="flex w-full items-center justify-start gap-3 px-3 py-2.5 rounded-md text-left hover:bg-red-50 dark:hover:bg-muted transition-colors text-foreground h-auto"
                                                 >
-                                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-destructive/10 text-destructive">
+                                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-red-100 text-[#DC2626]">
                                                         <LogOut className="h-4 w-4" />
                                                     </span>
                                                     <div className="min-w-0 text-left">
@@ -347,16 +383,15 @@ export function PublicHeader() {
                                     </div>
                                 </>
                             ) : (
-                                <>
-                                    <Button
-                                        asChild
-                                        className="inline-flex items-center gap-2 rounded-lg bg-primary text-primary-foreground px-6 py-2.5 text-sm font-semibold shadow-sm hover:bg-primary/90 hover:shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background h-auto"
-                                    >
-                                        <Link href={login()}>
-                                            Sign In
-                                        </Link>
-                                    </Button>
-                                </>
+                                <Button
+                                    asChild
+                                    variant="ghost"
+                                    className="px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-[#DC2626] h-auto"
+                                >
+                                    <Link href={login()}>
+                                        Sign In
+                                    </Link>
+                                </Button>
                             )}
                         </div>
                     </div>
@@ -369,84 +404,47 @@ export function PublicHeader() {
                             variant="ghost"
                             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                             aria-expanded={mobileMenuOpen}
-                            className="p-2.5 rounded-lg hover:bg-muted active:bg-muted transition-colors border border-border touch-manipulation h-auto"
+                            className="p-2 rounded-md border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 hover:bg-slate-100 touch-manipulation h-auto"
                             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                         >
                             {mobileMenuOpen ? (
-                                <X className="h-6 w-6" />
+                                <X className="h-5 w-5" />
                             ) : (
-                                <Menu className="h-6 w-6" />
+                                <Menu className="h-5 w-5" />
                             )}
                         </Button>
                     </div>
                 </div>
             </header>
 
-            {/* Navigation Bar — uses institution-type-aware navItems */}
-            <div className="hidden xl:block border-b border-border/40 bg-card/70 backdrop-blur-lg sticky top-[72px] sm:top-[88px] z-[45]">
-                <div className="mx-auto max-w-[1440px] px-4 md:px-8">
-                    <nav className="flex items-center justify-center gap-4">
-                        {navItems.map((item) => (
-                            <div key={item.title} className="relative group">
-                                {item.children ? (
-                                    <>
-                                        <Button variant="ghost" className="flex items-center gap-1 px-5 py-4 text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-primary transition-colors border-b-2 border-transparent hover:border-primary rounded-none h-auto">
-                                            {item.title}
-                                            <ChevronDown className="h-3.5 w-3.5 opacity-50" />
-                                        </Button>
-                                        <div className="absolute top-full left-0 pt-1 w-60 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
-                                            <div className="bg-card rounded-md border border-border shadow-lg p-1.5 flex flex-col">
-                                                {item.children.map((child) => (
-                                                    <Link
-                                                        key={child.title}
-                                                        href={child.href}
-                                                        className="block px-4 py-2.5 text-[11px] font-bold uppercase tracking-wide text-muted-foreground hover:text-primary hover:bg-muted rounded transition-colors"
-                                                    >
-                                                        {child.title}
-                                                    </Link>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    </>
-                                ) : (
-                                    <Link
-                                        href={item.href}
-                                        className="flex items-center px-5 py-4 text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-primary transition-colors border-b-2 border-transparent hover:border-primary"
-                                    >
-                                        {item.title}
-                                    </Link>
-                                )}
-                            </div>
-                        ))}
-                    </nav>
-                </div>
-            </div>
-
-            <MobileNav isOpen={mobileMenuOpen} />
+            <MobileNav isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
 
             {/* Feedback Modal */}
             <Dialog open={feedbackOpen} onOpenChange={setFeedbackOpen}>
-                <DialogContent className="sm:max-w-[550px] p-6 gap-6 rounded-2xl border border-border">
+                <DialogContent className="sm:max-w-[550px] p-6 gap-5 rounded-xl border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626]">
                     <DialogHeader className="space-y-1.5 text-left">
-                        <DialogTitle className="text-xl font-bold text-foreground">Share your Feedback</DialogTitle>
-                        <DialogDescription className="text-sm text-muted-foreground">
-                            We value your suggestions and feedback to improve our services.
+                        <span className="inline-block w-fit px-2.5 py-0.5 rounded bg-red-50 dark:bg-red-950/40 text-[#DC2626] text-[10px] font-bold uppercase tracking-wider">
+                            Feedback
+                        </span>
+                        <DialogTitle className="text-xl font-extrabold text-slate-900 dark:text-white">Share your Feedback</DialogTitle>
+                        <DialogDescription className="text-sm text-slate-500">
+                            We value your suggestions and feedback to improve our campus services.
                         </DialogDescription>
                     </DialogHeader>
 
                     <form onSubmit={handleFeedbackSubmit} className="space-y-4">
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div className="space-y-1.5">
-                                <Label htmlFor="fb-name" className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                                    Full Name <span className="text-destructive">*</span>
+                                <Label htmlFor="fb-name" className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                                    Full Name <span className="text-[#DC2626]">*</span>
                                 </Label>
                                 <Input
                                     id="fb-name"
-                                    placeholder="John Doe"
+                                    placeholder="Parent / Student Name"
                                     value={feedbackForm.name}
                                     onChange={(e) => setFeedbackForm({ ...feedbackForm, name: e.target.value })}
                                     required
-                                    className="h-10 rounded-lg bg-background"
+                                    className="h-10 rounded-lg bg-slate-50 dark:bg-background border-slate-200 focus-visible:ring-[#DC2626]/20 focus-visible:border-[#DC2626]"
                                 />
                                 {feedbackErrors.name && (
                                     <p className="text-xs text-destructive mt-1">{feedbackErrors.name}</p>
@@ -527,14 +525,14 @@ export function PublicHeader() {
                                 type="button"
                                 variant="outline"
                                 onClick={() => setFeedbackOpen(false)}
-                                className="h-11 px-6 rounded-lg text-sm font-semibold border-border hover:bg-muted"
+                                className="h-10 px-5 rounded-lg text-sm font-semibold border-slate-300 dark:border-border hover:bg-slate-100 dark:hover:bg-muted"
                             >
                                 Cancel
                             </Button>
                             <Button
                                 type="submit"
                                 disabled={feedbackSubmitting}
-                                className="h-11 px-6 rounded-lg text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary/95 flex items-center justify-center gap-2"
+                                className="h-10 px-6 rounded-lg text-sm font-bold bg-[#DC2626] text-white hover:bg-[#B91C1C] flex items-center justify-center gap-2 transition-colors"
                             >
                                 {feedbackSubmitting ? (
                                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -549,27 +547,30 @@ export function PublicHeader() {
 
             {/* Grievance Modal */}
             <Dialog open={grievanceOpen} onOpenChange={setGrievanceOpen}>
-                <DialogContent className="sm:max-w-[550px] p-6 gap-6 rounded-2xl border border-border">
+                <DialogContent className="sm:max-w-[550px] p-6 gap-5 rounded-xl border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626]">
                     <DialogHeader className="space-y-1.5 text-left">
-                        <DialogTitle className="text-xl font-bold text-foreground">Submit a Grievance</DialogTitle>
-                        <DialogDescription className="text-sm text-muted-foreground">
-                            Submit your grievance and our team will address it promptly.
+                        <span className="inline-block w-fit px-2.5 py-0.5 rounded bg-red-50 dark:bg-red-950/40 text-[#DC2626] text-[10px] font-bold uppercase tracking-wider">
+                            Grievance Cell
+                        </span>
+                        <DialogTitle className="text-xl font-extrabold text-slate-900 dark:text-white">Submit a Grievance</DialogTitle>
+                        <DialogDescription className="text-sm text-slate-500">
+                            Submit your concern and our administration team will address it promptly.
                         </DialogDescription>
                     </DialogHeader>
 
                     <form onSubmit={handleGrievanceSubmit} className="space-y-4">
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div className="space-y-1.5">
-                                <Label htmlFor="gr-name" className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                                    Full Name <span className="text-destructive">*</span>
+                                <Label htmlFor="gr-name" className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                                    Full Name <span className="text-[#DC2626]">*</span>
                                 </Label>
                                 <Input
                                     id="gr-name"
-                                    placeholder="John Doe"
+                                    placeholder="Parent / Student Name"
                                     value={grievanceForm.name}
                                     onChange={(e) => setGrievanceForm({ ...grievanceForm, name: e.target.value })}
                                     required
-                                    className="h-10 rounded-lg bg-background"
+                                    className="h-10 rounded-lg bg-slate-50 dark:bg-background border-slate-200 focus-visible:ring-[#DC2626]/20 focus-visible:border-[#DC2626]"
                                 />
                                 {grievanceErrors.name && (
                                     <p className="text-xs text-destructive mt-1">{grievanceErrors.name}</p>
@@ -674,14 +675,14 @@ export function PublicHeader() {
                                 type="button"
                                 variant="outline"
                                 onClick={() => setGrievanceOpen(false)}
-                                className="h-11 px-6 rounded-lg text-sm font-semibold border-border hover:bg-muted"
+                                className="h-10 px-5 rounded-lg text-sm font-semibold border-slate-300 dark:border-border hover:bg-slate-100 dark:hover:bg-muted"
                             >
                                 Cancel
                             </Button>
                             <Button
                                 type="submit"
                                 disabled={grievanceSubmitting}
-                                className="h-11 px-6 rounded-lg text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary/95 flex items-center justify-center gap-2"
+                                className="h-10 px-6 rounded-lg text-sm font-bold bg-[#DC2626] text-white hover:bg-[#B91C1C] flex items-center justify-center gap-2 transition-colors"
                             >
                                 {grievanceSubmitting ? (
                                     <Loader2 className="h-4 w-4 animate-spin" />

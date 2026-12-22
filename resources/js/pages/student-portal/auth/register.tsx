@@ -1,4 +1,4 @@
-import { Head, router } from "@inertiajs/react";
+import { Head, Link, router } from "@inertiajs/react";
 import { useState } from "react";
 
 import AuthLayout from "@/layouts/auth-layout";
@@ -134,11 +134,33 @@ export default function StudentRegister() {
     >
       <Head title="Student Register" />
 
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-5">
+        {/* Step Progress Strip */}
+        <div className="grid grid-cols-3 gap-2">
+          {[
+            { num: 1, label: "Find Form" },
+            { num: 2, label: "Verify OTP" },
+            { num: 3, label: "Set Password" },
+          ].map((s) => (
+            <div
+              key={s.num}
+              className={`px-2.5 py-1.5 rounded-lg border text-center text-[11px] font-bold transition-colors ${
+                step === s.num
+                  ? "bg-[#DC2626] border-[#DC2626] text-white"
+                  : step > s.num
+                    ? "bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300"
+                    : "bg-slate-50 dark:bg-muted/30 border-slate-200 dark:border-border text-slate-500"
+              }`}
+            >
+              {s.num}. {s.label}
+            </div>
+          ))}
+        </div>
+
         {/* ================= STEP 1 ================= */}
         {step === 1 && (
           <div className="grid gap-4">
-            <h3 className="text-sm font-medium text-muted-foreground">
+            <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-200">
               Step 1: Find Your Application
             </h3>
 
@@ -147,12 +169,17 @@ export default function StudentRegister() {
               <Input
                 value={appNo}
                 onChange={(e) => setAppNo(e.target.value)}
-                placeholder="Enter application number"
+                placeholder="e.g. APP2026000001"
+                className="h-10 rounded-lg"
               />
               <InputError message={errors.app_no} />
             </div>
 
-            <Button onClick={findApplication} disabled={processing}>
+            <Button
+              onClick={findApplication}
+              disabled={processing}
+              className="w-full h-10 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold rounded-lg"
+            >
               {processing && <Spinner />}
               Find Application
             </Button>
@@ -188,7 +215,11 @@ export default function StudentRegister() {
               </div>
             </div>
 
-            <Button onClick={sendOtp} disabled={processing}>
+            <Button
+              onClick={sendOtp}
+              disabled={processing}
+              className="w-full h-10 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold rounded-lg"
+            >
               {processing && <Spinner />}
               Send OTP
             </Button>
@@ -304,12 +335,23 @@ export default function StudentRegister() {
               />
             </div>
 
-            <Button type="submit" disabled={processing}>
+            <Button
+              type="submit"
+              disabled={processing}
+              className="w-full h-10 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold rounded-lg"
+            >
               {processing && <Spinner />}
               Create Account
             </Button>
           </form>
         )}
+
+        <div className="text-center text-xs text-slate-600 dark:text-slate-300 pt-2 border-t border-slate-100 dark:border-border">
+          Already have a portal account?{" "}
+          <Link href="/login" className="font-semibold text-[#DC2626] hover:underline">
+            Sign in here
+          </Link>
+        </div>
       </div>
     </AuthLayout>
   );

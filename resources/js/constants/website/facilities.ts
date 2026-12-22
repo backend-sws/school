@@ -14,6 +14,8 @@ import {
     Heart,
     Trophy,
     Wifi,
+    Bus,
+    FlaskConical,
     type LucideIcon,
 } from 'lucide-react';
 
@@ -100,6 +102,22 @@ export const FACILITIES_LIST: Facility[] = [
         description: 'Comprehensive sports infrastructure including playgrounds, courts, and indoor games.',
         color: 'bg-success/10 text-success',
         features: ['Cricket Ground', 'Football Field', 'Badminton Court', 'Indoor Games'],
+    },
+    {
+        id: 'science-lab',
+        name: 'Science Laboratories',
+        icon: FlaskConical,
+        description: 'Well-equipped Physics, Chemistry, and Biology laboratories for hands-on experiments and discovery.',
+        color: 'bg-primary/10 text-primary',
+        features: ['Physics Lab', 'Chemistry Lab', 'Biology Lab', 'Safety Equipment'],
+    },
+    {
+        id: 'transport',
+        name: 'School Transport',
+        icon: Bus,
+        description: 'Safe GPS-enabled bus fleet covering major routes with trained drivers and attendants.',
+        color: 'bg-accent/10 text-accent',
+        features: ['GPS Tracking', 'CCTV Monitored', 'Trained Attendants', 'Doorstep Pickup'],
     },
     {
         id: 'wifi',

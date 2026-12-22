@@ -75,7 +75,7 @@ export default function Register() {
         <Button
           type="submit"
           size="lg"
-          className="w-full h-12 text-sm font-bold shadow-xl shadow-primary/20 transition-all hover:shadow-primary/30 group mt-1"
+          className="w-full h-11 text-sm font-bold bg-[#DC2626] hover:bg-[#B91C1C] text-white rounded-lg shadow-xs transition-colors group mt-1"
           isLoading={isSubmitting}
           loadingText="Creating account..."
           data-test="register-button"
@@ -86,11 +86,11 @@ export default function Register() {
       </form>
 
       {/* Sign In Link */}
-      <div className="text-center text-sm text-muted-foreground mt-(--space-3) sm:mt-(--space-4)">
+      <div className="text-center text-sm text-slate-600 dark:text-slate-300 mt-4">
         Already have an account?{" "}
         <TextLink
           href={login()}
-          className="font-semibold text-primary transition-colors hover:text-primary/80 underline decoration-primary/30 underline-offset-4"
+          className="font-semibold text-[#DC2626] transition-colors hover:underline underline-offset-4"
         >
           Sign in
         </TextLink>
