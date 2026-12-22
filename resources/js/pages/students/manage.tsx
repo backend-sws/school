@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { MainPageHeader } from "@/components/shared/page/MainPageHeader";
 import { Head, Link, usePage } from "@inertiajs/react";
-import { Pencil, Eye, Users, UserPlus, Copy, Mail, Download, UserCheck, ShieldAlert, CheckCircle2, Receipt, GraduationCap } from "lucide-react";
+import { Pencil, Eye, Users, UserPlus, Copy, Mail, Download, UserCheck, ShieldAlert, CheckCircle2, Receipt, GraduationCap, FileText } from "lucide-react";
 import { StudentClassProfileDrawer } from "@/components/admin/studentClassProfileDrawer";
 import { useNavigation } from "@/hooks/use-navigation";
 import { TableCell, TableRow } from "@/components/ui/table";
@@ -154,6 +154,29 @@ const ManageStudent = () => {
   };
 
 
+  const handleExportFeeDues = async () => {
+    try {
+      const params = buildParams(STUDENT_FILTER_MAPPING, { searchTypeKey: "searchType", searchValueKey: "search" });
+      if (params.search_by && params.search_text) {
+        params[params.search_by] = params.search_text;
+        delete params.search_by;
+        delete params.search_text;
+      } else if (params.search) {
+        params[filter.searchType || "email"] = params.search;
+        delete params.search;
+      }
+      toast.promise(StudentApi.exportBulkFeeDuesPdf(params), {
+        loading: "Generating bulk Fee Due PDF slips...",
+        success: "Bulk Fee Due PDF downloaded!",
+        error: "No pending fee dues found or failed to generate PDF.",
+      });
+    } catch (err) {
+      console.error("Fee due export error:", err);
+      toast.error("Failed to download bulk fee due PDF.");
+    }
+  };
+
+
   const currentStatus = String(filter.status ?? "all");
   const currentEmailVerified = String(filter.email_verified ?? "all");
 
@@ -188,14 +211,24 @@ const ManageStudent = () => {
             breadcrumbs={STUDENT_LIST_BREADCRUMBS}
             icon={metadata?.icon ?? Users}
           >
-            <Button
-              variant="outline"
-              onClick={handleExport}
-              className="rounded-xl h-11 border-border bg-background shadow-sm hover:bg-muted font-bold text-xs uppercase tracking-wider flex items-center gap-2"
-            >
-              <Download className="size-4 text-muted-foreground" />
-              <span>Export Excel</span>
-            </Button>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                variant="outline"
+                onClick={handleExportFeeDues}
+                className="rounded-xl h-11 border-border bg-background shadow-sm hover:bg-muted font-bold text-xs uppercase tracking-wider flex items-center gap-2"
+              >
+                <FileText className="size-4 text-primary" />
+                <span>Bulk Fee Due PDF</span>
+              </Button>
+              <Button
+                variant="outline"
+                onClick={handleExport}
+                className="rounded-xl h-11 border-border bg-background shadow-sm hover:bg-muted font-bold text-xs uppercase tracking-wider flex items-center gap-2"
+              >
+                <Download className="size-4 text-muted-foreground" />
+                <span>Export Excel</span>
+              </Button>
+            </div>
           </MainPageHeader>
 
           {/* Analytics stats cards */}

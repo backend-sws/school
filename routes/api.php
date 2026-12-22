@@ -251,6 +251,7 @@ Route::prefix(env('API_VERSION', 'v1'))->name('api.')->group(function () {
                 Route::get('students/candidates', [\App\Http\Controllers\Api\V1\Student\StudentController::class, 'candidates']);
                 Route::get('students/list', [\App\Http\Controllers\Api\V1\Student\StudentController::class, 'getStudents']);
                 Route::get('students/export', [\App\Http\Controllers\Api\V1\Student\StudentController::class, 'export']);
+                Route::get('students/bulk-fee-dues-pdf', [\App\Http\Controllers\Api\V1\Student\StudentController::class, 'bulkFeeDuesPdf']);
 
                 Route::get('students/candidates/{id}/edit', [\App\Http\Controllers\Api\V1\Student\StudentController::class, 'editCandidate']);
                 Route::put('students/candidates/{id}', [\App\Http\Controllers\Api\V1\Student\StudentController::class, 'updateCandidate']);

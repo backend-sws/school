@@ -986,4 +986,152 @@ class StudentController extends BaseController
         );
     }
 
+    /**
+     * Export bulk Fee Due Slips PDF for all matching students with pending dues.
+     */
+    public function bulkFeeDuesPdf(Request $request)
+    {
+        $collegeId = InstitutionContext::getActiveInstitutionId($request->user());
+        if (!$collegeId) {
+            return $this->error('Active institution context is required.', 422);
+        }
+
+        $query = \App\Models\User::query()
+            ->where('institution_id', $collegeId)
+            ->whereHas('studentProfile')
+            ->with([
+                'studentProfile.stream',
+                'studentProfile.session',
+                'studentProfile.permanentAddress',
+                'lmsAllocations.lmsClass',
+            ]);
+
+        if ($request->filled('status') && $request->status !== 'all') {
+            $query->where('status', (int) $request->status);
+        } else {
+            $query->where('status', 1);
+        }
+
+        if ($request->filled('academic_session_id')) {
+            $sessionId = (int) $request->academic_session_id;
+            $query->whereHas('studentProfile', fn ($q) => $q->where('session_id', $sessionId));
+        }
+
+        if ($request->filled('stream_id')) {
+            $streamId = (int) $request->stream_id;
+            $query->whereHas('studentProfile', fn ($q) => $q->where('stream_id', $streamId));
+        }
+
+        if ($request->filled('lms_class_id')) {
+            $lmsClassId = (int) $request->lms_class_id;
+            $query->whereHas('lmsAllocations', fn ($q) => $q->where('lms_class_id', $lmsClassId)->where('status', 'active'));
+        }
+
+        if ($request->filled('name')) {
+            $query->where('name', 'like', '%' . trim($request->name) . '%');
+        }
+        if ($request->filled('email')) {
+            $query->where('email', 'like', '%' . trim($request->email) . '%');
+        }
+        if ($request->filled('mobile')) {
+            $query->where('mobile', 'like', '%' . trim($request->mobile) . '%');
+        }
+        if ($request->filled('reg_no')) {
+            $regNo = trim($request->reg_no);
+            $query->where(function ($q) use ($regNo) {
+                $q->where('reg_no', 'like', "%{$regNo}%")
+                  ->orWhereHas('studentProfile', fn ($sp) => $sp->where('reg_no', 'like', "%{$regNo}%"));
+            });
+        }
+
+        $students = $query->orderBy('name')->get();
+        $feeService = app(\App\Services\FeeCollectionService::class);
+        $sessionFilterId = $request->filled('academic_session_id') ? (int) $request->academic_session_id : null;
+
+        $invoices = [];
+
+        foreach ($students as $student) {
+            $matrixResult = $feeService->getStudentLedgerMatrix($student, $collegeId, $sessionFilterId);
+            if (isset($matrixResult['error'])) {
+                continue;
+            }
+
+            $totalPending = (float) ($matrixResult['total_pending'] ?? 0);
+            if ($totalPending <= 0) {
+                continue;
+            }
+
+            $items = [];
+            $totalAmount = 0.0;
+            $totalPaid = 0.0;
+            $totalBalance = 0.0;
+
+            foreach (($matrixResult['matrix'] ?? []) as $row) {
+                $bal = (float) ($row['balance'] ?? 0);
+                if ($bal <= 0) {
+                    continue;
+                }
+                $amt = (float) ($row['expected'] ?? 0);
+                $paid = (float) ($row['paid'] ?? 0);
+
+                $monthLabel = $row['month_name'] ?? $row['month_key'] ?? 'Monthly Fee';
+                $dueDateFormatted = !empty($row['due_date'])
+                    ? \Carbon\Carbon::parse($row['due_date'])->format('d-M-Y')
+                    : '—';
+
+                $items[] = [
+                    'fees_type' => $monthLabel . ' Fee',
+                    'due_date' => $dueDateFormatted,
+                    'amount' => $amt,
+                    'paid' => $paid,
+                    'balance' => $bal,
+                ];
+
+                $totalAmount += $amt;
+                $totalPaid += $paid;
+                $totalBalance += $bal;
+            }
+
+            if (empty($items)) {
+                continue;
+            }
+
+            $sp = $student->studentProfile;
+            $perm = $sp?->permanentAddress;
+            $address = $perm && !empty($perm->village_mohalla)
+                ? implode(', ', array_filter([$perm->village_mohalla, $perm->district ?? null, $perm->state ?? null]))
+                : implode(', ', array_filter([$sp?->address ?? null, $sp?->city ?? null]));
+
+            $lmsClassName = $student->lmsAllocations->first()?->lmsClass?->name;
+            $className = $lmsClassName ?: ($sp?->stream?->name ?? '—');
+
+            $invoices[] = [
+                'student_name' => $student->name,
+                'reg_no' => $sp?->reg_no ?? $student->reg_no ?? $sp?->admission_no ?? '—',
+                'roll_no' => $sp?->roll_no ?? '—',
+                'class_name' => $className,
+                'father_name' => $sp?->father_name ?? '—',
+                'mobile' => $student->mobile ?? '—',
+                'address' => $address,
+                'items' => $items,
+                'total_amount' => $totalAmount,
+                'total_paid' => $totalPaid,
+                'total_balance' => $totalBalance,
+            ];
+        }
+
+        if (empty($invoices)) {
+            return $this->error('No students with pending fee dues found for the selected filters.', 404);
+        }
+
+        $branding = app(\App\Services\InstitutionBrandingService::class)->resolve($collegeId);
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.bulk_fee_dues', [
+            'invoices' => $invoices,
+            'branding' => $branding,
+        ])->setPaper('a4', 'portrait');
+
+        return $pdf->download('bulk_fee_dues_' . now()->format('Y_m_d_His') . '.pdf');
+    }
+
 }

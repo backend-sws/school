@@ -66,6 +66,26 @@ const StudentApi = {
     link.remove();
     window.URL.revokeObjectURL(url);
   },
+
+  exportBulkFeeDuesPdf: async (params: Record<string, any>) => {
+    const response = await api.get(`${API_URL}/bulk-fee-dues-pdf`, {
+      params,
+      responseType: "blob",
+    });
+
+    const blob = new Blob([response.data], { type: "application/pdf" });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = `bulk_fee_dues_${new Date().toISOString().slice(0, 10)}.pdf`;
+
+    document.body.appendChild(link);
+    link.click();
+
+    link.remove();
+    window.URL.revokeObjectURL(url);
+  },
 }
 
 export default StudentApi;
