@@ -208,7 +208,14 @@
                 @foreach ($invoice['items'] as $idx => $item)
                 <tr>
                     <td>{{ $idx + 1 }}</td>
-                    <td><strong>{{ $item['fees_type'] }}</strong></td>
+                    <td>
+                        <strong>{{ $item['fees_type'] }}</strong>
+                        @if(!empty($item['breakdown']))
+                            <div style="font-size: 10.5px; color: #374151; font-weight: normal; margin-top: 1px;">
+                                {{ $item['breakdown'] }}
+                            </div>
+                        @endif
+                    </td>
                     <td>{{ $item['due_date'] }}</td>
                     <td class="text-right">&#8377;{{ number_format($item['amount'], 2) }}</td>
                     <td class="text-right">&#8377;{{ number_format($item['paid'], 2) }}</td>

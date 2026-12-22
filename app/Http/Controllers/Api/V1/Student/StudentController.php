@@ -1048,6 +1048,7 @@ class StudentController extends BaseController
         $feeService = app(\App\Services\FeeCollectionService::class);
         $sessionFilterId = $request->filled('academic_session_id') ? (int) $request->academic_session_id : null;
 
+        $currentMonthKey = now()->format('Y-m');
         $invoices = [];
 
         foreach ($students as $student) {
@@ -1056,27 +1057,65 @@ class StudentController extends BaseController
                 continue;
             }
 
-            $totalPending = (float) ($matrixResult['total_pending'] ?? 0);
-            if ($totalPending <= 0) {
-                continue;
-            }
-
+            $matrixRows = $matrixResult['matrix'] ?? [];
             $items = [];
             $totalAmount = 0.0;
             $totalPaid = 0.0;
             $totalBalance = 0.0;
 
-            foreach (($matrixResult['matrix'] ?? []) as $row) {
+            // Include carried-forward arrears / previous dues if present on the first row
+            $firstRow = $matrixRows[0] ?? null;
+            $openingArrears = (float) ($firstRow['previous_dues'] ?? 0);
+            if ($openingArrears > 0) {
+                $items[] = [
+                    'fees_type' => 'Previous / Opening Dues',
+                    'breakdown' => 'Carried forward arrears',
+                    'due_date' => '—',
+                    'amount' => $openingArrears,
+                    'paid' => 0.0,
+                    'balance' => $openingArrears,
+                ];
+                $totalAmount += $openingArrears;
+                $totalBalance += $openingArrears;
+            }
+
+            foreach ($matrixRows as $row) {
+                $monthKey = (string) ($row['month_key'] ?? '');
+                if ($monthKey !== '' && $monthKey > $currentMonthKey) {
+                    continue;
+                }
+
                 $rowBalance = (float) ($row['balance'] ?? 0);
                 $amt = (float) ($row['gross_amount'] ?? $row['monthly_total'] ?? $row['expected'] ?? 0);
+                $lateFee = (float) ($row['late_fee'] ?? 0);
+                $discount = (float) ($row['discount'] ?? 0);
+                $netMonthAmt = max(0.0, $amt + $lateFee - $discount);
                 $paid = (float) ($row['paid_amount'] ?? $row['paid'] ?? 0);
-                $monthBal = max(0.0, $amt - $paid);
+                $monthBal = max(0.0, $netMonthAmt - $paid);
 
                 if ($rowBalance <= 0 && $monthBal <= 0) {
                     continue;
                 }
-                if ($monthBal <= 0 && $amt <= 0) {
+                if ($monthBal <= 0 && $netMonthAmt <= 0) {
                     continue;
+                }
+
+                // Build itemised breakdown (Tuition, Transport, Hostel, Exam, Late Fee, etc.)
+                $breakdownParts = [];
+                foreach (($row['expected_particulars'] ?? []) as $part) {
+                    $pName = is_array($part['name'] ?? null)
+                        ? ($part['name']['en'] ?? reset($part['name']) ?? 'Fee')
+                        : (string) ($part['name'] ?? 'Fee');
+                    $pAmt = (float) ($part['amount'] ?? 0);
+                    if ($pAmt > 0) {
+                        $breakdownParts[] = $pName . ': Rs.' . number_format($pAmt, 0);
+                    }
+                }
+                if ($lateFee > 0) {
+                    $breakdownParts[] = 'Late Fee: Rs.' . number_format($lateFee, 0);
+                }
+                if ($discount > 0) {
+                    $breakdownParts[] = 'Discount: -Rs.' . number_format($discount, 0);
                 }
 
                 $monthLabel = $row['month_name'] ?? $row['month_key'] ?? 'Monthly Fee';
@@ -1086,23 +1125,19 @@ class StudentController extends BaseController
 
                 $items[] = [
                     'fees_type' => $monthLabel . ' Fee',
+                    'breakdown' => implode(', ', $breakdownParts),
                     'due_date' => $dueDateFormatted,
-                    'amount' => $amt,
+                    'amount' => $netMonthAmt,
                     'paid' => $paid,
                     'balance' => $monthBal,
                 ];
 
-                $totalAmount += $amt;
+                $totalAmount += $netMonthAmt;
                 $totalPaid += $paid;
                 $totalBalance += $monthBal;
             }
 
-            // Ensure total_balance matches net total_pending (accounts for overall advance/credit)
-            if ($totalPending > 0 && abs($totalBalance - $totalPending) > 0.01) {
-                $totalBalance = $totalPending;
-            }
-
-            if (empty($items)) {
+            if (empty($items) || $totalBalance <= 0) {
                 continue;
             }
 
