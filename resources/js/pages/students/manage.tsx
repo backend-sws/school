@@ -1,7 +1,16 @@
 import React, { useMemo } from 'react';
 import { MainPageHeader } from "@/components/shared/page/MainPageHeader";
 import { Head, Link, usePage } from "@inertiajs/react";
-import { Pencil, Eye, Users, UserPlus, Copy, Mail, Download, UserCheck, ShieldAlert, CheckCircle2, Receipt, GraduationCap, FileText } from "lucide-react";
+import { Pencil, Eye, Users, UserPlus, Copy, Mail, Download, UserCheck, ShieldAlert, CheckCircle2, Receipt, GraduationCap, FileText, ChevronDown } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import streamApi from "@/lib/api/streamApi";
 import { StudentClassProfileDrawer } from "@/components/admin/studentClassProfileDrawer";
 import { useNavigation } from "@/hooks/use-navigation";
 import { TableCell, TableRow } from "@/components/ui/table";
@@ -107,6 +116,13 @@ const ManageStudent = () => {
 
   const filterConfig = useFilterRegistry("student_management");
 
+  const { data: streamsRes } = useQuery({
+    queryKey: ["streams-all-for-due-pdf"],
+    queryFn: () => streamApi.index({ all: true }),
+    staleTime: 1000 * 60 * 5,
+  });
+  const classOptions: { id: number; name: string }[] = (streamsRes as any)?.data ?? [];
+
   const { data, isLoading } = useQuery({
     queryKey: StudentQueryKeys.list(filter),
     staleTime: 1000 * 60,
@@ -154,7 +170,7 @@ const ManageStudent = () => {
   };
 
 
-  const handleExportFeeDues = async () => {
+  const handleExportFeeDues = async (overrideStreamId?: number | string) => {
     try {
       const params = buildParams(STUDENT_FILTER_MAPPING, { searchTypeKey: "searchType", searchValueKey: "search" });
       if (params.search_by && params.search_text) {
@@ -165,9 +181,16 @@ const ManageStudent = () => {
         params[filter.searchType || "email"] = params.search;
         delete params.search;
       }
+      if (overrideStreamId !== undefined) {
+        if (overrideStreamId === "all") {
+          delete params.stream_id;
+        } else {
+          params.stream_id = overrideStreamId;
+        }
+      }
       toast.promise(StudentApi.exportBulkFeeDuesPdf(params), {
-        loading: "Generating bulk Fee Due PDF slips...",
-        success: "Bulk Fee Due PDF downloaded!",
+        loading: "Generating class-wise Fee Due PDF slips...",
+        success: "Class-wise Fee Due PDF downloaded!",
         error: "No pending fee dues found or failed to generate PDF.",
       });
     } catch (err) {
@@ -212,14 +235,31 @@ const ManageStudent = () => {
             icon={metadata?.icon ?? Users}
           >
             <div className="flex flex-wrap items-center gap-2">
-              <Button
-                variant="outline"
-                onClick={handleExportFeeDues}
-                className="rounded-xl h-11 border-border bg-background shadow-sm hover:bg-muted font-bold text-xs uppercase tracking-wider flex items-center gap-2"
-              >
-                <FileText className="size-4 text-primary" />
-                <span>Bulk Fee Due PDF</span>
-              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    variant="outline"
+                    className="rounded-xl h-11 border-border bg-background shadow-sm hover:bg-muted font-bold text-xs uppercase tracking-wider flex items-center gap-2"
+                  >
+                    <FileText className="size-4 text-primary" />
+                    <span>Fee Due PDF (Class-wise)</span>
+                    <ChevronDown className="size-3.5 text-muted-foreground" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56 max-h-80 overflow-y-auto">
+                  <DropdownMenuLabel className="text-xs">Download Fee Due Slips</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={() => handleExportFeeDues("all")}>
+                    All Classes (Class-wise Sorted)
+                  </DropdownMenuItem>
+                  {classOptions.length > 0 && <DropdownMenuSeparator />}
+                  {classOptions.map((cls) => (
+                    <DropdownMenuItem key={cls.id} onClick={() => handleExportFeeDues(cls.id)}>
+                      {cls.name}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
               <Button
                 variant="outline"
                 onClick={handleExport}

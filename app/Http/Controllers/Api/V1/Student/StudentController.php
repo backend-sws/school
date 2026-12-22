@@ -1124,6 +1124,19 @@ class StudentController extends BaseController
             return $this->error('No students with pending fee dues found for the selected filters.', 404);
         }
 
+        // Sort invoices class-wise, then by roll_no / student_name
+        usort($invoices, function (array $a, array $b): int {
+            $classCmp = strnatcasecmp((string) ($a['class_name'] ?? ''), (string) ($b['class_name'] ?? ''));
+            if ($classCmp !== 0) {
+                return $classCmp;
+            }
+            $rollCmp = strnatcasecmp((string) ($a['roll_no'] ?? ''), (string) ($b['roll_no'] ?? ''));
+            if ($rollCmp !== 0) {
+                return $rollCmp;
+            }
+            return strnatcasecmp((string) ($a['student_name'] ?? ''), (string) ($b['student_name'] ?? ''));
+        });
+
         $branding = app(\App\Services\InstitutionBrandingService::class)->resolve($collegeId);
 
         $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.bulk_fee_dues', [
