@@ -6,16 +6,21 @@ import { formatHumanDate } from "@/lib/utils";
 export function mapUserToCardData(user: Record<string, any>, cardType: CardType): IdCardHolderData {
     if (cardType === "staff") {
         const profile = user.staff_profile ?? user.staffProfile ?? {};
+        const fallbackEmpId = user.id ? `EMP-${String(user.id).padStart(3, "0")}` : "";
+        const roleName = Array.isArray(user.roles) && user.roles.length > 0 ? user.roles[0]?.name : "";
         return {
             name: user.name ?? "",
-            reg_no: user.reg_no ?? profile.employee_id ?? "",
-            employee_id: profile.employee_id ?? "",
-            designation: profile.designation ?? "",
+            reg_no: user.reg_no || profile.employee_id || fallbackEmpId,
+            employee_id: profile.employee_id || fallbackEmpId,
+            designation: profile.designation || roleName || "",
             department: profile.department?.name ?? profile.department_name ?? "",
             joining_date: formatHumanDate(profile.joining_date) || "",
+            dob: formatHumanDate(profile.dob) || "",
+            blood_group: profile.blood_group ?? "",
+            address: profile.address ?? "",
             mobile: user.mobile ?? "",
             email: user.primary_email ?? user.email ?? "",
-            photo_url: user.photo_url ?? user.profile_photo_url ?? "",
+            photo_url: user.photo_url || profile.photo_url || user.profile_photo_url || "",
             valid_until: "",
         };
     }

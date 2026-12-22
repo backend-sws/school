@@ -250,20 +250,35 @@ const TemplateForm = ({ mode, id, breadcrumbs }: TemplateFormProps) => {
             }));
     }, [cardType, scopeType]);
 
-    // Clean out fields that don't belong to the selected card_type (e.g. roll_no/stream on staff)
+    // Clean out fields that don't belong to the selected card_type, and seed defaults in create mode
     useEffect(() => {
         const validKeys = new Set(placeholders.map((p) => p.key));
         const currentFront = (getValues("front_layout") as string[]) || [];
         const currentBack = (getValues("back_layout") as string[]) || [];
-        const filteredFront = currentFront.filter((k) => validKeys.has(k));
-        const filteredBack = currentBack.filter((k) => validKeys.has(k));
-        if (filteredFront.length !== currentFront.length) {
+        let filteredFront = currentFront.filter((k) => validKeys.has(k));
+        let filteredBack = currentBack.filter((k) => validKeys.has(k));
+
+        if (!isEdit && cardType === "staff") {
+            const hasStaffDetail = filteredFront.some((k) =>
+                ["designation", "employee_id", "department", "mobile"].includes(k),
+            );
+            if (!hasStaffDetail) {
+                filteredFront = Array.from(
+                    new Set([...filteredFront, "designation", "employee_id", "mobile"]),
+                ).filter((k) => validKeys.has(k));
+                filteredBack = Array.from(
+                    new Set([...filteredBack, "joining_date", "email", "address", "qr_code"]),
+                ).filter((k) => validKeys.has(k));
+            }
+        }
+
+        if (filteredFront.length !== currentFront.length || filteredFront.some((k, i) => k !== currentFront[i])) {
             setValue("front_layout", filteredFront, { shouldDirty: true });
         }
-        if (filteredBack.length !== currentBack.length) {
+        if (filteredBack.length !== currentBack.length || filteredBack.some((k, i) => k !== currentBack[i])) {
             setValue("back_layout", filteredBack, { shouldDirty: true });
         }
-    }, [placeholders, getValues, setValue]);
+    }, [placeholders, isEdit, cardType, getValues, setValue]);
 
     // ── Mutation ──────────────────────────────────────────────────────────
     const mutation = useMutation({
