@@ -78,6 +78,20 @@ class MarksEntryController extends Controller
         $graderId = auth()->id();
 
         foreach ($validated['marks'] as $markData) {
+            $isAbsent = (bool) $markData['is_absent'];
+            $fa1 = $isAbsent ? null : $markData['fa1'];
+            $fa2 = $isAbsent ? null : $markData['fa2'];
+            $sa1 = $isAbsent ? null : $markData['sa1'];
+            $fa3 = $isAbsent ? null : $markData['fa3'];
+            $fa4 = $isAbsent ? null : $markData['fa4'];
+            $sa2 = $isAbsent ? null : $markData['sa2'];
+
+            $marksObtained = $isAbsent ? null : $markData['marks_obtained'];
+            $hasTermBreakdown = ($fa1 !== null || $fa2 !== null || $sa1 !== null || $fa3 !== null || $fa4 !== null || $sa2 !== null);
+            if (!$isAbsent && ($marksObtained === null || $marksObtained === '') && $hasTermBreakdown) {
+                $marksObtained = (float) $fa1 + (float) $fa2 + (float) $sa1 + (float) $fa3 + (float) $fa4 + (float) $sa2;
+            }
+
             ExamMark::updateOrCreate(
                 [
                     'exam_schedule_id' => $schedule->id,
@@ -85,14 +99,14 @@ class MarksEntryController extends Controller
                 ],
                 [
                     'user_id' => $markData['user_id'],
-                    'marks_obtained' => $markData['is_absent'] ? null : $markData['marks_obtained'],
-                    'fa1' => $markData['is_absent'] ? null : $markData['fa1'],
-                    'fa2' => $markData['is_absent'] ? null : $markData['fa2'],
-                    'sa1' => $markData['is_absent'] ? null : $markData['sa1'],
-                    'fa3' => $markData['is_absent'] ? null : $markData['fa3'],
-                    'fa4' => $markData['is_absent'] ? null : $markData['fa4'],
-                    'sa2' => $markData['is_absent'] ? null : $markData['sa2'],
-                    'is_absent' => $markData['is_absent'],
+                    'marks_obtained' => $marksObtained,
+                    'fa1' => $fa1,
+                    'fa2' => $fa2,
+                    'sa1' => $sa1,
+                    'fa3' => $fa3,
+                    'fa4' => $fa4,
+                    'sa2' => $sa2,
+                    'is_absent' => $isAbsent,
                     'remarks' => $markData['remarks'],
                     'grader_id' => $graderId,
                 ]

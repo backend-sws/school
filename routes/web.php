@@ -560,6 +560,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 // Results & Bulk Print
                 Route::get('/results', [\App\Http\Controllers\Examination\ExamResultController::class, 'listExams'])->name('results.list');
                 Route::get('/exams/{exam}/results', [\App\Http\Controllers\Examination\ExamResultController::class, 'index'])->name('results.index');
+                Route::get('/exams/{exam}/co-scholastic', [\App\Http\Controllers\Examination\ExamResultController::class, 'coScholastic'])->name('results.co-scholastic');
+                Route::post('/exams/{exam}/co-scholastic', [\App\Http\Controllers\Examination\ExamResultController::class, 'saveCoScholastic'])->name('results.co-scholastic.save');
                 Route::post('/exams/{exam}/marksheets/bulk-print', [\App\Http\Controllers\Examination\ExamResultController::class, 'bulkPrint'])->name('marksheets.bulk-print');
                 Route::post('/exams/{exam}/results/print-summary', [\App\Http\Controllers\Examination\ExamResultController::class, 'printSummary'])->name('results.print-summary');
                 Route::post('/exams/{exam}/results/print-broadsheet', [\App\Http\Controllers\Examination\ExamResultController::class, 'printBroadsheet'])->name('results.print-broadsheet');

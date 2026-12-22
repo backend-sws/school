@@ -2,7 +2,9 @@
 
 namespace App\Services;
 
+use App\Models\AttendanceRecord;
 use App\Models\Exam;
+use App\Models\ExamStudentReportMeta;
 use App\Models\Institution;
 use App\Models\LmsClass;
 use App\Models\Setting;
@@ -31,6 +33,7 @@ class ExaminationService
         $totalFullMarks = 0;
         $allPassed = true;
         $hasMissingMarks = false;
+        $subjectRemarksFallback = [];
 
         foreach ($schedules as $schedule) {
             $mark = $schedule->marks->where('student_profile_id', $student->id)->first();
@@ -45,12 +48,20 @@ class ExaminationService
             $fa4 = $mark ? ($mark->is_absent ? 0 : $mark->fa4) : null;
             $sa2 = $mark ? ($mark->is_absent ? 0 : $mark->sa2) : null;
 
+            if ($mark && !empty(trim((string) $mark->remarks))) {
+                $subjectRemarksFallback[] = trim((string) $mark->remarks);
+            }
+
             $term1Total = (float)$fa1 + (float)$fa2 + (float)$sa1;
             $term2Total = (float)$fa3 + (float)$fa4 + (float)$sa2;
-            $hasTermMarks = ($fa1 !== null || $fa2 !== null || $sa1 !== null || $fa3 !== null || $fa4 !== null || $sa2 !== null);
+            $hasTerm1Marks = ($fa1 !== null || $fa2 !== null || $sa1 !== null);
+            $hasTerm2Marks = ($fa3 !== null || $fa4 !== null || $sa2 !== null);
+            $hasTermMarks = $hasTerm1Marks || $hasTerm2Marks;
             
             $finalSubjectMarks = $hasTermMarks ? ($term1Total + $term2Total) : ($obtained ?? 0);
-            $finalSubjectFullMarks = $hasTermMarks ? ($schedule->full_marks > 0 ? $schedule->full_marks * 2 : 200) : $schedule->full_marks;
+            $baseFullMarks = (float) ($schedule->full_marks > 0 ? $schedule->full_marks : 100);
+            $finalSubjectFullMarks = $hasTerm2Marks ? ($baseFullMarks * 2) : $baseFullMarks;
+            $effectivePassMarks = $hasTerm2Marks ? ((float) $schedule->pass_marks * 2) : (float) $schedule->pass_marks;
 
             $subjectPercentage = null;
             $subjectGrade = null;
@@ -62,7 +73,7 @@ class ExaminationService
 
             if ($obtained === null && !$hasTermMarks) {
                 $hasMissingMarks = true;
-            } elseif ($obtained >= $schedule->pass_marks || $finalSubjectMarks >= ($schedule->pass_marks * 2)) {
+            } elseif ($finalSubjectMarks >= $effectivePassMarks) {
                 $isPass = true;
             }
 
@@ -76,6 +87,9 @@ class ExaminationService
                 $totalObtained += $finalSubjectMarks;
                 $totalFullMarks += $finalSubjectFullMarks;
 
+                $term1Pct = $baseFullMarks > 0 ? ($term1Total / $baseFullMarks) * 100 : $term1Total;
+                $term2Pct = $baseFullMarks > 0 ? ($term2Total / $baseFullMarks) * 100 : $term2Total;
+
                 if ($gradingRules->isNotEmpty()) {
                     $rule = $gradingRules->first(function ($r) use ($subjectPercentage) {
                         return $subjectPercentage >= $r->min_percentage && $subjectPercentage <= $r->max_percentage;
@@ -86,14 +100,13 @@ class ExaminationService
                         $subjectGradePoint = $rule->grade_point;
                     }
 
-                    // Term 1 and Term 2 grades out of 100
-                    $rule1 = $gradingRules->first(function ($r) use ($term1Total) {
-                        return $term1Total >= $r->min_percentage && $term1Total <= $r->max_percentage;
+                    $rule1 = $gradingRules->first(function ($r) use ($term1Pct) {
+                        return $term1Pct >= $r->min_percentage && $term1Pct <= $r->max_percentage;
                     });
                     if ($rule1) $grade1 = $rule1->grade;
 
-                    $rule2 = $gradingRules->first(function ($r) use ($term2Total) {
-                        return $term2Total >= $r->min_percentage && $term2Total <= $r->max_percentage;
+                    $rule2 = $gradingRules->first(function ($r) use ($term2Pct) {
+                        return $term2Pct >= $r->min_percentage && $term2Pct <= $r->max_percentage;
                     });
                     if ($rule2) $grade2 = $rule2->grade;
 
@@ -110,8 +123,8 @@ class ExaminationService
                         if ($pct >= 33) return 'D';
                         return 'E';
                     };
-                    $grade1 = $calcGrade($term1Total);
-                    $grade2 = $calcGrade($term2Total);
+                    $grade1 = $calcGrade($term1Pct);
+                    $grade2 = $calcGrade($term2Pct);
                     $finalGrade = $calcGrade($subjectPercentage);
                     $subjectGrade = $finalGrade;
                 }
@@ -141,6 +154,7 @@ class ExaminationService
                 'grade' => $subjectGrade,
                 'grade_point' => $subjectGradePoint,
                 'is_pass' => $isPass,
+                'remarks' => $mark?->remarks,
             ];
         }
 
@@ -174,9 +188,9 @@ class ExaminationService
             }
         }
 
-        // Compute Rank in class dynamically
-        $rank = 1;
-        if (count($classIds) > 0) {
+        // Compute Rank in class dynamically (only when student has > 0 marks; tie-aware)
+        $rank = null;
+        if ($totalObtained > 0 && count($classIds) > 0) {
             $userIds = \App\Models\LmsClassEnrollment::whereIn('lms_class_id', $classIds)
                 ->where('role', 'student')
                 ->where('status', 'active')
@@ -184,7 +198,7 @@ class ExaminationService
                 ->filter()
                 ->unique();
 
-            if ($userIds->count() > 1) {
+            if ($userIds->count() > 0) {
                 $classStudentIds = \App\Models\StudentProfile::whereIn('user_id', $userIds)->pluck('id');
                 $studentTotals = [];
                 foreach ($classStudentIds as $cStudentId) {
@@ -202,12 +216,49 @@ class ExaminationService
                     $studentTotals[$cStudentId] = $cTotal;
                 }
                 arsort($studentTotals);
-                $rankedStudentIds = array_keys($studentTotals);
-                $studentIndex = array_search($student->id, $rankedStudentIds);
-                if ($studentIndex !== false) {
-                    $rank = $studentIndex + 1;
+                $currentRank = 0;
+                $position = 0;
+                $prevScore = null;
+                foreach ($studentTotals as $cSid => $score) {
+                    $position++;
+                    if ($prevScore === null || $score < $prevScore) {
+                        $currentRank = $position;
+                        $prevScore = $score;
+                    }
+                    if ((int) $cSid === (int) $student->id) {
+                        $rank = $currentRank;
+                        break;
+                    }
                 }
             }
+        }
+
+        // Load Co-Scholastic, Remarks, and Attendance meta for this exam + student
+        $reportMeta = ExamStudentReportMeta::where('exam_id', $exam->id)
+            ->where('student_profile_id', $student->id)
+            ->first();
+
+        $totalWorkingDays = $reportMeta?->total_working_days;
+        $totalAttendance = $reportMeta?->total_attendance;
+
+        // Auto-fallback to AttendanceRecord if manual counts are not set
+        if (($totalWorkingDays === null || $totalAttendance === null) && count($classIds) > 0 && $student->user_id) {
+            $workingDaysCount = AttendanceRecord::whereIn('lms_class_id', $classIds)
+                ->distinct('date')
+                ->count('date');
+            if ($workingDaysCount > 0) {
+                $totalWorkingDays ??= $workingDaysCount;
+                $totalAttendance ??= AttendanceRecord::whereIn('lms_class_id', $classIds)
+                    ->where('user_id', $student->user_id)
+                    ->whereIn('status', ['present', 'late'])
+                    ->distinct('date')
+                    ->count('date');
+            }
+        }
+
+        $teacherRemarks = $reportMeta?->teacher_remarks;
+        if (empty($teacherRemarks) && count($subjectRemarksFallback) > 0) {
+            $teacherRemarks = $subjectRemarksFallback[0];
         }
 
         return [
@@ -221,6 +272,12 @@ class ExaminationService
             'rank' => $rank,
             'all_passed' => $allPassed,
             'result_status' => $resultStatus,
+            'teacher_remarks' => $teacherRemarks,
+            'drawing_grade' => $reportMeta?->drawing_grade,
+            'behaviour_grade' => $reportMeta?->behaviour_grade,
+            'cleanliness_grade' => $reportMeta?->cleanliness_grade,
+            'total_working_days' => $totalWorkingDays,
+            'total_attendance' => $totalAttendance,
         ];
     }
 

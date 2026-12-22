@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Examination;
 
 use App\Http\Controllers\Controller;
+use App\Models\AttendanceRecord;
 use App\Models\Exam;
+use App\Models\ExamStudentReportMeta;
 use App\Models\LmsClass;
 use App\Models\LmsClassEnrollment;
 use App\Models\StudentProfile;
@@ -222,5 +224,120 @@ class ExamResultController extends Controller
             'subjects' => array_values($allSubjects),
             'marksheets' => $marksheets,
         ]);
+    }
+
+    /**
+     * Show Co-Scholastic Grades, Teacher Remarks, and Attendance entry grid for an Exam.
+     */
+    public function coScholastic(Request $request, Exam $exam)
+    {
+        $exam->load('schedules.lmsClass', 'term', 'session');
+
+        $classIds = $exam->schedules->pluck('lms_class_id')->filter()->unique()->values();
+        $classes = LmsClass::whereIn('id', $classIds)->orderBy('name')->get(['id', 'name']);
+
+        $selectedClassId = $request->input('lms_class_id')
+            ? (int) $request->input('lms_class_id')
+            : ($classes->first()?->id ?? null);
+
+        $rows = [];
+        if ($selectedClassId) {
+            $enrollments = LmsClassEnrollment::with('lmsClass')
+                ->where('lms_class_id', $selectedClassId)
+                ->where('role', 'student')
+                ->where('status', 'active')
+                ->get();
+
+            $userIds = $enrollments->pluck('user_id')->unique();
+
+            $students = StudentProfile::with('user:id,name')
+                ->whereIn('user_id', $userIds)
+                ->orderBy('roll_no')
+                ->get();
+
+            $existingMeta = ExamStudentReportMeta::where('exam_id', $exam->id)
+                ->whereIn('student_profile_id', $students->pluck('id'))
+                ->get()
+                ->keyBy('student_profile_id');
+
+            $classWorkingDays = AttendanceRecord::where('lms_class_id', $selectedClassId)
+                ->distinct('date')
+                ->count('date');
+
+            foreach ($students as $student) {
+                $meta = $existingMeta->get($student->id);
+                $autoPresent = $classWorkingDays > 0 && $student->user_id
+                    ? AttendanceRecord::where('lms_class_id', $selectedClassId)
+                        ->where('user_id', $student->user_id)
+                        ->whereIn('status', ['present', 'late'])
+                        ->distinct('date')
+                        ->count('date')
+                    : null;
+
+                $rows[] = [
+                    'student_profile_id' => $student->id,
+                    'lms_class_id' => $selectedClassId,
+                    'name' => $student->user?->name ?? 'Unknown',
+                    'admission_no' => $student->admission_no ?? '—',
+                    'roll_no' => $student->roll_no ?? '—',
+                    'teacher_remarks' => $meta?->teacher_remarks ?? '',
+                    'drawing_grade' => $meta?->drawing_grade ?? '',
+                    'behaviour_grade' => $meta?->behaviour_grade ?? '',
+                    'cleanliness_grade' => $meta?->cleanliness_grade ?? '',
+                    'total_working_days' => $meta?->total_working_days ?? '',
+                    'total_attendance' => $meta?->total_attendance ?? '',
+                    'auto_working_days' => $classWorkingDays > 0 ? $classWorkingDays : null,
+                    'auto_attendance' => $autoPresent,
+                ];
+            }
+        }
+
+        return Inertia::render('examination/results/co-scholastic', [
+            'exam' => $exam,
+            'classes' => $classes,
+            'selectedClassId' => $selectedClassId,
+            'rows' => $rows,
+        ]);
+    }
+
+    /**
+     * Save Co-Scholastic Grades, Teacher Remarks, and Attendance batch for an Exam.
+     */
+    public function saveCoScholastic(Request $request, Exam $exam)
+    {
+        $validated = $request->validate([
+            'entries' => 'required|array',
+            'entries.*.student_profile_id' => 'required|exists:student_profiles,id',
+            'entries.*.lms_class_id' => 'nullable|exists:lms_classes,id',
+            'entries.*.teacher_remarks' => 'nullable|string|max:255',
+            'entries.*.drawing_grade' => 'nullable|string|max:30',
+            'entries.*.behaviour_grade' => 'nullable|string|max:30',
+            'entries.*.cleanliness_grade' => 'nullable|string|max:30',
+            'entries.*.total_working_days' => 'nullable|integer|min:0|max:366',
+            'entries.*.total_attendance' => 'nullable|integer|min:0|max:366',
+        ]);
+
+        $userId = auth()->id();
+
+        foreach ($validated['entries'] as $entry) {
+            ExamStudentReportMeta::updateOrCreate(
+                [
+                    'exam_id' => $exam->id,
+                    'student_profile_id' => $entry['student_profile_id'],
+                ],
+                [
+                    'lms_class_id' => $entry['lms_class_id'] ?? null,
+                    'teacher_remarks' => $entry['teacher_remarks'] !== '' ? $entry['teacher_remarks'] : null,
+                    'drawing_grade' => $entry['drawing_grade'] !== '' ? $entry['drawing_grade'] : null,
+                    'behaviour_grade' => $entry['behaviour_grade'] !== '' ? $entry['behaviour_grade'] : null,
+                    'cleanliness_grade' => $entry['cleanliness_grade'] !== '' ? $entry['cleanliness_grade'] : null,
+                    'total_working_days' => $entry['total_working_days'] !== '' && $entry['total_working_days'] !== null ? (int) $entry['total_working_days'] : null,
+                    'total_attendance' => $entry['total_attendance'] !== '' && $entry['total_attendance'] !== null ? (int) $entry['total_attendance'] : null,
+                    'updated_by' => $userId,
+                ]
+            );
+        }
+
+        return redirect()->back()->with('success', 'Co-scholastic grades, remarks & attendance saved.');
     }
 }

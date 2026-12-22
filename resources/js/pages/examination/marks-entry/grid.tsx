@@ -6,8 +6,8 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { TableCell, TableRow, Table, TableHeader, TableHead, TableBody } from "@/components/ui/table";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
-import { FileEdit, Award } from "lucide-react";
-import { FormEventHandler } from "react";
+import { FileEdit, Award, ClipboardCheck, Search } from "lucide-react";
+import { FormEventHandler, useMemo, useState } from "react";
 import { toast } from "sonner";
 
 interface MarksEntryGridProps {
@@ -30,6 +30,7 @@ interface MarksEntryGridProps {
 }
 
 export default function MarksEntryGrid({ schedule, gridData }: MarksEntryGridProps) {
+  const [searchQuery, setSearchQuery] = useState("");
   const { data, setData, post, processing } = useForm({
     marks: gridData.map(d => ({
       student_profile_id: d.student_profile_id,
@@ -46,6 +47,19 @@ export default function MarksEntryGrid({ schedule, gridData }: MarksEntryGridPro
     }))
   });
 
+  const filteredStudents = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return gridData
+      .map((student, index) => ({ student, index }))
+      .filter(({ student }) => {
+        if (!q) return true;
+        return (
+          student.name.toLowerCase().includes(q) ||
+          (student.admission_no || "").toLowerCase().includes(q)
+        );
+      });
+  }, [gridData, searchQuery]);
+
   const handleSubmit: FormEventHandler = (e) => {
     e.preventDefault();
     post(`/examination/schedules/${schedule.id}/marks`, {
@@ -53,9 +67,24 @@ export default function MarksEntryGrid({ schedule, gridData }: MarksEntryGridPro
     });
   };
 
+  const TERM_FIELDS = ['fa1', 'fa2', 'sa1', 'fa3', 'fa4', 'sa2'] as const;
+
   const updateMark = (index: number, field: string, value: string | boolean | number) => {
     const newMarks = [...data.marks];
-    newMarks[index] = { ...newMarks[index], [field]: value };
+    const updatedRow: Record<string, any> = { ...newMarks[index], [field]: value };
+
+    if ((TERM_FIELDS as readonly string[]).includes(field)) {
+      const hasAnyTermValue = TERM_FIELDS.some((f) => {
+        const val = updatedRow[f];
+        return val !== "" && val !== null && val !== undefined;
+      });
+      if (hasAnyTermValue) {
+        const sum = TERM_FIELDS.reduce((acc, f) => acc + (parseFloat(String(updatedRow[f] || 0)) || 0), 0);
+        updatedRow.marks_obtained = Number(sum.toFixed(2));
+      }
+    }
+
+    newMarks[index] = updatedRow as typeof newMarks[number];
     setData("marks", newMarks);
   };
 
@@ -76,9 +105,26 @@ export default function MarksEntryGrid({ schedule, gridData }: MarksEntryGridPro
 
         <form onSubmit={handleSubmit}>
           <Card>
-            <CardHeader className="flex flex-row items-center justify-between">
-              <h3 className="text-lg font-medium">Student List</h3>
-              <div className="flex items-center gap-2">
+            <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-wrap items-center gap-3">
+                <h3 className="text-lg font-medium">Student List</h3>
+                <div className="relative w-56">
+                  <Search className="size-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Input
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search student..."
+                    className="pl-9 h-9"
+                  />
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <Button variant="outline" asChild>
+                  <Link href={`/examination/exams/${schedule.exam_id}/co-scholastic`}>
+                    <ClipboardCheck className="size-4 mr-2" />
+                    Co-Scholastic &amp; Remarks
+                  </Link>
+                </Button>
                 <Button variant="outline" asChild>
                   <Link href={`/examination/exams/${schedule.exam_id}/results`}>
                     <Award className="size-4 mr-2" />
@@ -107,14 +153,14 @@ export default function MarksEntryGrid({ schedule, gridData }: MarksEntryGridPro
                     </TableRow>
                   </TableHeader>
                 <TableBody>
-                  {gridData.length === 0 ? (
+                  {filteredStudents.length === 0 ? (
                     <TableRow>
                       <TableCell colSpan={11} className="text-center text-muted-foreground py-8">
-                        No students enrolled in this class.
+                        {gridData.length === 0 ? "No students enrolled in this class." : "No matching students found."}
                       </TableCell>
                     </TableRow>
                   ) : (
-                    gridData.map((student, index) => (
+                    filteredStudents.map(({ student, index }) => (
                       <TableRow key={student.student_profile_id}>
                         <TableCell className="px-2 py-1.5 text-xs font-medium whitespace-nowrap">{student.admission_no}</TableCell>
                         <TableCell className="px-2 py-1.5 text-xs whitespace-nowrap">{student.name}</TableCell>

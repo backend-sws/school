@@ -36,6 +36,9 @@ export interface GurukulReportCardProps {
     logo_url?: string;
     place?: string;
     city?: string;
+    receipt_header?: string | null;
+    receipt_footer?: string | null;
+    authorized_signature?: string | null;
   };
   student?: {
     name?: string;
@@ -513,7 +516,7 @@ export function GurukulReportCard({
             CLASS TEACHER REMARKS:
           </div>
           <div className="w-1/2 p-1.5 flex items-center justify-center bg-white dark:bg-white border-l border-black dark:border-black font-semibold text-[11px] text-black dark:text-black">
-            {ms.teacher_remarks || (isHalfYearly ? "Average" : "Outstanding Performance")}
+            {ms.teacher_remarks || "—"}
           </div>
         </div>
 
@@ -522,7 +525,7 @@ export function GurukulReportCard({
             {isHalfYearly ? "BEHAVIOUR" : "DRAWING"}
           </div>
           <div className="w-1/2 p-1.5 flex items-center justify-center bg-white dark:bg-white border-l border-black dark:border-black font-extrabold text-xs text-black dark:text-black uppercase">
-            {isHalfYearly ? (ms.behaviour_grade || "GOOD") : (ms.drawing_grade || "A1")}
+            {isHalfYearly ? (ms.behaviour_grade || "—") : (ms.drawing_grade || "—")}
           </div>
         </div>
 
@@ -531,7 +534,7 @@ export function GurukulReportCard({
             CLEANLINESS
           </div>
           <div className="w-1/2 p-1.5 flex items-center justify-center bg-white dark:bg-white border-l border-black dark:border-black font-semibold text-[11px] text-black dark:text-black uppercase">
-            {ms.cleanliness_grade || (isHalfYearly ? "GOOD" : "Very Neat & Clean")}
+            {ms.cleanliness_grade || "—"}
           </div>
         </div>
       </div>
@@ -543,13 +546,19 @@ export function GurukulReportCard({
       >
         <div className="underline uppercase font-extrabold mb-1 text-black dark:text-black">GRADE CHART</div>
         <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 text-black dark:text-black">
-          <span>{a1Min}–{a1Max} ☐A1;</span>
-          <span>{a2Min}–{a2Max} ☐A2;</span>
-          <span>{b1Min}–{b1Max} ☐B1;</span>
-          <span>{b2Min}–{b2Max} ☐B2;</span>
-          <span>{c1Min}–{c1Max} ☐C1;</span>
-          <span>{c2Min}–{c2Max} ☐C2;</span>
-          <span>Below {c2Min} ●D1</span>
+          <span>{a1Min}–{a1Max}: A1</span>
+          <span>|</span>
+          <span>{a2Min}–{a2Max}: A2</span>
+          <span>|</span>
+          <span>{b1Min}–{b1Max}: B1</span>
+          <span>|</span>
+          <span>{b2Min}–{b2Max}: B2</span>
+          <span>|</span>
+          <span>{c1Min}–{c1Max}: C1</span>
+          <span>|</span>
+          <span>{c2Min}–{c2Max}: C2</span>
+          <span>|</span>
+          <span>Below {c2Min}: D / E</span>
         </div>
       </div>
 
@@ -562,8 +571,15 @@ export function GurukulReportCard({
         <div className="text-center font-extrabold uppercase text-black dark:text-black">
           CLASS TEACHER
         </div>
-        <div className="text-right font-extrabold uppercase text-black dark:text-black">
-          PRINCIPAL
+        <div className="text-center font-extrabold uppercase text-black dark:text-black">
+          {inst.authorized_signature ? (
+            <img
+              src={inst.authorized_signature}
+              alt="Principal Signature"
+              className="max-h-12 max-w-[140px] object-contain mx-auto mb-1"
+            />
+          ) : null}
+          <div>PRINCIPAL</div>
         </div>
       </div>
     </div>

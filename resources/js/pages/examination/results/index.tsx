@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { TableCell, TableRow, Table, TableHeader, TableHead, TableBody } from "@/components/ui/table";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Printer, Eye, Award, ChevronDown, FileText, Grid, Megaphone, EyeOff, Search, X } from "lucide-react";
+import { Printer, Eye, Award, ChevronDown, FileText, Grid, Megaphone, EyeOff, Search, X, ClipboardCheck } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -178,7 +178,13 @@ export default function ExamResultsIndex({ exam, results }: ExamResultsIndexProp
               : `${results.length} students found`}
             {exam.is_published ? " · Published" : " · Draft"}
           </p>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" asChild>
+              <Link href={`/examination/exams/${exam.id}/co-scholastic`}>
+                <ClipboardCheck className="size-4 mr-2" />
+                Co-Scholastic &amp; Remarks
+              </Link>
+            </Button>
             <Button
               variant={isPublished ? "outline" : "default"}
               onClick={handleTogglePublish}
