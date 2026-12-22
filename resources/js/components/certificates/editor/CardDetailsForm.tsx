@@ -48,7 +48,7 @@ const CardDetailsForm: React.FC<CardDetailsFormProps> = ({
     const fileInputRef = useRef<HTMLInputElement>(null);
     const loadLabel = getLoadDirectoryLabel(cardType);
 
-    const { control, reset, watch } = useForm<IdCardHolderData>({
+    const { control, reset, watch, getValues } = useForm<IdCardHolderData>({
         mode: "onChange",
         defaultValues: initialValues,
     });
@@ -66,9 +66,16 @@ const CardDetailsForm: React.FC<CardDetailsFormProps> = ({
     const handleDirectorySelect = (_val: unknown, option?: { raw?: Record<string, unknown> }) => {
         if (!option?.raw) return;
         const mapped = mapUserToCardData(option.raw as Record<string, any>, cardType);
-        reset(mapped);
-        onChange(mapped);
-        onUserLoaded(Number(option.raw.id), mapped);
+        const current = getValues();
+        const merged: IdCardHolderData = { ...mapped };
+        (Object.keys(current) as (keyof IdCardHolderData)[]).forEach((key) => {
+            if (!merged[key] && current[key]) {
+                merged[key] = current[key];
+            }
+        });
+        reset(merged);
+        onChange(merged);
+        onUserLoaded(Number(option.raw.id), merged);
     };
 
     const handleClearLoaded = () => {

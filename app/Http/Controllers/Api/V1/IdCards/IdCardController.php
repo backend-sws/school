@@ -41,6 +41,7 @@ class IdCardController extends BaseController
                 'user_id'       => 'nullable|exists:users,id',
                 'snapshot_data' => 'required|array',
                 'snapshot_data.name' => 'required|string|max:200',
+                'snapshot_data.*' => 'nullable',
                 'photo_url'     => 'nullable|string',
             ]);
 
