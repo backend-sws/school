@@ -32,6 +32,7 @@ import {
     PanelBottom,
     ArrowUp,
     ArrowDown,
+    ArrowLeftRight,
     GripVertical,
     Type,
     RotateCcw,
@@ -187,7 +188,7 @@ const TemplateForm = ({ mode, id, breadcrumbs }: TemplateFormProps) => {
     const template = useMemo(() => templateData?.data, [templateData]);
 
     // ── Form ──────────────────────────────────────────────────────────────
-    const { control, handleSubmit, reset, setValue, formState: { isSubmitting } } = useForm<IdCardTemplateFormData>({
+    const { control, handleSubmit, reset, setValue, getValues, formState: { isSubmitting } } = useForm<IdCardTemplateFormData>({
         resolver: zodResolver(idCardTemplateSchema),
         mode: "onChange",
         defaultValues: DEFAULT_VALUES,
@@ -443,6 +444,15 @@ fields: () => {
                     onChange([...pinned, ...reordered]);
                 };
 
+                const moveToOtherSide = (key: string) => {
+                    const otherField = side === "front" ? "back_layout" : "front_layout";
+                    const otherList = ((getValues(otherField as any) as string[]) || []).slice();
+                    if (!otherList.includes(key)) {
+                        setValue(otherField as any, [...otherList, key], { shouldDirty: true });
+                    }
+                    onChange(selected.filter((k) => k !== key));
+                };
+
                 return (
                     <div className={cn(cardSide !== side && "hidden")}>
                         {/* Selected count */}
@@ -486,14 +496,14 @@ fields: () => {
                             />
 
                             {/* Field Ordering */}
-                            {orderableKeys.length > 1 && (
+                            {orderableKeys.length > 0 && (
                                 <div className="pt-3 border-t border-border/60 space-y-2.5">
                                     <div className="flex items-center justify-between">
                                         <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/70">
                                             Field Order (Top to Bottom)
                                         </span>
                                         <span className="text-[11px] text-muted-foreground">
-                                            Use arrows to reorder
+                                            Reorder or move between Front &amp; Back
                                         </span>
                                     </div>
                                     <div className="space-y-1.5">
@@ -502,14 +512,23 @@ fields: () => {
                                             return (
                                                 <div
                                                     key={key}
-                                                    className="flex items-center justify-between px-3 py-2 rounded-lg border border-border/60 bg-muted/30"
+                                                    className="flex items-center justify-between px-3 py-2 rounded-lg border border-border/60 bg-muted/30 gap-2"
                                                 >
-                                                    <div className="flex items-center gap-2 text-xs font-semibold">
-                                                        <GripVertical className="size-3.5 text-muted-foreground/60" />
-                                                        <span className="text-muted-foreground w-4">{idx + 1}.</span>
-                                                        <span>{ph?.label || key}</span>
+                                                    <div className="flex items-center gap-2 text-xs font-semibold min-w-0">
+                                                        <GripVertical className="size-3.5 text-muted-foreground/60 shrink-0" />
+                                                        <span className="text-muted-foreground w-4 shrink-0">{idx + 1}.</span>
+                                                        <span className="truncate">{ph?.label || key}</span>
                                                     </div>
-                                                    <div className="flex items-center gap-1">
+                                                    <div className="flex items-center gap-1 shrink-0">
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => moveToOtherSide(key)}
+                                                            className="h-7 px-2 rounded-md border border-border bg-background inline-flex items-center gap-1 text-[11px] font-semibold text-muted-foreground hover:text-foreground hover:bg-muted"
+                                                            title={side === "front" ? "Move to Back Side" : "Move to Front Side"}
+                                                        >
+                                                            <ArrowLeftRight className="size-3" />
+                                                            <span>{side === "front" ? "To Back" : "To Front"}</span>
+                                                        </button>
                                                         <button
                                                             type="button"
                                                             onClick={() => moveOrder(key, -1)}

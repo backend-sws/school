@@ -133,6 +133,7 @@ const FRONT_FIELD_LABELS: Record<string, string> = {
     joining_date: "Joining Date",
     host_name: "Host",
     address: "Address",
+    roll_no: "Roll No",
 };
 
 const BACK_FIELD_LABELS: Record<string, string> = {
@@ -153,6 +154,7 @@ const BACK_FIELD_LABELS: Record<string, string> = {
     valid_until: "Valid Until",
     purpose: "Purpose",
     organization: "Organization",
+    roll_no: "Roll No",
 };
 
 /**
