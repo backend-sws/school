@@ -1,4 +1,4 @@
-import { useInstitution } from '@/hooks/use-institution';
+﻿import { useInstitution } from '@/hooks/use-institution';
 import PublicLayout from '@/layouts/public/public-layout';
 import { PublicPageHero } from '@/components/landing/public-page-hero';
 import { ApprovalContent } from '@/components/landing/approval/approval-content';
@@ -39,7 +39,7 @@ export default function Approval({ approvalSections }: PageProps) {
                     </div>
 
                     {/* Help/Notice Card */}
-                    <div className="bg-card border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626] rounded-xl p-8 md:p-10 shadow-xs">
+                    <div className="bg-card border border-slate-200 dark:border-border border-t-[3px] border-t-primary rounded-xl p-8 md:p-10 shadow-xs">
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 max-w-5xl mx-auto">
                             <div className="space-y-2">
                                 <h3 className="text-xl font-bold text-foreground">Need official verification?</h3>
@@ -47,7 +47,7 @@ export default function Approval({ approvalSections }: PageProps) {
                                     If you require physical copies of these approvals or a certified verification from the principal&apos;s office, please visit our campus during office hours.
                                 </p>
                             </div>
-                            <Button asChild className="bg-[#DC2626] hover:bg-[#B91C1C] text-white shrink-0">
+                            <Button asChild className="bg-primary hover:bg-primary/90 text-white shrink-0">
                                 <Link href="/contact">Contact Office</Link>
                             </Button>
                         </div>

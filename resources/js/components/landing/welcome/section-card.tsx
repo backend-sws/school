@@ -1,4 +1,4 @@
-import { ViewAllButton } from './view-all-button';
+﻿import { ViewAllButton } from './view-all-button';
 import { ExternalLink } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ReactNode } from 'react';
@@ -47,7 +47,7 @@ export function SectionCard({
                     "px-4 py-3.5 sm:px-5 flex items-center justify-between shrink-0 border-b",
                     isDarkHeader
                         ? "bg-[#0F172A] text-white border-slate-800"
-                        : "bg-white dark:bg-card text-slate-900 dark:text-white border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626]"
+                        : "bg-white dark:bg-card text-slate-900 dark:text-white border-slate-200 dark:border-border border-t-[3px] border-t-primary"
                 )}
             >
                 <div className="flex items-center gap-3 min-w-0">
@@ -58,7 +58,7 @@ export function SectionCard({
                                 iconBgClass ||
                                     (isDarkHeader
                                         ? "bg-white/10 text-white"
-                                        : "bg-red-50 dark:bg-red-950/40 text-[#DC2626]")
+                                        : "bg-primary/10 text-primary")
                             )}
                         >
                             {icon}
@@ -108,7 +108,7 @@ export function SectionCard({
                         label={footerLabel}
                         href={footerHref}
                         variant={footerVariant === 'glass' ? 'subtle' : 'link'}
-                        className="font-bold text-xs text-[#DC2626] hover:text-[#B91C1C]"
+                        className="font-bold text-xs text-primary hover:text-primary/90"
                     />
                 </div>
             )}

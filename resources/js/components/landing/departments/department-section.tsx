@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { ChevronDown, User, Phone, GraduationCap, AlertCircle } from 'lucide-react';
 import type { Department, DepartmentCategory } from '@/constants';
 
@@ -20,9 +20,9 @@ export function DepartmentSection({ category, departments }: DepartmentSectionPr
         <section id={category.id} className="scroll-mt-24">
             {/* Section Header */}
             <div className="mb-6">
-                <div className="text-[11px] font-bold text-[#DC2626] uppercase tracking-widest mb-1">{category.description}</div>
+                <div className="text-[11px] font-bold text-primary uppercase tracking-widest mb-1">{category.description}</div>
                 <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mb-2 flex items-center gap-3">
-                    <span className="w-10 h-10 rounded-lg bg-red-50 dark:bg-red-950/40 text-[#DC2626] flex items-center justify-center text-lg">
+                    <span className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-lg">
                         {category.icon}
                     </span>
                     {category.name}
@@ -37,7 +37,7 @@ export function DepartmentSection({ category, departments }: DepartmentSectionPr
                 {departments.map((dept) => (
                     <div
                         key={dept.id}
-                        className="bg-card rounded-xl border border-slate-200 dark:border-border overflow-hidden transition-all duration-200 hover:border-[#DC2626]/40 shadow-xs"
+                        className="bg-card rounded-xl border border-slate-200 dark:border-border overflow-hidden transition-all duration-200 hover:border-primary/40 shadow-xs"
                     >
                         {/* Accordion Header */}
                         <Button
@@ -48,7 +48,7 @@ export function DepartmentSection({ category, departments }: DepartmentSectionPr
                             aria-controls={`dept-content-${dept.id}`}
                         >
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-lg bg-red-50 dark:bg-red-950/40 text-[#DC2626] flex items-center justify-center">
+                                <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
                                     <GraduationCap className="w-5 h-5" />
                                 </div>
                                 <div>
@@ -95,7 +95,7 @@ export function DepartmentSection({ category, departments }: DepartmentSectionPr
                                                             </div>
                                                         </td>
                                                         <td className="p-3 text-muted-foreground hidden sm:table-cell">
-                                                            {member.qualification || '—'}
+                                                            {member.qualification || 'â€”'}
                                                         </td>
                                                         <td className="p-3">
                                                             <span className="px-2 py-1 text-xs rounded-full bg-primary/10 text-primary font-medium">

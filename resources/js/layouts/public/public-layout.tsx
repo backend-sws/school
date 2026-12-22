@@ -1,4 +1,4 @@
-import type { PropsWithChildren } from "react";
+﻿import type { PropsWithChildren } from "react";
 import { useMemo } from "react";
 import { PublicHeader } from "./public-header";
 import { PublicFooter } from "./public-footer";
@@ -17,7 +17,7 @@ interface PublicLayoutProps {
 }
 
 /**
- * PublicLayout — the wrapper for all public/website pages.
+ * PublicLayout â€” the wrapper for all public/website pages.
  *
  * Wraps children with PublicWebsiteProvider so all public pages
  * can consume website builder config (section order, etc.) from context.
@@ -79,7 +79,7 @@ export default function PublicLayout({
                             href={`tel:${cleanPhone}`}
                             aria-label="Call School Office"
                             title={`Call ${contact.phone}`}
-                            className="w-11 h-11 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-lg flex items-center justify-center transition-transform hover:scale-105"
+                            className="w-11 h-11 rounded-full bg-primary hover:bg-primary/90 text-white shadow-lg flex items-center justify-center transition-transform hover:scale-105"
                         >
                             <Phone className="w-5 h-5" />
                         </a>

@@ -1,4 +1,4 @@
-import { ZoomIn } from 'lucide-react';
+﻿import { ZoomIn } from 'lucide-react';
 import type { GalleryPreviewPayload } from '@/types/website';
 import { htmlToPlainText } from '@/lib/utils';
 import R2Api from '@/lib/api/r2Api';
@@ -40,7 +40,7 @@ export function GalleryPreview({ galleryPreview = null }: GalleryPreviewProps) {
             <div className="bg-card rounded-xl border border-slate-200 dark:border-border p-5 sm:p-7 shadow-xs">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
                     <div>
-                        <span className="text-[11px] font-bold text-[#DC2626] uppercase tracking-widest block mb-1">
+                        <span className="text-[11px] font-bold text-primary uppercase tracking-widest block mb-1">
                             Campus Life &amp; Memories
                         </span>
                         <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
@@ -51,7 +51,7 @@ export function GalleryPreview({ galleryPreview = null }: GalleryPreviewProps) {
                         label="View Full Gallery"
                         href={GALLERY_URL}
                         variant="glass"
-                        className="bg-[#DC2626] hover:bg-[#B91C1C] text-white rounded-md"
+                        className="bg-primary hover:bg-primary/90 text-white rounded-md"
                     />
                 </div>
 
@@ -69,7 +69,7 @@ export function GalleryPreview({ galleryPreview = null }: GalleryPreviewProps) {
                                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/85 via-[#0F172A]/20 to-transparent p-4 flex flex-col justify-end">
-                                <span className="px-2 py-0.5 rounded bg-[#DC2626] text-white text-[9px] font-bold uppercase tracking-wider w-fit mb-1">
+                                <span className="px-2 py-0.5 rounded bg-primary text-white text-[9px] font-bold uppercase tracking-wider w-fit mb-1">
                                     {image.category}
                                 </span>
                                 <h3 className="text-xs sm:text-sm font-bold text-white tracking-tight line-clamp-1">

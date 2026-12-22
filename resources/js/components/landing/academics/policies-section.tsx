@@ -1,4 +1,4 @@
-import { Shield, AlertTriangle, FileText, Phone } from 'lucide-react';
+﻿import { Shield, AlertTriangle, FileText, Phone } from 'lucide-react';
 import { useInstitution } from '@/hooks/use-institution';
 
 interface AttendancePolicyItem {
@@ -60,7 +60,7 @@ export function PoliciesSection({ rules, antiRagging, helpline, attendance }: Po
         <div className="space-y-8">
             {/* Section Header */}
             <div>
-                <span className="inline-block px-3 py-1 mb-3 text-[11px] font-bold uppercase tracking-wider text-[#DC2626] bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 rounded-md">
+                <span className="inline-block px-3 py-1 mb-3 text-[11px] font-bold uppercase tracking-wider text-primary bg-primary/10 border border-primary/25 rounded-md">
                     Rules &amp; Policies
                 </span>
                 <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2">
@@ -73,10 +73,10 @@ export function PoliciesSection({ rules, antiRagging, helpline, attendance }: Po
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Student Safety & Zero-Tolerance Policy */}
-                <div className="bg-card border border-slate-200 dark:border-border rounded-xl p-6 border-l-4 border-l-[#DC2626] shadow-xs">
+                <div className="bg-card border border-slate-200 dark:border-border rounded-xl p-6 border-l-4 border-l-primary shadow-xs">
                     <div className="flex items-start gap-4">
-                        <div className="w-11 h-11 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-100 dark:border-red-900/40 flex items-center justify-center shrink-0">
-                            <Shield className="w-5 h-5 text-[#DC2626]" />
+                        <div className="w-11 h-11 rounded-lg bg-primary/10 border border-red-100 dark:border-red-900/40 flex items-center justify-center shrink-0">
+                            <Shield className="w-5 h-5 text-primary" />
                         </div>
                         <div className="min-w-0 flex-1">
                             <h3 className="font-bold text-slate-900 dark:text-white mb-2">
@@ -88,7 +88,7 @@ export function PoliciesSection({ rules, antiRagging, helpline, attendance }: Po
                             <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-300">
                                 {safetyPoints.map((point, i) => (
                                     <li key={i} className="flex items-start gap-2">
-                                        <AlertTriangle className="w-4 h-4 text-[#DC2626] shrink-0 mt-0.5" />
+                                        <AlertTriangle className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                                         <span>{point}</span>
                                     </li>
                                 ))}
@@ -97,7 +97,7 @@ export function PoliciesSection({ rules, antiRagging, helpline, attendance }: Po
                                 <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
                                     {isSchool ? 'Campus Safety Helpline' : 'Anti-Ragging Helpline'}
                                 </p>
-                                <span className="text-sm text-[#DC2626] font-bold inline-flex items-center gap-1.5">
+                                <span className="text-sm text-primary font-bold inline-flex items-center gap-1.5">
                                     <Phone className="w-4 h-4" />
                                     {supportHelpline}
                                 </span>
@@ -120,7 +120,7 @@ export function PoliciesSection({ rules, antiRagging, helpline, attendance }: Po
                             <ul className="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
                                 {conductRules.map((rule, i) => (
                                     <li key={i} className="flex items-start gap-2.5">
-                                        <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626] mt-2 shrink-0" />
+                                        <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
                                         <span>{rule}</span>
                                     </li>
                                 ))}
@@ -142,7 +142,7 @@ export function PoliciesSection({ rules, antiRagging, helpline, attendance }: Po
                                         ? 'text-[#0F172A] dark:text-white'
                                         : policy.variant === 'warning'
                                           ? 'text-amber-600'
-                                          : 'text-[#DC2626]'
+                                          : 'text-primary'
                                 }`}
                             >
                                 {policy.threshold}

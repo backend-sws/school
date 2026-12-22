@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+﻿import { Link } from '@inertiajs/react';
 import { Users, FileText, GraduationCap, BookOpen, ClipboardList, ArrowRight } from 'lucide-react';
 import { SectionCard } from './section-card';
 
@@ -20,7 +20,7 @@ export function StudentZone() {
             <div className="p-3 sm:p-4 h-full flex flex-col justify-between gap-4">
                 <Link
                     href="/login"
-                    className="flex items-center justify-between w-full py-3 px-4 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white shrink-0 group transition-colors shadow-xs"
+                    className="flex items-center justify-between w-full py-3 px-4 rounded-lg bg-primary hover:bg-primary/90 text-white shrink-0 group transition-colors shadow-xs"
                 >
                     <span className="text-xs font-bold uppercase tracking-wider">Open Student Portal</span>
                     <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform shrink-0" />
@@ -31,12 +31,12 @@ export function StudentZone() {
                         <Link
                             key={item.label}
                             href={item.href}
-                            className="flex flex-col items-center justify-center gap-2 p-3 rounded-lg border border-slate-200 dark:border-border bg-slate-50/70 dark:bg-muted/30 hover:border-[#DC2626]/50 hover:bg-red-50/30 dark:hover:bg-muted transition-all group"
+                            className="flex flex-col items-center justify-center gap-2 p-3 rounded-lg border border-slate-200 dark:border-border bg-slate-50/70 dark:bg-muted/30 hover:border-primary/50 hover:bg-primary/10/30 dark:hover:bg-muted transition-all group"
                         >
-                            <div className="w-10 h-10 rounded-lg bg-red-50 dark:bg-red-950/40 text-[#DC2626] flex items-center justify-center">
+                            <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
                                 <item.icon className="h-5 w-5" />
                             </div>
-                            <span className="text-xs font-semibold text-foreground group-hover:text-[#DC2626] tracking-wide text-center leading-tight">
+                            <span className="text-xs font-semibold text-foreground group-hover:text-primary tracking-wide text-center leading-tight">
                                 {item.label}
                             </span>
                         </Link>

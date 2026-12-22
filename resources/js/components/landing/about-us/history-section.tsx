@@ -1,4 +1,4 @@
-import { History, Milestone, CalendarDays } from 'lucide-react';
+﻿import { History, Milestone, CalendarDays } from 'lucide-react';
 import { useInstitution } from '@/hooks/use-institution';
 import { htmlToPlainText } from '@/lib/utils';
 
@@ -41,14 +41,14 @@ export function HistorySection({ history, image, established }: HistorySectionPr
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     {/* Content Column */}
                     <div className="lg:col-span-7 order-2 lg:order-1">
-                        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 text-[#DC2626] text-[11px] font-bold uppercase tracking-wider mb-4">
+                        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-primary/10 border border-primary/25 text-primary text-[11px] font-bold uppercase tracking-wider mb-4">
                             Our Journey
                         </span>
 
                         <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-4 text-slate-900 dark:text-white tracking-tight leading-tight">
                             A Legacy of Learning{' '}
                             {established && (
-                                <span className="text-[#DC2626]">Since {established}</span>
+                                <span className="text-primary">Since {established}</span>
                             )}
                         </h2>
 
@@ -64,9 +64,9 @@ export function HistorySection({ history, image, established }: HistorySectionPr
                                 return (
                                     <div
                                         key={item.title}
-                                        className="flex gap-4 p-4 sm:p-5 rounded-xl bg-slate-50/70 dark:bg-muted/30 border border-slate-200 dark:border-border border-l-4 border-l-[#DC2626]"
+                                        className="flex gap-4 p-4 sm:p-5 rounded-xl bg-slate-50/70 dark:bg-muted/30 border border-slate-200 dark:border-border border-l-4 border-l-primary"
                                     >
-                                        <div className="shrink-0 w-10 h-10 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-100 dark:border-red-900/40 flex items-center justify-center text-[#DC2626]">
+                                        <div className="shrink-0 w-10 h-10 rounded-lg bg-primary/10 border border-red-100 dark:border-red-900/40 flex items-center justify-center text-primary">
                                             <Icon className="w-5 h-5" />
                                         </div>
                                         <div>
@@ -85,7 +85,7 @@ export function HistorySection({ history, image, established }: HistorySectionPr
 
                     {/* Image Column */}
                     <div className="lg:col-span-5 order-1 lg:order-2">
-                        <div className="relative rounded-xl overflow-hidden border border-slate-200 dark:border-border border-b-4 border-b-[#DC2626] shadow-md bg-slate-900">
+                        <div className="relative rounded-xl overflow-hidden border border-slate-200 dark:border-border border-b-4 border-b-primary shadow-md bg-slate-900">
                             <img
                                 src={
                                     image ||

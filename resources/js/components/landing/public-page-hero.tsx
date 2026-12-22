@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+﻿import { Link } from '@inertiajs/react';
 import { ChevronRight } from 'lucide-react';
 import { ReactNode } from 'react';
 
@@ -16,7 +16,7 @@ const DEFAULT_SUBPAGE_IMAGE =
     'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=2070&auto=format&fit=crop';
 
 /**
- * PublicPageHero — Shared photographic Dark Slate & Crimson banner for all public subpages,
+ * PublicPageHero â€” Shared photographic Dark Slate & Crimson banner for all public subpages,
  * matching the homepage Hero section aesthetic.
  */
 export function PublicPageHero({
@@ -29,7 +29,7 @@ export function PublicPageHero({
     children,
 }: PublicPageHeroProps) {
     return (
-        <section className="relative py-12 sm:py-16 md:py-20 bg-[#0F172A] border-b-[3px] border-[#DC2626] overflow-hidden print:hidden">
+        <section className="relative py-12 sm:py-16 md:py-20 bg-[#0F172A] border-b-[3px] border-primary overflow-hidden print:hidden">
             {/* Background Image + Translucent Navy Overlay */}
             <img
                 src={backgroundImage}
@@ -46,7 +46,7 @@ export function PublicPageHero({
 
                 <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
                     {title}{' '}
-                    {highlight && <span className="text-[#EF4444]">{highlight}</span>}
+                    {highlight && <span className="text-primary">{highlight}</span>}
                 </h1>
 
                 {description && (

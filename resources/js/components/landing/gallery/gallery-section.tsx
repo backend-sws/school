@@ -1,4 +1,4 @@
-import { Play, ZoomIn, Camera, Video as VideoIcon } from 'lucide-react';
+﻿import { Play, ZoomIn, Camera, Video as VideoIcon } from 'lucide-react';
 import type { GalleryMedia, GalleryCategory } from '@/constants';
 import { cn } from '@/lib/utils';
 
@@ -17,7 +17,7 @@ export function GallerySection({ category, media }: GallerySectionProps) {
         <section id={category.id} className="scroll-mt-24">
             {/* Section Header */}
             <div className="mb-8">
-                <span className="text-[11px] font-bold text-[#DC2626] uppercase tracking-widest block mb-1">
+                <span className="text-[11px] font-bold text-primary uppercase tracking-widest block mb-1">
                     {category.name}
                 </span>
                 <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2">

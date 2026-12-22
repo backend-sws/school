@@ -1,4 +1,4 @@
-import { CalendarDays, MapPin } from 'lucide-react';
+﻿import { CalendarDays, MapPin } from 'lucide-react';
 import type { WelcomePageProps } from '@/types/website';
 
 interface AcademicCalendarProps {
@@ -6,7 +6,7 @@ interface AcademicCalendarProps {
 }
 
 /**
- * AcademicCalendar — Unified clean event timeline cards.
+ * AcademicCalendar â€” Unified clean event timeline cards.
  */
 export function AcademicCalendar({ upcomingEvents }: AcademicCalendarProps) {
     const events = upcomingEvents?.slice(0, 6) ?? [];
@@ -14,7 +14,7 @@ export function AcademicCalendar({ upcomingEvents }: AcademicCalendarProps) {
     return (
         <section className="py-6 sm:py-8">
             <div className="mb-5">
-                <span className="text-[11px] font-bold text-[#DC2626] uppercase tracking-widest block mb-1">
+                <span className="text-[11px] font-bold text-primary uppercase tracking-widest block mb-1">
                     School Calendar
                 </span>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
@@ -24,7 +24,7 @@ export function AcademicCalendar({ upcomingEvents }: AcademicCalendarProps) {
 
             {events.length === 0 ? (
                 <div className="bg-card rounded-xl border border-slate-200 dark:border-border p-8 text-center shadow-xs">
-                    <CalendarDays className="h-9 w-9 text-[#DC2626]/50 mx-auto mb-2.5" />
+                    <CalendarDays className="h-9 w-9 text-primary/50 mx-auto mb-2.5" />
                     <p className="text-sm text-muted-foreground font-medium">
                         No upcoming events scheduled right now. Check back soon for PTM &amp; exam dates.
                     </p>
@@ -34,9 +34,9 @@ export function AcademicCalendar({ upcomingEvents }: AcademicCalendarProps) {
                     {events.map((event, idx) => (
                         <article
                             key={idx}
-                            className="bg-card rounded-xl border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626] p-5 shadow-xs hover:shadow-md transition-all"
+                            className="bg-card rounded-xl border border-slate-200 dark:border-border border-t-[3px] border-t-primary p-5 shadow-xs hover:shadow-md transition-all"
                         >
-                            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-red-50 dark:bg-red-950/40 text-[#DC2626] text-[11px] font-bold uppercase mb-3">
+                            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-primary/10 text-primary text-[11px] font-bold uppercase mb-3">
                                 <CalendarDays className="h-3.5 w-3.5" />
                                 {event.event_date || 'TBD'}
                             </div>
@@ -53,7 +53,7 @@ export function AcademicCalendar({ upcomingEvents }: AcademicCalendarProps) {
 
                             {event.event_location && (
                                 <div className="flex items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-300 font-semibold">
-                                    <MapPin className="h-3.5 w-3.5 text-[#DC2626] shrink-0" />
+                                    <MapPin className="h-3.5 w-3.5 text-primary shrink-0" />
                                     <span>{event.event_location}</span>
                                 </div>
                             )}

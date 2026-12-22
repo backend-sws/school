@@ -1,4 +1,4 @@
-import {
+﻿import {
     Shield,
     BookOpen,
     Monitor,
@@ -41,13 +41,13 @@ const USP_ITEMS = [
 ];
 
 /**
- * WhyChooseUs — Clean unified feature cards.
+ * WhyChooseUs â€” Clean unified feature cards.
  */
 export function WhyChooseUs() {
     return (
         <section className="py-6 sm:py-8">
             <div className="mb-5">
-                <span className="text-[11px] font-bold text-[#DC2626] uppercase tracking-widest block mb-1">
+                <span className="text-[11px] font-bold text-primary uppercase tracking-widest block mb-1">
                     Why Choose Us
                 </span>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
@@ -61,9 +61,9 @@ export function WhyChooseUs() {
                     return (
                         <article
                             key={item.title}
-                            className="bg-card rounded-xl border border-slate-200 dark:border-border p-5 flex items-start gap-3.5 shadow-xs hover:shadow-md hover:border-[#DC2626]/30 transition-all"
+                            className="bg-card rounded-xl border border-slate-200 dark:border-border p-5 flex items-start gap-3.5 shadow-xs hover:shadow-md hover:border-primary/30 transition-all"
                         >
-                            <div className="p-2.5 rounded-lg bg-red-50 dark:bg-red-950/40 text-[#DC2626] shrink-0">
+                            <div className="p-2.5 rounded-lg bg-primary/10 text-primary shrink-0">
                                 <Icon className="h-5 w-5" />
                             </div>
                             <div className="min-w-0">

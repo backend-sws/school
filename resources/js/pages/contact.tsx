@@ -1,4 +1,4 @@
-import { useForm, usePage } from '@inertiajs/react';
+﻿import { useForm, usePage } from '@inertiajs/react';
 import { Phone, Mail, MapPin, Send, Facebook, Twitter, Instagram, Youtube, Loader2 } from 'lucide-react';
 import { useInstitution } from '@/hooks/use-institution';
 import PublicLayout from '@/layouts/public/public-layout';
@@ -90,8 +90,8 @@ export default function Contact() {
             title: 'Phone',
             value: details.contact.phone || '',
             href: `tel:${details.contact.phone || ''}`,
-            color: 'text-[#DC2626]',
-            bg: 'bg-red-50 dark:bg-red-950/40',
+            color: 'text-primary',
+            bg: 'bg-primary/10',
             border: 'border-red-100 dark:border-red-900/40'
         },
         {
@@ -99,8 +99,8 @@ export default function Contact() {
             title: 'Email',
             value: details.contact.email || '',
             href: `mailto:${details.contact.email || ''}`,
-            color: 'text-[#DC2626]',
-            bg: 'bg-red-50 dark:bg-red-950/40',
+            color: 'text-primary',
+            bg: 'bg-primary/10',
             border: 'border-red-100 dark:border-red-900/40'
         },
         {
@@ -190,7 +190,7 @@ export default function Contact() {
                                                 key={idx}
                                                 href={social.href}
                                                 aria-label={social.label}
-                                                className="w-11 h-11 rounded-full flex items-center justify-center border border-slate-200 dark:border-border bg-card hover:bg-[#DC2626] hover:text-white hover:border-[#DC2626] transition-all duration-300"
+                                                className="w-11 h-11 rounded-full flex items-center justify-center border border-slate-200 dark:border-border bg-card hover:bg-primary hover:text-white hover:border-primary transition-all duration-300"
                                             >
                                                 <Icon className="w-5 h-5" />
                                             </a>
@@ -202,7 +202,7 @@ export default function Contact() {
 
                         {/* Right Side: Contact Form */}
                         <div className="lg:col-span-7">
-                            <div className="bg-card p-8 md:p-10 rounded-xl border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626] shadow-xs relative overflow-hidden">
+                            <div className="bg-card p-8 md:p-10 rounded-xl border border-slate-200 dark:border-border border-t-[3px] border-t-primary shadow-xs relative overflow-hidden">
 
                                 <form onSubmit={handleSubmit} className="relative z-10 space-y-6">
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -237,7 +237,7 @@ export default function Contact() {
                                         {formErrors.message && <p className="text-xs text-destructive mt-1">{formErrors.message}</p>}
                                     </div>
 
-                                    <Button type="submit" disabled={isSubmitting} className="w-full h-12 bg-[#DC2626] hover:bg-[#B91C1C] text-white rounded-lg text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2 group/btn transition-colors active:scale-[0.99]">
+                                    <Button type="submit" disabled={isSubmitting} className="w-full h-12 bg-primary hover:bg-primary/90 text-white rounded-lg text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2 group/btn transition-colors active:scale-[0.99]">
                                         <span className="relative z-10 flex items-center gap-2">
                                             {isSubmitting ? (
                                                 <Loader2 className="w-5 h-5 animate-spin" />

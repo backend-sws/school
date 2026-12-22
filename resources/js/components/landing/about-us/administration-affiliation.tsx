@@ -1,4 +1,4 @@
-import { ShieldCheck, Users, GraduationCap, Building2, Award } from 'lucide-react';
+﻿import { ShieldCheck, Users, GraduationCap, Building2, Award } from 'lucide-react';
 import { useInstitution } from '@/hooks/use-institution';
 import AppLogoIcon from '@/components/app-logo-icon';
 
@@ -53,7 +53,7 @@ export function AdministrationAffiliation({
             <div className="max-w-[1440px] mx-auto px-4 md:px-8">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
                     {/* Primary Affiliation & Governance Card */}
-                    <div className="lg:col-span-7 bg-card border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626] rounded-xl shadow-xs p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+                    <div className="lg:col-span-7 bg-card border border-slate-200 dark:border-border border-t-[3px] border-t-primary rounded-xl shadow-xs p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
                         <div>
                             <div className="flex items-center gap-4 mb-6">
                                 <div className="w-16 h-16 bg-slate-50 dark:bg-muted rounded-xl flex items-center justify-center overflow-hidden border border-slate-200 dark:border-border shrink-0 p-1.5">
@@ -62,11 +62,11 @@ export function AdministrationAffiliation({
                                     ) : logoUrl ? (
                                         <AppLogoIcon alt={name || 'Institution Logo'} className="w-full h-full object-contain" />
                                     ) : (
-                                        <ShieldCheck className="w-8 h-8 text-[#DC2626]" />
+                                        <ShieldCheck className="w-8 h-8 text-primary" />
                                     )}
                                 </div>
                                 <div>
-                                    <span className="inline-block px-2.5 py-0.5 rounded bg-red-50 dark:bg-red-950/40 text-[#DC2626] text-[10px] font-bold uppercase tracking-wider mb-1.5">
+                                    <span className="inline-block px-2.5 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider mb-1.5">
                                         Governance &amp; Recognition
                                     </span>
                                     <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
@@ -90,11 +90,11 @@ export function AdministrationAffiliation({
                                             className="w-full h-full object-contain p-1"
                                         />
                                     ) : (
-                                        <Building2 className="w-5 h-5 text-[#DC2626]" />
+                                        <Building2 className="w-5 h-5 text-primary" />
                                     )}
                                 </div>
                                 <div className="min-w-0">
-                                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#DC2626]">
+                                    <div className="text-[10px] font-bold uppercase tracking-wider text-primary">
                                         {isSchool ? 'Academic Affiliation' : 'Affiliating Body'}
                                     </div>
                                     <div className="text-sm font-bold text-slate-900 dark:text-white truncate">
@@ -105,10 +105,10 @@ export function AdministrationAffiliation({
 
                             <div className="flex items-center gap-3.5 p-4 rounded-xl bg-slate-50 dark:bg-muted/40 border border-slate-200 dark:border-border">
                                 <div className="w-11 h-11 bg-white dark:bg-background rounded-lg flex items-center justify-center border border-slate-200 dark:border-border shrink-0">
-                                    <Award className="w-5 h-5 text-[#DC2626]" />
+                                    <Award className="w-5 h-5 text-primary" />
                                 </div>
                                 <div className="min-w-0">
-                                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#DC2626]">
+                                    <div className="text-[10px] font-bold uppercase tracking-wider text-primary">
                                         {effectiveAffiliationNo ? 'Affiliation No.' : 'Campus Status'}
                                     </div>
                                     <div className="text-sm font-bold text-slate-900 dark:text-white truncate">
@@ -121,9 +121,9 @@ export function AdministrationAffiliation({
 
                     {/* Right Administration Highlights */}
                     <div className="lg:col-span-5 flex flex-col gap-4 justify-between">
-                        <div className="p-6 bg-slate-50/70 dark:bg-muted/30 rounded-xl border border-slate-200 dark:border-border border-l-4 border-l-[#DC2626]">
+                        <div className="p-6 bg-slate-50/70 dark:bg-muted/30 rounded-xl border border-slate-200 dark:border-border border-l-4 border-l-primary">
                             <div className="flex items-center gap-3.5 mb-2.5">
-                                <div className="w-10 h-10 bg-red-50 dark:bg-red-950/40 border border-red-100 dark:border-red-900/40 rounded-lg flex items-center justify-center text-[#DC2626]">
+                                <div className="w-10 h-10 bg-primary/10 border border-red-100 dark:border-red-900/40 rounded-lg flex items-center justify-center text-primary">
                                     <Users className="w-5 h-5" />
                                 </div>
                                 <h4 className="font-bold text-base text-slate-900 dark:text-white">
@@ -137,9 +137,9 @@ export function AdministrationAffiliation({
                             </p>
                         </div>
 
-                        <div className="p-6 bg-slate-50/70 dark:bg-muted/30 rounded-xl border border-slate-200 dark:border-border border-l-4 border-l-[#DC2626]">
+                        <div className="p-6 bg-slate-50/70 dark:bg-muted/30 rounded-xl border border-slate-200 dark:border-border border-l-4 border-l-primary">
                             <div className="flex items-center gap-3.5 mb-2.5">
-                                <div className="w-10 h-10 bg-red-50 dark:bg-red-950/40 border border-red-100 dark:border-red-900/40 rounded-lg flex items-center justify-center text-[#DC2626]">
+                                <div className="w-10 h-10 bg-primary/10 border border-red-100 dark:border-red-900/40 rounded-lg flex items-center justify-center text-primary">
                                     <GraduationCap className="w-5 h-5" />
                                 </div>
                                 <h4 className="font-bold text-base text-slate-900 dark:text-white">

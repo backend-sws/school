@@ -1,4 +1,4 @@
-import { Users, GraduationCap, Layers, FlaskConical, Award } from 'lucide-react';
+﻿import { Users, GraduationCap, Layers, FlaskConical, Award } from 'lucide-react';
 import type { WelcomePageProps } from '@/types/website';
 
 interface SchoolTrustBarProps {
@@ -23,7 +23,7 @@ const ENTRANCE_TRACKS = [
 ];
 
 /**
- * SchoolTrustBar — Clean unified stat cards + entrance preparation highlight bar.
+ * SchoolTrustBar â€” Clean unified stat cards + entrance preparation highlight bar.
  */
 export function SchoolTrustBar({ stats }: SchoolTrustBarProps) {
     const items = stats?.length
@@ -40,7 +40,7 @@ export function SchoolTrustBar({ stats }: SchoolTrustBarProps) {
                             key={idx}
                             className="bg-white dark:bg-card rounded-xl border border-slate-200 dark:border-border p-4 sm:p-5 flex items-center gap-3.5 shadow-xs hover:shadow-md transition-shadow"
                         >
-                            <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/40 text-[#DC2626] shrink-0">
+                            <div className="p-3 rounded-lg bg-primary/10 text-primary shrink-0">
                                 <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
                             </div>
                             <div className="min-w-0">
@@ -59,11 +59,11 @@ export function SchoolTrustBar({ stats }: SchoolTrustBarProps) {
             <div className="bg-white dark:bg-card rounded-xl border border-slate-200 dark:border-border px-4 py-3 sm:px-5 sm:py-3.5 shadow-xs">
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5 shrink-0">
-                        <span className="p-2 rounded-lg bg-red-50 dark:bg-red-950/40 text-[#DC2626]">
+                        <span className="p-2 rounded-lg bg-primary/10 text-primary">
                             <Award className="h-4 w-4" />
                         </span>
                         <div>
-                            <span className="block text-[10px] font-bold uppercase tracking-wider text-[#DC2626]">
+                            <span className="block text-[10px] font-bold uppercase tracking-wider text-primary">
                                 Special Entrance Wing
                             </span>
                             <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">

@@ -1,4 +1,4 @@
-import { Clock, ArrowRight, BookOpen, Info } from 'lucide-react';
+﻿import { Clock, ArrowRight, BookOpen, Info } from 'lucide-react';
 import { Link } from '@inertiajs/react';
 import { useInstitution } from '@/hooks/use-institution';
 
@@ -23,7 +23,7 @@ export function CoursesSection({ courses }: CoursesSectionProps) {
         <div className="space-y-8">
             {/* Section Header */}
             <div>
-                <span className="inline-block px-3 py-1 mb-3 text-[11px] font-bold uppercase tracking-wider text-[#DC2626] bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 rounded-md">
+                <span className="inline-block px-3 py-1 mb-3 text-[11px] font-bold uppercase tracking-wider text-primary bg-primary/10 border border-primary/25 rounded-md">
                     {isSchool ? 'Academic Classes' : 'Programs Offered'}
                 </span>
                 <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2">
@@ -41,7 +41,7 @@ export function CoursesSection({ courses }: CoursesSectionProps) {
                     {courseList.map((course, idx) => (
                         <div
                             key={`${course.degree}-${course.name}-${idx}`}
-                            className="bg-card border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626] rounded-xl p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                            className="bg-card border border-slate-200 dark:border-border border-t-[3px] border-t-primary rounded-xl p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
                         >
                             <div>
                                 <div className="flex items-center gap-3.5 mb-4 pb-3 border-b border-slate-100 dark:border-border">
@@ -51,7 +51,7 @@ export function CoursesSection({ courses }: CoursesSectionProps) {
                                     <div className="min-w-0">
                                         <h3 className="font-bold text-slate-900 dark:text-white truncate">{course.name}</h3>
                                         <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-0.5">
-                                            <Clock className="w-3.5 h-3.5 text-[#DC2626]" />
+                                            <Clock className="w-3.5 h-3.5 text-primary" />
                                             <span>{course.duration}</span>
                                         </div>
                                     </div>
@@ -88,7 +88,7 @@ export function CoursesSection({ courses }: CoursesSectionProps) {
 
                             <Link
                                 href="/apply"
-                                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#DC2626] hover:text-[#B91C1C] transition-colors"
+                                className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:text-primary/90 transition-colors"
                             >
                                 Apply Now
                                 <ArrowRight className="w-4 h-4" />
@@ -97,14 +97,14 @@ export function CoursesSection({ courses }: CoursesSectionProps) {
                     ))}
                 </div>
             ) : (
-                <div className="bg-card border border-slate-200 dark:border-border border-l-4 border-l-[#DC2626] rounded-xl p-6 flex items-start gap-4">
-                    <Info className="w-5 h-5 text-[#DC2626] shrink-0 mt-0.5" />
+                <div className="bg-card border border-slate-200 dark:border-border border-l-4 border-l-primary rounded-xl p-6 flex items-start gap-4">
+                    <Info className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                     <div className="text-sm text-slate-600 dark:text-slate-300">
                         <p className="font-semibold text-slate-900 dark:text-white mb-1">
                             Active Classes &amp; Courses
                         </p>
                         <p>
-                            Class and program listings are dynamically loaded from institution academic setup. Visit the <Link href="/apply" className="text-[#DC2626] font-semibold hover:underline">Admission Portal</Link> or <Link href="/contact" className="text-[#DC2626] font-semibold hover:underline">Contact Office</Link> for seat availability.
+                            Class and program listings are dynamically loaded from institution academic setup. Visit the <Link href="/apply" className="text-primary font-semibold hover:underline">Admission Portal</Link> or <Link href="/contact" className="text-primary font-semibold hover:underline">Contact Office</Link> for seat availability.
                         </p>
                     </div>
                 </div>

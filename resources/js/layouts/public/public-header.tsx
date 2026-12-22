@@ -42,7 +42,7 @@ import axios from "axios";
 const STUDENT_ROLES = ["student", "candidate"];
 
 /**
- * Public Header — shared across all public/website pages.
+ * Public Header â€” shared across all public/website pages.
  *
  * Renders:
  * 1. Top utility bar (contact + utility links)
@@ -173,7 +173,7 @@ export function PublicHeader() {
 
     return (
         <>
-            {/* Top Bar — Clean Dark Slate Strip */}
+            {/* Top Bar â€” Clean Dark Slate Strip */}
             <div className="relative z-20 bg-[#0F172A] text-slate-200 text-xs py-1.5 border-b border-slate-800">
                 <div className="mx-auto max-w-[1440px] px-3 sm:px-4 md:px-8 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
                     <div className="flex items-center gap-3 font-medium min-w-0">
@@ -247,14 +247,14 @@ export function PublicHeader() {
                                 />
                             </div>
                         ) : (
-                            <div className="h-9 w-9 sm:h-11 sm:w-11 rounded-lg bg-[#DC2626] text-white font-extrabold text-sm sm:text-base flex items-center justify-center shrink-0">
+                            <div className="h-9 w-9 sm:h-11 sm:w-11 rounded-lg bg-primary text-white font-extrabold text-sm sm:text-base flex items-center justify-center shrink-0">
                                 {(name || 'S').charAt(0).toUpperCase()}
                             </div>
                         )}
                         <div className="flex flex-col min-w-0">
                             <h1 className="text-sm sm:text-lg md:text-xl font-bold text-[#0F172A] dark:text-white leading-tight tracking-tight truncate">
                                 {leadingName}{' '}
-                                {lastWord && <span className="text-[#DC2626]">{lastWord}</span>}
+                                {lastWord && <span className="text-primary">{lastWord}</span>}
                             </h1>
                             <span className="text-[9px] sm:text-[10px] text-slate-500 dark:text-muted-foreground font-semibold mt-0.5 uppercase tracking-widest truncate">
                                 {locationLine || 'Shaping Future Leaders'}
@@ -270,7 +270,7 @@ export function PublicHeader() {
                                     <>
                                         <Button
                                             variant="ghost"
-                                            className="flex items-center gap-1 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-[#DC2626] hover:bg-slate-50 dark:hover:bg-muted rounded-md h-auto whitespace-nowrap"
+                                            className="flex items-center gap-1 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-primary hover:bg-slate-50 dark:hover:bg-muted rounded-md h-auto whitespace-nowrap"
                                         >
                                             {item.title}
                                             <ChevronDown className="h-3.5 w-3.5 opacity-60" />
@@ -281,7 +281,7 @@ export function PublicHeader() {
                                                     <Link
                                                         key={child.title}
                                                         href={child.href}
-                                                        className="block px-3 py-2 text-xs font-medium text-slate-700 dark:text-foreground hover:text-[#DC2626] hover:bg-red-50/60 dark:hover:bg-muted rounded transition-colors"
+                                                        className="block px-3 py-2 text-xs font-medium text-slate-700 dark:text-foreground hover:text-primary hover:bg-primary/10 dark:hover:bg-muted rounded transition-colors"
                                                     >
                                                         {child.title}
                                                     </Link>
@@ -292,7 +292,7 @@ export function PublicHeader() {
                                 ) : (
                                     <Link
                                         href={item.href || "#"}
-                                        className="flex items-center px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-[#DC2626] rounded-md transition-colors whitespace-nowrap"
+                                        className="flex items-center px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-primary rounded-md transition-colors whitespace-nowrap"
                                     >
                                         {item.title}
                                     </Link>
@@ -306,7 +306,7 @@ export function PublicHeader() {
                         <Button
                             asChild
                             variant="outline"
-                            className="border-slate-300 dark:border-border text-slate-700 dark:text-slate-200 hover:border-[#DC2626] hover:text-[#DC2626] font-semibold px-3 py-2 text-xs rounded-md h-auto flex items-center gap-1.5"
+                            className="border-slate-300 dark:border-border text-slate-700 dark:text-slate-200 hover:border-primary hover:text-primary font-semibold px-3 py-2 text-xs rounded-md h-auto flex items-center gap-1.5"
                         >
                             <Link href="/apply?tab=track">
                                 <Search className="w-3.5 h-3.5" />
@@ -316,7 +316,7 @@ export function PublicHeader() {
                         {isAdmissionOpen && (
                             <Button
                                 asChild
-                                className="bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold px-4 py-2 text-xs rounded-md h-auto uppercase tracking-wider shadow-xs"
+                                className="bg-primary hover:bg-primary/90 text-white font-bold px-4 py-2 text-xs rounded-md h-auto uppercase tracking-wider shadow-xs"
                             >
                                 <Link href="/apply">
                                     {ctaLabel || 'Apply Now'}
@@ -348,7 +348,7 @@ export function PublicHeader() {
                                                     href={dashboardHref}
                                                     className="flex items-center gap-3 px-3 py-2.5 rounded-md text-left hover:bg-muted transition-colors"
                                                 >
-                                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-red-50 text-[#DC2626]">
+                                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
                                                         <LayoutDashboard className="h-4 w-4" />
                                                     </span>
                                                     <div className="min-w-0">
@@ -364,9 +364,9 @@ export function PublicHeader() {
                                                     type="button"
                                                     variant="ghost"
                                                     onClick={() => router.post(logout.url())}
-                                                    className="flex w-full items-center justify-start gap-3 px-3 py-2.5 rounded-md text-left hover:bg-red-50 dark:hover:bg-muted transition-colors text-foreground h-auto"
+                                                    className="flex w-full items-center justify-start gap-3 px-3 py-2.5 rounded-md text-left hover:bg-primary/10 dark:hover:bg-muted transition-colors text-foreground h-auto"
                                                 >
-                                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-red-100 text-[#DC2626]">
+                                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/15 text-primary">
                                                         <LogOut className="h-4 w-4" />
                                                     </span>
                                                     <div className="min-w-0 text-left">
@@ -386,7 +386,7 @@ export function PublicHeader() {
                                 <Button
                                     asChild
                                     variant="ghost"
-                                    className="px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-[#DC2626] h-auto"
+                                    className="px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-primary h-auto"
                                 >
                                     <Link href={login()}>
                                         Sign In
@@ -421,9 +421,9 @@ export function PublicHeader() {
 
             {/* Feedback Modal */}
             <Dialog open={feedbackOpen} onOpenChange={setFeedbackOpen}>
-                <DialogContent className="sm:max-w-[550px] p-6 gap-5 rounded-xl border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626]">
+                <DialogContent className="sm:max-w-[550px] p-6 gap-5 rounded-xl border border-slate-200 dark:border-border border-t-[3px] border-t-primary">
                     <DialogHeader className="space-y-1.5 text-left">
-                        <span className="inline-block w-fit px-2.5 py-0.5 rounded bg-red-50 dark:bg-red-950/40 text-[#DC2626] text-[10px] font-bold uppercase tracking-wider">
+                        <span className="inline-block w-fit px-2.5 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider">
                             Feedback
                         </span>
                         <DialogTitle className="text-xl font-extrabold text-slate-900 dark:text-white">Share your Feedback</DialogTitle>
@@ -436,7 +436,7 @@ export function PublicHeader() {
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div className="space-y-1.5">
                                 <Label htmlFor="fb-name" className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                                    Full Name <span className="text-[#DC2626]">*</span>
+                                    Full Name <span className="text-primary">*</span>
                                 </Label>
                                 <Input
                                     id="fb-name"
@@ -444,7 +444,7 @@ export function PublicHeader() {
                                     value={feedbackForm.name}
                                     onChange={(e) => setFeedbackForm({ ...feedbackForm, name: e.target.value })}
                                     required
-                                    className="h-10 rounded-lg bg-slate-50 dark:bg-background border-slate-200 focus-visible:ring-[#DC2626]/20 focus-visible:border-[#DC2626]"
+                                    className="h-10 rounded-lg bg-slate-50 dark:bg-background border-slate-200 focus-visible:ring-primary/20 focus-visible:border-primary"
                                 />
                                 {feedbackErrors.name && (
                                     <p className="text-xs text-destructive mt-1">{feedbackErrors.name}</p>
@@ -532,7 +532,7 @@ export function PublicHeader() {
                             <Button
                                 type="submit"
                                 disabled={feedbackSubmitting}
-                                className="h-10 px-6 rounded-lg text-sm font-bold bg-[#DC2626] text-white hover:bg-[#B91C1C] flex items-center justify-center gap-2 transition-colors"
+                                className="h-10 px-6 rounded-lg text-sm font-bold bg-primary text-white hover:bg-primary/90 flex items-center justify-center gap-2 transition-colors"
                             >
                                 {feedbackSubmitting ? (
                                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -547,9 +547,9 @@ export function PublicHeader() {
 
             {/* Grievance Modal */}
             <Dialog open={grievanceOpen} onOpenChange={setGrievanceOpen}>
-                <DialogContent className="sm:max-w-[550px] p-6 gap-5 rounded-xl border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626]">
+                <DialogContent className="sm:max-w-[550px] p-6 gap-5 rounded-xl border border-slate-200 dark:border-border border-t-[3px] border-t-primary">
                     <DialogHeader className="space-y-1.5 text-left">
-                        <span className="inline-block w-fit px-2.5 py-0.5 rounded bg-red-50 dark:bg-red-950/40 text-[#DC2626] text-[10px] font-bold uppercase tracking-wider">
+                        <span className="inline-block w-fit px-2.5 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider">
                             Grievance Cell
                         </span>
                         <DialogTitle className="text-xl font-extrabold text-slate-900 dark:text-white">Submit a Grievance</DialogTitle>
@@ -562,7 +562,7 @@ export function PublicHeader() {
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div className="space-y-1.5">
                                 <Label htmlFor="gr-name" className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                                    Full Name <span className="text-[#DC2626]">*</span>
+                                    Full Name <span className="text-primary">*</span>
                                 </Label>
                                 <Input
                                     id="gr-name"
@@ -570,7 +570,7 @@ export function PublicHeader() {
                                     value={grievanceForm.name}
                                     onChange={(e) => setGrievanceForm({ ...grievanceForm, name: e.target.value })}
                                     required
-                                    className="h-10 rounded-lg bg-slate-50 dark:bg-background border-slate-200 focus-visible:ring-[#DC2626]/20 focus-visible:border-[#DC2626]"
+                                    className="h-10 rounded-lg bg-slate-50 dark:bg-background border-slate-200 focus-visible:ring-primary/20 focus-visible:border-primary"
                                 />
                                 {grievanceErrors.name && (
                                     <p className="text-xs text-destructive mt-1">{grievanceErrors.name}</p>
@@ -682,7 +682,7 @@ export function PublicHeader() {
                             <Button
                                 type="submit"
                                 disabled={grievanceSubmitting}
-                                className="h-10 px-6 rounded-lg text-sm font-bold bg-[#DC2626] text-white hover:bg-[#B91C1C] flex items-center justify-center gap-2 transition-colors"
+                                className="h-10 px-6 rounded-lg text-sm font-bold bg-primary text-white hover:bg-primary/90 flex items-center justify-center gap-2 transition-colors"
                             >
                                 {grievanceSubmitting ? (
                                     <Loader2 className="h-4 w-4 animate-spin" />

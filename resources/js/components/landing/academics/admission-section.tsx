@@ -1,4 +1,4 @@
-import { Calendar, Download, ArrowRight, CheckCircle2, Search } from 'lucide-react';
+﻿import { Calendar, Download, ArrowRight, CheckCircle2, Search } from 'lucide-react';
 import { Link } from '@inertiajs/react';
 import { useInstitution } from '@/hooks/use-institution';
 
@@ -59,7 +59,7 @@ export function AdmissionSection({ steps, dates, downloads }: AdmissionSectionPr
             {/* Section Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <span className="inline-block px-3 py-1 mb-3 text-[11px] font-bold uppercase tracking-wider text-[#DC2626] bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 rounded-md">
+                    <span className="inline-block px-3 py-1 mb-3 text-[11px] font-bold uppercase tracking-wider text-primary bg-primary/10 border border-primary/25 rounded-md">
                         Admission Process
                     </span>
                     <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2">
@@ -72,14 +72,14 @@ export function AdmissionSection({ steps, dates, downloads }: AdmissionSectionPr
                 <div className="flex flex-wrap gap-3 shrink-0">
                     <Link
                         href="/apply?tab=track"
-                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white dark:bg-card border border-slate-300 dark:border-border text-slate-800 dark:text-white font-semibold text-sm rounded-lg hover:border-[#DC2626] hover:text-[#DC2626] transition-colors"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white dark:bg-card border border-slate-300 dark:border-border text-slate-800 dark:text-white font-semibold text-sm rounded-lg hover:border-primary hover:text-primary transition-colors"
                     >
                         <Search className="w-4 h-4" />
                         Track Status
                     </Link>
                     <Link
                         href="/apply"
-                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold text-sm rounded-lg shadow-xs transition-colors"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/90 text-white font-bold text-sm rounded-lg shadow-xs transition-colors"
                     >
                         Apply Online Now
                         <ArrowRight className="w-4 h-4" />
@@ -92,7 +92,7 @@ export function AdmissionSection({ steps, dates, downloads }: AdmissionSectionPr
                 {admissionSteps.map((item) => (
                     <div
                         key={item.step}
-                        className="bg-card border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626] rounded-xl p-6 shadow-xs"
+                        className="bg-card border border-slate-200 dark:border-border border-t-[3px] border-t-primary rounded-xl p-6 shadow-xs"
                     >
                         <div className="flex items-start gap-4">
                             <div className="shrink-0 w-10 h-10 rounded-lg bg-[#0F172A] text-white flex items-center justify-center font-bold text-sm">
@@ -110,9 +110,9 @@ export function AdmissionSection({ steps, dates, downloads }: AdmissionSectionPr
             {/* Bottom Two Cards */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Key Admission Checklist / Dates */}
-                <div className="bg-card border border-slate-200 dark:border-border border-l-4 border-l-[#DC2626] rounded-xl p-6 shadow-xs">
+                <div className="bg-card border border-slate-200 dark:border-border border-l-4 border-l-primary rounded-xl p-6 shadow-xs">
                     <h3 className="font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-                        <Calendar className="w-5 h-5 text-[#DC2626]" />
+                        <Calendar className="w-5 h-5 text-primary" />
                         {dates && dates.length > 0 ? 'Important Admission Dates' : 'Required Documents Checklist'}
                     </h3>
                     {dates && dates.length > 0 ? (
@@ -133,7 +133,7 @@ export function AdmissionSection({ steps, dates, downloads }: AdmissionSectionPr
                                 'Aadhaar Card copy of student and parent/guardian',
                             ].map((doc) => (
                                 <li key={doc} className="flex items-start gap-2.5">
-                                    <CheckCircle2 className="w-4 h-4 text-[#DC2626] shrink-0 mt-0.5" />
+                                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                                     <span>{doc}</span>
                                 </li>
                             ))}
@@ -145,7 +145,7 @@ export function AdmissionSection({ steps, dates, downloads }: AdmissionSectionPr
                 <div className="bg-card border border-slate-200 dark:border-border border-l-4 border-l-[#0F172A] rounded-xl p-6 shadow-xs flex flex-col justify-between">
                     <div>
                         <h3 className="font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-                            <Download className="w-5 h-5 text-[#DC2626]" />
+                            <Download className="w-5 h-5 text-primary" />
                             {validDownloads.length > 0 ? 'Downloads & Resources' : 'Online Admission Portals'}
                         </h3>
                         {validDownloads.length > 0 ? (
@@ -156,10 +156,10 @@ export function AdmissionSection({ steps, dates, downloads }: AdmissionSectionPr
                                         href={doc.href}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="flex items-center justify-between p-3 rounded-lg bg-slate-50 dark:bg-muted/30 hover:bg-red-50 dark:hover:bg-red-950/20 border border-slate-200/70 dark:border-border transition-colors group"
+                                        className="flex items-center justify-between p-3 rounded-lg bg-slate-50 dark:bg-muted/30 hover:bg-primary/10 border border-slate-200/70 dark:border-border transition-colors group"
                                     >
                                         <span className="text-sm font-medium text-slate-800 dark:text-slate-200">{doc.name}</span>
-                                        <span className="text-xs font-semibold text-[#DC2626]">{doc.type} ↓</span>
+                                        <span className="text-xs font-semibold text-primary">{doc.type} â†“</span>
                                     </a>
                                 ))}
                             </div>
@@ -180,7 +180,7 @@ export function AdmissionSection({ steps, dates, downloads }: AdmissionSectionPr
                         </Link>
                         <Link
                             href="/contact"
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-300 dark:border-border text-slate-700 dark:text-slate-200 hover:border-[#DC2626] hover:text-[#DC2626] text-xs font-bold uppercase tracking-wider transition-colors"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-300 dark:border-border text-slate-700 dark:text-slate-200 hover:border-primary hover:text-primary text-xs font-bold uppercase tracking-wider transition-colors"
                         >
                             Admission Helpdesk
                         </Link>

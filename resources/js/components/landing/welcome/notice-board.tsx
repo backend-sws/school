@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import { Bell, ArrowRight, CalendarDays } from 'lucide-react';
 import { cn, htmlToPlainText } from '@/lib/utils';
 import type { NewsPreview, EventPreview } from '@/types/website';
@@ -30,7 +30,7 @@ interface NoticeItem {
 const DEFAULT_SCHOOL_NOTICES: NoticeItem[] = [
     {
         id: 'default-1',
-        title: 'Admissions Open for Session 2026–27 (Nursery to Class XII)',
+        title: 'Admissions Open for Session 2026â€“27 (Nursery to Class XII)',
         description: 'Online registration forms and prospectus enquiries are open for Day Scholars and Boarding students. Apply online via the Admission Portal.',
         day: '01',
         month: 'NEW',
@@ -142,7 +142,7 @@ export function NoticeBoard({ newsPreview = [], upcomingEvents = [] }: NoticeBoa
                                         className={cn(
                                             'py-1.5 text-[11px] font-bold rounded-md transition-colors h-auto',
                                             active
-                                                ? 'bg-[#DC2626] text-white shadow-xs hover:bg-[#DC2626]'
+                                                ? 'bg-primary text-white shadow-xs hover:bg-primary'
                                                 : 'text-slate-600 dark:text-muted-foreground hover:bg-white'
                                         )}
                                         onClick={() => setActiveTab(tab.id as 'all' | 'exams' | 'admissions')}
@@ -164,14 +164,14 @@ export function NoticeBoard({ newsPreview = [], upcomingEvents = [] }: NoticeBoa
                                 className={cn(
                                     'w-full text-left flex items-center gap-3 p-2.5 rounded-lg border transition-colors group cursor-pointer',
                                     notice.isNew
-                                        ? 'border-red-200 bg-red-50/40 dark:bg-red-950/15 hover:border-[#DC2626]/50'
-                                        : 'border-slate-200 dark:border-border hover:border-[#DC2626]/40 hover:bg-slate-50 dark:hover:bg-muted/50'
+                                        ? 'border-primary/25 bg-primary/10/40 dark:bg-red-950/15 hover:border-primary/50'
+                                        : 'border-slate-200 dark:border-border hover:border-primary/40 hover:bg-slate-50 dark:hover:bg-muted/50'
                                 )}
                             >
                                 <div
                                     className={cn(
                                         'w-11 h-11 rounded-md flex flex-col items-center justify-center shrink-0',
-                                        notice.isNew ? 'bg-[#DC2626] text-white' : 'bg-[#0F172A] text-white'
+                                        notice.isNew ? 'bg-primary text-white' : 'bg-[#0F172A] text-white'
                                     )}
                                 >
                                     <span className="text-[8px] font-bold uppercase tracking-tight opacity-85 leading-none mb-0.5">
@@ -184,11 +184,11 @@ export function NoticeBoard({ newsPreview = [], upcomingEvents = [] }: NoticeBoa
 
                                 <div className="flex-1 min-w-0">
                                     <div className="flex items-center gap-2 mb-0.5">
-                                        <h4 className="text-xs sm:text-[13px] font-semibold text-foreground group-hover:text-[#DC2626] transition-colors line-clamp-1 leading-tight">
+                                        <h4 className="text-xs sm:text-[13px] font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-1 leading-tight">
                                             {notice.title}
                                         </h4>
                                         {notice.isNew && (
-                                            <span className="shrink-0 px-1.5 py-0.5 rounded bg-[#DC2626] text-[8px] font-bold text-white uppercase tracking-wider">
+                                            <span className="shrink-0 px-1.5 py-0.5 rounded bg-primary text-[8px] font-bold text-white uppercase tracking-wider">
                                                 New
                                             </span>
                                         )}
@@ -198,7 +198,7 @@ export function NoticeBoard({ newsPreview = [], upcomingEvents = [] }: NoticeBoa
                                     </p>
                                 </div>
 
-                                <ArrowRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-[#DC2626] transition-transform group-hover:translate-x-0.5 shrink-0" />
+                                <ArrowRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-primary transition-transform group-hover:translate-x-0.5 shrink-0" />
                             </button>
                         ))}
                     </div>
@@ -207,15 +207,15 @@ export function NoticeBoard({ newsPreview = [], upcomingEvents = [] }: NoticeBoa
 
             {/* Notice Detail Dialog */}
             <Dialog open={Boolean(selectedNotice)} onOpenChange={(open) => !open && setSelectedNotice(null)}>
-                <DialogContent className="sm:max-w-[520px] p-6 gap-4 rounded-xl border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626]">
+                <DialogContent className="sm:max-w-[520px] p-6 gap-4 rounded-xl border border-slate-200 dark:border-border border-t-[3px] border-t-primary">
                     <DialogHeader className="text-left space-y-2">
                         <div className="flex items-center gap-2">
-                            <span className="inline-block px-2.5 py-0.5 rounded bg-red-50 dark:bg-red-950/40 text-[#DC2626] text-[10px] font-bold uppercase tracking-wider">
+                            <span className="inline-block px-2.5 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider">
                                 {selectedNotice?.category || 'Notice'}
                             </span>
                             {selectedNotice && (
                                 <span className="inline-flex items-center gap-1 text-xs text-slate-500 font-medium">
-                                    <CalendarDays className="w-3.5 h-3.5 text-[#DC2626]" />
+                                    <CalendarDays className="w-3.5 h-3.5 text-primary" />
                                     {selectedNotice.day} {selectedNotice.month}
                                 </span>
                             )}
@@ -231,7 +231,7 @@ export function NoticeBoard({ newsPreview = [], upcomingEvents = [] }: NoticeBoa
                         <Button
                             type="button"
                             onClick={() => setSelectedNotice(null)}
-                            className="bg-[#DC2626] hover:bg-[#B91C1C] text-white font-semibold px-5 rounded-lg"
+                            className="bg-primary hover:bg-primary/90 text-white font-semibold px-5 rounded-lg"
                         >
                             Close
                         </Button>

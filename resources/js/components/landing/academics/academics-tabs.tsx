@@ -1,14 +1,14 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { Link } from 'lucide-react';
 
 // Tab configuration
 const ACADEMIC_TABS = [
-    { id: 'admission', label: 'Admission', icon: '📋' },
-    { id: 'calendar', label: 'Calendar', icon: '📅' },
-    { id: 'syllabus', label: 'Syllabus', icon: '📚' },
-    { id: 'staff', label: 'Staff', icon: '👥' },
-    { id: 'courses', label: 'Courses', icon: '🎓' },
-    { id: 'policies', label: 'Policies', icon: '📜' },
+    { id: 'admission', label: 'Admission', icon: 'ðŸ“‹' },
+    { id: 'calendar', label: 'Calendar', icon: 'ðŸ“…' },
+    { id: 'syllabus', label: 'Syllabus', icon: 'ðŸ“š' },
+    { id: 'staff', label: 'Staff', icon: 'ðŸ‘¥' },
+    { id: 'courses', label: 'Courses', icon: 'ðŸŽ“' },
+    { id: 'policies', label: 'Policies', icon: 'ðŸ“œ' },
 ] as const;
 
 type TabId = typeof ACADEMIC_TABS[number]['id'];
@@ -37,8 +37,8 @@ export function AcademicsTabs({ activeTab, onTabChange }: AcademicsTabsProps) {
                             flex items-center gap-2 px-4 py-2 rounded-md text-xs sm:text-sm font-semibold
                             transition-all duration-200 whitespace-nowrap h-auto
                             ${activeTab === tab.id
-                                ? 'bg-[#DC2626] hover:bg-[#B91C1C] text-white'
-                                : 'text-slate-600 dark:text-muted-foreground hover:text-[#DC2626] hover:bg-white dark:hover:bg-muted'}
+                                ? 'bg-primary hover:bg-primary/90 text-white'
+                                : 'text-slate-600 dark:text-muted-foreground hover:text-primary hover:bg-white dark:hover:bg-muted'}
                         `}
                     >
                         <span className="text-base">{tab.icon}</span>

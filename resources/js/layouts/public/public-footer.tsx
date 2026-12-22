@@ -1,4 +1,4 @@
-import { useLayoutContext } from "@/lib/layout-resolver";
+﻿import { useLayoutContext } from "@/lib/layout-resolver";
 import { useInstitution } from "@/hooks/use-institution";
 import AppLogoIcon from "@/components/app-logo-icon";
 import { Building, Phone, Mail, ExternalLink, ArrowRight, MapPin } from "lucide-react";
@@ -6,7 +6,7 @@ import { Link, usePage } from "@inertiajs/react";
 import { type SharedData } from "@/types";
 
 /**
- * Public Footer — Clean Dark Slate + Crimson Red Institutional Footer.
+ * Public Footer â€” Clean Dark Slate + Crimson Red Institutional Footer.
  */
 export function PublicFooter() {
     const { name, locationLine, contact, established, logoUrl } = useInstitution();
@@ -23,10 +23,10 @@ export function PublicFooter() {
 
     const description =
         footerDescription ||
-        `${name} — committed to academic discipline, holistic child development, and lifelong learning.`;
+        `${name} â€” committed to academic discipline, holistic child development, and lifelong learning.`;
 
     return (
-        <footer className="relative bg-[#0F172A] text-slate-100 mt-10 border-t-[3px] border-[#DC2626]">
+        <footer className="relative bg-[#0F172A] text-slate-100 mt-10 border-t-[3px] border-primary">
             <div className="mx-auto max-w-[1440px] px-3 sm:px-4 md:px-6 lg:px-8 pt-10 sm:pt-12 pb-8 relative z-10">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-10 pb-10 border-b border-slate-800">
                     {/* Brand Info */}
@@ -40,7 +40,7 @@ export function PublicFooter() {
                                     />
                                 </div>
                             ) : (
-                                <div className="h-11 w-11 rounded-lg bg-[#DC2626] text-white font-extrabold text-lg flex items-center justify-center shrink-0">
+                                <div className="h-11 w-11 rounded-lg bg-primary text-white font-extrabold text-lg flex items-center justify-center shrink-0">
                                     {(name || 'S').charAt(0).toUpperCase()}
                                 </div>
                             )}
@@ -77,7 +77,7 @@ export function PublicFooter() {
                                                 href={link.href}
                                                 className="group flex items-center gap-2 text-xs sm:text-[13px] font-medium hover:text-white transition-colors"
                                             >
-                                                <ArrowRight className="h-3 w-3 text-[#DC2626] shrink-0 transition-transform group-hover:translate-x-0.5" />
+                                                <ArrowRight className="h-3 w-3 text-primary shrink-0 transition-transform group-hover:translate-x-0.5" />
                                                 <span>{link.title}</span>
                                             </a>
                                         </li>
@@ -95,7 +95,7 @@ export function PublicFooter() {
                         <ul className="space-y-3.5">
                             {contact.address && (
                                 <li className="flex items-start gap-3">
-                                    <div className="p-2 rounded bg-[#DC2626] text-white shrink-0">
+                                    <div className="p-2 rounded bg-primary text-white shrink-0">
                                         <Building className="h-4 w-4" />
                                     </div>
                                     <span className="text-xs sm:text-[13px] font-medium text-slate-200 leading-relaxed pt-0.5">
@@ -109,7 +109,7 @@ export function PublicFooter() {
                                         href={`tel:${contact.phone.replace(/\s/g, '')}`}
                                         className="flex items-center gap-3 group"
                                     >
-                                        <div className="p-2 rounded bg-slate-800 text-slate-200 shrink-0 group-hover:bg-[#DC2626] group-hover:text-white transition-colors">
+                                        <div className="p-2 rounded bg-slate-800 text-slate-200 shrink-0 group-hover:bg-primary group-hover:text-white transition-colors">
                                             <Phone className="h-4 w-4" />
                                         </div>
                                         <span className="text-xs sm:text-[13px] font-semibold text-slate-200 group-hover:text-white transition-colors break-all">
@@ -124,7 +124,7 @@ export function PublicFooter() {
                                         href={`mailto:${contact.email}`}
                                         className="flex items-center gap-3 group"
                                     >
-                                        <div className="p-2 rounded bg-slate-800 text-slate-200 shrink-0 group-hover:bg-[#DC2626] group-hover:text-white transition-colors">
+                                        <div className="p-2 rounded bg-slate-800 text-slate-200 shrink-0 group-hover:bg-primary group-hover:text-white transition-colors">
                                             <Mail className="h-4 w-4" />
                                         </div>
                                         <span className="text-xs sm:text-[13px] font-semibold text-slate-200 group-hover:text-white transition-colors break-all">
@@ -152,7 +152,7 @@ export function PublicFooter() {
                                     href={link.url}
                                     target={link.url.startsWith('/') ? undefined : '_blank'}
                                     rel={link.url.startsWith('/') ? undefined : 'noopener noreferrer'}
-                                    className="inline-flex items-center justify-between px-3 py-2 text-[11px] font-semibold bg-slate-900 border border-slate-800 rounded-md text-slate-300 hover:border-[#DC2626] hover:text-white transition-colors uppercase tracking-wide group"
+                                    className="inline-flex items-center justify-between px-3 py-2 text-[11px] font-semibold bg-slate-900 border border-slate-800 rounded-md text-slate-300 hover:border-primary hover:text-white transition-colors uppercase tracking-wide group"
                                 >
                                     <span className="line-clamp-1 min-w-0">{link.title}</span>
                                     {!link.url.startsWith('/') && (
@@ -167,7 +167,7 @@ export function PublicFooter() {
                 {/* Bottom Bar */}
                 <div className="pt-5 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-[11px] text-slate-400 font-medium tracking-wide text-center md:text-left">
                     <p>
-                        © {new Date().getFullYear()} {name}. All Rights Reserved.
+                        Â© {new Date().getFullYear()} {name}. All Rights Reserved.
                         {branding?.powered_by && (
                             <>
                                 <span className="mx-2 text-slate-700">|</span>
@@ -212,7 +212,7 @@ export function PublicFooter() {
             </div>
 
             {(contact.address || locationLine) && (
-                <div className="bg-[#DC2626] text-white py-2 px-4">
+                <div className="bg-primary text-white py-2 px-4">
                     <div className="mx-auto max-w-[1440px] flex items-center justify-center gap-2 text-xs font-semibold tracking-wide text-center">
                         <MapPin className="h-3.5 w-3.5 shrink-0" />
                         <span>{contact.address || locationLine}</span>

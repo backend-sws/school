@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+﻿import { ArrowRight } from 'lucide-react';
 import { Link } from '@inertiajs/react';
 import { useLayoutContext } from '@/lib/layout-resolver';
 
@@ -15,7 +15,7 @@ const CLASSES = [
         href: '/academics#primary',
         highestLabel: 'Class V',
         name: 'Primary Wing',
-        grades: 'Class 1 – 5',
+        grades: 'Class 1 â€“ 5',
         students: '350+',
         image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=800&auto=format&fit=crop',
     },
@@ -23,7 +23,7 @@ const CLASSES = [
         href: '/academics#middle',
         highestLabel: 'Class VIII',
         name: 'Middle School',
-        grades: 'Class 6 – 8',
+        grades: 'Class 6 â€“ 8',
         students: '280+',
         image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=800&auto=format&fit=crop',
     },
@@ -31,7 +31,7 @@ const CLASSES = [
         href: '/academics#secondary',
         highestLabel: 'Class X',
         name: 'Secondary',
-        grades: 'Class 9 – 10',
+        grades: 'Class 9 â€“ 10',
         students: '220+',
         image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=800&auto=format&fit=crop',
     },
@@ -39,14 +39,14 @@ const CLASSES = [
         href: '/academics#senior',
         highestLabel: 'Class XII',
         name: 'Senior Secondary',
-        grades: 'Class 11 – 12',
+        grades: 'Class 11 â€“ 12',
         students: '180+',
         image: 'https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=800&auto=format&fit=crop',
     },
 ];
 
 /**
- * ClassesOverview — Visual academic wing directory synced with Admin Navbar Classes config.
+ * ClassesOverview â€” Visual academic wing directory synced with Admin Navbar Classes config.
  */
 export function ClassesOverview() {
     const { navItems } = useLayoutContext();
@@ -84,7 +84,7 @@ export function ClassesOverview() {
         <section className="py-6 sm:py-8">
             <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
                 <div>
-                    <span className="text-[11px] font-bold text-[#DC2626] uppercase tracking-widest block mb-1">
+                    <span className="text-[11px] font-bold text-primary uppercase tracking-widest block mb-1">
                         Academic Wings
                     </span>
                     <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
@@ -130,7 +130,7 @@ export function ClassesOverview() {
                             <div className="mt-4 pt-3 border-t border-slate-100 dark:border-border">
                                 <Link
                                     href="/academics#courses"
-                                    className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#DC2626] hover:text-[#B91C1C] uppercase tracking-wider"
+                                    className="inline-flex items-center gap-1.5 text-[11px] font-bold text-primary hover:text-primary/90 uppercase tracking-wider"
                                 >
                                     <span>View Details</span>
                                     <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />

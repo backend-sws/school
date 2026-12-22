@@ -1,4 +1,4 @@
-import { CalendarCheck, CreditCard, Bus, Phone, Search, ArrowRight, Users } from 'lucide-react';
+﻿import { CalendarCheck, CreditCard, Bus, Phone, Search, ArrowRight, Users } from 'lucide-react';
 import { Link } from '@inertiajs/react';
 import { SectionCard } from '@/components/landing/welcome/section-card';
 import { useLayoutContext } from '@/lib/layout-resolver';
@@ -37,7 +37,7 @@ const PARENT_ACTIONS = [
 ];
 
 /**
- * ParentCorner — Unified clean quick-service hub for parents.
+ * ParentCorner â€” Unified clean quick-service hub for parents.
  */
 export function ParentCorner() {
     const { isAdmissionOpen } = useLayoutContext();
@@ -58,20 +58,20 @@ export function ParentCorner() {
                         <Link
                             key={action.title}
                             href={action.href}
-                            className="group flex items-center gap-3 p-2.5 rounded-lg bg-slate-50/70 dark:bg-muted/30 border border-slate-200 dark:border-border hover:border-[#DC2626]/50 hover:bg-red-50/30 dark:hover:bg-muted/60 transition-colors"
+                            className="group flex items-center gap-3 p-2.5 rounded-lg bg-slate-50/70 dark:bg-muted/30 border border-slate-200 dark:border-border hover:border-primary/50 hover:bg-primary/5 dark:hover:bg-muted/60 transition-colors"
                         >
-                            <div className="p-2 rounded-md bg-red-50 dark:bg-red-950/40 text-[#DC2626] shrink-0">
+                            <div className="p-2 rounded-md bg-primary/10 text-primary shrink-0">
                                 <Icon className="h-4 w-4" />
                             </div>
                             <div className="flex-1 min-w-0">
-                                <p className="text-xs sm:text-[13px] font-semibold text-foreground leading-tight truncate group-hover:text-[#DC2626] transition-colors">
+                                <p className="text-xs sm:text-[13px] font-semibold text-foreground leading-tight truncate group-hover:text-primary transition-colors">
                                     {action.title}
                                 </p>
                                 <p className="text-[11px] text-muted-foreground font-normal mt-0.5 truncate">
                                     {action.description}
                                 </p>
                             </div>
-                            <ArrowRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-[#DC2626] group-hover:translate-x-0.5 transition-all shrink-0" />
+                            <ArrowRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
                         </Link>
                     );
                 })}

@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+﻿import { useState, useEffect, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import type { Slider } from '@/types/website';
 import { cn, htmlToPlainText } from '@/lib/utils';
@@ -126,7 +126,7 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
                                             onClick={() => setCurrentSlide(idx)}
                                             className={cn(
                                                 'h-2 rounded-full transition-all',
-                                                currentSlide === idx ? 'w-6 bg-[#DC2626]' : 'w-2 bg-white/60 hover:bg-white'
+                                                currentSlide === idx ? 'w-6 bg-primary' : 'w-2 bg-white/60 hover:bg-white'
                                             )}
                                             aria-label={`Slide ${idx + 1}`}
                                         />
@@ -135,7 +135,7 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
                                 <button
                                     type="button"
                                     onClick={() => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)}
-                                    className="w-7 h-7 rounded-full bg-black/40 hover:bg-[#DC2626] text-white flex items-center justify-center transition-colors"
+                                    className="w-7 h-7 rounded-full bg-black/40 hover:bg-primary text-white flex items-center justify-center transition-colors"
                                     aria-label="Previous Slide"
                                 >
                                     <ChevronLeft className="w-4 h-4" />
@@ -143,7 +143,7 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
                                 <button
                                     type="button"
                                     onClick={() => setCurrentSlide((prev) => (prev + 1) % slides.length)}
-                                    className="w-7 h-7 rounded-full bg-black/40 hover:bg-[#DC2626] text-white flex items-center justify-center transition-colors"
+                                    className="w-7 h-7 rounded-full bg-black/40 hover:bg-primary text-white flex items-center justify-center transition-colors"
                                     aria-label="Next Slide"
                                 >
                                     <ChevronRight className="w-4 h-4" />
@@ -153,12 +153,12 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
                     </div>
 
                     {/* Crisp Institutional Caption & CTA Strip below banner (never covers banner artwork) */}
-                    <div className="bg-[#0F172A] border-t border-slate-800 border-b-[3px] border-b-[#DC2626] text-white">
+                    <div className="bg-[#0F172A] border-t border-slate-800 border-b-[3px] border-b-primary text-white">
                         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10 py-4 sm:py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                             <div className="space-y-1.5 min-w-0">
                                 {isAdmissionOpen && (
                                     <span className="inline-block px-2.5 py-0.5 rounded bg-[#FACC15] text-[#0F172A] text-[10px] font-extrabold uppercase tracking-wider">
-                                        Admissions Open {currentYear}–{nextYearShort}
+                                        Admissions Open {currentYear}â€“{nextYearShort}
                                     </span>
                                 )}
                                 <h2 className="text-lg sm:text-xl md:text-2xl font-extrabold text-white tracking-tight leading-snug">
@@ -178,7 +178,7 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
                                 {isAdmissionOpen && (
                                     <Button
                                         asChild
-                                        className="px-4 py-2.5 text-xs sm:text-sm font-bold bg-[#DC2626] hover:bg-[#B91C1C] text-white rounded-md shadow-xs h-auto"
+                                        className="px-4 py-2.5 text-xs sm:text-sm font-bold bg-primary hover:bg-primary/90 text-white rounded-md shadow-xs h-auto"
                                     >
                                         <Link href={activeSlide?.ctaUrl || '/apply'} className="inline-flex items-center justify-center gap-2">
                                             <span>{activeSlide?.ctaCaption || 'Apply Online'}</span>
@@ -192,7 +192,7 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
                                     className="px-4 py-2.5 text-xs sm:text-sm font-bold bg-white hover:bg-slate-100 text-[#0F172A] border-white rounded-md shadow-xs h-auto"
                                 >
                                     <Link href="/apply?tab=track" className="inline-flex items-center justify-center gap-2">
-                                        <Search className="w-4 h-4 text-[#DC2626] shrink-0" />
+                                        <Search className="w-4 h-4 text-primary shrink-0" />
                                         <span>Track Status</span>
                                     </Link>
                                 </Button>
@@ -225,7 +225,7 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
                         <div className="max-w-2xl space-y-3 sm:space-y-4">
                             {isAdmissionOpen && (
                                 <span className="inline-block px-3 py-1 rounded bg-[#FACC15] text-[#0F172A] text-[10px] sm:text-xs font-extrabold uppercase tracking-wider">
-                                    Admissions Open {currentYear}–{nextYearShort}
+                                    Admissions Open {currentYear}â€“{nextYearShort}
                                 </span>
                             )}
 
@@ -244,7 +244,7 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
                                 <>
                                     <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.05]">
                                         Excellence in <br />
-                                        <span className="text-[#EF4444]">Education</span>
+                                        <span className="text-primary">Education</span>
                                     </h2>
                                     <p className="text-sm sm:text-base md:text-lg text-slate-200 font-normal leading-relaxed max-w-xl">
                                         We don&apos;t just teach; we inspire. Join {name} for a holistic learning experience that blends discipline, values, and modern academics.
@@ -256,7 +256,7 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
                                 {isAdmissionOpen && (
                                     <Button
                                         asChild
-                                        className="px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-bold bg-[#DC2626] hover:bg-[#B91C1C] text-white rounded-md shadow-md h-auto"
+                                        className="px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-bold bg-primary hover:bg-primary/90 text-white rounded-md shadow-md h-auto"
                                     >
                                         <Link href={activeSlide?.ctaUrl || '/apply'} className="inline-flex items-center gap-2">
                                             <span>{activeSlide?.ctaCaption || 'Apply Online'}</span>
@@ -270,7 +270,7 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
                                     className="px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-bold bg-white hover:bg-slate-100 text-[#0F172A] border-white rounded-md shadow-md h-auto"
                                 >
                                     <Link href="/apply?tab=track" className="inline-flex items-center gap-2">
-                                        <Search className="w-4 h-4 text-[#DC2626]" />
+                                        <Search className="w-4 h-4 text-primary" />
                                         <span>Track Application</span>
                                     </Link>
                                 </Button>
@@ -288,7 +288,7 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
                                         onClick={() => setCurrentSlide(idx)}
                                         className={cn(
                                             'h-2 rounded-full transition-all',
-                                            currentSlide === idx ? 'w-7 bg-[#DC2626]' : 'w-2 bg-white/50 hover:bg-white'
+                                            currentSlide === idx ? 'w-7 bg-primary' : 'w-2 bg-white/50 hover:bg-white'
                                         )}
                                         aria-label={`Slide ${idx + 1}`}
                                     />
@@ -297,7 +297,7 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
                             <button
                                 type="button"
                                 onClick={() => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)}
-                                className="w-8 h-8 rounded-full bg-black/40 hover:bg-[#DC2626] text-white flex items-center justify-center transition-colors border border-white/20"
+                                className="w-8 h-8 rounded-full bg-black/40 hover:bg-primary text-white flex items-center justify-center transition-colors border border-white/20"
                                 aria-label="Previous Slide"
                             >
                                 <ChevronLeft className="w-4 h-4" />
@@ -305,7 +305,7 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
                             <button
                                 type="button"
                                 onClick={() => setCurrentSlide((prev) => (prev + 1) % slides.length)}
-                                className="w-8 h-8 rounded-full bg-black/40 hover:bg-[#DC2626] text-white flex items-center justify-center transition-colors border border-white/20"
+                                className="w-8 h-8 rounded-full bg-black/40 hover:bg-primary text-white flex items-center justify-center transition-colors border border-white/20"
                                 aria-label="Next Slide"
                             >
                                 <ChevronRight className="w-4 h-4" />
@@ -318,7 +318,7 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
             {/* 4-Card Quick Strip */}
             <div className={cn('relative z-30 mx-auto max-w-5xl px-3 sm:px-6', hasCustomSlides ? 'mt-4 sm:mt-5' : '-mt-6 sm:-mt-12')}>
                 <div className={cn(
-                    'bg-slate-200 dark:bg-border rounded-xl shadow-lg border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626] grid gap-px overflow-hidden',
+                    'bg-slate-200 dark:bg-border rounded-xl shadow-lg border border-slate-200 dark:border-border border-t-[3px] border-t-primary grid gap-px overflow-hidden',
                     isAdmissionOpen ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-1 sm:grid-cols-3'
                 )}>
                     {quickStripItems.map((item) => {
@@ -329,10 +329,10 @@ export function HeroSlider({ sliders = [] }: HeroSliderProps) {
                                 href={item.href}
                                 className="group bg-white dark:bg-card flex flex-col items-center justify-center text-center py-4 px-3 sm:py-5 sm:px-4 hover:bg-slate-50 dark:hover:bg-muted/40 transition-colors"
                             >
-                                <div className="mb-2 p-2 rounded-lg bg-red-50 dark:bg-red-950/40 text-[#DC2626] group-hover:scale-105 transition-transform">
+                                <div className="mb-2 p-2 rounded-lg bg-primary/10 text-primary group-hover:scale-105 transition-transform">
                                     <Icon className="w-5 h-5" />
                                 </div>
-                                <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#DC2626] transition-colors">
+                                <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">
                                     {item.title}
                                 </span>
                                 <span className="text-[11px] text-slate-500 dark:text-muted-foreground mt-0.5">

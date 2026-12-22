@@ -1,4 +1,4 @@
-import { MessageSquare, ArrowRight } from 'lucide-react';
+﻿import { MessageSquare, ArrowRight } from 'lucide-react';
 import type { LandingSettings } from '@/types/website';
 import { htmlToPlainText } from '@/lib/utils';
 import R2Api from '@/lib/api/r2Api';
@@ -23,7 +23,7 @@ export function PrincipalsDesk({ landingSettings = {} }: PrincipalsDeskProps) {
 
     return (
         <section className="py-5 sm:py-7">
-            <article className="bg-card rounded-xl border border-slate-200 dark:border-border border-l-4 border-l-[#DC2626] shadow-xs overflow-hidden">
+            <article className="bg-card rounded-xl border border-slate-200 dark:border-border border-l-4 border-l-primary shadow-xs overflow-hidden">
                 <div className="p-5 sm:p-7 md:p-8 flex flex-col md:flex-row items-center md:items-start gap-6">
                     {/* Framed Portrait Image */}
                     <div className="shrink-0 flex flex-col items-center md:items-start">
@@ -38,7 +38,7 @@ export function PrincipalsDesk({ landingSettings = {} }: PrincipalsDeskProps) {
                             <p className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-tight">
                                 {name}
                             </p>
-                            <p className="text-xs text-[#DC2626] font-semibold mt-0.5">
+                            <p className="text-xs text-primary font-semibold mt-0.5">
                                 {DEFAULT_DESIGNATION}
                             </p>
                         </div>
@@ -47,7 +47,7 @@ export function PrincipalsDesk({ landingSettings = {} }: PrincipalsDeskProps) {
                     {/* Message Content */}
                     <div className="flex-1 flex flex-col justify-between gap-4 min-w-0">
                         <div className="flex items-center gap-2">
-                            <span className="p-1.5 rounded-md bg-red-50 dark:bg-red-950/40 text-[#DC2626]">
+                            <span className="p-1.5 rounded-md bg-primary/10 text-primary">
                                 <MessageSquare className="h-4 w-4" />
                             </span>
                             <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
@@ -62,7 +62,7 @@ export function PrincipalsDesk({ landingSettings = {} }: PrincipalsDeskProps) {
                         <div className="flex justify-end pt-1">
                             <Link
                                 href="/about-us"
-                                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#DC2626] hover:text-[#B91C1C] uppercase tracking-wider transition-colors"
+                                className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-primary/90 uppercase tracking-wider transition-colors"
                             >
                                 <span>Read Full Message</span>
                                 <ArrowRight className="h-3.5 w-3.5" />

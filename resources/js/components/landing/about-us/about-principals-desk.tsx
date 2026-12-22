@@ -1,4 +1,4 @@
-import { Quote } from 'lucide-react';
+﻿import { Quote } from 'lucide-react';
 import { useInstitution } from '@/hooks/use-institution';
 import { htmlToPlainText } from '@/lib/utils';
 
@@ -25,7 +25,7 @@ export function AboutPrincipalsDesk({ name, designation, message, image }: About
     return (
         <section className="py-12 md:py-16 bg-slate-50/70 dark:bg-background">
             <div className="max-w-[1440px] mx-auto px-4 md:px-8">
-                <div className="bg-card border border-slate-200 dark:border-border border-t-[3px] border-t-[#DC2626] rounded-xl shadow-xs p-6 sm:p-8 lg:p-10">
+                <div className="bg-card border border-slate-200 dark:border-border border-t-[3px] border-t-primary rounded-xl shadow-xs p-6 sm:p-8 lg:p-10">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                         {/* Image Column */}
                         <div className="lg:col-span-4">
@@ -48,16 +48,16 @@ export function AboutPrincipalsDesk({ name, designation, message, image }: About
 
                         {/* Content Column */}
                         <div className="lg:col-span-8">
-                            <span className="inline-block px-3 py-1 rounded-md bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 text-[#DC2626] text-[11px] font-bold uppercase tracking-wider mb-4">
+                            <span className="inline-block px-3 py-1 rounded-md bg-primary/10 border border-primary/25 text-primary text-[11px] font-bold uppercase tracking-wider mb-4">
                                 Principal&apos;s Message
                             </span>
 
                             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-6 text-slate-900 dark:text-white tracking-tight leading-tight">
-                                Leading with <span className="text-[#DC2626]">Purpose &amp; Care</span>
+                                Leading with <span className="text-primary">Purpose &amp; Care</span>
                             </h2>
 
-                            <div className="relative pl-5 border-l-4 border-[#DC2626] bg-slate-50 dark:bg-muted/30 rounded-r-xl p-5 sm:p-6 mb-6">
-                                <Quote className="w-6 h-6 text-[#DC2626]/30 mb-2" />
+                            <div className="relative pl-5 border-l-4 border-primary bg-slate-50 dark:bg-muted/30 rounded-r-xl p-5 sm:p-6 mb-6">
+                                <Quote className="w-6 h-6 text-primary/30 mb-2" />
                                 <blockquote className="text-base sm:text-lg text-slate-700 dark:text-slate-200 font-medium italic leading-relaxed">
                                     {principalMessage}
                                 </blockquote>
