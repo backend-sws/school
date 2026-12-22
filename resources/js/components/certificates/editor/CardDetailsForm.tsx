@@ -78,12 +78,14 @@ const CardDetailsForm: React.FC<CardDetailsFormProps> = ({
     };
 
     const studentAsyncConfig = useMemo(() => ({
-        queryFn: async (search: string) => {
+        queryFn: async (params: Record<string, any>) => {
+            const searchTerm = typeof params === "string" ? params : (params?.search ?? "");
             return StudentApi.getStudentList({
                 academic_session_id: sessionId,
                 stream_id: streamId || undefined,
-                name: search,
+                ...(searchTerm ? { name: searchTerm } : {}),
                 status: 1,
+                page: params?.page ?? 1,
                 per_page: 20,
             });
         },
@@ -92,8 +94,13 @@ const CardDetailsForm: React.FC<CardDetailsFormProps> = ({
     }), [sessionId, streamId]);
 
     const staffAsyncConfig = useMemo(() => ({
-        queryFn: async (search: string) => {
-            return StaffApi.listStaff({ search, per_page: 20 });
+        queryFn: async (params: Record<string, any>) => {
+            const searchTerm = typeof params === "string" ? params : (params?.search ?? "");
+            return StaffApi.listStaff({
+                page: params?.page ?? 1,
+                per_page: 20,
+                ...(searchTerm ? { search: searchTerm } : {}),
+            });
         },
         labelKey: "name" as const,
         valueKey: "id" as const,

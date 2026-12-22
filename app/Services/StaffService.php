@@ -139,7 +139,10 @@ class StaffService
         $collegeId = InstitutionContext::getActiveInstitutionId(auth()->user());
 
         $query = User::query()
-            ->with(['roles' => fn($q) => $q->withoutGlobalScope('institution_scope')])
+            ->with([
+                'roles' => fn($q) => $q->withoutGlobalScope('institution_scope'),
+                'staffProfile',
+            ])
             ->whereHas('roles') // ensure they have at least one role
             ->whereDoesntHave('roles', function ($q) {
                 $q->withoutGlobalScope('institution_scope')->whereIn('roles.key', self::PROTECTED_ROLE_KEYS);
@@ -188,8 +191,8 @@ class StaffService
             }
         }
 
-        if ($request->filled('search')) {
-            $search = '%' . strtolower($request->search) . '%';
+        if ($request->filled('search') && is_string($request->search)) {
+            $search = '%' . strtolower(trim($request->search)) . '%';
             $query->where(function ($q) use ($search) {
                 $q->whereRaw('LOWER(name) LIKE ?', [$search])
                     ->orWhereRaw('LOWER(email) LIKE ?', [$search]);
