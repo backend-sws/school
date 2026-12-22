@@ -27,7 +27,7 @@ export default function AdmitCardsPrint({ exam, lmsClass, admitCards }: AdmitCar
       <style dangerouslySetInnerHTML={{__html: `
         @page {
           size: A4 portrait;
-          margin: 4mm 6mm;
+          margin: 8mm 10mm;
         }
         @media print {
           * {
@@ -35,16 +35,21 @@ export default function AdmitCardsPrint({ exam, lmsClass, admitCards }: AdmitCar
             print-color-adjust: exact !important;
             color-adjust: exact !important;
           }
-          body { background: white !important; }
+          html, body {
+            height: auto !important;
+            min-height: 0 !important;
+            overflow: visible !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: white !important;
+          }
           .page-break { page-break-after: always; break-after: page; page-break-inside: avoid; break-inside: avoid; }
           .page-break:last-child { page-break-after: auto; break-after: auto; }
           #theme-root > div:last-child { display: none !important; }
           .printable-marksheet {
-            border: 2px solid #000 !important;
             box-shadow: none !important;
             width: 100% !important;
             max-width: 100% !important;
-            padding: 10px !important;
             margin: 0 auto !important;
           }
         }

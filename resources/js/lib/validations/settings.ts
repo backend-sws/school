@@ -46,6 +46,7 @@ export const collegeProfileSchema = z.object({
   authorized_signature: z.any().optional(),
   receipt_header: z.any().optional(),
   receipt_footer: z.any().optional(),
+  admit_card_instructions: safeOptionalString(5000, "Admit card instructions"),
 });
 
 export type CollegeProfileFormValues = z.infer<typeof collegeProfileSchema>;

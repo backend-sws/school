@@ -101,9 +101,21 @@ export const COLLEGE_PROFILE_IDENTITY_GROUP = [
     },
 ];
 
+export const COLLEGE_PROFILE_EXAMINATION_GROUP = [
+    {
+        name: "admit_card_instructions",
+        label: "Admit Card Instructions & Terms",
+        type: FORM_TYPE.TEXTAREA,
+        placeholder: "Enter one instruction per line, e.g.\n1. Check the exam timetable carefully.\n2. Bring your Admit Card daily to the examination hall.",
+        tooltip: "Instructions printed at the bottom of student Admit Cards (one per line). Leave empty to use default examination instructions.",
+        maxLength: 5000,
+    },
+];
+
 export const COLLEGE_PROFILE_FORM_LAYOUT = [
     ...COLLEGE_PROFILE_BASIC_INFO_GROUP,
     ...COLLEGE_PROFILE_IDENTITY_GROUP,
+    ...COLLEGE_PROFILE_EXAMINATION_GROUP,
 ];
 
 // ============================================================================

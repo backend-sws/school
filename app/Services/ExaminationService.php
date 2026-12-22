@@ -267,6 +267,11 @@ class ExaminationService
         $rawLogo = $institution?->logo_url ?: ($generalSettings['college_logo'] ?? null);
         $logoUrl = $rawLogo ? InstitutionProfileController::resolveLogoUrl($rawLogo) : null;
 
+        $branding = app(InstitutionBrandingService::class)->resolve($institution?->id);
+        if (!$logoUrl && !empty($branding['logo'])) {
+            $logoUrl = $branding['logo'];
+        }
+
         $place = $institution?->city ? strtoupper($institution->city) : ($name ? strtoupper($name) : 'CAMPUS');
 
         return [
@@ -274,12 +279,17 @@ class ExaminationService
             'name' => $name,
             'code' => $code,
             'affiliation_no' => $affiliationNo,
+            'reg_no' => $affiliationNo,
             'address' => $address,
             'trust' => $trustName,
             'contact' => $contact,
             'website' => $website,
             'email' => $email,
             'logo_url' => $logoUrl,
+            'receipt_header' => $branding['receipt_header'] ?? null,
+            'receipt_footer' => $branding['receipt_footer'] ?? null,
+            'authorized_signature' => $branding['authorized_signature'] ?? null,
+            'admit_card_instructions' => $generalSettings['admit_card_instructions'] ?? '',
             'place' => $place,
             'established_year' => $institution?->established_year ?: ($generalSettings['established_year'] ?? ''),
         ];

@@ -6,6 +6,7 @@ import { processSettingsPayload } from "@/lib/uploadSettingsPayload";
 import {
     COLLEGE_PROFILE_BASIC_INFO_GROUP,
     COLLEGE_PROFILE_IDENTITY_GROUP,
+    COLLEGE_PROFILE_EXAMINATION_GROUP,
 } from "@/constants/page/admin/collegeConfig";
 import Each from "@/components/Each";
 import { useForm } from "react-hook-form";
@@ -16,7 +17,7 @@ import { useRegisterGuide } from "@/components/GuideProvider";
 import { INSTITUTION_GUIDE } from "@/constants/guides/institution";
 import { toast } from "sonner";
 import {
-    Building2, Loader2, Palette,
+    Building2, ClipboardList, Loader2, Palette,
 } from "lucide-react";
 import ControlledFormComponent from "@/components/shared/ControlledFormComponent";
 import { type SharedData } from "@/types";
@@ -133,6 +134,27 @@ export default function InstitutionProfile() {
                         <div className="grid grid-cols-1 gap-y-6">
                             <Each
                                 of={COLLEGE_PROFILE_IDENTITY_GROUP}
+                                render={(field) => (
+                                    <ControlledFormComponent
+                                        key={field.name}
+                                        control={control}
+                                        {...field}
+                                    />
+                                )}
+                            />
+                        </div>
+                    </SettingsSection>
+
+                    {/* ── Examination & Admit Card ── */}
+                    <SettingsSection
+                        icon={ClipboardList}
+                        title="Examination & Admit Card"
+                        description="Customize examination hall ticket terms and instructions."
+                        id="admit-card-settings-section"
+                    >
+                        <div className="grid grid-cols-1 gap-y-6">
+                            <Each
+                                of={COLLEGE_PROFILE_EXAMINATION_GROUP}
                                 render={(field) => (
                                     <ControlledFormComponent
                                         key={field.name}

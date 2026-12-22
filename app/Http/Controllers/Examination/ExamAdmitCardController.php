@@ -136,6 +136,8 @@ class ExamAdmitCardController extends Controller
             }
         }
 
+        $institutionData = $this->examinationService->getReportCardInstitution($institutionId);
+
         return Inertia::render('examination/admit-cards/index', [
             'exams' => $exams,
             'classes' => $classes,
@@ -145,6 +147,7 @@ class ExamAdmitCardController extends Controller
             'selectedClass' => $selectedClass,
             'schedules' => $schedules,
             'students' => $students,
+            'admitCardInstitution' => $institutionData,
         ]);
     }
 

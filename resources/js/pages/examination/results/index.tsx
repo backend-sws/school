@@ -5,9 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { TableCell, TableRow, Table, TableHeader, TableHead, TableBody } from "@/components/ui/table";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Printer, Eye, Award, ChevronDown, FileText, Grid, Megaphone, EyeOff } from "lucide-react";
+import { Printer, Eye, Award, ChevronDown, FileText, Grid, Megaphone, EyeOff, Search, X } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { useState } from "react";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
 interface ExamResultsIndexProps {
@@ -32,7 +34,53 @@ interface ExamResultsIndexProps {
 
 export default function ExamResultsIndex({ exam, results }: ExamResultsIndexProps) {
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [classFilter, setClassFilter] = useState<string>("all");
+  const [statusFilter, setStatusFilter] = useState<string>("all");
   const isPublished = Boolean(exam.is_published);
+
+  const classOptions = useMemo(() => {
+    const unique = Array.from(
+      new Set(results.map((r) => r.class_name).filter((c): c is string => Boolean(c)))
+    );
+    return unique.sort((a, b) => a.localeCompare(b));
+  }, [results]);
+
+  const statusOptions = useMemo(() => {
+    const unique = Array.from(
+      new Set(results.map((r) => r.result_status).filter((s): s is string => Boolean(s)))
+    );
+    return unique;
+  }, [results]);
+
+  const filteredResults = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return results.filter((r) => {
+      if (classFilter !== "all" && r.class_name !== classFilter) {
+        return false;
+      }
+      if (statusFilter !== "all" && r.result_status !== statusFilter) {
+        return false;
+      }
+      if (q) {
+        const nameMatch = (r.name || "").toLowerCase().includes(q);
+        const admMatch = (r.admission_no || "").toLowerCase().includes(q);
+        const classMatch = (r.class_name || "").toLowerCase().includes(q);
+        if (!nameMatch && !admMatch && !classMatch) {
+          return false;
+        }
+      }
+      return true;
+    });
+  }, [results, searchQuery, classFilter, statusFilter]);
+
+  const hasActiveFilters = searchQuery.trim() !== "" || classFilter !== "all" || statusFilter !== "all";
+
+  const resetFilters = () => {
+    setSearchQuery("");
+    setClassFilter("all");
+    setStatusFilter("all");
+  };
 
   const handleTogglePublish = () => {
     router.patch(`/examination/exams/${exam.id}/publish`, {}, {
@@ -42,11 +90,15 @@ export default function ExamResultsIndex({ exam, results }: ExamResultsIndexProp
     });
   };
 
+  const filteredIds = useMemo(() => filteredResults.map((r) => r.student_id), [filteredResults]);
+  const allFilteredSelected =
+    filteredResults.length > 0 && filteredIds.every((id) => selectedIds.includes(id));
+
   const toggleAll = () => {
-    if (selectedIds.length === results.length) {
-      setSelectedIds([]);
+    if (allFilteredSelected) {
+      setSelectedIds((prev) => prev.filter((id) => !filteredIds.includes(id)));
     } else {
-      setSelectedIds(results.map(r => r.student_id));
+      setSelectedIds((prev) => Array.from(new Set([...prev, ...filteredIds])));
     }
   };
 
@@ -119,9 +171,11 @@ export default function ExamResultsIndex({ exam, results }: ExamResultsIndexProp
           subtitle="Results are generated automatically after marks are saved. Publish to make them visible to students."
         />
         
-        <div className="flex justify-between items-center">
+        <div className="flex flex-wrap justify-between items-center gap-3">
           <p className="text-sm text-muted-foreground">
-            {results.length} students found
+            {hasActiveFilters
+              ? `${filteredResults.length} of ${results.length} students shown`
+              : `${results.length} students found`}
             {exam.is_published ? " · Published" : " · Draft"}
           </p>
           <div className="flex gap-2">
@@ -171,8 +225,66 @@ export default function ExamResultsIndex({ exam, results }: ExamResultsIndexProp
         </div>
 
         <Card>
-          <CardHeader className="py-4">
+          <CardHeader className="py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <h3 className="text-lg font-medium">Student Results</h3>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="relative w-full sm:w-64">
+                <Search className="size-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Input
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search name or admission no..."
+                  className="pl-9 pr-8 h-9"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    aria-label="Clear search"
+                  >
+                    <X className="size-3.5" />
+                  </button>
+                )}
+              </div>
+
+              <Select value={classFilter} onValueChange={setClassFilter}>
+                <SelectTrigger className="w-full sm:w-48 h-9">
+                  <SelectValue placeholder="All Classes" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Classes</SelectItem>
+                  {classOptions.map((cls) => (
+                    <SelectItem key={cls} value={cls}>
+                      {cls}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+
+              {statusOptions.length > 1 && (
+                <Select value={statusFilter} onValueChange={setStatusFilter}>
+                  <SelectTrigger className="w-full sm:w-36 h-9">
+                    <SelectValue placeholder="All Status" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Status</SelectItem>
+                    {statusOptions.map((status) => (
+                      <SelectItem key={status} value={status}>
+                        {status}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
+
+              {hasActiveFilters && (
+                <Button variant="ghost" size="sm" onClick={resetFilters} className="h-9 px-2.5">
+                  <X className="size-4 mr-1" />
+                  Clear
+                </Button>
+              )}
+            </div>
           </CardHeader>
           <CardContent>
             <Table>
@@ -180,7 +292,7 @@ export default function ExamResultsIndex({ exam, results }: ExamResultsIndexProp
                 <TableRow>
                   <TableHead className="w-12 text-center">
                     <Checkbox 
-                      checked={selectedIds.length === results.length && results.length > 0}
+                      checked={allFilteredSelected}
                       onCheckedChange={toggleAll}
                       aria-label="Select all"
                     />
@@ -195,14 +307,16 @@ export default function ExamResultsIndex({ exam, results }: ExamResultsIndexProp
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {results.length === 0 ? (
+                {filteredResults.length === 0 ? (
                   <TableRow>
                     <TableCell colSpan={8} className="text-center text-muted-foreground py-8">
-                      No results found. Ensure schedules and enrollments exist.
+                      {hasActiveFilters
+                        ? "No students match the selected filters."
+                        : "No results found. Ensure schedules and enrollments exist."}
                     </TableCell>
                   </TableRow>
                 ) : (
-                  results.map((result) => (
+                  filteredResults.map((result) => (
                     <TableRow key={result.student_id}>
                       <TableCell className="text-center">
                         <Checkbox 

@@ -1,5 +1,6 @@
 import { Head, router } from "@inertiajs/react";
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { ADMIT_CARDS_BREADCRUMBS } from "@/constants/examination/breadcrumbs";
 import { MainPageHeader } from "@/components/shared/page/MainPageHeader";
 import { Button } from "@/components/ui/button";
@@ -9,7 +10,11 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { IdCard, Printer, Eye } from "lucide-react";
 import { toast } from "sonner";
-import { GurukulAdmitCard, AdmitCardScheduleItem } from "@/components/examination/GurukulAdmitCard";
+import {
+  GurukulAdmitCard,
+  AdmitCardScheduleItem,
+  GurukulAdmitCardProps,
+} from "@/components/examination/GurukulAdmitCard";
 
 interface ExamItem {
   id: number;
@@ -47,6 +52,7 @@ interface AdmitCardsIndexProps {
   selectedClass?: ClassItem | null;
   schedules: AdmitCardScheduleItem[];
   students: StudentItem[];
+  admitCardInstitution?: GurukulAdmitCardProps["institution"];
 }
 
 export default function AdmitCardsIndex({
@@ -58,6 +64,7 @@ export default function AdmitCardsIndex({
   selectedClass,
   schedules,
   students,
+  admitCardInstitution,
 }: AdmitCardsIndexProps) {
   const [selectedStudentIds, setSelectedStudentIds] = useState<number[]>([]);
   const [previewStudent, setPreviewStudent] = useState<StudentItem | null>(null);
@@ -113,32 +120,40 @@ export default function AdmitCardsIndex({
 
     setTimeout(() => {
       window.print();
-    }, 150);
+    }, 250);
   };
 
   return (
     <>
       <Head title="Admit Cards" />
 
-      {/* Print Styles for Direct Same-Page Printing */}
+      {/* Print Styles for Direct Same-Page Printing (multi-page bulk print safe) */}
       <style dangerouslySetInnerHTML={{ __html: `
         @page {
           size: A4 portrait;
-          margin: 4mm 6mm;
+          margin: 8mm 10mm;
         }
         @media print {
-          body * {
-            visibility: hidden !important;
+          html, body {
+            height: auto !important;
+            min-height: 0 !important;
+            overflow: visible !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: white !important;
           }
-          #admit-card-print-area, #admit-card-print-area * {
-            visibility: visible !important;
+          body > *:not(#admit-card-print-area) {
+            display: none !important;
           }
           #admit-card-print-area {
-            position: absolute !important;
-            left: 0 !important;
-            top: 0 !important;
-            width: 100% !important;
             display: block !important;
+            position: static !important;
+            width: 100% !important;
+            height: auto !important;
+            overflow: visible !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: white !important;
           }
           .admit-card-page-break {
             page-break-after: always !important;
@@ -149,6 +164,12 @@ export default function AdmitCardsIndex({
           .admit-card-page-break:last-child {
             page-break-after: auto !important;
             break-after: auto !important;
+          }
+          .printable-marksheet {
+            box-shadow: none !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 auto !important;
           }
         }
       ` }} />
@@ -360,6 +381,7 @@ export default function AdmitCardsIndex({
             {previewStudent && (
               <div className="p-2 border rounded-md bg-gray-100">
                 <GurukulAdmitCard
+                  institution={admitCardInstitution}
                   student={previewStudent}
                   exam={selectedExam || {}}
                   schedules={schedules}
@@ -369,18 +391,23 @@ export default function AdmitCardsIndex({
           </DialogContent>
         </Dialog>
 
-        {/* Hidden Print Container for In-Page Printing (Zero New Tabs!) */}
-        <div id="admit-card-print-area" className="hidden print:block text-black bg-white">
-          {printStudents.map((studentItem) => (
-            <div key={studentItem.id} className="admit-card-page-break mb-10 print:mb-0">
-              <GurukulAdmitCard
-                student={studentItem}
-                exam={selectedExam || {}}
-                schedules={schedules}
-              />
-            </div>
-          ))}
-        </div>
+        {/* Portaled Print Container directly on document.body so parent overflow-hidden never clips bulk pages */}
+        {typeof document !== "undefined" &&
+          createPortal(
+            <div id="admit-card-print-area" className="hidden print:block text-black bg-white">
+              {printStudents.map((studentItem) => (
+                <div key={studentItem.id} className="admit-card-page-break mb-10 print:mb-0">
+                  <GurukulAdmitCard
+                    institution={admitCardInstitution}
+                    student={studentItem}
+                    exam={selectedExam || {}}
+                    schedules={schedules}
+                  />
+                </div>
+              ))}
+            </div>,
+            document.body
+          )}
       </div>
     </>
   );
