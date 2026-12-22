@@ -191,7 +191,7 @@ export const IdCardFront = forwardRef<HTMLDivElement, IdCardFaceProps>(
                 ref={ref}
                 data-id-card-face="front"
                 className={cn(
-                    "w-[300px] h-[460px] rounded-[20px] overflow-hidden flex flex-col transition-all duration-300 border border-border shrink-0 box-border",
+                    "w-[300px] min-h-[460px] rounded-[20px] overflow-hidden flex flex-col transition-all duration-300 border border-border shrink-0 box-border",
                     noShadow ? "shadow-none" : "shadow-xl",
                     className
                 )}
@@ -199,7 +199,7 @@ export const IdCardFront = forwardRef<HTMLDivElement, IdCardFaceProps>(
             >
                 {/* Header Section */}
                 <div
-                    className="h-[120px] p-4 flex flex-col items-center justify-center text-center gap-1.5 relative overflow-hidden shrink-0"
+                    className="min-h-[118px] pt-3.5 px-4 pb-10 flex flex-col items-center justify-center text-center gap-1.5 relative shrink-0"
                     style={{ backgroundColor: primaryColor, color: textColor }}
                 >
                     <div className="absolute top-0 right-0 w-28 h-28 bg-white/10 rounded-full -mr-14 -mt-14 blur-2xl pointer-events-none" />
@@ -222,7 +222,7 @@ export const IdCardFront = forwardRef<HTMLDivElement, IdCardFaceProps>(
 
                     {hasField("institution_name") && (
                         <div
-                            className="font-black uppercase tracking-[0.2em] leading-tight px-1"
+                            className="font-black uppercase tracking-[0.16em] leading-snug px-1 break-words w-full"
                             style={{ fontSize: `${headerFontSize}px` }}
                         >
                             {institutionName || "Institution Name"}
@@ -231,7 +231,7 @@ export const IdCardFront = forwardRef<HTMLDivElement, IdCardFaceProps>(
                 </div>
 
                 {/* Profile Section */}
-                <div className="flex-1 px-4 -mt-7 flex flex-col items-center overflow-hidden">
+                <div className="flex-1 px-4 -mt-7 flex flex-col items-center">
                     {hasField("photo") && (
                         <div className="size-24 rounded-[24px] bg-card border-4 border-background shadow-lg flex items-center justify-center overflow-hidden z-20 relative shrink-0">
                             <div className="size-full bg-muted flex items-center justify-center text-muted-foreground">
@@ -251,10 +251,10 @@ export const IdCardFront = forwardRef<HTMLDivElement, IdCardFaceProps>(
                         </div>
                     )}
 
-                    <div className="mt-3 flex flex-col items-center w-full grow overflow-hidden">
+                    <div className="mt-3 flex flex-col items-center w-full grow">
                         {hasField("name") && (
                             <div
-                                className="font-black tracking-tight text-center leading-none mb-0.5 text-foreground truncate max-w-full px-2"
+                                className="font-black tracking-tight text-center leading-snug mb-0.5 text-foreground break-words max-w-full px-2"
                                 style={{ fontSize: `${nameFontSize}px` }}
                             >
                                 {s.name}
@@ -263,14 +263,14 @@ export const IdCardFront = forwardRef<HTMLDivElement, IdCardFaceProps>(
 
                         {hasField("reg_no") && (
                             <div
-                                className="font-bold text-muted-foreground/60 tracking-[0.15em] mb-3 uppercase truncate max-w-full"
+                                className="font-bold text-muted-foreground/60 tracking-[0.15em] mb-3 uppercase truncate max-w-full leading-snug"
                                 style={{ fontSize: `${Math.max(7, labelFontSize + 1)}px` }}
                             >
                                 {s.reg_no}
                             </div>
                         )}
 
-                        <div className="w-full space-y-1.5 mt-1 overflow-hidden">
+                        <div className="w-full space-y-1.5 mt-1 pb-2">
                             {frontOrderedKeys.map((key) => (
                                 <FieldRow
                                     key={key}
@@ -341,7 +341,7 @@ export const IdCardBack = forwardRef<HTMLDivElement, IdCardFaceProps>(
                 ref={ref}
                 data-id-card-face="back"
                 className={cn(
-                    "w-[300px] h-[460px] rounded-[20px] overflow-hidden flex flex-col transition-all duration-300 border border-border shrink-0 box-border",
+                    "w-[300px] min-h-[460px] rounded-[20px] overflow-hidden flex flex-col transition-all duration-300 border border-border shrink-0 box-border",
                     noShadow ? "shadow-none" : "shadow-xl",
                     className
                 )}
@@ -349,12 +349,12 @@ export const IdCardBack = forwardRef<HTMLDivElement, IdCardFaceProps>(
             >
                 {/* Back header strip */}
                 <div
-                    className="h-14 flex items-center justify-center relative overflow-hidden shrink-0 px-4"
+                    className="min-h-14 py-2 flex items-center justify-center relative overflow-hidden shrink-0 px-4"
                     style={{ backgroundColor: primaryColor, color: textColor }}
                 >
                     <div className="absolute top-0 left-0 w-20 h-20 bg-white/10 rounded-full -ml-10 -mt-10 blur-xl pointer-events-none" />
                     <span
-                        className="font-black uppercase tracking-[0.25em] opacity-90 text-center"
+                        className="font-black uppercase tracking-[0.2em] opacity-90 text-center leading-snug break-words"
                         style={{ fontSize: `${headerFontSize}px` }}
                     >
                         {getCardDetailsHeaderLabel(card_type)}
@@ -362,7 +362,7 @@ export const IdCardBack = forwardRef<HTMLDivElement, IdCardFaceProps>(
                 </div>
 
                 {/* Back content */}
-                <div className="flex-1 p-5 flex flex-col gap-3 overflow-hidden">
+                <div className="flex-1 p-5 flex flex-col gap-3">
                     {backOrderedKeys.map((key) => (
                         <BackFieldRow
                             key={key}
