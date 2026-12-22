@@ -15,9 +15,18 @@ class InstitutionBrandingService
         $institution = $institutionId ? Institution::find($institutionId) : null;
 
         $rawLogoPath = $institution?->logo_url;
-        $rawHeaderPath = Setting::where('setting_group', 'general')->where('setting_key', 'receipt_header')->value('setting_value');
-        $rawFooterPath = Setting::where('setting_group', 'general')->where('setting_key', 'receipt_footer')->value('setting_value');
-        $rawSignaturePath = Setting::where('setting_group', 'general')->where('setting_key', 'authorized_signature')->value('setting_value');
+        $rawHeaderPath = Setting::where('setting_group', 'general')
+            ->where('setting_key', 'receipt_header')
+            ->when($institutionId, fn ($q) => $q->where('institution_id', $institutionId))
+            ->value('setting_value');
+        $rawFooterPath = Setting::where('setting_group', 'general')
+            ->where('setting_key', 'receipt_footer')
+            ->when($institutionId, fn ($q) => $q->where('institution_id', $institutionId))
+            ->value('setting_value');
+        $rawSignaturePath = Setting::where('setting_group', 'general')
+            ->where('setting_key', 'authorized_signature')
+            ->when($institutionId, fn ($q) => $q->where('institution_id', $institutionId))
+            ->value('setting_value');
 
         return [
             'name' => $institution?->name ?? config('app.name', 'PDS Education'),

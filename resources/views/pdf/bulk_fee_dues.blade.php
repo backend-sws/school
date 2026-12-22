@@ -129,7 +129,9 @@
         {{-- Institution Header --}}
         <div class="header-box">
             @if(!empty($branding['receipt_header']))
-                <img src="{{ $branding['receipt_header'] }}" style="width: 100%; height: auto; max-height: 95px; object-fit: contain; display: block;">
+                <div style="width: 100%; margin: 0; padding: 0; line-height: 0;">
+                    <img src="{{ $branding['receipt_header'] }}" style="width: 100%; height: auto; border: 0; display: block;">
+                </div>
             @else
                 <table class="header-table">
                     <tr>
@@ -232,6 +234,12 @@
                 </td>
             </tr>
         </table>
+
+        @if(!empty($branding['receipt_footer']))
+            <div style="width: 100%; margin-top: 10px; padding: 0; line-height: 0;">
+                <img src="{{ $branding['receipt_footer'] }}" style="width: 100%; height: auto; border: 0; display: block;">
+            </div>
+        @endif
     </div>
 @endforeach
 </body>

@@ -1067,12 +1067,17 @@ class StudentController extends BaseController
             $totalBalance = 0.0;
 
             foreach (($matrixResult['matrix'] ?? []) as $row) {
-                $bal = (float) ($row['balance'] ?? 0);
-                if ($bal <= 0) {
+                $rowBalance = (float) ($row['balance'] ?? 0);
+                $amt = (float) ($row['gross_amount'] ?? $row['monthly_total'] ?? $row['expected'] ?? 0);
+                $paid = (float) ($row['paid_amount'] ?? $row['paid'] ?? 0);
+                $monthBal = max(0.0, $amt - $paid);
+
+                if ($rowBalance <= 0 && $monthBal <= 0) {
                     continue;
                 }
-                $amt = (float) ($row['expected'] ?? 0);
-                $paid = (float) ($row['paid'] ?? 0);
+                if ($monthBal <= 0 && $amt <= 0) {
+                    continue;
+                }
 
                 $monthLabel = $row['month_name'] ?? $row['month_key'] ?? 'Monthly Fee';
                 $dueDateFormatted = !empty($row['due_date'])
@@ -1084,12 +1089,17 @@ class StudentController extends BaseController
                     'due_date' => $dueDateFormatted,
                     'amount' => $amt,
                     'paid' => $paid,
-                    'balance' => $bal,
+                    'balance' => $monthBal,
                 ];
 
                 $totalAmount += $amt;
                 $totalPaid += $paid;
-                $totalBalance += $bal;
+                $totalBalance += $monthBal;
+            }
+
+            // Ensure total_balance matches net total_pending (accounts for overall advance/credit)
+            if ($totalPending > 0 && abs($totalBalance - $totalPending) > 0.01) {
+                $totalBalance = $totalPending;
             }
 
             if (empty($items)) {
