@@ -163,10 +163,11 @@ class FeeDueReminderNotification extends Notification implements ShouldQueue
     {
         $L = $this->ledgerBreakdown;
         $fmt = static fn (float $v): string => number_format($v, 2);
+        $effectiveDate = $this->dueDate->isPast() ? now()->addDays(3) : $this->dueDate;
 
         return [
             'amount' => $fmt($this->balanceAmount),
-            'date' => $this->dueDate->format('d M Y'),
+            'date' => $effectiveDate->format('d M Y'),
             'name' => $this->student->name,
             'period' => $this->periodKey,
             'previous_dues' => $fmt((float) ($L['previous_dues'] ?? 0)),

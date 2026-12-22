@@ -41,7 +41,8 @@ class SendFeeOverdueRemindersJob implements ShouldQueue
                 ->where('status', 'active')
                 ->whereHas('lmsClass', fn ($q) => $q->where('institution_id', $institutionId))
                 ->with('user')
-                ->get();
+                ->get()
+                ->unique('user_id');
 
             foreach ($enrollments as $enrollment) {
                 $student = $enrollment->user;
@@ -49,46 +50,19 @@ class SendFeeOverdueRemindersJob implements ShouldQueue
                     continue;
                 }
 
-                $matrixResult = $feeCollectionService->getStudentLedgerMatrix($student, $institutionId);
-                if (isset($matrixResult['error'])) {
+                // 1. Build a single consolidated overdue summary across all unpaid overdue months
+                $summary = $feeCollectionService->getConsolidatedOverdueSummary(
+                    $student,
+                    $institutionId,
+                    null,
+                    $cutoffDate
+                );
+
+                if (!$summary || (float) ($summary['balance'] ?? 0) <= 0) {
                     continue;
                 }
 
-                // 1. If student has no overall pending dues (fee paid in full or advance), NEVER send overdue reminder!
-                $totalPending = (float) ($matrixResult['total_pending'] ?? 0);
-                if ($totalPending <= 0) {
-                    continue;
-                }
-
-                // 2. Collect all overdue rows (where due_date < cutoffDate)
-                $matrix = $matrixResult['matrix'] ?? [];
-                $overdueRows = [];
-                foreach ($matrix as $row) {
-                    $dueDate = Carbon::parse($row['due_date']);
-                    if ($dueDate->lt($cutoffDate)) {
-                        $overdueRows[] = $row;
-                    }
-                }
-
-                if (empty($overdueRows)) {
-                    continue;
-                }
-
-                // 3. Find the latest overdue period row (current overdue milestone)
-                $latestOverdueRow = end($overdueRows);
-                $latestRowBalance = (float) ($latestOverdueRow['balance'] ?? 0);
-
-                if ($latestRowBalance <= 0) {
-                    continue;
-                }
-
-                // The true overdue amount cannot exceed the net total pending dues
-                $overdueAmount = min($latestRowBalance, $totalPending);
-                if ($overdueAmount <= 0) {
-                    continue;
-                }
-
-                // 4. Cooldown check: Do not spam student if already reminded recently (within grace period)
+                // 2. Cooldown check: Do not spam student if already reminded recently (within grace period)
                 $cooldownDays = max(3, $graceDays);
                 $alreadySentRecently = DB::table('notifications')
                     ->where('type', FeeOverdueReminderNotification::class)
@@ -103,32 +77,21 @@ class SendFeeOverdueRemindersJob implements ShouldQueue
                     continue;
                 }
 
-                $periodKey = (string) $latestOverdueRow['month_key'];
-                $dueDate = Carbon::parse($latestOverdueRow['due_date']);
-                $payBeforeDate = now()->addDays($graceDays);
-
-                $periodDues = $feeCollectionService->getPeriodDuesForStudent(
-                    $student,
-                    $periodKey,
-                    (float) ($matrixResult['periodExpected'] ?? 0),
-                    $matrixResult
-                );
-                $periodDues['balance'] = $overdueAmount;
-
-                $ledger = $feeCollectionService->ledgerBreakdownForReminder($periodDues);
+                // Always send a future payment deadline date (never an expired past month due date)
+                $payBeforeDate = now()->addDays(max(1, $graceDays));
                 $recipients = $recipientResolver->recipientsForStudent($student);
 
-                // 5. Send EXACTLY ONE consolidated reminder per student for their current overdue due!
+                // 3. Send EXACTLY ONE consolidated reminder per student combining all overdue months
                 foreach ($recipients as $notifiable) {
                     try {
                         $notifiable->notify(new FeeOverdueReminderNotification(
                             $student,
-                            $periodKey,
-                            $dueDate,
-                            (float) ($periodDues['expected'] ?? 0),
-                            $overdueAmount,
+                            (string) $summary['period_label'],
+                            $payBeforeDate,
+                            (float) ($summary['expected'] ?? 0),
+                            (float) ($summary['balance'] ?? 0),
                             $institutionId,
-                            $ledger,
+                            $summary['breakdown'] ?? [],
                             $payBeforeDate,
                         ));
                     } catch (\Throwable $e) {

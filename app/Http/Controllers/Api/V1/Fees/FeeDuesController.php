@@ -457,10 +457,11 @@ class FeeDuesController extends BaseController
         $settings = $this->feeCollectionService->getSettings($institutionId);
 
         $payBeforeDate = null;
+        $graceDays = max(1, (int) ($settings['overdue_payment_grace_days'] ?? 3));
         if (!empty($validated['pay_before_date'])) {
-            $payBeforeDate = \Carbon\Carbon::parse($validated['pay_before_date']);
+            $parsedDeadline = \Carbon\Carbon::parse($validated['pay_before_date']);
+            $payBeforeDate = $parsedDeadline->isPast() ? now()->addDays($graceDays) : $parsedDeadline;
         } else {
-            $graceDays = (int) ($settings['overdue_payment_grace_days'] ?? 3);
             $payBeforeDate = now()->addDays($graceDays);
         }
 
@@ -474,7 +475,7 @@ class FeeDuesController extends BaseController
             $query->whereIn('user_id', $studentIds);
         }
 
-        $enrollments = $query->with('user')->get();
+        $enrollments = $query->with('user')->get()->unique('user_id');
         $sent = 0;
 
         foreach ($enrollments as $enrollment) {
@@ -492,32 +493,56 @@ class FeeDuesController extends BaseController
                 continue;
             }
 
-            $expected = (float) ($matrixResult['periodExpected'] ?? 0);
-            $periodDues = $this->feeCollectionService->getPeriodDuesForStudent($student, $periodKey, $expected, $matrixResult);
-            $dueDate = $this->feeCollectionService->getDueDateForPeriod($institutionId, $periodKey, $matrixResult['frequency'] ?? null);
+            if ($type === 'overdue' || $periodKey === 'all') {
+                $cutoff = $periodKey === 'all' ? now()->endOfDay() : null;
+                $summary = $this->feeCollectionService->getConsolidatedOverdueSummary(
+                    $student,
+                    $institutionId,
+                    $targetSessionId,
+                    $cutoff,
+                    $periodKey === 'all' ? null : $periodKey,
+                    $matrixResult
+                );
+                if ($summary === null) {
+                    continue;
+                }
 
-            if ($periodDues['balance'] <= 0) {
-                continue;
-            }
+                $notifyPeriod = $summary['period_label'];
+                $notifyExpected = $summary['expected'];
+                $notifyBalance = $summary['balance'];
+                $ledger = $summary['breakdown'];
+                $effectiveDueDate = $payBeforeDate;
+            } else {
+                $expected = (float) ($matrixResult['periodExpected'] ?? 0);
+                $periodDues = $this->feeCollectionService->getPeriodDuesForStudent($student, $periodKey, $expected, $matrixResult);
+                $rawDueDate = $this->feeCollectionService->getDueDateForPeriod($institutionId, $periodKey, $matrixResult['frequency'] ?? null);
+                $effectiveDueDate = $rawDueDate->isPast() ? $payBeforeDate : $rawDueDate;
 
-            // True balance to notify cannot exceed current total pending dues
-            $notifyBalance = min((float) $periodDues['balance'], $totalPending);
-            if ($notifyBalance <= 0) {
-                continue;
+                if ($periodDues['balance'] <= 0) {
+                    continue;
+                }
+
+                // True balance to notify cannot exceed current total pending dues
+                $notifyBalance = min((float) $periodDues['balance'], $totalPending);
+                if ($notifyBalance <= 0) {
+                    continue;
+                }
+                $periodDues['balance'] = $notifyBalance;
+                $notifyPeriod = $periodKey;
+                $notifyExpected = (float) $periodDues['expected'];
+                $ledger = $this->feeCollectionService->ledgerBreakdownForReminder($periodDues);
             }
-            $periodDues['balance'] = $notifyBalance;
 
             $recipients = $this->recipientResolver->recipientsForStudent($student);
 
-            $ledger = $this->feeCollectionService->ledgerBreakdownForReminder($periodDues);
             foreach ($recipients as $notifiable) {
                 try {
                     if ($type === 'due_soon') {
                         $notifiable->notify(new FeeDueReminderNotification(
                             $student,
-                            $periodKey,
-                            $dueDate,
-                            $periodDues['expected'],
+                            $notifyPeriod,
+                            $effectiveDueDate,
+                            $notifyExpected,
                             $notifyBalance,
                             $institutionId,
                             $ledger,
@@ -525,9 +550,9 @@ class FeeDuesController extends BaseController
                     } else {
                         $notifiable->notify(new FeeOverdueReminderNotification(
                             $student,
-                            $periodKey,
-                            $dueDate,
-                            $periodDues['expected'],
+                            $notifyPeriod,
+                            $effectiveDueDate,
+                            $notifyExpected,
                             $notifyBalance,
                             $institutionId,
                             $ledger,

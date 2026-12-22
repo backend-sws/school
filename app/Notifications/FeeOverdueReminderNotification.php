@@ -32,28 +32,40 @@ class FeeOverdueReminderNotification extends Notification implements ShouldQueue
     ) {
     }
 
+    private function effectiveFutureDate(): Carbon
+    {
+        if ($this->payBeforeDate && !$this->payBeforeDate->isPast()) {
+            return $this->payBeforeDate;
+        }
+        if (!$this->dueDate->isPast()) {
+            return $this->dueDate;
+        }
+        return now()->addDays(3);
+    }
+
     /**
      * @return array<string, mixed>
      */
     public function toArray(object $notifiable): array
     {
-        $dueStr = $this->dueDate->format('M j, Y');
+        $deadline = $this->effectiveFutureDate();
+        $dueStr = $deadline->format('M j, Y');
 
         return array_merge([
             'type' => 'fee_overdue_reminder',
             'title' => 'Fee overdue',
             'body' => sprintf(
-                'Fee for %s (period %s) was due on %s. Outstanding: ₹%s.',
+                'Total overdue fee for %s (%s): ₹%s. Kindly pay before %s.',
                 $this->student->name,
                 $this->periodKey,
-                $dueStr,
-                number_format($this->balanceAmount, 2)
+                number_format($this->balanceAmount, 2),
+                $dueStr
             ),
             'url' => '/fees/payments',
             'student_id' => $this->student->id,
             'student_name' => $this->student->name,
             'period' => $this->periodKey,
-            'due_date' => $this->dueDate->toDateString(),
+            'due_date' => $deadline->toDateString(),
             'expected_amount' => $this->expectedAmount,
             'balance_amount' => $this->balanceAmount,
         ], $this->ledgerPayload());
@@ -61,15 +73,16 @@ class FeeOverdueReminderNotification extends Notification implements ShouldQueue
 
     public function toMail(object $notifiable): MailMessage
     {
-        $dueStr = $this->dueDate->format('d M Y');
+        $deadline = $this->effectiveFutureDate();
+        $deadlineStr = $deadline->format('d M Y');
         $mail = (new MailMessage)
             ->subject('Fee Overdue Alert - ' . $this->student->name . ' (' . $this->periodKey . ')')
             ->greeting('Hello ' . $this->student->name . '!')
             ->error()
             ->line(sprintf(
-                'Your fee for the period **%s** was due on **%s** and is now overdue.',
+                'Your fee for **%s** is overdue. Please pay on or before **%s**.',
                 $this->periodKey,
-                $dueStr
+                $deadlineStr
             ));
 
         $L = $this->ledgerBreakdown;
@@ -105,7 +118,8 @@ class FeeOverdueReminderNotification extends Notification implements ShouldQueue
 
     public function toWebPush(object $notifiable, Notification $notification): WebPushMessage
     {
-        $dueStr = $this->dueDate->format('M j, Y');
+        $deadline = $this->effectiveFutureDate();
+        $dueStr = $deadline->format('M j, Y');
         $L = $this->ledgerBreakdown;
         $line2 = sprintf('Outstanding: ₹%s', number_format($this->balanceAmount, 2));
         if (! empty($L) && ($L['total_payable'] ?? 0) > 0) {
@@ -118,14 +132,14 @@ class FeeOverdueReminderNotification extends Notification implements ShouldQueue
 
         return (new WebPushMessage)
             ->title('Fee overdue — ' . $this->periodKey)
-            ->body($this->student->name . ' — was due ' . $dueStr . '. ' . $line2)
+            ->body($this->student->name . ' — pay before ' . $dueStr . '. ' . $line2)
             ->data([
                 'url' => '/fees/payments',
                 'type' => 'fee_overdue_reminder',
                 'student_id' => $this->student->id,
                 'period' => $this->periodKey,
                 'balance_amount' => $this->balanceAmount,
-                'pay_before_date' => $this->payBeforeDate?->toDateString(),
+                'pay_before_date' => $deadline->toDateString(),
             ]);
     }
 
@@ -169,15 +183,8 @@ class FeeOverdueReminderNotification extends Notification implements ShouldQueue
         $L = $this->ledgerBreakdown;
         $fmt = static fn (float $v): string => number_format($v, 2);
 
-        // For SMS, DLT template says: "is overdue. Kindly pay before {date} to prevent penalties."
-        // Therefore {date} must be the future payment deadline (payBeforeDate), not the expired past dueDate.
-        // For WhatsApp, the template says: "(was due {date})", which refers to the past dueDate.
-        if ($channel === 'sms') {
-            $effectiveDate = $this->payBeforeDate 
-                ?? ($this->dueDate->isPast() ? now()->addDays(3) : $this->dueDate);
-        } else {
-            $effectiveDate = $this->dueDate;
-        }
+        // Always use a future payment deadline date across all channels (never an expired past date)
+        $effectiveDate = $this->effectiveFutureDate();
 
         return [
             'amount' => $fmt($this->balanceAmount),

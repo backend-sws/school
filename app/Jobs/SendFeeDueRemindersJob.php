@@ -41,7 +41,8 @@ class SendFeeDueRemindersJob implements ShouldQueue
                 ->where('status', 'active')
                 ->whereHas('lmsClass', fn ($q) => $q->where('institution_id', $institutionId))
                 ->with('user')
-                ->get();
+                ->get()
+                ->unique('user_id');
 
             foreach ($enrollments as $enrollment) {
                 $student = $enrollment->user;

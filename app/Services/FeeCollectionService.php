@@ -1798,6 +1798,95 @@ class FeeCollectionService
     }
 
     /**
+     * Build one consolidated overdue/unpaid summary across all overdue periods for a student.
+     *
+     * @return array{period_label: string, expected: float, balance: float, breakdown: array<string, float>}|null
+     */
+    public function getConsolidatedOverdueSummary(
+        User $student,
+        int $institutionId,
+        ?int $sessionId = null,
+        ?Carbon $cutoffDate = null,
+        ?string $upToPeriod = null,
+        ?array $matrixResult = null
+    ): ?array {
+        $matrixResult ??= $this->getStudentLedgerMatrix($student, $institutionId, $sessionId);
+        if (isset($matrixResult['error'])) {
+            return null;
+        }
+
+        $totalPending = (float) ($matrixResult['total_pending'] ?? 0);
+        if ($totalPending <= 0.009) {
+            return null;
+        }
+
+        $unpaidRows = [];
+        foreach (($matrixResult['matrix'] ?? []) as $row) {
+            $monthKey = (string) ($row['month_key'] ?? '');
+            if ($monthKey === '') {
+                continue;
+            }
+            if ($upToPeriod && $upToPeriod !== 'all' && strcmp($monthKey, $upToPeriod) > 0) {
+                continue;
+            }
+            if ($cutoffDate !== null && !empty($row['due_date'])) {
+                if (Carbon::parse($row['due_date'])->gte($cutoffDate)) {
+                    continue;
+                }
+            }
+            if (($row['status'] ?? '') === 'paid' || (float) ($row['balance'] ?? 0) <= 0.009) {
+                continue;
+            }
+            $unpaidRows[] = $row;
+        }
+
+        if (empty($unpaidRows)) {
+            return null;
+        }
+
+        $firstRow = $unpaidRows[0];
+        $latestRow = $unpaidRows[count($unpaidRows) - 1];
+        $combinedBalance = min((float) ($latestRow['balance'] ?? 0), $totalPending);
+        if ($combinedBalance <= 0.009) {
+            return null;
+        }
+
+        $firstLabel = (string) ($firstRow['month_name'] ?? $firstRow['month_key']);
+        $lastLabel = (string) ($latestRow['month_name'] ?? $latestRow['month_key']);
+        $periodLabel = count($unpaidRows) === 1
+            ? $firstLabel
+            : "{$firstLabel} – {$lastLabel} (" . count($unpaidRows) . ' Months)';
+
+        $periodFeeSum = 0.0;
+        $lateFeeSum = 0.0;
+        $discountSum = 0.0;
+        $paidSum = 0.0;
+
+        foreach ($unpaidRows as $r) {
+            $periodFeeSum += (float) ($r['monthly_total'] ?? 0)
+                + (float) ($r['admission_fee'] ?? 0)
+                + (float) ($r['other_fees'] ?? 0);
+            $lateFeeSum += (float) ($r['late_fee'] ?? 0);
+            $discountSum += (float) ($r['discount'] ?? 0);
+            $paidSum += (float) ($r['paid_amount'] ?? 0);
+        }
+
+        return [
+            'period_label' => $periodLabel,
+            'expected'     => round($periodFeeSum, 2),
+            'balance'      => round($combinedBalance, 2),
+            'breakdown'    => [
+                'previous_dues'  => round((float) ($firstRow['previous_dues'] ?? 0), 2),
+                'period_fee'     => round($periodFeeSum, 2),
+                'late_fee'       => round($lateFeeSum, 2),
+                'discount'       => round($discountSum, 2),
+                'total_payable'  => round((float) ($latestRow['total_payable'] ?? $combinedBalance), 2),
+                'paid_in_period' => round($paidSum, 2),
+            ],
+        ];
+    }
+
+    /**
      * Informational admission-fee columns repeated on each matrix row.
      *
      * @return array{admission_fee: float, transport_fee: float, hostel_fee: float, other_fees: float, discount: float}
