@@ -1003,7 +1003,7 @@ class StudentController extends BaseController
                 'studentProfile.stream',
                 'studentProfile.session',
                 'studentProfile.permanentAddress',
-                'lmsAllocations.lmsClass',
+                'studentProfile.lmsAllocations.lmsClass',
             ]);
 
         if ($request->filled('status') && $request->status !== 'all') {
@@ -1024,7 +1024,7 @@ class StudentController extends BaseController
 
         if ($request->filled('lms_class_id')) {
             $lmsClassId = (int) $request->lms_class_id;
-            $query->whereHas('lmsAllocations', fn ($q) => $q->where('lms_class_id', $lmsClassId)->where('status', 'active'));
+            $query->whereHas('studentProfile.lmsAllocations', fn ($q) => $q->where('lms_class_id', $lmsClassId)->where('status', 'active'));
         }
 
         if ($request->filled('name')) {
@@ -1102,7 +1102,7 @@ class StudentController extends BaseController
                 ? implode(', ', array_filter([$perm->village_mohalla, $perm->district ?? null, $perm->state ?? null]))
                 : implode(', ', array_filter([$sp?->address ?? null, $sp?->city ?? null]));
 
-            $lmsClassName = $student->lmsAllocations->first()?->lmsClass?->name;
+            $lmsClassName = $sp?->lmsAllocations?->first()?->lmsClass?->name;
             $className = $lmsClassName ?: ($sp?->stream?->name ?? '—');
 
             $invoices[] = [
