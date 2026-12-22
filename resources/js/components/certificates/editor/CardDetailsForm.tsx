@@ -113,6 +113,7 @@ const CardDetailsForm: React.FC<CardDetailsFormProps> = ({
                             {loadLabel}
                         </label>
                         <AsyncSelectField
+                            key={cardType}
                             asyncConfig={cardType === "staff" ? staffAsyncConfig : studentAsyncConfig}
                             value={loadedUserId}
                             onChange={handleDirectorySelect}
