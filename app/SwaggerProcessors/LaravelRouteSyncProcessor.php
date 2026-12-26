@@ -68,7 +68,6 @@ class LaravelRouteSyncProcessor
             $openApi->paths = [];
         }
 
-        // Index existing PathItems & operations from manual @OA\ annotations
         $pathMap = [];
         $existingOperationIds = [];
         foreach ($openApi->paths as $pathItem) {
@@ -80,8 +79,11 @@ class LaravelRouteSyncProcessor
 
             foreach (['get', 'post', 'put', 'patch', 'delete', 'options', 'head'] as $m) {
                 $op = $pathItem->{$m};
-                if ($op instanceof OA\Operation && $op->operationId !== Generator::UNDEFINED) {
-                    $existingOperationIds[$op->operationId] = true;
+                if ($op instanceof OA\Operation) {
+                    if ($op->operationId !== Generator::UNDEFINED) {
+                        $existingOperationIds[$op->operationId] = true;
+                    }
+                    $this->enrichExistingOperation($op, $m, $pathItem->path);
                 }
             }
         }
@@ -95,8 +97,7 @@ class LaravelRouteSyncProcessor
             }
         }
 
-        $routes = Route::getRoutes();
-        foreach ($routes as $route) {
+        foreach (Route::getRoutes() as $route) {
             if (!$route instanceof LaravelRoute) {
                 continue;
             }
@@ -106,13 +107,11 @@ class LaravelRouteSyncProcessor
                 continue;
             }
 
-            // Strip /api/v1 prefix because @OA\Server(url="/api/v1")
             $relPath = substr($rawUri, strlen('/api/v1'));
             if ($relPath === '' || $relPath === false) {
                 $relPath = '/';
             }
 
-            // Convert optional route params {param?} -> {param} for OpenAPI 3.0 compliance
             $openApiPath = preg_replace('/\{([^}?]+)\?\}/', '{$1}', $relPath);
             $normPath = $this->normalizePath($openApiPath);
 
@@ -128,7 +127,6 @@ class LaravelRouteSyncProcessor
                 if ($existingPathItem instanceof OA\PathItem) {
                     $existingOp = $existingPathItem->{$methodLower} ?? Generator::UNDEFINED;
                     if ($existingOp !== Generator::UNDEFINED && $existingOp instanceof OA\Operation) {
-                        // Already documented via manual @OA annotation
                         if (is_array($existingOp->tags)) {
                             foreach ($existingOp->tags as $tagName) {
                                 if (!isset($usedTags[$tagName])) {
@@ -169,9 +167,80 @@ class LaravelRouteSyncProcessor
             }
         }
 
-        // Ensure all tags are registered cleanly
         ksort($usedTags);
         $openApi->tags = array_values($usedTags);
+    }
+
+    private function enrichExistingOperation(OA\Operation $op, string $methodLower, string $path): void
+    {
+        if ($op->parameters !== Generator::UNDEFINED && is_array($op->parameters)) {
+            foreach ($op->parameters as $param) {
+                if ($param instanceof OA\Parameter && $param->example === Generator::UNDEFINED) {
+                    $param->example = $this->guessExampleValue((string) $param->name, 'string');
+                }
+            }
+        }
+
+        if ($op->requestBody instanceof OA\RequestBody) {
+            if (is_array($op->requestBody->content)) {
+                foreach ($op->requestBody->content as $mediaType) {
+                    if ($mediaType instanceof OA\MediaType && $mediaType->schema instanceof OA\Schema) {
+                        $this->enrichSchemaExamples($mediaType->schema);
+                    }
+                }
+            }
+            if (is_array($op->requestBody->_unmerged)) {
+                foreach ($op->requestBody->_unmerged as $unmerged) {
+                    if ($unmerged instanceof OA\Schema) {
+                        $this->enrichSchemaExamples($unmerged);
+                    }
+                }
+            }
+        }
+
+        if ($op->responses !== Generator::UNDEFINED && is_array($op->responses)) {
+            foreach ($op->responses as $resp) {
+                if ($resp instanceof OA\Response && $resp->content === Generator::UNDEFINED && empty($resp->_unmerged)) {
+                    $code = (int) $resp->response;
+                    if ($code >= 200 && $code < 300) {
+                        $resp->content = [
+                            new OA\MediaType([
+                                'mediaType' => 'application/json',
+                                'schema' => new OA\Schema([
+                                    'type' => 'object',
+                                    'example' => [
+                                        'success' => true,
+                                        'message' => (string) ($resp->description !== Generator::UNDEFINED ? $resp->description : 'Success'),
+                                        'data' => new \stdClass(),
+                                    ],
+                                ]),
+                            ]),
+                        ];
+                    }
+                }
+            }
+        }
+    }
+
+    private function enrichSchemaExamples(OA\Schema $schema): void
+    {
+        if (!is_array($schema->properties)) {
+            return;
+        }
+        foreach ($schema->properties as $prop) {
+            if (!$prop instanceof OA\Property) {
+                continue;
+            }
+            if ($prop->example === Generator::UNDEFINED) {
+                $type = $prop->type !== Generator::UNDEFINED ? (string) $prop->type : 'string';
+                $format = $prop->format !== Generator::UNDEFINED ? (string) $prop->format : null;
+                $enum = is_array($prop->enum) ? $prop->enum : null;
+                $prop->example = $this->guessExampleValue((string) $prop->property, $type, $format, $enum);
+            }
+            if ($prop->type === 'object' && is_array($prop->properties)) {
+                $this->enrichSchemaExamples($prop);
+            }
+        }
     }
 
     private function normalizePath(string $path): string
@@ -190,7 +259,8 @@ class LaravelRouteSyncProcessor
         $controllerMethod = str_contains($action, '@') ? explode('@', $action)[1] : null;
         $controllerClass = str_contains($action, '@') ? explode('@', $action)[0] : null;
 
-        [$summary, $description, $validationRules] = $this->inspectControllerAction($controllerClass, $controllerMethod);
+        [$summary, $description, $validationRules, $queryFields, $bodyFallbackFields] =
+            $this->inspectControllerAction($controllerClass, $controllerMethod);
 
         if (!$summary) {
             $summary = $this->humanizeAction($methodLower, $openApiPath, $controllerMethod);
@@ -206,60 +276,138 @@ class LaravelRouteSyncProcessor
         $existingOperationIds[$opId] = true;
 
         $parameters = [];
+        $seenParams = [];
         if (preg_match_all('/\{([^}]+)\}/', $openApiPath, $matches)) {
             foreach ($matches[1] as $paramName) {
                 $isInt = $paramName === 'id' || str_ends_with($paramName, '_id') || str_ends_with($paramName, 'Id');
+                $type = $isInt ? 'integer' : 'string';
                 $parameters[] = new OA\Parameter([
                     'name' => $paramName,
                     'in' => 'path',
                     'required' => true,
                     'description' => ucwords(str_replace('_', ' ', $paramName)),
-                    'schema' => new OA\Schema(['type' => $isInt ? 'integer' : 'string']),
+                    'example' => $this->guessExampleValue($paramName, $type),
+                    'schema' => new OA\Schema(['type' => $type]),
                 ]);
+                $seenParams[$paramName] = true;
             }
         }
 
-        // Add standard pagination/search query params for index/list endpoints
-        if ($methodLower === 'get' && in_array($controllerMethod, ['index', 'getStudents', 'candidates', 'listExams', 'listStaff'], true)) {
-            $parameters[] = new OA\Parameter([
-                'name' => 'page',
-                'in' => 'query',
-                'required' => false,
-                'schema' => new OA\Schema(['type' => 'integer', 'default' => 1]),
-            ]);
-            $parameters[] = new OA\Parameter([
-                'name' => 'per_page',
-                'in' => 'query',
-                'required' => false,
-                'schema' => new OA\Schema(['type' => 'integer', 'default' => 15]),
-            ]);
-            $parameters[] = new OA\Parameter([
-                'name' => 'search',
-                'in' => 'query',
-                'required' => false,
-                'schema' => new OA\Schema(['type' => 'string']),
-            ]);
+        if ($methodLower === 'get') {
+            if (in_array($controllerMethod, ['index', 'getStudents', 'candidates', 'listExams', 'listStaff'], true)) {
+                foreach (['page' => 'integer', 'per_page' => 'integer', 'search' => 'string'] as $qName => $qType) {
+                    if (!isset($seenParams[$qName])) {
+                        $parameters[] = new OA\Parameter([
+                            'name' => $qName,
+                            'in' => 'query',
+                            'required' => false,
+                            'description' => ucwords(str_replace('_', ' ', $qName)),
+                            'example' => $this->guessExampleValue($qName, $qType),
+                            'schema' => new OA\Schema(['type' => $qType]),
+                        ]);
+                        $seenParams[$qName] = true;
+                    }
+                }
+            }
+
+            foreach ($queryFields as $qField) {
+                if (isset($seenParams[$qField])) {
+                    continue;
+                }
+                $qType = $this->guessTypeFromName($qField);
+                $parameters[] = new OA\Parameter([
+                    'name' => $qField,
+                    'in' => 'query',
+                    'required' => false,
+                    'description' => ucwords(str_replace('_', ' ', $qField)) . ' filter',
+                    'example' => $this->guessExampleValue($qField, $qType),
+                    'schema' => new OA\Schema(['type' => $qType]),
+                ]);
+                $seenParams[$qField] = true;
+            }
         }
 
         $requestBody = Generator::UNDEFINED;
-        if (in_array($methodLower, ['post', 'put', 'patch'], true) && !empty($validationRules)) {
-            $requestBody = $this->buildRequestBodyFromRules($validationRules);
+        if (in_array($methodLower, ['post', 'put', 'patch'], true)) {
+            $effectiveRules = $validationRules;
+            if (empty($effectiveRules) && !empty($bodyFallbackFields)) {
+                foreach ($bodyFallbackFields as $f) {
+                    $effectiveRules[$f] = $this->guessTypeFromName($f);
+                }
+            }
+            if (!empty($effectiveRules)) {
+                $requestBody = $this->buildRequestBodyFromRules($effectiveRules);
+            }
         }
 
         $isPublic = $this->isPublicRoute($route, $openApiPath);
+        $successCode = ($methodLower === 'post' && $controllerMethod === 'store') ? 201 : 200;
+        $successPayload = $this->buildSuccessExample($methodLower, $controllerMethod, $summary);
+
         $responses = [
             new OA\Response([
-                'response' => $methodLower === 'post' && $controllerMethod === 'store' ? 201 : 200,
-                'description' => 'Successful response',
+                'response' => $successCode,
+                'description' => $summary . ' - Success',
+                'content' => [
+                    new OA\MediaType([
+                        'mediaType' => 'application/json',
+                        'schema' => new OA\Schema([
+                            'type' => 'object',
+                            'example' => $successPayload,
+                        ]),
+                    ]),
+                ],
             ]),
         ];
 
         if (!$isPublic) {
-            $responses[] = new OA\Response(['response' => 401, 'description' => 'Unauthenticated']);
-            $responses[] = new OA\Response(['response' => 403, 'description' => 'Forbidden']);
+            $responses[] = new OA\Response([
+                'response' => 401,
+                'description' => 'Unauthenticated',
+                'content' => [
+                    new OA\MediaType([
+                        'mediaType' => 'application/json',
+                        'schema' => new OA\Schema([
+                            'type' => 'object',
+                            'example' => ['success' => false, 'message' => 'Unauthenticated.', 'errors' => null],
+                        ]),
+                    ]),
+                ],
+            ]);
+            $responses[] = new OA\Response([
+                'response' => 403,
+                'description' => 'Forbidden',
+                'content' => [
+                    new OA\MediaType([
+                        'mediaType' => 'application/json',
+                        'schema' => new OA\Schema([
+                            'type' => 'object',
+                            'example' => ['success' => false, 'message' => 'Forbidden. Insufficient permissions.', 'errors' => null],
+                        ]),
+                    ]),
+                ],
+            ]);
         }
+
         if (in_array($methodLower, ['post', 'put', 'patch'], true)) {
-            $responses[] = new OA\Response(['response' => 422, 'description' => 'Validation error']);
+            $firstField = !empty($validationRules) ? array_key_first($validationRules) : 'field';
+            $responses[] = new OA\Response([
+                'response' => 422,
+                'description' => 'Validation error',
+                'content' => [
+                    new OA\MediaType([
+                        'mediaType' => 'application/json',
+                        'schema' => new OA\Schema([
+                            'type' => 'object',
+                            'example' => [
+                                'success' => false,
+                                'message' => 'The given data was invalid.',
+                                'errors' => [$firstField => ["The {$firstField} field is invalid."]],
+                            ],
+                        ]),
+                    ]),
+                ],
+            ]);
         }
 
         $config = [
@@ -293,12 +441,12 @@ class LaravelRouteSyncProcessor
     }
 
     /**
-     * @return array{0: ?string, 1: ?string, 2: array<string, string>}
+     * @return array{0: ?string, 1: ?string, 2: array<string, string>, 3: list<string>, 4: list<string>}
      */
     private function inspectControllerAction(?string $controllerClass, ?string $method): array
     {
         if (!$controllerClass || !$method || !class_exists($controllerClass) || !method_exists($controllerClass, $method)) {
-            return [null, null, []];
+            return [null, null, [], [], []];
         }
 
         try {
@@ -341,13 +489,17 @@ class LaravelRouteSyncProcessor
                 $rules = $this->extractRulesFromFileMethod($controllerClass, $method);
             }
 
-            return [$summary, $description, $rules];
+            [$queryFields, $bodyFallbackFields] = $this->extractRequestFieldAccess($controllerClass, $method);
+
+            return [$summary, $description, $rules, $queryFields, $bodyFallbackFields];
         } catch (\Throwable) {
-            return [null, null, []];
+            return [null, null, [], [], []];
         }
     }
 
     /**
+     * Extracts both string-style ('a|b') and array-style (['a', 'b']) Laravel validation rules.
+     *
      * @return array<string, string>
      */
     private function extractRulesFromFileMethod(string $className, string $methodName): array
@@ -365,17 +517,28 @@ class LaravelRouteSyncProcessor
             }
 
             $slice = implode('', array_slice($lines, $ref->getStartLine() - 1, $ref->getEndLine() - $ref->getStartLine() + 1));
-
-            // Match `'field' => 'rule1|rule2'` patterns inside validate([...]) or rules()
             $rules = [];
+
+            // 1. String rules: 'field' => 'required|string|max:255'
             if (preg_match_all("/['\"]([a-zA-Z0-9_.*]+)['\"]\s*=>\s*['\"]([^'\"]+)['\"]/", $slice, $matches, PREG_SET_ORDER)) {
                 foreach ($matches as $m) {
+                    $rules[$m[1]] = $m[2];
+                }
+            }
+
+            // 2. Array rules: 'field' => ['required', 'string', 'max:255']
+            if (preg_match_all("/['\"]([a-zA-Z0-9_.*]+)['\"]\s*=>\s*\[([^\]]+)\]/s", $slice, $matches, PREG_SET_ORDER)) {
+                foreach ($matches as $m) {
                     $field = $m[1];
-                    $ruleStr = $m[2];
-                    if (str_contains($field, '.*')) {
+                    if (isset($rules[$field])) {
                         continue;
                     }
-                    $rules[$field] = $ruleStr;
+                    $inner = $m[2];
+                    if (preg_match_all("/['\"]([a-zA-Z0-9_:,.-]+)['\"]/", $inner, $parts)) {
+                        if (!empty($parts[1])) {
+                            $rules[$field] = implode('|', $parts[1]);
+                        }
+                    }
                 }
             }
 
@@ -386,15 +549,76 @@ class LaravelRouteSyncProcessor
     }
 
     /**
+     * @return array{0: list<string>, 1: list<string>}
+     */
+    private function extractRequestFieldAccess(string $className, string $methodName): array
+    {
+        try {
+            $ref = new ReflectionMethod($className, $methodName);
+            $file = $ref->getFileName();
+            if (!$file || !is_readable($file)) {
+                return [[], []];
+            }
+            $lines = file($file);
+            if (!$lines) {
+                return [[], []];
+            }
+            $slice = implode('', array_slice($lines, $ref->getStartLine() - 1, $ref->getEndLine() - $ref->getStartLine() + 1));
+
+            $fields = [];
+            if (preg_match_all('/\$request->(?:input|query|filled|has|boolean|integer|string)\(\s*[\'"]([a-zA-Z0-9_]+)[\'"]/', $slice, $m)) {
+                foreach ($m[1] as $f) {
+                    if (!in_array($f, ['_token', '_method'], true)) {
+                        $fields[] = $f;
+                    }
+                }
+            }
+            if (preg_match_all('/\$request->only\(\s*\[([^\]]+)\]/s', $slice, $m)) {
+                foreach ($m[1] as $block) {
+                    if (preg_match_all('/[\'"]([a-zA-Z0-9_]+)[\'"]/', $block, $keys)) {
+                        foreach ($keys[1] as $f) {
+                            $fields[] = $f;
+                        }
+                    }
+                }
+            }
+
+            $fields = array_values(array_unique($fields));
+
+            return [$fields, $fields];
+        } catch (\Throwable) {
+            return [[], []];
+        }
+    }
+
+    /**
      * @param array<string, string> $rules
      */
     private function buildRequestBodyFromRules(array $rules): OA\RequestBody
     {
+        $topLevel = [];
+        $nestedArrays = [];
+
+        foreach ($rules as $field => $ruleStr) {
+            if (preg_match('/^([a-zA-Z0-9_]+)\.\*\.([a-zA-Z0-9_]+)$/', $field, $m)) {
+                $nestedArrays[$m[1]][$m[2]] = $ruleStr;
+                continue;
+            }
+            if (str_contains($field, '.*')) {
+                $parent = explode('.*', $field)[0];
+                if (!isset($topLevel[$parent])) {
+                    $topLevel[$parent] = 'array';
+                }
+                continue;
+            }
+            $topLevel[$field] = $ruleStr;
+        }
+
         $properties = [];
         $required = [];
         $hasFile = false;
 
-        foreach ($rules as $field => $ruleStr) {
+        foreach ($topLevel as $field => $ruleStr) {
             $parts = explode('|', strtolower($ruleStr));
             if (in_array('required', $parts, true)) {
                 $required[] = $field;
@@ -406,8 +630,17 @@ class LaravelRouteSyncProcessor
                     'property' => $field,
                     'type' => 'string',
                     'format' => 'binary',
+                    'description' => ucwords(str_replace('_', ' ', $field)) . ' file upload',
                 ]);
                 continue;
+            }
+
+            $enum = null;
+            foreach ($parts as $p) {
+                if (str_starts_with($p, 'in:')) {
+                    $enum = array_values(array_filter(explode(',', substr($p, 3)), fn ($v) => $v !== ''));
+                    break;
+                }
             }
 
             $type = 'string';
@@ -418,7 +651,7 @@ class LaravelRouteSyncProcessor
                 $type = 'number';
             } elseif (in_array('boolean', $parts, true) || in_array('bool', $parts, true)) {
                 $type = 'boolean';
-            } elseif (in_array('array', $parts, true)) {
+            } elseif (in_array('array', $parts, true) || isset($nestedArrays[$field])) {
                 $type = 'array';
             } elseif (in_array('email', $parts, true)) {
                 $format = 'email';
@@ -426,16 +659,53 @@ class LaravelRouteSyncProcessor
                 $format = 'date';
             }
 
+            $example = $this->guessExampleValue($field, $type, $format !== Generator::UNDEFINED ? $format : null, $enum);
+            $desc = ucwords(str_replace('_', ' ', $field)) . ' (' . implode(', ', array_slice($parts, 0, 3)) . ')';
+
             $propConfig = [
                 'property' => $field,
                 'type' => $type,
+                'description' => $desc,
+                'example' => $example,
             ];
             if ($format !== Generator::UNDEFINED) {
                 $propConfig['format'] = $format;
             }
-            if ($type === 'array') {
-                $propConfig['items'] = new OA\Items(['type' => 'string']);
+            if ($enum !== null) {
+                $propConfig['enum'] = $enum;
             }
+
+            if ($type === 'array') {
+                if (isset($nestedArrays[$field])) {
+                    $itemProps = [];
+                    $itemRequired = [];
+                    foreach ($nestedArrays[$field] as $subField => $subRuleStr) {
+                        $subParts = explode('|', strtolower($subRuleStr));
+                        if (in_array('required', $subParts, true)) {
+                            $itemRequired[] = $subField;
+                        }
+                        $subType = in_array('integer', $subParts, true) ? 'integer'
+                            : (in_array('numeric', $subParts, true) ? 'number'
+                            : (in_array('boolean', $subParts, true) ? 'boolean' : 'string'));
+                        $itemProps[] = new OA\Property([
+                            'property' => $subField,
+                            'type' => $subType,
+                            'example' => $this->guessExampleValue($subField, $subType),
+                        ]);
+                    }
+                    $itemSchema = ['type' => 'object', 'properties' => $itemProps];
+                    if (!empty($itemRequired)) {
+                        $itemSchema['required'] = $itemRequired;
+                    }
+                    $propConfig['items'] = new OA\Items($itemSchema);
+                    unset($propConfig['example']);
+                } else {
+                    $itemType = str_ends_with($field, '_ids') ? 'integer' : 'string';
+                    $propConfig['items'] = new OA\Items(['type' => $itemType]);
+                    $propConfig['example'] = $itemType === 'integer' ? [1, 2] : ['item1'];
+                }
+            }
+
             $properties[] = new OA\Property($propConfig);
         }
 
@@ -458,6 +728,94 @@ class LaravelRouteSyncProcessor
                 ]),
             ],
         ]);
+    }
+
+    private function guessTypeFromName(string $name): string
+    {
+        $n = strtolower($name);
+        if ($n === 'id' || $n === 'page' || $n === 'per_page' || str_ends_with($n, '_id') || str_ends_with($n, '_days') || $n === 'year' || $n === 'month' || $n === 'quantity') {
+            return 'integer';
+        }
+        if (str_contains($n, 'amount') || str_contains($n, 'fee') || str_contains($n, 'price') || str_contains($n, 'marks') || str_contains($n, 'discount') || str_contains($n, 'salary')) {
+            return 'number';
+        }
+        if (str_starts_with($n, 'is_') || str_starts_with($n, 'has_') || str_starts_with($n, 'can_') || $n === 'remember' || $n === 'active') {
+            return 'boolean';
+        }
+        if (str_ends_with($n, '_ids') || str_ends_with($n, 'items') || str_ends_with($n, 'entries') || str_ends_with($n, 'marks')) {
+            return 'array';
+        }
+        return 'string';
+    }
+
+    private function guessExampleValue(string $name, string $type, ?string $format = null, ?array $enum = null): mixed
+    {
+        if (!empty($enum)) {
+            return $enum[0];
+        }
+        if ($type === 'boolean') {
+            return true;
+        }
+        if ($type === 'integer') {
+            if ($name === 'per_page') return 15;
+            if ($name === 'year') return 2026;
+            if ($name === 'month') return 12;
+            return 1;
+        }
+        if ($type === 'number') {
+            return 1500.00;
+        }
+        if ($type === 'array') {
+            return str_ends_with($name, '_ids') ? [1, 2] : ['sample'];
+        }
+
+        $n = strtolower($name);
+        if ($format === 'email' || str_contains($n, 'email')) return 'admin@school.edu.in';
+        if ($format === 'date' || $n === 'dob' || str_ends_with($n, '_date') || $n === 'date') return '2026-12-26';
+        if (str_contains($n, 'mobile') || str_contains($n, 'phone') || str_contains($n, 'whatsapp')) return '+919876543210';
+        if (str_contains($n, 'password')) return 'Secret@123';
+        if ($n === 'otp') return '123456';
+        if ($n === 'period' || $n === 'month_key' || $n === 'for_month') return '2026-12';
+        if (str_contains($n, 'reg_no')) return 'SVPS202600001';
+        if (str_contains($n, 'roll_no')) return '12';
+        if (str_contains($n, 'code')) return 'SCH-001';
+        if (str_contains($n, 'color')) return '#1a237e';
+        if (str_contains($n, 'url')) return 'https://example.com';
+        if (str_contains($n, 'address')) return '12 Main Road, Patna, Bihar';
+        if (str_contains($n, 'remark') || str_contains($n, 'note') || str_contains($n, 'description')) return 'Sample remarks or description';
+        if (str_contains($n, 'status')) return 'active';
+        if ($n === 'search') return 'Aarav';
+        if (str_contains($n, 'name') || str_contains($n, 'title')) return 'Sample Name';
+
+        return 'sample_value';
+    }
+
+    private function buildSuccessExample(string $methodLower, ?string $controllerMethod, string $summary): array
+    {
+        if ($methodLower === 'get' && in_array($controllerMethod, ['index', 'getStudents', 'candidates', 'listExams', 'listStaff'], true)) {
+            return [
+                'success' => true,
+                'message' => 'Data retrieved successfully',
+                'data' => [
+                    'data' => [['id' => 1, 'name' => 'Sample Record']],
+                    'meta' => ['current_page' => 1, 'per_page' => 15, 'total' => 1],
+                ],
+            ];
+        }
+
+        if ($methodLower === 'delete') {
+            return [
+                'success' => true,
+                'message' => 'Deleted successfully',
+                'data' => null,
+            ];
+        }
+
+        return [
+            'success' => true,
+            'message' => $summary . ' completed successfully',
+            'data' => ['id' => 1],
+        ];
     }
 
     private function isPublicRoute(LaravelRoute $route, string $path): bool
