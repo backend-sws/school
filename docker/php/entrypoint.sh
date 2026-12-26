@@ -13,7 +13,7 @@ mkdir -p \
     storage/logs \
     bootstrap/cache
 
-chmod -R 775 storage bootstrap/cache 2>/dev/null || true
+chmod -R 775 storage/app storage/framework storage/logs bootstrap/cache 2>/dev/null || true
 
 # Only the primary php-fpm container runs first-boot composer/key setup
 if [ "$1" = "php-fpm" ]; then
