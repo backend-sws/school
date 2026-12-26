@@ -13,7 +13,10 @@
         "types": "tsc --noEmit",
         "podman:dev": "podman compose up -d --build",
         "podman:stop": "podman compose down",
-        "podman:logs": "concurrently -n app,nginx,postgres,vite,reverb -c blue,green,yellow,magenta,cyan \"podman compose logs -f app\" \"podman compose logs -f nginx\" \"podman compose logs -f postgres\" \"podman compose logs -f vite\" \"podman compose logs -f reverb\""
+        "podman:logs": "concurrently -n app,nginx,postgres,vite,reverb -c blue,green,yellow,magenta,cyan \"podman compose logs -f app\" \"podman compose logs -f nginx\" \"podman compose logs -f postgres\" \"podman compose logs -f vite\" \"podman compose logs -f reverb\"",
+        "docker:dev": "docker-compose up -d --build",
+        "docker:stop": "docker-compose down",
+        "docker:logs": "docker-compose logs -f app nginx postgres vite reverb"
     },
     "devDependencies": {
         "@eslint/js": "^9.19.0",

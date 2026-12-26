@@ -1,0 +1,13 @@
+.git
+.github
+node_modules
+vendor
+storage/logs/*
+public/hot
+public/storage
+.env
+.env.*
+!.env.example
+*.xlsx
+*.log
+scratch
