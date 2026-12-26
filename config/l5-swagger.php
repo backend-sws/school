@@ -92,6 +92,11 @@ return [
              * Edit to set the api's base path
              */
             'base' => env('L5_SWAGGER_BASE_PATH', null),
+
+            /*
+             * Absolute path to directories that should be excluded from scanning
+             */
+            'excludes' => [],
         ],
 
         'scanOptions' => [
@@ -134,7 +139,7 @@ return [
              * @see \OpenApi\scan
              */
             'processors' => [
-                // new \App\SwaggerProcessors\SchemaQueryParameter(),
+                \App\SwaggerProcessors\LaravelRouteSyncProcessor::class,
             ],
 
             /**

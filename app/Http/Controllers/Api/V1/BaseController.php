@@ -10,8 +10,8 @@ use Illuminate\Http\JsonResponse;
 /**
  * @OA\Info(
  *     version="1.0.0",
- *     title="College Management System API",
- *     description="RESTful API for School Management System",
+ *     title="Zytrixon School Management System API",
+ *     description="Complete RESTful API documentation for School/College ERP, LMS, Admissions, Fees, Examination, Transport, Hostel, Library, Payroll, and Website modules.",
  *     @OA\Contact(
  *         email="admin@school.edu.in"
  *     )
@@ -29,24 +29,7 @@ use Illuminate\Http\JsonResponse;
  *     name="auth_session",
  *     description="Session cookie authentication"
  * )
- * 
- * @OA\Tag(name="Auth", description="Authentication endpoints")
- * @OA\Tag(name="Users", description="User management")
- * @OA\Tag(name="Roles", description="Role management")
- * @OA\Tag(name="Permissions", description="Permission management")
- * @OA\Tag(name="Colleges", description="College management")
- * @OA\Tag(name="Departments", description="Department management")
- * @OA\Tag(name="Streams", description="Course/Stream management")
- * @OA\Tag(name="Sessions", description="Academic session management")
- * @OA\Tag(name="Students", description="Student profile management")
- * @OA\Tag(name="Admission", description="Admission heads and applications")
- * @OA\Tag(name="Fees", description="Fee heads and payments")
- * @OA\Tag(name="Certificates", description="Certificate management")
- * @OA\Tag(name="Website", description="Website content (sliders, news, galleries)")
- * @OA\Tag(name="Grievances", description="Grievance and contact management")
- * @OA\Tag(name="Settings", description="System settings")
- */
-/**
+ *
  * Base API controller. Use successWithMap() / paginatedWithMap() for config-driven
  * responses (see config/api_response_maps.php). Use success() / paginated() for raw data.
  */
