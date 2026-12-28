@@ -103,7 +103,12 @@ class SupportTicketController extends BaseController
             'attachment' => 'nullable|string',
         ]);
 
+        $institutionId = \App\Support\InstitutionContext::getActiveInstitutionId()
+            ?? $request->user()->institution_id
+            ?? config('ems.default_institution_id', 1);
+
         $ticket = SupportTicket::create([
+            'institution_id' => $institutionId,
             'ticket_id' => 'TKT-' . date('Ymd') . '-' . strtoupper(Str::random(6)),
             'user_id' => $request->user()->id,
             'support_for' => $request->support_for,
@@ -117,7 +122,6 @@ class SupportTicketController extends BaseController
         ]);
 
         // Notify staff (Redressal Cell)
-        $institutionId = \App\Support\InstitutionContext::getActiveInstitutionId();
         if ($institutionId) {
             $staff = \App\Models\User::withRedressalCellForInstitution($institutionId)->get();
             \Illuminate\Support\Facades\Notification::send($staff, new \App\Notifications\Support\NewSupportTicketNotification($ticket));
