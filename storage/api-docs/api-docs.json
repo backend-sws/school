@@ -3216,6 +3216,65 @@
                 }
             }
         },
+        "/auth/verify-otp-login": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Verify OTP and Login (Mobile / Staff / Parent / Student)",
+                "operationId": "51857230ce71835a78d27a78c94be6b1",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "login_id",
+                                    "otp"
+                                ],
+                                "properties": {
+                                    "login_id": {
+                                        "description": "Registered Email address or Mobile number",
+                                        "type": "string",
+                                        "example": "sample_value"
+                                    },
+                                    "otp": {
+                                        "type": "string",
+                                        "example": "123456"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login successful",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Login successful"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/UserResponse"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/auth/login": {
             "post": {
                 "tags": [
@@ -17892,53 +17951,6 @@
                 ]
             }
         },
-        "/auth/verify-otp-login": {
-            "post": {
-                "tags": [
-                    "Auth"
-                ],
-                "summary": "POST /auth/verify-otp-login",
-                "operationId": "post_auth_verify_otp_login",
-                "responses": {
-                    "200": {
-                        "description": "POST /auth/verify-otp-login - Success",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "example": {
-                                        "success": true,
-                                        "message": "POST /auth/verify-otp-login completed successfully",
-                                        "data": {
-                                            "id": 1
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    },
-                    "422": {
-                        "description": "Validation error",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "example": {
-                                        "success": false,
-                                        "message": "The given data was invalid.",
-                                        "errors": {
-                                            "field": [
-                                                "The field field is invalid."
-                                            ]
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
         "/webhooks/sms/msg91": {
             "post": {
                 "tags": [
@@ -20040,167 +20052,6 @@
                                     "example": {
                                         "success": true,
                                         "message": "Stream R2 asset for authenticated clients (alias of streamAsset) completed successfully",
-                                        "data": {
-                                            "id": 1
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Unauthenticated",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "example": {
-                                        "success": false,
-                                        "message": "Unauthenticated.",
-                                        "errors": null
-                                    }
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Forbidden",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "example": {
-                                        "success": false,
-                                        "message": "Forbidden. Insufficient permissions.",
-                                        "errors": null
-                                    }
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "cookieAuth": []
-                    }
-                ]
-            }
-        },
-        "/students/{student_user}/global-360": {
-            "get": {
-                "tags": [
-                    "Students"
-                ],
-                "summary": "Global 360° lookup for student (accessible from /students/manage and /students/manage/:id)",
-                "description": "Auto-detects active class or uses requested class_id.",
-                "operationId": "get_students_student_user_global_360",
-                "parameters": [
-                    {
-                        "name": "student_user",
-                        "in": "path",
-                        "description": "Student User",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        },
-                        "example": "sample_value"
-                    },
-                    {
-                        "name": "class_id",
-                        "in": "query",
-                        "description": "Class Id filter",
-                        "required": false,
-                        "schema": {
-                            "type": "integer"
-                        },
-                        "example": 1
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Global 360° lookup for student (accessible from /students/manage and /students/manage/:id) - Success",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "example": {
-                                        "success": true,
-                                        "message": "Global 360° lookup for student (accessible from /students/manage and /students/manage/:id) completed successfully",
-                                        "data": {
-                                            "id": 1
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Unauthenticated",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "example": {
-                                        "success": false,
-                                        "message": "Unauthenticated.",
-                                        "errors": null
-                                    }
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Forbidden",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "example": {
-                                        "success": false,
-                                        "message": "Forbidden. Insufficient permissions.",
-                                        "errors": null
-                                    }
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "cookieAuth": []
-                    }
-                ]
-            }
-        },
-        "/students/{student_user}/lifetime-history": {
-            "get": {
-                "tags": [
-                    "Students"
-                ],
-                "summary": "Get lifetime chronological history across all academic sessions & classes",
-                "operationId": "get_students_student_user_lifetime_history",
-                "parameters": [
-                    {
-                        "name": "student_user",
-                        "in": "path",
-                        "description": "Student User",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        },
-                        "example": "sample_value"
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Get lifetime chronological history across all academic sessions & classes - Success",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "example": {
-                                        "success": true,
-                                        "message": "Get lifetime chronological history across all academic sessions & classes completed successfully",
                                         "data": {
                                             "id": 1
                                         }
@@ -29573,6 +29424,16 @@
                             "type": "string"
                         },
                         "example": "sample_value"
+                    },
+                    {
+                        "name": "scope",
+                        "in": "query",
+                        "description": "Scope filter",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "sample_value"
                     }
                 ],
                 "responses": {
@@ -29585,6 +29446,82 @@
                                     "example": {
                                         "success": true,
                                         "message": "GET /fees/ledger/download-receipt/{payment} completed successfully",
+                                        "data": {
+                                            "id": 1
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": false,
+                                        "message": "Unauthenticated.",
+                                        "errors": null
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": false,
+                                        "message": "Forbidden. Insufficient permissions.",
+                                        "errors": null
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ]
+            }
+        },
+        "/fees/ledger/family/receipt/{payment}": {
+            "get": {
+                "tags": [
+                    "Fees"
+                ],
+                "summary": "GET /fees/ledger/family/receipt/{payment}",
+                "description": "Download the combined Family Fee Receipt PDF for any payment in a family batch.",
+                "operationId": "get_fees_ledger_family_receipt_payment",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "in": "path",
+                        "description": "Payment",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "sample_value"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "GET /fees/ledger/family/receipt/{payment} - Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": true,
+                                        "message": "GET /fees/ledger/family/receipt/{payment} completed successfully",
                                         "data": {
                                             "id": 1
                                         }
@@ -31610,6 +31547,352 @@
                                         "success": false,
                                         "message": "Forbidden. Insufficient permissions.",
                                         "errors": null
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ]
+            }
+        },
+        "/fees/ledger/families": {
+            "get": {
+                "tags": [
+                    "Fees"
+                ],
+                "summary": "GET /fees/ledger/families?search=",
+                "description": "Search students by name, ID, reg no, father name, or father mobile and cluster by family.",
+                "operationId": "get_fees_ledger_families",
+                "parameters": [
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Search filter",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "Aarav"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "GET /fees/ledger/families?search= - Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": true,
+                                        "message": "GET /fees/ledger/families?search= completed successfully",
+                                        "data": {
+                                            "id": 1
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": false,
+                                        "message": "Unauthenticated.",
+                                        "errors": null
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": false,
+                                        "message": "Forbidden. Insufficient permissions.",
+                                        "errors": null
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ]
+            }
+        },
+        "/fees/ledger/family/{studentId}": {
+            "get": {
+                "tags": [
+                    "Fees"
+                ],
+                "summary": "GET /fees/ledger/family/{studentId}",
+                "description": "Load the combined fee ledger for all siblings of a student (via guardian link + father_mobile).",
+                "operationId": "get_fees_ledger_family_studentId",
+                "parameters": [
+                    {
+                        "name": "studentId",
+                        "in": "path",
+                        "description": "StudentId",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "example": 1
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "GET /fees/ledger/family/{studentId} - Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": true,
+                                        "message": "GET /fees/ledger/family/{studentId} completed successfully",
+                                        "data": {
+                                            "id": 1
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": false,
+                                        "message": "Unauthenticated.",
+                                        "errors": null
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": false,
+                                        "message": "Forbidden. Insufficient permissions.",
+                                        "errors": null
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ]
+            }
+        },
+        "/fees/ledger/family/collect": {
+            "post": {
+                "tags": [
+                    "Fees"
+                ],
+                "summary": "POST /fees/ledger/family/collect",
+                "description": "Collect fees across multiple siblings & periods in a single payment transaction.",
+                "operationId": "post_fees_ledger_family_collect",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "items",
+                                    "payment_mode"
+                                ],
+                                "properties": {
+                                    "items": {
+                                        "description": "Items (required, array, min:1)",
+                                        "type": "array",
+                                        "items": {
+                                            "required": [
+                                                "user_id",
+                                                "months"
+                                            ],
+                                            "properties": {
+                                                "user_id": {
+                                                    "type": "integer",
+                                                    "example": 1
+                                                },
+                                                "months": {
+                                                    "type": "string",
+                                                    "example": "sample_value"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "session_id": {
+                                        "description": "Session Id (nullable, integer, exists:academic_sessions,id)",
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "payment_mode": {
+                                        "description": "Payment Mode (required, string, in:cash,online,cheque,dd,split,concession)",
+                                        "type": "string",
+                                        "enum": [
+                                            "cash",
+                                            "online",
+                                            "cheque",
+                                            "dd",
+                                            "split",
+                                            "concession"
+                                        ],
+                                        "example": "cash"
+                                    },
+                                    "cash_amount": {
+                                        "description": "Cash Amount (nullable, numeric, min:0)",
+                                        "type": "number",
+                                        "example": 1500
+                                    },
+                                    "online_amount": {
+                                        "description": "Online Amount (nullable, numeric, min:0)",
+                                        "type": "number",
+                                        "example": 1500
+                                    },
+                                    "online_transaction_id": {
+                                        "description": "Online Transaction Id (nullable, string, max:150)",
+                                        "type": "string",
+                                        "example": "sample_value"
+                                    },
+                                    "cheque_number": {
+                                        "description": "Cheque Number (nullable, string, max:50)",
+                                        "type": "string",
+                                        "example": "sample_value"
+                                    },
+                                    "bank_name": {
+                                        "description": "Bank Name (nullable, string, max:100)",
+                                        "type": "string",
+                                        "example": "Sample Name"
+                                    },
+                                    "receipt_no": {
+                                        "description": "Receipt No (nullable, string, max:50)",
+                                        "type": "string",
+                                        "example": "sample_value"
+                                    },
+                                    "remarks": {
+                                        "description": "Remarks (nullable, string, max:500)",
+                                        "type": "string",
+                                        "example": "Sample remarks or description"
+                                    },
+                                    "discount_amount": {
+                                        "description": "Discount Amount (nullable, numeric, min:0)",
+                                        "type": "number",
+                                        "example": 1500
+                                    },
+                                    "discount_reason": {
+                                        "description": "Discount Reason (nullable, string, max:500)",
+                                        "type": "string",
+                                        "example": "sample_value"
+                                    },
+                                    "payment_date": {
+                                        "description": "Payment Date (nullable, date)",
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2026-12-26"
+                                    },
+                                    "include_late_fee": {
+                                        "description": "Include Late Fee (nullable, boolean)",
+                                        "type": "boolean",
+                                        "example": true
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "POST /fees/ledger/family/collect - Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": true,
+                                        "message": "POST /fees/ledger/family/collect completed successfully",
+                                        "data": {
+                                            "id": 1
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": false,
+                                        "message": "Unauthenticated.",
+                                        "errors": null
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": false,
+                                        "message": "Forbidden. Insufficient permissions.",
+                                        "errors": null
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": false,
+                                        "message": "The given data was invalid.",
+                                        "errors": {
+                                            "items": [
+                                                "The items field is invalid."
+                                            ]
+                                        }
                                     }
                                 }
                             }
@@ -79111,6 +79394,11 @@
                         "application/json": {
                             "schema": {
                                 "properties": {
+                                    "message": {
+                                        "description": "Message (you do not have permission to edit this doubt thread.)",
+                                        "type": "string",
+                                        "example": "sample_value"
+                                    },
                                     "title": {
                                         "description": "Title (sometimes, string, max:255)",
                                         "type": "string",
@@ -79190,8 +79478,8 @@
                                         "success": false,
                                         "message": "The given data was invalid.",
                                         "errors": {
-                                            "title": [
-                                                "The title field is invalid."
+                                            "message": [
+                                                "The message field is invalid."
                                             ]
                                         }
                                     }
@@ -79426,6 +79714,23 @@
                         "example": 1
                     }
                 ],
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "message": {
+                                        "description": "Message (only the thread author or faculty can accept a reply.)",
+                                        "type": "string",
+                                        "example": "sample_value"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
                 "responses": {
                     "200": {
                         "description": "PATCH /doubts/{id}/replies/{replyId}/accept - Success",
@@ -79484,8 +79789,8 @@
                                         "success": false,
                                         "message": "The given data was invalid.",
                                         "errors": {
-                                            "field": [
-                                                "The field field is invalid."
+                                            "message": [
+                                                "The message field is invalid."
                                             ]
                                         }
                                     }
@@ -79520,6 +79825,23 @@
                         "example": 1
                     }
                 ],
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "message": {
+                                        "description": "Message (only the thread author or faculty can resolve this thread.)",
+                                        "type": "string",
+                                        "example": "sample_value"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
                 "responses": {
                     "200": {
                         "description": "PATCH /doubts/{id}/resolve - Success",
@@ -79578,8 +79900,8 @@
                                         "success": false,
                                         "message": "The given data was invalid.",
                                         "errors": {
-                                            "field": [
-                                                "The field field is invalid."
+                                            "message": [
+                                                "The message field is invalid."
                                             ]
                                         }
                                     }
@@ -79812,6 +80134,23 @@
                         "example": 1
                     }
                 ],
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "message": {
+                                        "description": "Message (only faculty or admins can pin doubt threads.)",
+                                        "type": "string",
+                                        "example": "sample_value"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
                 "responses": {
                     "200": {
                         "description": "PATCH /doubts/{id}/pin - Success",
@@ -79870,8 +80209,8 @@
                                         "success": false,
                                         "message": "The given data was invalid.",
                                         "errors": {
-                                            "field": [
-                                                "The field field is invalid."
+                                            "message": [
+                                                "The message field is invalid."
                                             ]
                                         }
                                     }
@@ -81263,6 +81602,16 @@
                             "type": "string"
                         },
                         "example": "sample_value"
+                    },
+                    {
+                        "name": "scope",
+                        "in": "query",
+                        "description": "Scope filter",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "sample_value"
                     }
                 ],
                 "responses": {
@@ -81308,6 +81657,359 @@
                                         "success": false,
                                         "message": "Forbidden. Insufficient permissions.",
                                         "errors": null
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ]
+            }
+        },
+        "/student/family-ledger": {
+            "get": {
+                "tags": [
+                    "Student Portal"
+                ],
+                "summary": "GET /api/v1/student/family-ledger",
+                "description": "Combined family fee ledger for all children of the logged-in parent/guardian (and Razorpay gateway info).",
+                "operationId": "get_student_family_ledger",
+                "responses": {
+                    "200": {
+                        "description": "GET /api/v1/student/family-ledger - Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": true,
+                                        "message": "GET /api/v1/student/family-ledger completed successfully",
+                                        "data": {
+                                            "id": 1
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": false,
+                                        "message": "Unauthenticated.",
+                                        "errors": null
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": false,
+                                        "message": "Forbidden. Insufficient permissions.",
+                                        "errors": null
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ]
+            }
+        },
+        "/student/family-ledger/create-order": {
+            "post": {
+                "tags": [
+                    "Student Portal"
+                ],
+                "summary": "POST /api/v1/student/family-ledger/create-order",
+                "description": "Server-validated Razorpay order creation for one or multiple siblings & months.",
+                "operationId": "post_student_family_ledger_create_order",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "items"
+                                ],
+                                "properties": {
+                                    "items": {
+                                        "description": "Items (required, array, min:1)",
+                                        "type": "array",
+                                        "items": {
+                                            "required": [
+                                                "user_id",
+                                                "months"
+                                            ],
+                                            "properties": {
+                                                "user_id": {
+                                                    "type": "integer",
+                                                    "example": 1
+                                                },
+                                                "months": {
+                                                    "type": "string",
+                                                    "example": "sample_value"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "session_id": {
+                                        "description": "Session Id (nullable, integer, exists:academic_sessions,id)",
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "currency": {
+                                        "description": "Currency (inr)",
+                                        "type": "string",
+                                        "example": "sample_value"
+                                    },
+                                    "type": {
+                                        "description": "Type (family_fee)",
+                                        "type": "string",
+                                        "example": "sample_value"
+                                    },
+                                    "payment_mode": {
+                                        "description": "Payment Mode (online)",
+                                        "type": "string",
+                                        "example": "sample_value"
+                                    },
+                                    "status": {
+                                        "description": "Status (pending)",
+                                        "type": "string",
+                                        "example": "active"
+                                    },
+                                    "description": {
+                                        "description": "Description (school fee payment ()",
+                                        "type": "string",
+                                        "example": "Sample remarks or description"
+                                    },
+                                    "notes": {
+                                        "description": "Notes (parent_user_id, institution_id, summary)",
+                                        "type": "string",
+                                        "example": "Sample remarks or description"
+                                    },
+                                    "meta": {
+                                        "description": "Meta (institution_id, session_id, items)",
+                                        "type": "string",
+                                        "example": "sample_value"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "POST /api/v1/student/family-ledger/create-order - Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": true,
+                                        "message": "POST /api/v1/student/family-ledger/create-order completed successfully",
+                                        "data": {
+                                            "id": 1
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": false,
+                                        "message": "Unauthenticated.",
+                                        "errors": null
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": false,
+                                        "message": "Forbidden. Insufficient permissions.",
+                                        "errors": null
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": false,
+                                        "message": "The given data was invalid.",
+                                        "errors": {
+                                            "items": [
+                                                "The items field is invalid."
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ]
+            }
+        },
+        "/student/family-ledger/verify-payment": {
+            "post": {
+                "tags": [
+                    "Student Portal"
+                ],
+                "summary": "POST /api/v1/student/family-ledger/verify-payment",
+                "description": "Verify Razorpay HMAC signature and record combined family FeePayment rows atomically.",
+                "operationId": "post_student_family_ledger_verify_payment",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "razorpay_order_id",
+                                    "razorpay_payment_id",
+                                    "razorpay_signature"
+                                ],
+                                "properties": {
+                                    "razorpay_order_id": {
+                                        "description": "Razorpay Order Id (required, string)",
+                                        "type": "string",
+                                        "example": "sample_value"
+                                    },
+                                    "razorpay_payment_id": {
+                                        "description": "Razorpay Payment Id (required, string)",
+                                        "type": "string",
+                                        "example": "sample_value"
+                                    },
+                                    "razorpay_signature": {
+                                        "description": "Razorpay Signature (required, string)",
+                                        "type": "string",
+                                        "example": "sample_value"
+                                    },
+                                    "status": {
+                                        "description": "Status (success)",
+                                        "type": "string",
+                                        "example": "active"
+                                    },
+                                    "payment_mode": {
+                                        "description": "Payment Mode (online)",
+                                        "type": "string",
+                                        "example": "sample_value"
+                                    },
+                                    "remarks": {
+                                        "description": "Remarks (online parent portal payment (order: )",
+                                        "type": "string",
+                                        "example": "Sample remarks or description"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "POST /api/v1/student/family-ledger/verify-payment - Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": true,
+                                        "message": "POST /api/v1/student/family-ledger/verify-payment completed successfully",
+                                        "data": {
+                                            "id": 1
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": false,
+                                        "message": "Unauthenticated.",
+                                        "errors": null
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": false,
+                                        "message": "Forbidden. Insufficient permissions.",
+                                        "errors": null
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "example": {
+                                        "success": false,
+                                        "message": "The given data was invalid.",
+                                        "errors": {
+                                            "razorpay_order_id": [
+                                                "The razorpay_order_id field is invalid."
+                                            ]
+                                        }
                                     }
                                 }
                             }
@@ -81426,11 +82128,17 @@
             },
             "LoginRequest": {
                 "required": [
-                    "email",
+                    "login_id",
                     "password"
                 ],
                 "properties": {
+                    "login_id": {
+                        "description": "Registered Email address or Mobile number",
+                        "type": "string",
+                        "example": "admin@gdcollege.edu.in"
+                    },
                     "email": {
+                        "description": "Optional alias for login_id",
                         "type": "string",
                         "format": "email",
                         "example": "admin@gdcollege.edu.in"
@@ -81444,14 +82152,72 @@
             },
             "UserResponse": {
                 "properties": {
-                    "id": {
-                        "type": "integer"
+                    "role": {
+                        "type": "string",
+                        "example": "teacher"
                     },
-                    "name": {
-                        "type": "string"
+                    "roles": {
+                        "type": "array",
+                        "items": {
+                            "properties": {
+                                "key": {
+                                    "type": "string",
+                                    "example": "teacher"
+                                },
+                                "name": {
+                                    "type": "string",
+                                    "example": "Teacher"
+                                },
+                                "institution_id": {
+                                    "type": "integer",
+                                    "example": 1,
+                                    "nullable": true
+                                }
+                            },
+                            "type": "object"
+                        }
                     },
-                    "email": {
-                        "type": "string"
+                    "permissions": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "current_institution_id": {
+                        "type": "integer",
+                        "example": 1,
+                        "nullable": true
+                    },
+                    "user": {
+                        "properties": {
+                            "id": {
+                                "type": "integer",
+                                "example": 1
+                            },
+                            "name": {
+                                "type": "string",
+                                "example": "Rahul Kumar"
+                            },
+                            "email": {
+                                "type": "string",
+                                "example": "rahul@school.com"
+                            },
+                            "mobile": {
+                                "type": "string",
+                                "example": "+919876543210",
+                                "nullable": true
+                            },
+                            "role": {
+                                "type": "string",
+                                "example": "teacher"
+                            },
+                            "institution_id": {
+                                "type": "integer",
+                                "example": 1,
+                                "nullable": true
+                            }
+                        },
+                        "type": "object"
                     }
                 },
                 "type": "object"

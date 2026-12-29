@@ -4,7 +4,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFo
  * @see app/Http/Controllers/Examination/ExamResultController.php:351
  * @route '/examination/exams/{exam}/co-scholastic'
  */
-export const save = (args: { exam: number | { id: number } } | [exam: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const save = (args: { exam: string | number | { id: string | number } } | [exam: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: save.url(args, options),
     method: 'post',
 })
@@ -19,7 +19,7 @@ save.definition = {
  * @see app/Http/Controllers/Examination/ExamResultController.php:351
  * @route '/examination/exams/{exam}/co-scholastic'
  */
-save.url = (args: { exam: number | { id: number } } | [exam: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+save.url = (args: { exam: string | number | { id: string | number } } | [exam: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { exam: args }
     }
@@ -52,7 +52,7 @@ save.url = (args: { exam: number | { id: number } } | [exam: number | { id: numb
  * @see app/Http/Controllers/Examination/ExamResultController.php:351
  * @route '/examination/exams/{exam}/co-scholastic'
  */
-save.post = (args: { exam: number | { id: number } } | [exam: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+save.post = (args: { exam: string | number | { id: string | number } } | [exam: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: save.url(args, options),
     method: 'post',
 })
@@ -62,7 +62,7 @@ save.post = (args: { exam: number | { id: number } } | [exam: number | { id: num
  * @see app/Http/Controllers/Examination/ExamResultController.php:351
  * @route '/examination/exams/{exam}/co-scholastic'
  */
-    const saveForm = (args: { exam: number | { id: number } } | [exam: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const saveForm = (args: { exam: string | number | { id: string | number } } | [exam: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: save.url(args, options),
         method: 'post',
     })
@@ -72,7 +72,7 @@ save.post = (args: { exam: number | { id: number } } | [exam: number | { id: num
  * @see app/Http/Controllers/Examination/ExamResultController.php:351
  * @route '/examination/exams/{exam}/co-scholastic'
  */
-        saveForm.post = (args: { exam: number | { id: number } } | [exam: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        saveForm.post = (args: { exam: string | number | { id: string | number } } | [exam: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: save.url(args, options),
             method: 'post',
         })

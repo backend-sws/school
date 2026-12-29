@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Api\V1\Auth;
 use App\Http\Controllers\Api\V1\BaseController;
 use App\Models\User;
 use App\Support\EffectiveStudentContext;
+use App\Support\InstitutionContext;
+use App\Support\UserRedirectResolver;
 use App\Support\VerificationToken;
 use App\Http\Controllers\Api\V1\Organization\InstitutionProfileController;
 use Illuminate\Http\JsonResponse;
@@ -16,16 +18,30 @@ use Illuminate\Validation\ValidationException;
 /**
  * @OA\Schema(
  *     schema="LoginRequest",
- *     required={"email", "password"},
- *     @OA\Property(property="email", type="string", format="email", example="admin@gdcollege.edu.in"),
+ *     required={"login_id", "password"},
+ *     @OA\Property(property="login_id", type="string", example="admin@gdcollege.edu.in", description="Registered Email address or Mobile number"),
+ *     @OA\Property(property="email", type="string", format="email", example="admin@gdcollege.edu.in", description="Optional alias for login_id"),
  *     @OA\Property(property="password", type="string", example="password")
  * )
- * 
+ *
  * @OA\Schema(
  *     schema="UserResponse",
- *     @OA\Property(property="id", type="integer"),
- *     @OA\Property(property="name", type="string"),
- *     @OA\Property(property="email", type="string")
+ *     @OA\Property(property="role", type="string", example="teacher"),
+ *     @OA\Property(property="roles", type="array", @OA\Items(type="object",
+ *         @OA\Property(property="key", type="string", example="teacher"),
+ *         @OA\Property(property="name", type="string", example="Teacher"),
+ *         @OA\Property(property="institution_id", type="integer", nullable=true, example=1)
+ *     )),
+ *     @OA\Property(property="permissions", type="array", @OA\Items(type="string")),
+ *     @OA\Property(property="current_institution_id", type="integer", nullable=true, example=1),
+ *     @OA\Property(property="user", type="object",
+ *         @OA\Property(property="id", type="integer", example=1),
+ *         @OA\Property(property="name", type="string", example="Rahul Kumar"),
+ *         @OA\Property(property="email", type="string", example="rahul@school.com"),
+ *         @OA\Property(property="mobile", type="string", nullable=true, example="+919876543210"),
+ *         @OA\Property(property="role", type="string", example="teacher"),
+ *         @OA\Property(property="institution_id", type="integer", nullable=true, example=1)
+ *     )
  * )
  */
 class AuthController extends BaseController
@@ -148,20 +164,81 @@ class AuthController extends BaseController
         if ($user->mobile) $this->authService->clearOtp($user->mobile);
         if ($user->email) $this->authService->clearOtp($user->email);
 
-        // Update last login
+        // Update last login & institution context
         $user->update(['last_login' => now()]);
-
-        // Login
         Auth::login($user);
+        InstitutionContext::refreshDefaultAfterLogin($user);
 
-        return $this->success([
-            'user' => [
-                'id' => $user->id,
-                'name' => $user->name,
-                'email' => $user->email,
-            ],
-            'redirect' => '/dashboard',
-        ], 'Account verified and logged in successfully.');
+        return $this->success(
+            array_merge($user->toAuthPayload(), ['redirect' => '/dashboard']),
+            'Account verified and logged in successfully.'
+        );
+    }
+
+    /**
+     * @OA\Post(
+     *     path="/auth/verify-otp-login",
+     *     summary="Verify OTP and Login (Mobile / Staff / Parent / Student)",
+     *     tags={"Auth"},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"login_id", "otp"},
+     *             @OA\Property(property="login_id", type="string", description="Registered Email address or Mobile number"),
+     *             @OA\Property(property="otp", type="string", example="123456")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Login successful",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Login successful"),
+     *             @OA\Property(property="data", ref="#/components/schemas/UserResponse")
+     *         )
+     *     )
+     * )
+     */
+    public function verifyOtpLogin(Request $request): JsonResponse
+    {
+        $request->validate([
+            'login_id' => 'required|string',
+            'otp' => 'required|string',
+        ]);
+
+        $user = $this->findUserByLoginId($request->login_id);
+        if (!$user) {
+            return $this->error('User not found', 404);
+        }
+
+        if ($user->status != 1) {
+            return $this->error('Your account is inactive. Please contact admin.', 403);
+        }
+
+        $isValid = false;
+        if ($user->mobile && $this->authService->verifyOtp($user->mobile, $request->otp)) {
+            $isValid = true;
+        } elseif ($user->email && $this->authService->verifyOtp($user->email, $request->otp)) {
+            $isValid = true;
+        }
+
+        if (!$isValid) {
+            return $this->error('Invalid or expired OTP', 400);
+        }
+
+        if ($user->mobile) $this->authService->clearOtp($user->mobile);
+        if ($user->email) $this->authService->clearOtp($user->email);
+
+        $user->update(['last_login' => now()]);
+        Auth::login($user);
+        InstitutionContext::refreshDefaultAfterLogin($user);
+
+        return $this->success(
+            array_merge($user->toAuthPayload(), [
+                'redirect' => UserRedirectResolver::resolve($user, $request)?->target ?? '/dashboard',
+            ]),
+            'Login successful'
+        );
     }
 
     /**
@@ -188,11 +265,13 @@ class AuthController extends BaseController
     public function login(Request $request): JsonResponse
     {
         $request->validate([
-            'login_id' => 'required|string',
+            'login_id' => 'required_without:email|string',
+            'email' => 'required_without:login_id|string',
             'password' => 'required|string',
         ]);
 
-        $user = $this->findUserByLoginId($request->login_id);
+        $loginId = $request->input('login_id') ?: $request->input('email');
+        $user = $this->findUserByLoginId($loginId);
 
         if (!$user || !Hash::check($request->password, $user->password)) {
             throw ValidationException::withMessages([
@@ -208,15 +287,9 @@ class AuthController extends BaseController
 
         // For cookie-based auth, we use Laravel's session
         Auth::login($user);
+        InstitutionContext::refreshDefaultAfterLogin($user);
 
-        return $this->success([
-            'user' => [
-                'id' => $user->id,
-                'name' => $user->name,
-                'email' => $user->email,
-
-            ],
-        ], 'Login successful');
+        return $this->success($user->toAuthPayload(), 'Login successful');
     }
 
     /**
@@ -256,13 +329,7 @@ class AuthController extends BaseController
             'status' => 2, // pending_verification
         ]);
 
-        return $this->created([
-            'user' => [
-                'id' => $user->id,
-                'name' => $user->name,
-                'email' => $user->email,
-            ],
-        ], 'Registration successful');
+        return $this->created($user->toAuthPayload(), 'Registration successful');
     }
 
     /**
@@ -348,19 +415,9 @@ class AuthController extends BaseController
      */
     public function me(Request $request): JsonResponse
     {
-        // dd($request->user());
         $user = $request->user();
 
-        return $this->success([
-            'user' => [
-                'id' => $user->id,
-                'name' => $user->name,
-                'email' => $user->email,
-                'mobile' => $user->mobile,
-                'photo_url' => $user->photo_url,
-                'status' => $user->status,
-            ],
-        ]);
+        return $this->success($user->toAuthPayload());
     }
 
     /**
@@ -410,11 +467,15 @@ class AuthController extends BaseController
 
         $user->update(['last_login' => now()]);
         Auth::login($user);
+        InstitutionContext::refreshDefaultAfterLogin($user);
 
         $redirect = ($user->hasRole('student') || $user->hasRole('candidate'))
             ? '/student-portal/dashboard'
             : '/dashboard';
 
-        return $this->success(['redirect' => $redirect], 'Password set successfully.');
+        return $this->success(
+            array_merge($user->toAuthPayload(), ['redirect' => $redirect]),
+            'Password set successfully.'
+        );
     }
 }

@@ -131,6 +131,41 @@ export default function AdHocCharges({ auth }: any) {
     );
   };
 
+  const normalizeClassKey = (name: string) =>
+    name
+      .toLowerCase()
+      .replace(/[–—-]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+  const dedupeClassesForSelect = (raw: any, filterSessionId: string) => {
+    const list = Array.isArray(raw) ? raw : [];
+    const byKey = new Map<string, any>();
+
+    for (const c of list) {
+      const normName = normalizeClassKey(c.name || "");
+      const sessionSuffix = filterSessionId === "all" && c.session?.name ? `::${c.session.name}` : "";
+      const key = `${normName}${sessionSuffix}`;
+      const existing = byKey.get(key);
+
+      const score = (item: any) =>
+        (Number(item.enrollments_count || 0) * 1000) +
+        (item.stream_id ? 100 : 0) +
+        (item.session_id ? 10 : 0);
+
+      if (!existing || score(c) > score(existing)) {
+        const baseLabel = filterSessionId === "all" && c.session?.name ? `${c.name} (${c.session.name})` : c.name;
+        const count = Number(c.enrollments_count || 0);
+        byKey.set(key, {
+          ...c,
+          displayName: `${baseLabel} • ${count} student${count === 1 ? "" : "s"}`,
+        });
+      }
+    }
+
+    return Array.from(byKey.values());
+  };
+
   const classAsyncConfig = useMemo(() => ({
     queryFn: async (params: any) => {
       const res = await lmsApi.classes.index({
@@ -141,20 +176,7 @@ export default function AdHocCharges({ auth }: any) {
         per_page: 500,
       });
       const raw = res.data?.data || res.data || [];
-      const mapped = (Array.isArray(raw) ? raw : []).map((c: any) => ({
-        ...c,
-        displayName: selectedSessionId === "all" && c.session?.name ? `${c.name} (${c.session.name})` : c.name,
-      }));
-      // Deduplicate classes with the exact same displayName (preferring the one with enrollments)
-      const dedupMap = new Map<string, any>();
-      for (const item of mapped) {
-        const key = (item.displayName || "").trim().toLowerCase();
-        const existing = dedupMap.get(key);
-        if (!existing || (item.enrollments_count || 0) > (existing.enrollments_count || 0)) {
-          dedupMap.set(key, item);
-        }
-      }
-      return { data: Array.from(dedupMap.values()) }; 
+      return { data: dedupeClassesForSelect(raw, selectedSessionId) };
     },
     extraParams: {
       session_id: selectedSessionId,
@@ -298,19 +320,7 @@ export default function AdHocCharges({ auth }: any) {
         per_page: 500,
       });
       const raw = res.data?.data || res.data || [];
-      const mapped = (Array.isArray(raw) ? raw : []).map((c: any) => ({
-        ...c,
-        displayName: logsSessionId === "all" && c.session?.name ? `${c.name} (${c.session.name})` : c.name,
-      }));
-      const dedupMap = new Map<string, any>();
-      for (const item of mapped) {
-        const key = (item.displayName || "").trim().toLowerCase();
-        const existing = dedupMap.get(key);
-        if (!existing || (item.enrollments_count || 0) > (existing.enrollments_count || 0)) {
-          dedupMap.set(key, item);
-        }
-      }
-      return { data: Array.from(dedupMap.values()) }; 
+      return { data: dedupeClassesForSelect(raw, logsSessionId) };
     },
     extraParams: {
       session_id: logsSessionId,

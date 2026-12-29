@@ -26,10 +26,13 @@ class LoginResponse implements LoginResponseContract
         $target = $result?->target ?? '/dashboard';
         $isExternal = $result?->isExternal ?? false;
 
-        // XHR/JSON: return redirect URL as JSON to avoid CORS on cross-subdomain
+        // XHR/JSON: return redirect URL + resolved user/role payload for SPA & mobile clients
         if ($request->expectsJson()) {
             $url = $isExternal ? $target : route($target);
-            return response()->json(['redirect' => $url]);
+            return response()->json(array_merge(
+                ['redirect' => $url],
+                $user ? $user->toAuthPayload() : []
+            ));
         }
 
         return $isExternal

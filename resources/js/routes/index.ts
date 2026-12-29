@@ -211,7 +211,7 @@ register.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     
     register.form = registerForm
 /**
- * @see routes/web.php:12
+ * @see [serialized-closure]:2
  * @route '/metrics'
  */
 export const metrics = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -225,7 +225,7 @@ metrics.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:12
+ * @see [serialized-closure]:2
  * @route '/metrics'
  */
 metrics.url = (options?: RouteQueryOptions) => {
@@ -233,7 +233,7 @@ metrics.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:12
+ * @see [serialized-closure]:2
  * @route '/metrics'
  */
 metrics.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -241,7 +241,7 @@ metrics.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/web.php:12
+ * @see [serialized-closure]:2
  * @route '/metrics'
  */
 metrics.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -250,7 +250,7 @@ metrics.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
     /**
- * @see routes/web.php:12
+ * @see [serialized-closure]:2
  * @route '/metrics'
  */
     const metricsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -259,7 +259,7 @@ metrics.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     })
 
             /**
- * @see routes/web.php:12
+ * @see [serialized-closure]:2
  * @route '/metrics'
  */
         metricsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -267,7 +267,7 @@ metrics.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
             method: 'get',
         })
             /**
- * @see routes/web.php:12
+ * @see [serialized-closure]:2
  * @route '/metrics'
  */
         metricsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -282,7 +282,7 @@ metrics.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     
     metrics.form = metricsForm
 /**
- * @see routes/web.php:38
+ * @see [serialized-closure]:2
  * @route '/'
  */
 export const home = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -296,7 +296,7 @@ home.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:38
+ * @see [serialized-closure]:2
  * @route '/'
  */
 home.url = (options?: RouteQueryOptions) => {
@@ -304,7 +304,7 @@ home.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:38
+ * @see [serialized-closure]:2
  * @route '/'
  */
 home.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -312,7 +312,7 @@ home.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/web.php:38
+ * @see [serialized-closure]:2
  * @route '/'
  */
 home.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -321,7 +321,7 @@ home.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
     /**
- * @see routes/web.php:38
+ * @see [serialized-closure]:2
  * @route '/'
  */
     const homeForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -330,7 +330,7 @@ home.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     })
 
             /**
- * @see routes/web.php:38
+ * @see [serialized-closure]:2
  * @route '/'
  */
         homeForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -338,7 +338,7 @@ home.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
             method: 'get',
         })
             /**
- * @see routes/web.php:38
+ * @see [serialized-closure]:2
  * @route '/'
  */
         homeForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -977,7 +977,7 @@ trainingPlacement.head = (options?: RouteQueryOptions): RouteDefinition<'head'> 
     
     trainingPlacement.form = trainingPlacementForm
 /**
- * @see routes/web.php:98
+ * @see [serialized-closure]:2
  * @route '/verify-account'
  */
 export const verifyAccount = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -991,7 +991,7 @@ verifyAccount.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:98
+ * @see [serialized-closure]:2
  * @route '/verify-account'
  */
 verifyAccount.url = (options?: RouteQueryOptions) => {
@@ -999,7 +999,7 @@ verifyAccount.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:98
+ * @see [serialized-closure]:2
  * @route '/verify-account'
  */
 verifyAccount.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1007,7 +1007,7 @@ verifyAccount.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/web.php:98
+ * @see [serialized-closure]:2
  * @route '/verify-account'
  */
 verifyAccount.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -1016,7 +1016,7 @@ verifyAccount.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
 })
 
     /**
- * @see routes/web.php:98
+ * @see [serialized-closure]:2
  * @route '/verify-account'
  */
     const verifyAccountForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1025,7 +1025,7 @@ verifyAccount.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
     })
 
             /**
- * @see routes/web.php:98
+ * @see [serialized-closure]:2
  * @route '/verify-account'
  */
         verifyAccountForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1033,7 +1033,7 @@ verifyAccount.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
             method: 'get',
         })
             /**
- * @see routes/web.php:98
+ * @see [serialized-closure]:2
  * @route '/verify-account'
  */
         verifyAccountForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1048,7 +1048,7 @@ verifyAccount.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
     
     verifyAccount.form = verifyAccountForm
 /**
- * @see routes/web.php:153
+ * @see [serialized-closure]:2
  * @route '/dashboard'
  */
 export const dashboard = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1062,7 +1062,7 @@ dashboard.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:153
+ * @see [serialized-closure]:2
  * @route '/dashboard'
  */
 dashboard.url = (options?: RouteQueryOptions) => {
@@ -1070,7 +1070,7 @@ dashboard.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:153
+ * @see [serialized-closure]:2
  * @route '/dashboard'
  */
 dashboard.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1078,7 +1078,7 @@ dashboard.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/web.php:153
+ * @see [serialized-closure]:2
  * @route '/dashboard'
  */
 dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -1087,7 +1087,7 @@ dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
     /**
- * @see routes/web.php:153
+ * @see [serialized-closure]:2
  * @route '/dashboard'
  */
     const dashboardForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1096,7 +1096,7 @@ dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     })
 
             /**
- * @see routes/web.php:153
+ * @see [serialized-closure]:2
  * @route '/dashboard'
  */
         dashboardForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1104,7 +1104,7 @@ dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
             method: 'get',
         })
             /**
- * @see routes/web.php:153
+ * @see [serialized-closure]:2
  * @route '/dashboard'
  */
         dashboardForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1119,7 +1119,7 @@ dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     
     dashboard.form = dashboardForm
 /**
- * @see routes/web.php:175
+ * @see [serialized-closure]:2
  * @route '/notifications'
  */
 export const notifications = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1133,7 +1133,7 @@ notifications.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:175
+ * @see [serialized-closure]:2
  * @route '/notifications'
  */
 notifications.url = (options?: RouteQueryOptions) => {
@@ -1141,7 +1141,7 @@ notifications.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:175
+ * @see [serialized-closure]:2
  * @route '/notifications'
  */
 notifications.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1149,7 +1149,7 @@ notifications.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/web.php:175
+ * @see [serialized-closure]:2
  * @route '/notifications'
  */
 notifications.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -1158,7 +1158,7 @@ notifications.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
 })
 
     /**
- * @see routes/web.php:175
+ * @see [serialized-closure]:2
  * @route '/notifications'
  */
     const notificationsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1167,7 +1167,7 @@ notifications.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
     })
 
             /**
- * @see routes/web.php:175
+ * @see [serialized-closure]:2
  * @route '/notifications'
  */
         notificationsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1175,7 +1175,7 @@ notifications.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
             method: 'get',
         })
             /**
- * @see routes/web.php:175
+ * @see [serialized-closure]:2
  * @route '/notifications'
  */
         notificationsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1190,7 +1190,7 @@ notifications.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
     
     notifications.form = notificationsForm
 /**
- * @see routes/web.php:383
+ * @see [serialized-closure]:2
  * @route '/notice-management'
  */
 export const noticeManagement = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1204,7 +1204,7 @@ noticeManagement.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:383
+ * @see [serialized-closure]:2
  * @route '/notice-management'
  */
 noticeManagement.url = (options?: RouteQueryOptions) => {
@@ -1212,7 +1212,7 @@ noticeManagement.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:383
+ * @see [serialized-closure]:2
  * @route '/notice-management'
  */
 noticeManagement.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1220,7 +1220,7 @@ noticeManagement.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
     method: 'get',
 })
 /**
- * @see routes/web.php:383
+ * @see [serialized-closure]:2
  * @route '/notice-management'
  */
 noticeManagement.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -1229,7 +1229,7 @@ noticeManagement.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
 })
 
     /**
- * @see routes/web.php:383
+ * @see [serialized-closure]:2
  * @route '/notice-management'
  */
     const noticeManagementForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1238,7 +1238,7 @@ noticeManagement.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
     })
 
             /**
- * @see routes/web.php:383
+ * @see [serialized-closure]:2
  * @route '/notice-management'
  */
         noticeManagementForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1246,7 +1246,7 @@ noticeManagement.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
             method: 'get',
         })
             /**
- * @see routes/web.php:383
+ * @see [serialized-closure]:2
  * @route '/notice-management'
  */
         noticeManagementForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1261,7 +1261,7 @@ noticeManagement.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
     
     noticeManagement.form = noticeManagementForm
 /**
- * @see routes/web.php:580
+ * @see [serialized-closure]:2
  * @route '/analytics'
  */
 export const analytics = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1275,7 +1275,7 @@ analytics.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:580
+ * @see [serialized-closure]:2
  * @route '/analytics'
  */
 analytics.url = (options?: RouteQueryOptions) => {
@@ -1283,7 +1283,7 @@ analytics.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:580
+ * @see [serialized-closure]:2
  * @route '/analytics'
  */
 analytics.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1291,7 +1291,7 @@ analytics.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/web.php:580
+ * @see [serialized-closure]:2
  * @route '/analytics'
  */
 analytics.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -1300,7 +1300,7 @@ analytics.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
     /**
- * @see routes/web.php:580
+ * @see [serialized-closure]:2
  * @route '/analytics'
  */
     const analyticsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1309,7 +1309,7 @@ analytics.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     })
 
             /**
- * @see routes/web.php:580
+ * @see [serialized-closure]:2
  * @route '/analytics'
  */
         analyticsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1317,7 +1317,7 @@ analytics.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
             method: 'get',
         })
             /**
- * @see routes/web.php:580
+ * @see [serialized-closure]:2
  * @route '/analytics'
  */
         analyticsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1332,7 +1332,7 @@ analytics.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     
     analytics.form = analyticsForm
 /**
- * @see routes/settings.php:48
+ * @see [serialized-closure]:2
  * @route '/settings/stream-form'
  */
 export const streamForm = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1346,7 +1346,7 @@ streamForm.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/settings.php:48
+ * @see [serialized-closure]:2
  * @route '/settings/stream-form'
  */
 streamForm.url = (options?: RouteQueryOptions) => {
@@ -1354,7 +1354,7 @@ streamForm.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/settings.php:48
+ * @see [serialized-closure]:2
  * @route '/settings/stream-form'
  */
 streamForm.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1362,7 +1362,7 @@ streamForm.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/settings.php:48
+ * @see [serialized-closure]:2
  * @route '/settings/stream-form'
  */
 streamForm.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -1371,7 +1371,7 @@ streamForm.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
     /**
- * @see routes/settings.php:48
+ * @see [serialized-closure]:2
  * @route '/settings/stream-form'
  */
     const streamFormForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1380,7 +1380,7 @@ streamForm.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     })
 
             /**
- * @see routes/settings.php:48
+ * @see [serialized-closure]:2
  * @route '/settings/stream-form'
  */
         streamFormForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1388,7 +1388,7 @@ streamForm.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
             method: 'get',
         })
             /**
- * @see routes/settings.php:48
+ * @see [serialized-closure]:2
  * @route '/settings/stream-form'
  */
         streamFormForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1403,7 +1403,7 @@ streamForm.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     
     streamForm.form = streamFormForm
 /**
- * @see routes/settings.php:53
+ * @see [serialized-closure]:2
  * @route '/settings/admission-setting'
  */
 export const admissionSetting = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1417,7 +1417,7 @@ admissionSetting.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/settings.php:53
+ * @see [serialized-closure]:2
  * @route '/settings/admission-setting'
  */
 admissionSetting.url = (options?: RouteQueryOptions) => {
@@ -1425,7 +1425,7 @@ admissionSetting.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/settings.php:53
+ * @see [serialized-closure]:2
  * @route '/settings/admission-setting'
  */
 admissionSetting.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1433,7 +1433,7 @@ admissionSetting.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
     method: 'get',
 })
 /**
- * @see routes/settings.php:53
+ * @see [serialized-closure]:2
  * @route '/settings/admission-setting'
  */
 admissionSetting.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -1442,7 +1442,7 @@ admissionSetting.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
 })
 
     /**
- * @see routes/settings.php:53
+ * @see [serialized-closure]:2
  * @route '/settings/admission-setting'
  */
     const admissionSettingForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1451,7 +1451,7 @@ admissionSetting.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
     })
 
             /**
- * @see routes/settings.php:53
+ * @see [serialized-closure]:2
  * @route '/settings/admission-setting'
  */
         admissionSettingForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1459,7 +1459,7 @@ admissionSetting.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
             method: 'get',
         })
             /**
- * @see routes/settings.php:53
+ * @see [serialized-closure]:2
  * @route '/settings/admission-setting'
  */
         admissionSettingForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1474,7 +1474,7 @@ admissionSetting.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
     
     admissionSetting.form = admissionSettingForm
 /**
- * @see routes/settings.php:56
+ * @see [serialized-closure]:2
  * @route '/settings/readmission-setting'
  */
 export const readmissionSetting = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1488,7 +1488,7 @@ readmissionSetting.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/settings.php:56
+ * @see [serialized-closure]:2
  * @route '/settings/readmission-setting'
  */
 readmissionSetting.url = (options?: RouteQueryOptions) => {
@@ -1496,7 +1496,7 @@ readmissionSetting.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/settings.php:56
+ * @see [serialized-closure]:2
  * @route '/settings/readmission-setting'
  */
 readmissionSetting.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1504,7 +1504,7 @@ readmissionSetting.get = (options?: RouteQueryOptions): RouteDefinition<'get'> =
     method: 'get',
 })
 /**
- * @see routes/settings.php:56
+ * @see [serialized-closure]:2
  * @route '/settings/readmission-setting'
  */
 readmissionSetting.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -1513,7 +1513,7 @@ readmissionSetting.head = (options?: RouteQueryOptions): RouteDefinition<'head'>
 })
 
     /**
- * @see routes/settings.php:56
+ * @see [serialized-closure]:2
  * @route '/settings/readmission-setting'
  */
     const readmissionSettingForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1522,7 +1522,7 @@ readmissionSetting.head = (options?: RouteQueryOptions): RouteDefinition<'head'>
     })
 
             /**
- * @see routes/settings.php:56
+ * @see [serialized-closure]:2
  * @route '/settings/readmission-setting'
  */
         readmissionSettingForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1530,7 +1530,7 @@ readmissionSetting.head = (options?: RouteQueryOptions): RouteDefinition<'head'>
             method: 'get',
         })
             /**
- * @see routes/settings.php:56
+ * @see [serialized-closure]:2
  * @route '/settings/readmission-setting'
  */
         readmissionSettingForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1545,7 +1545,7 @@ readmissionSetting.head = (options?: RouteQueryOptions): RouteDefinition<'head'>
     
     readmissionSetting.form = readmissionSettingForm
 /**
- * @see routes/settings.php:59
+ * @see [serialized-closure]:2
  * @route '/settings/admission-verification'
  */
 export const admissionVerification = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1559,7 +1559,7 @@ admissionVerification.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/settings.php:59
+ * @see [serialized-closure]:2
  * @route '/settings/admission-verification'
  */
 admissionVerification.url = (options?: RouteQueryOptions) => {
@@ -1567,7 +1567,7 @@ admissionVerification.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/settings.php:59
+ * @see [serialized-closure]:2
  * @route '/settings/admission-verification'
  */
 admissionVerification.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1575,7 +1575,7 @@ admissionVerification.get = (options?: RouteQueryOptions): RouteDefinition<'get'
     method: 'get',
 })
 /**
- * @see routes/settings.php:59
+ * @see [serialized-closure]:2
  * @route '/settings/admission-verification'
  */
 admissionVerification.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -1584,7 +1584,7 @@ admissionVerification.head = (options?: RouteQueryOptions): RouteDefinition<'hea
 })
 
     /**
- * @see routes/settings.php:59
+ * @see [serialized-closure]:2
  * @route '/settings/admission-verification'
  */
     const admissionVerificationForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1593,7 +1593,7 @@ admissionVerification.head = (options?: RouteQueryOptions): RouteDefinition<'hea
     })
 
             /**
- * @see routes/settings.php:59
+ * @see [serialized-closure]:2
  * @route '/settings/admission-verification'
  */
         admissionVerificationForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1601,7 +1601,7 @@ admissionVerification.head = (options?: RouteQueryOptions): RouteDefinition<'hea
             method: 'get',
         })
             /**
- * @see routes/settings.php:59
+ * @see [serialized-closure]:2
  * @route '/settings/admission-verification'
  */
         admissionVerificationForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1616,7 +1616,7 @@ admissionVerification.head = (options?: RouteQueryOptions): RouteDefinition<'hea
     
     admissionVerification.form = admissionVerificationForm
 /**
- * @see routes/settings.php:62
+ * @see [serialized-closure]:2
  * @route '/settings/student-verification'
  */
 export const studentVerification = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1630,7 +1630,7 @@ studentVerification.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/settings.php:62
+ * @see [serialized-closure]:2
  * @route '/settings/student-verification'
  */
 studentVerification.url = (options?: RouteQueryOptions) => {
@@ -1638,7 +1638,7 @@ studentVerification.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/settings.php:62
+ * @see [serialized-closure]:2
  * @route '/settings/student-verification'
  */
 studentVerification.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1646,7 +1646,7 @@ studentVerification.get = (options?: RouteQueryOptions): RouteDefinition<'get'> 
     method: 'get',
 })
 /**
- * @see routes/settings.php:62
+ * @see [serialized-closure]:2
  * @route '/settings/student-verification'
  */
 studentVerification.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -1655,7 +1655,7 @@ studentVerification.head = (options?: RouteQueryOptions): RouteDefinition<'head'
 })
 
     /**
- * @see routes/settings.php:62
+ * @see [serialized-closure]:2
  * @route '/settings/student-verification'
  */
     const studentVerificationForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1664,7 +1664,7 @@ studentVerification.head = (options?: RouteQueryOptions): RouteDefinition<'head'
     })
 
             /**
- * @see routes/settings.php:62
+ * @see [serialized-closure]:2
  * @route '/settings/student-verification'
  */
         studentVerificationForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1672,7 +1672,7 @@ studentVerification.head = (options?: RouteQueryOptions): RouteDefinition<'head'
             method: 'get',
         })
             /**
- * @see routes/settings.php:62
+ * @see [serialized-closure]:2
  * @route '/settings/student-verification'
  */
         studentVerificationForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1687,7 +1687,7 @@ studentVerification.head = (options?: RouteQueryOptions): RouteDefinition<'head'
     
     studentVerification.form = studentVerificationForm
 /**
- * @see routes/settings.php:65
+ * @see [serialized-closure]:2
  * @route '/settings/admission-certificate-head'
  */
 export const admissionCertificateHead = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1701,7 +1701,7 @@ admissionCertificateHead.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/settings.php:65
+ * @see [serialized-closure]:2
  * @route '/settings/admission-certificate-head'
  */
 admissionCertificateHead.url = (options?: RouteQueryOptions) => {
@@ -1709,7 +1709,7 @@ admissionCertificateHead.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/settings.php:65
+ * @see [serialized-closure]:2
  * @route '/settings/admission-certificate-head'
  */
 admissionCertificateHead.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1717,7 +1717,7 @@ admissionCertificateHead.get = (options?: RouteQueryOptions): RouteDefinition<'g
     method: 'get',
 })
 /**
- * @see routes/settings.php:65
+ * @see [serialized-closure]:2
  * @route '/settings/admission-certificate-head'
  */
 admissionCertificateHead.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -1726,7 +1726,7 @@ admissionCertificateHead.head = (options?: RouteQueryOptions): RouteDefinition<'
 })
 
     /**
- * @see routes/settings.php:65
+ * @see [serialized-closure]:2
  * @route '/settings/admission-certificate-head'
  */
     const admissionCertificateHeadForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1735,7 +1735,7 @@ admissionCertificateHead.head = (options?: RouteQueryOptions): RouteDefinition<'
     })
 
             /**
- * @see routes/settings.php:65
+ * @see [serialized-closure]:2
  * @route '/settings/admission-certificate-head'
  */
         admissionCertificateHeadForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1743,7 +1743,7 @@ admissionCertificateHead.head = (options?: RouteQueryOptions): RouteDefinition<'
             method: 'get',
         })
             /**
- * @see routes/settings.php:65
+ * @see [serialized-closure]:2
  * @route '/settings/admission-certificate-head'
  */
         admissionCertificateHeadForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1758,7 +1758,7 @@ admissionCertificateHead.head = (options?: RouteQueryOptions): RouteDefinition<'
     
     admissionCertificateHead.form = admissionCertificateHeadForm
 /**
- * @see routes/student.php:18
+ * @see [serialized-closure]:2
  * @route '/payment/success'
  */
 export const paymentSuccess = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1772,7 +1772,7 @@ paymentSuccess.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/student.php:18
+ * @see [serialized-closure]:2
  * @route '/payment/success'
  */
 paymentSuccess.url = (options?: RouteQueryOptions) => {
@@ -1780,7 +1780,7 @@ paymentSuccess.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/student.php:18
+ * @see [serialized-closure]:2
  * @route '/payment/success'
  */
 paymentSuccess.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1788,7 +1788,7 @@ paymentSuccess.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/student.php:18
+ * @see [serialized-closure]:2
  * @route '/payment/success'
  */
 paymentSuccess.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -1797,7 +1797,7 @@ paymentSuccess.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
 })
 
     /**
- * @see routes/student.php:18
+ * @see [serialized-closure]:2
  * @route '/payment/success'
  */
     const paymentSuccessForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1806,7 +1806,7 @@ paymentSuccess.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
     })
 
             /**
- * @see routes/student.php:18
+ * @see [serialized-closure]:2
  * @route '/payment/success'
  */
         paymentSuccessForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1814,7 +1814,7 @@ paymentSuccess.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
             method: 'get',
         })
             /**
- * @see routes/student.php:18
+ * @see [serialized-closure]:2
  * @route '/payment/success'
  */
         paymentSuccessForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1907,7 +1907,7 @@ apply.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     
     apply.form = applyForm
 /**
- * @see routes/public.php:26
+ * @see [serialized-closure]:2
  * @route '/track'
  */
 export const track = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1921,7 +1921,7 @@ track.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/public.php:26
+ * @see [serialized-closure]:2
  * @route '/track'
  */
 track.url = (options?: RouteQueryOptions) => {
@@ -1929,7 +1929,7 @@ track.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/public.php:26
+ * @see [serialized-closure]:2
  * @route '/track'
  */
 track.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1937,7 +1937,7 @@ track.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/public.php:26
+ * @see [serialized-closure]:2
  * @route '/track'
  */
 track.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -1946,7 +1946,7 @@ track.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
     /**
- * @see routes/public.php:26
+ * @see [serialized-closure]:2
  * @route '/track'
  */
     const trackForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1955,7 +1955,7 @@ track.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     })
 
             /**
- * @see routes/public.php:26
+ * @see [serialized-closure]:2
  * @route '/track'
  */
         trackForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1963,7 +1963,7 @@ track.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
             method: 'get',
         })
             /**
- * @see routes/public.php:26
+ * @see [serialized-closure]:2
  * @route '/track'
  */
         trackForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

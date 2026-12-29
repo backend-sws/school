@@ -44,13 +44,21 @@ class AttendanceController extends BaseController
 
         $query = LmsClass::query()
             ->where('institution_id', $institutionId)
+            ->where('status', 1)
             ->with(['stream:id,name,code', 'session:id,name,start_year,end_year'])
             ->withCount(['enrollments' => fn($q) => $q->where('role', 'student')->where('status', 'active')]);
 
         AcademicScopeService::scopeClassesForUser($query, $user, ['view_all_attendance', 'manage_all_attendance']);
 
-        if ($request->filled('session_id')) {
+        if ($request->filled('session_id') && $request->session_id !== 'all') {
             $query->where('session_id', (int) $request->session_id);
+        } elseif (!$request->filled('session_id')) {
+            $currentSessionId = \App\Models\Session::where('institution_id', $institutionId)
+                ->where('is_current', true)
+                ->value('id');
+            if ($currentSessionId) {
+                $query->where('session_id', $currentSessionId);
+            }
         }
 
         $perPage = $request->input('per_page', 50);

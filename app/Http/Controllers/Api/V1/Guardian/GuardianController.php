@@ -186,6 +186,9 @@ class GuardianController extends BaseController
         $isParentContext = $activeId !== (int) $user->id;
 
         return $this->success([
+            'user' => $user->toAuthUserArray(),
+            'role' => $user->activeRoleKey(),
+            'roles' => $user->resolveRolesWithContext()->values()->all(),
             'guardians' => $guardians,
             'active_student_id' => $isParentContext ? $activeId : null,
             'is_guardian' => $guardians->isNotEmpty(),

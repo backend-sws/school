@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../wayfinder'
 import email from './email'
 /**
- * @see routes/web.php:25
+ * @see [serialized-closure]:2
  * @route '/verify/id-card/{token}'
  */
 export const idCard = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -15,7 +15,7 @@ idCard.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:25
+ * @see [serialized-closure]:2
  * @route '/verify/id-card/{token}'
  */
 idCard.url = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -42,7 +42,7 @@ idCard.url = (args: { token: string | number } | [token: string | number ] | str
 }
 
 /**
- * @see routes/web.php:25
+ * @see [serialized-closure]:2
  * @route '/verify/id-card/{token}'
  */
 idCard.get = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -50,7 +50,7 @@ idCard.get = (args: { token: string | number } | [token: string | number ] | str
     method: 'get',
 })
 /**
- * @see routes/web.php:25
+ * @see [serialized-closure]:2
  * @route '/verify/id-card/{token}'
  */
 idCard.head = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -59,7 +59,7 @@ idCard.head = (args: { token: string | number } | [token: string | number ] | st
 })
 
     /**
- * @see routes/web.php:25
+ * @see [serialized-closure]:2
  * @route '/verify/id-card/{token}'
  */
     const idCardForm = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -68,7 +68,7 @@ idCard.head = (args: { token: string | number } | [token: string | number ] | st
     })
 
             /**
- * @see routes/web.php:25
+ * @see [serialized-closure]:2
  * @route '/verify/id-card/{token}'
  */
         idCardForm.get = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -76,7 +76,7 @@ idCard.head = (args: { token: string | number } | [token: string | number ] | st
             method: 'get',
         })
             /**
- * @see routes/web.php:25
+ * @see [serialized-closure]:2
  * @route '/verify/id-card/{token}'
  */
         idCardForm.head = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
