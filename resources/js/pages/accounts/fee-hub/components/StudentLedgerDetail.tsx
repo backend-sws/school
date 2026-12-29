@@ -440,17 +440,18 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
 
     const openAdHocModal = (row: any | null, editing: any | null = null) => {
         const defaultMonth = row?.month_key || matrix?.[0]?.month_key || new Date().toISOString().slice(0, 7);
-        const customParticulars = allParticulars.filter(p => !['Monthly Fee', 'Fees', 'Tuition', 'Tuition Fee'].includes(p));
-        const isOther = editing?.target_column === "other";
-        const isExisting = editing && customParticulars.includes(editing?.name);
+        const editableParticulars = Array.from(new Set([...allParticulars, "Tuition Fee", "Monthly Fee", "Transport", "Hostel & Mess", "Admission"]));
+        const targetRaw = editing?.target_column ? String(editing.target_column) : "";
+        const isOther = targetRaw.toLowerCase() === "other";
+        const isExisting = Boolean(editing && !isOther && targetRaw !== "" && targetRaw.toLowerCase() !== "custom");
 
         setAdHocModal({
             open: true,
             row,
             editing,
-            targetColumn: isOther ? "other" : (isExisting ? "existing" : "other"),
+            targetColumn: isOther || !editing ? "other" : (isExisting ? "existing" : "custom"),
             customColumnName: editing && !isOther && !isExisting ? editing.name : "",
-            existingColumnName: editing?.name || (customParticulars[0] ?? ""),
+            existingColumnName: targetRaw || (editableParticulars[0] ?? ""),
             monthScope: "single",
             selectedMonths: [defaultMonth],
         });
@@ -476,7 +477,16 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
             targetCol = "other";
             if (!finalName) finalName = "Other Charge";
         } else if (adHocModal.targetColumn === "existing") {
-            finalName = adHocModal.existingColumnName || finalName;
+            const chosen = adHocModal.existingColumnName || finalName;
+            const lowerChosen = chosen.toLowerCase();
+            targetCol = lowerChosen === "transport"
+                ? "transport"
+                : lowerChosen === "hostel & mess" || lowerChosen === "hostel"
+                ? "hostel"
+                : lowerChosen === "admission"
+                ? "admission"
+                : chosen;
+            if (!finalName) finalName = chosen;
         } else {
             finalName = adHocModal.customColumnName.trim() || finalName;
         }
@@ -583,7 +593,9 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
         return names.length > 0 ? names : ["Fees"];
     })();
 
-    const customParticulars = allParticulars.filter(p => !['Monthly Fee', 'Fees', 'Tuition', 'Tuition Fee'].includes(p));
+    const existingColumnChoices = Array.from(
+        new Set([...allParticulars, "Transport", "Hostel & Mess", "Admission"].filter(Boolean))
+    );
 
     const visibleMetrics = admissionSummary
         ? ADMISSION_METRICS.filter(m => !m.conditionalOnPositive || Number(admissionSummary?.[m.field] ?? 0) > 0)
@@ -1585,26 +1597,47 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
                                                     of={allParticulars}
                                                     keyExtractor={(pName) => pName}
                                                     render={(pName) => {
-                                                        const ep = (row.expected_particulars || []).find((ep: any) => ep.name === pName);
-                                                        const isFallbackFees = pName === "Fees" && allParticulars.length === 1 && !ep;
+                                                        const matchingEps = (row.expected_particulars || []).filter((ep: any) => ep.name === pName);
+                                                        const ep = matchingEps[0];
+                                                        const sumMatching = matchingEps.reduce((acc: number, item: any) => acc + Number(item.amount ?? 0), 0);
+                                                        const adHocAdditions: any[] = matchingEps.flatMap((item: any) => item.ad_hoc_additions || []);
+                                                        const isFallbackFees = pName === "Fees" && allParticulars.length === 1 && matchingEps.length === 0;
                                                         const fallbackAcademicFee = Math.max(
                                                             0,
                                                             Number(row.monthly_total ?? 0) - 
                                                             (row.admission_fee > 0 ? 0 : Number(row.transport_fee ?? 0)) - 
                                                             (row.admission_fee > 0 ? 0 : Number(row.hostel_fee ?? 0))
                                                         );
-                                                        const pValue = ep?.amount ?? (isFallbackFees ? fallbackAcademicFee : 0);
-                                                        const isAdHoc = ep?.type === "ad_hoc";
+                                                        const pValue = matchingEps.length > 0 ? sumMatching : (isFallbackFees ? fallbackAcademicFee : 0);
+                                                        const isAdHoc = matchingEps.length > 0 && matchingEps.every((item: any) => item.type === "ad_hoc");
                                                         const isMonthlyFee = pName.toLowerCase().includes("monthly") || pName.toLowerCase() === "fees" || pName.toLowerCase() === "tuition" || pName.toLowerCase() === "tuition fee";
 
                                                         return (
-                                                            <TableCell className={cn("text-right py-4 tabular-nums text-sm font-medium border-r border-b opacity-70", pValue < 0 && "text-emerald-600 font-bold opacity-100")}>
+                                                            <TableCell className={cn("text-right py-4 tabular-nums text-sm font-medium border-r border-b opacity-70", (pValue < 0 || adHocAdditions.length > 0) && "opacity-100", pValue < 0 && "text-emerald-600 font-bold")}>
                                                                 {pValue !== 0 ? (
                                                                     isMonthlyFee && !isStudentPortal ? (
                                                                         <div className="inline-flex items-center justify-end gap-1.5 group/monthly">
                                                                             <span className={cn("font-semibold", ep?.is_overridden ? "text-violet-700 font-bold" : "text-foreground")}>
                                                                                 {formatCurrency(pValue)}
                                                                             </span>
+                                                                            {adHocAdditions.length > 0 && (
+                                                                                <Tooltip>
+                                                                                    <TooltipTrigger asChild>
+                                                                                        <Badge variant="outline" className="text-[9px] px-1 py-0 h-4 border-primary/40 text-primary cursor-help">
+                                                                                            +{adHocAdditions.length}
+                                                                                        </Badge>
+                                                                                    </TooltipTrigger>
+                                                                                    <TooltipContent side="top" className="max-w-xs p-2.5 space-y-1 bg-popover text-popover-foreground border shadow-xl text-xs">
+                                                                                        <p className="font-bold border-b pb-1">Added to {pName}</p>
+                                                                                        {adHocAdditions.map((ad: any) => (
+                                                                                            <div key={ad.id} className="flex items-center justify-between gap-3">
+                                                                                                <span className="truncate">{ad.name}</span>
+                                                                                                <span className="font-mono font-bold">+{formatCurrency(ad.amount)}</span>
+                                                                                            </div>
+                                                                                        ))}
+                                                                                    </TooltipContent>
+                                                                                </Tooltip>
+                                                                            )}
                                                                             {ep?.is_overridden && (
                                                                                 <Tooltip>
                                                                                     <TooltipTrigger asChild>
@@ -1689,7 +1722,27 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
                                                                             )}
                                                                         </div>
                                                                     ) : (
-                                                                        pValue > 0 ? formatCurrency(pValue) : `-${formatCurrency(Math.abs(pValue))}`
+                                                                        <div className="inline-flex items-center justify-end gap-1">
+                                                                            <span>{pValue > 0 ? formatCurrency(pValue) : `-${formatCurrency(Math.abs(pValue))}`}</span>
+                                                                            {adHocAdditions.length > 0 && (
+                                                                                <Tooltip>
+                                                                                    <TooltipTrigger asChild>
+                                                                                        <Badge variant="outline" className="text-[9px] px-1 py-0 h-4 border-primary/40 text-primary cursor-help">
+                                                                                            +{adHocAdditions.length}
+                                                                                        </Badge>
+                                                                                    </TooltipTrigger>
+                                                                                    <TooltipContent side="top" className="max-w-xs p-2.5 space-y-1 bg-popover text-popover-foreground border shadow-xl text-xs">
+                                                                                        <p className="font-bold border-b pb-1">Added to {pName}</p>
+                                                                                        {adHocAdditions.map((ad: any) => (
+                                                                                            <div key={ad.id} className="flex items-center justify-between gap-3">
+                                                                                                <span className="truncate">{ad.name}</span>
+                                                                                                <span className="font-mono font-bold">+{formatCurrency(ad.amount)}</span>
+                                                                                            </div>
+                                                                                        ))}
+                                                                                    </TooltipContent>
+                                                                                </Tooltip>
+                                                                            )}
+                                                                        </div>
                                                                     )
                                                                 ) : "—"}
                                                             </TableCell>
@@ -2001,8 +2054,10 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
                                             render={(pName) => (
                                                 <TableCell className="text-right py-4 tabular-nums text-sm font-bold border-r border-b">
                                                     {formatCurrency(matrix.reduce((sum: number, row: any) => {
-                                                        const ep = (row.expected_particulars || []).find((ep: any) => ep.name === pName);
-                                                        return sum + (ep?.amount ?? 0);
+                                                        const rowSum = (row.expected_particulars || [])
+                                                            .filter((ep: any) => ep.name === pName)
+                                                            .reduce((s: number, ep: any) => s + Number(ep.amount ?? 0), 0);
+                                                        return sum + rowSum;
                                                     }, 0))}
                                                 </TableCell>
                                             )}
@@ -2035,8 +2090,10 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
                                                     return sum + matrix.reduce((s: number, r: any) => s + Number(r[c.rowField!] ?? 0), 0);
                                                 }, 0) + allParticulars.reduce((sum: number, pName: string) => {
                                                     return sum + matrix.reduce((s: number, r: any) => {
-                                                        const ep = (r.expected_particulars || []).find((ep: any) => ep.name === pName);
-                                                        return s + (ep?.amount ?? 0);
+                                                        const rowSum = (r.expected_particulars || [])
+                                                            .filter((ep: any) => ep.name === pName)
+                                                            .reduce((ps: number, ep: any) => ps + Number(ep.amount ?? 0), 0);
+                                                        return s + rowSum;
                                                     }, 0);
                                                 }, 0) + matrix.reduce((s: number, r: any) => s + Number(r.late_fee ?? 0), 0);
                                                 const totalDiscountSum = matrix.reduce((sum: number, r: any) => sum + Number(r.discount ?? 0), 0);
@@ -2278,7 +2335,7 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
                                         </div>
                                     </label>
 
-                                    {customParticulars.length > 0 && (
+                                    {existingColumnChoices.length > 0 && (
                                         <label className={cn(
                                             "flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all",
                                             adHocModal.targetColumn === "existing"
@@ -2288,21 +2345,21 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
                                             <RadioGroupItem value="existing" className="mt-0.5 text-violet-600" />
                                             <div className="space-y-1.5 w-full">
                                                 <div className="text-xs font-bold text-foreground">
-                                                    Add into existing custom column
+                                                    Add into existing column
                                                 </div>
                                                 <p className="text-[11px] text-muted-foreground leading-snug">
                                                     Merges this charge into an already existing fee column.
                                                 </p>
                                                 {adHocModal.targetColumn === "existing" && (
                                                     <Select
-                                                        value={adHocModal.existingColumnName || customParticulars[0]}
+                                                        value={adHocModal.existingColumnName || existingColumnChoices[0]}
                                                         onValueChange={v => setAdHocModal(m => ({ ...m, existingColumnName: v }))}
                                                     >
                                                         <SelectTrigger className="h-8 text-xs bg-background">
                                                             <SelectValue placeholder="Select column" />
                                                         </SelectTrigger>
                                                         <SelectContent>
-                                                            {customParticulars.map(cp => (
+                                                            {existingColumnChoices.map(cp => (
                                                                 <SelectItem key={cp} value={cp}>{cp}</SelectItem>
                                                             ))}
                                                         </SelectContent>

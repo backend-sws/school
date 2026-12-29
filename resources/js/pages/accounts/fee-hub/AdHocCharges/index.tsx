@@ -12,6 +12,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { AsyncSelectField } from "@/components/shared/AsyncSelectField";
@@ -62,6 +63,8 @@ export default function AdHocCharges({ auth }: any) {
   const shouldAutoSelectAll = useRef(true);
 
   const [chargeName, setChargeName] = useState("");
+  const [columnMode, setColumnMode] = useState<"other" | "existing" | "new">("other");
+  const [targetColumn, setTargetColumn] = useState<string>("");
   const [chargeAmount, setChargeAmount] = useState("");
   const currentMonthKey = `${new Date().getFullYear()}-${(new Date().getMonth() + 1).toString().padStart(2, '0')}`;
   const [selectedMonths, setSelectedMonths] = useState<string[]>([currentMonthKey]);
@@ -292,6 +295,14 @@ export default function AdHocCharges({ auth }: any) {
 
   const batches: any[] = batchesData?.batches || [];
   const chargeNames: string[] = batchesData?.charge_names || [];
+  const existingColumns: { value: string; label: string; group?: string }[] = batchesData?.existing_columns || [];
+
+  useEffect(() => {
+    if (!targetColumn && existingColumns.length > 0) {
+      const preferred = existingColumns.find((c) => c.group === "Fee Particulars") || existingColumns[0];
+      setTargetColumn(preferred.value);
+    }
+  }, [existingColumns, targetColumn]);
 
   const totalBatchesCount = batches.length;
   const totalStudentsCharged = useMemo(() => {
@@ -441,11 +452,18 @@ export default function AdHocCharges({ auth }: any) {
   const submitMutation = useMutation({
     mutationFn: async () => {
       const sortedMonths = [...selectedMonths].sort();
+      const resolvedTargetColumn =
+        columnMode === "other"
+          ? "other"
+          : columnMode === "existing"
+          ? targetColumn || "other"
+          : null;
       const payload = {
         institution_id: institutionId,
         target_type: targetScope,
         user_ids: Array.from(selectedStudents),
-        name: chargeName,
+        name: chargeName.trim() || resolvedTargetColumn || "Ad-Hoc Charge",
+        target_column: resolvedTargetColumn,
         amount: Number(chargeAmount),
         for_month: sortedMonths[0],
         months: sortedMonths,
@@ -482,6 +500,10 @@ export default function AdHocCharges({ auth }: any) {
     }
     if (selectedMonths.length === 0) {
       toast.error("Please select at least one month.");
+      return;
+    }
+    if (columnMode === "existing" && !targetColumn) {
+      toast.error("Please select an existing ledger column.");
       return;
     }
     submitMutation.mutate();
@@ -555,11 +577,92 @@ export default function AdHocCharges({ auth }: any) {
                     </div>
 
                     <div className="space-y-2">
-                      <Label className={PREMIUM_LABEL_CLASSES}>Charge Name</Label>
+                      <Label className={PREMIUM_LABEL_CLASSES}>Ledger Column Placement</Label>
+                      <RadioGroup
+                        value={columnMode}
+                        onValueChange={(val: "other" | "existing" | "new") => setColumnMode(val)}
+                        className="grid grid-cols-1 gap-1.5"
+                      >
+                        <label
+                          className={cn(
+                            "flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-all",
+                            columnMode === "other"
+                              ? "border-primary bg-primary/5"
+                              : "border-border/70 hover:bg-muted/40"
+                          )}
+                        >
+                          <RadioGroupItem value="other" className="mt-0.5" />
+                          <div className="space-y-0.5">
+                            <div className="text-xs font-bold flex items-center gap-1.5">
+                              <span>Add in &quot;Other&quot; Column</span>
+                              <Badge variant="secondary" className="text-[9px] px-1.5 py-0">No New Column</Badge>
+                            </div>
+                            <p className="text-[11px] text-muted-foreground leading-snug">
+                              Merges into existing Other column with charge description.
+                            </p>
+                          </div>
+                        </label>
+
+                        {existingColumns.length > 0 && (
+                          <label
+                            className={cn(
+                              "flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-all",
+                              columnMode === "existing"
+                                ? "border-primary bg-primary/5"
+                                : "border-border/70 hover:bg-muted/40"
+                            )}
+                          >
+                            <RadioGroupItem value="existing" className="mt-0.5" />
+                            <div className="space-y-1.5 w-full min-w-0">
+                              <div className="text-xs font-bold">Add into Existing Column</div>
+                              <p className="text-[11px] text-muted-foreground leading-snug">
+                                Adds amount directly into a selected ledger column.
+                              </p>
+                              {columnMode === "existing" && (
+                                <Select value={targetColumn} onValueChange={setTargetColumn}>
+                                  <SelectTrigger className={cn(PREMIUM_INPUT_CLASSES, "h-8 text-xs bg-background")}>
+                                    <SelectValue placeholder="Choose existing column..." />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    {existingColumns.map((col) => (
+                                      <SelectItem key={col.value} value={col.value} className="text-xs">
+                                        {col.label}
+                                      </SelectItem>
+                                    ))}
+                                  </SelectContent>
+                                </Select>
+                              )}
+                            </div>
+                          </label>
+                        )}
+
+                        <label
+                          className={cn(
+                            "flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-all",
+                            columnMode === "new"
+                              ? "border-primary bg-primary/5"
+                              : "border-border/70 hover:bg-muted/40"
+                          )}
+                        >
+                          <RadioGroupItem value="new" className="mt-0.5" />
+                          <div className="space-y-0.5">
+                            <div className="text-xs font-bold">Create New Column</div>
+                            <p className="text-[11px] text-muted-foreground leading-snug">
+                              Creates a separate column header in ledger using Charge Name.
+                            </p>
+                          </div>
+                        </label>
+                      </RadioGroup>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label className={PREMIUM_LABEL_CLASSES}>
+                        {columnMode === "new" ? "Charge / New Column Name" : "Charge Name / Description"}
+                      </Label>
                       <Input 
                         value={chargeName} 
                         onChange={e => setChargeName(e.target.value)} 
-                        placeholder="e.g. Annual Function Fee" 
+                        placeholder={columnMode === "new" ? "e.g. Annual Function Fee" : "e.g. Exam Fine / Lab Charge"} 
                         autoComplete="off"
                         required 
                         className={PREMIUM_INPUT_CLASSES}
@@ -1113,9 +1216,12 @@ export default function AdHocCharges({ auth }: any) {
                         {batches.map((b, idx) => (
                           <TableRow key={idx} className="hover:bg-muted/30">
                             <TableCell>
-                              <div className="font-bold text-sm text-foreground flex items-center gap-2">
+                              <div className="font-bold text-sm text-foreground flex items-center gap-2 flex-wrap">
                                 <span className="size-2 rounded-full bg-primary shrink-0" />
                                 <span>{b.name}</span>
+                                <Badge variant="secondary" className="text-[10px] font-semibold px-1.5 py-0">
+                                  {b.target_column ? `→ ${b.target_column}` : "New Column"}
+                                </Badge>
                               </div>
                             </TableCell>
                             <TableCell>
@@ -1446,7 +1552,12 @@ export default function AdHocCharges({ auth }: any) {
                                 </div>
                               </TableCell>
                               <TableCell>
-                                <div className="font-medium text-sm text-primary">{log.name}</div>
+                                <div className="flex items-center gap-1.5 flex-wrap">
+                                  <span className="font-medium text-sm text-primary">{log.name}</span>
+                                  <Badge variant="outline" className="text-[10px] px-1.5 py-0">
+                                    {log.target_column ? `→ ${log.target_column}` : "New Column"}
+                                  </Badge>
+                                </div>
                                 {log.remarks && <div className="text-xs text-muted-foreground">{log.remarks}</div>}
                               </TableCell>
                               <TableCell>

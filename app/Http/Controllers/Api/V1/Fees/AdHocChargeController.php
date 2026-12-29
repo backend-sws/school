@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1\Fees;
 
 use App\Http\Controllers\Controller;
+use App\Models\FeeType;
 use App\Models\StudentAdHocCharge;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -114,6 +115,7 @@ class AdHocChargeController extends Controller
             ->where('institution_id', $institutionId)
             ->selectRaw('
                 name,
+                target_column,
                 amount,
                 for_month,
                 DATE(created_at) as assignment_date,
@@ -122,13 +124,14 @@ class AdHocChargeController extends Controller
                 SUM(amount) as total_amount,
                 MIN(created_at) as created_at
             ')
-            ->groupBy('name', 'amount', 'for_month', 'assignment_date', 'created_by')
+            ->groupBy('name', 'target_column', 'amount', 'for_month', 'assignment_date', 'created_by')
             ->orderByDesc('created_at')
             ->get()
             ->map(function ($b) {
                 $creator = $b->created_by ? User::find($b->created_by) : null;
                 return [
                     'name' => $b->name,
+                    'target_column' => $b->target_column,
                     'amount' => (float) $b->amount,
                     'for_month' => $b->for_month,
                     'assignment_date' => $b->assignment_date,
@@ -145,9 +148,45 @@ class AdHocChargeController extends Controller
             ->filter()
             ->values();
 
+        // Build existing ledger column options (static columns + configured fee types + past dedicated columns)
+        $feeTypeColumns = FeeType::where('institution_id', $institutionId)
+            ->orderBy('name')
+            ->pluck('name')
+            ->filter()
+            ->values()
+            ->all();
+
+        $customAdHocColumns = StudentAdHocCharge::where('institution_id', $institutionId)
+            ->where(function ($q) {
+                $q->whereNull('target_column')
+                  ->orWhereNotIn(DB::raw('LOWER(target_column)'), ['other', 'transport', 'hostel', 'admission']);
+            })
+            ->distinct()
+            ->pluck('name')
+            ->filter()
+            ->values()
+            ->all();
+
+        $dynamicColumns = collect(array_merge(['Monthly Fee', 'Tuition Fee'], $feeTypeColumns, $customAdHocColumns))
+            ->map(fn($c) => trim((string) $c))
+            ->filter()
+            ->unique(fn($c) => strtolower($c))
+            ->values()
+            ->map(fn($c) => ['value' => $c, 'label' => $c, 'group' => 'Fee Particulars'])
+            ->all();
+
+        $staticColumns = [
+            ['value' => 'transport', 'label' => 'Transport (Existing Column)', 'group' => 'Standard Columns'],
+            ['value' => 'hostel', 'label' => 'Hostel & Mess (Existing Column)', 'group' => 'Standard Columns'],
+            ['value' => 'admission', 'label' => 'Admission (Existing Column)', 'group' => 'Standard Columns'],
+        ];
+
+        $existingColumns = array_merge($staticColumns, $dynamicColumns);
+
         return response()->json([
             'batches' => $batches,
             'charge_names' => $chargeNames,
+            'existing_columns' => $existingColumns,
         ]);
     }
 

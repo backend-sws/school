@@ -5472,7 +5472,7 @@ rPvKLCu0kQYX3MVZ.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
  * @see app/Http/Controllers/Api/V1/Admission/ApplicationController.php:1596
  * @route '/api/v1/applications/{application}/process'
  */
-export const icY5HWkPuyc9PIte = (args: { application: string | number | { id: string | number } } | [application: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const icY5HWkPuyc9PIte = (args: { application: number | { id: number } } | [application: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: icY5HWkPuyc9PIte.url(args, options),
     method: 'post',
 })
@@ -5487,7 +5487,7 @@ icY5HWkPuyc9PIte.definition = {
  * @see app/Http/Controllers/Api/V1/Admission/ApplicationController.php:1596
  * @route '/api/v1/applications/{application}/process'
  */
-icY5HWkPuyc9PIte.url = (args: { application: string | number | { id: string | number } } | [application: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+icY5HWkPuyc9PIte.url = (args: { application: number | { id: number } } | [application: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { application: args }
     }
@@ -5520,7 +5520,7 @@ icY5HWkPuyc9PIte.url = (args: { application: string | number | { id: string | nu
  * @see app/Http/Controllers/Api/V1/Admission/ApplicationController.php:1596
  * @route '/api/v1/applications/{application}/process'
  */
-icY5HWkPuyc9PIte.post = (args: { application: string | number | { id: string | number } } | [application: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+icY5HWkPuyc9PIte.post = (args: { application: number | { id: number } } | [application: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: icY5HWkPuyc9PIte.url(args, options),
     method: 'post',
 })
@@ -5530,7 +5530,7 @@ icY5HWkPuyc9PIte.post = (args: { application: string | number | { id: string | n
  * @see app/Http/Controllers/Api/V1/Admission/ApplicationController.php:1596
  * @route '/api/v1/applications/{application}/process'
  */
-    const icY5HWkPuyc9PIteForm = (args: { application: string | number | { id: string | number } } | [application: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const icY5HWkPuyc9PIteForm = (args: { application: number | { id: number } } | [application: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: icY5HWkPuyc9PIte.url(args, options),
         method: 'post',
     })
@@ -5540,7 +5540,7 @@ icY5HWkPuyc9PIte.post = (args: { application: string | number | { id: string | n
  * @see app/Http/Controllers/Api/V1/Admission/ApplicationController.php:1596
  * @route '/api/v1/applications/{application}/process'
  */
-        icY5HWkPuyc9PIteForm.post = (args: { application: string | number | { id: string | number } } | [application: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        icY5HWkPuyc9PIteForm.post = (args: { application: number | { id: number } } | [application: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: icY5HWkPuyc9PIte.url(args, options),
             method: 'post',
         })
@@ -5551,7 +5551,7 @@ icY5HWkPuyc9PIte.post = (args: { application: string | number | { id: string | n
  * @see app/Http/Controllers/Api/V1/Admission/ApplicationController.php:1666
  * @route '/api/v1/applications/{application}/record-payment'
  */
-export const bXaBMBvKjC5Dzd5d = (args: { application: string | number | { id: string | number } } | [application: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const bXaBMBvKjC5Dzd5d = (args: { application: number | { id: number } } | [application: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: bXaBMBvKjC5Dzd5d.url(args, options),
     method: 'post',
 })
@@ -5566,7 +5566,7 @@ bXaBMBvKjC5Dzd5d.definition = {
  * @see app/Http/Controllers/Api/V1/Admission/ApplicationController.php:1666
  * @route '/api/v1/applications/{application}/record-payment'
  */
-bXaBMBvKjC5Dzd5d.url = (args: { application: string | number | { id: string | number } } | [application: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+bXaBMBvKjC5Dzd5d.url = (args: { application: number | { id: number } } | [application: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { application: args }
     }
@@ -5599,7 +5599,7 @@ bXaBMBvKjC5Dzd5d.url = (args: { application: string | number | { id: string | nu
  * @see app/Http/Controllers/Api/V1/Admission/ApplicationController.php:1666
  * @route '/api/v1/applications/{application}/record-payment'
  */
-bXaBMBvKjC5Dzd5d.post = (args: { application: string | number | { id: string | number } } | [application: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+bXaBMBvKjC5Dzd5d.post = (args: { application: number | { id: number } } | [application: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: bXaBMBvKjC5Dzd5d.url(args, options),
     method: 'post',
 })
@@ -5609,7 +5609,7 @@ bXaBMBvKjC5Dzd5d.post = (args: { application: string | number | { id: string | n
  * @see app/Http/Controllers/Api/V1/Admission/ApplicationController.php:1666
  * @route '/api/v1/applications/{application}/record-payment'
  */
-    const bXaBMBvKjC5Dzd5dForm = (args: { application: string | number | { id: string | number } } | [application: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const bXaBMBvKjC5Dzd5dForm = (args: { application: number | { id: number } } | [application: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: bXaBMBvKjC5Dzd5d.url(args, options),
         method: 'post',
     })
@@ -5619,7 +5619,7 @@ bXaBMBvKjC5Dzd5d.post = (args: { application: string | number | { id: string | n
  * @see app/Http/Controllers/Api/V1/Admission/ApplicationController.php:1666
  * @route '/api/v1/applications/{application}/record-payment'
  */
-        bXaBMBvKjC5Dzd5dForm.post = (args: { application: string | number | { id: string | number } } | [application: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        bXaBMBvKjC5Dzd5dForm.post = (args: { application: number | { id: number } } | [application: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: bXaBMBvKjC5Dzd5d.url(args, options),
             method: 'post',
         })
@@ -7420,7 +7420,7 @@ z4YzRpg4rEoI9GnO.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =
  * @see app/Http/Controllers/Api/V1/Admission/PromotionController.php:121
  * @route '/api/v1/promotions/{transition}/rollback'
  */
-export const js59C0ssGrb7J39n = (args: { transition: string | number | { id: string | number } } | [transition: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const js59C0ssGrb7J39n = (args: { transition: number | { id: number } } | [transition: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: js59C0ssGrb7J39n.url(args, options),
     method: 'post',
 })
@@ -7435,7 +7435,7 @@ js59C0ssGrb7J39n.definition = {
  * @see app/Http/Controllers/Api/V1/Admission/PromotionController.php:121
  * @route '/api/v1/promotions/{transition}/rollback'
  */
-js59C0ssGrb7J39n.url = (args: { transition: string | number | { id: string | number } } | [transition: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+js59C0ssGrb7J39n.url = (args: { transition: number | { id: number } } | [transition: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { transition: args }
     }
@@ -7468,7 +7468,7 @@ js59C0ssGrb7J39n.url = (args: { transition: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Admission/PromotionController.php:121
  * @route '/api/v1/promotions/{transition}/rollback'
  */
-js59C0ssGrb7J39n.post = (args: { transition: string | number | { id: string | number } } | [transition: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+js59C0ssGrb7J39n.post = (args: { transition: number | { id: number } } | [transition: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: js59C0ssGrb7J39n.url(args, options),
     method: 'post',
 })
@@ -7478,7 +7478,7 @@ js59C0ssGrb7J39n.post = (args: { transition: string | number | { id: string | nu
  * @see app/Http/Controllers/Api/V1/Admission/PromotionController.php:121
  * @route '/api/v1/promotions/{transition}/rollback'
  */
-    const js59C0ssGrb7J39nForm = (args: { transition: string | number | { id: string | number } } | [transition: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const js59C0ssGrb7J39nForm = (args: { transition: number | { id: number } } | [transition: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: js59C0ssGrb7J39n.url(args, options),
         method: 'post',
     })
@@ -7488,7 +7488,7 @@ js59C0ssGrb7J39n.post = (args: { transition: string | number | { id: string | nu
  * @see app/Http/Controllers/Api/V1/Admission/PromotionController.php:121
  * @route '/api/v1/promotions/{transition}/rollback'
  */
-        js59C0ssGrb7J39nForm.post = (args: { transition: string | number | { id: string | number } } | [transition: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        js59C0ssGrb7J39nForm.post = (args: { transition: number | { id: number } } | [transition: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: js59C0ssGrb7J39n.url(args, options),
             method: 'post',
         })
@@ -7964,7 +7964,7 @@ irqVyKFMhJgZma0z.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =
  * @see app/Http/Controllers/Api/V1/Admission/ReadmissionController.php:363
  * @route '/api/v1/readmissions/{transition}/rollback'
  */
-export const mKM191GxZ7HD1K5I = (args: { transition: string | number | { id: string | number } } | [transition: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const mKM191GxZ7HD1K5I = (args: { transition: number | { id: number } } | [transition: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: mKM191GxZ7HD1K5I.url(args, options),
     method: 'post',
 })
@@ -7979,7 +7979,7 @@ mKM191GxZ7HD1K5I.definition = {
  * @see app/Http/Controllers/Api/V1/Admission/ReadmissionController.php:363
  * @route '/api/v1/readmissions/{transition}/rollback'
  */
-mKM191GxZ7HD1K5I.url = (args: { transition: string | number | { id: string | number } } | [transition: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+mKM191GxZ7HD1K5I.url = (args: { transition: number | { id: number } } | [transition: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { transition: args }
     }
@@ -8012,7 +8012,7 @@ mKM191GxZ7HD1K5I.url = (args: { transition: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Admission/ReadmissionController.php:363
  * @route '/api/v1/readmissions/{transition}/rollback'
  */
-mKM191GxZ7HD1K5I.post = (args: { transition: string | number | { id: string | number } } | [transition: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+mKM191GxZ7HD1K5I.post = (args: { transition: number | { id: number } } | [transition: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: mKM191GxZ7HD1K5I.url(args, options),
     method: 'post',
 })
@@ -8022,7 +8022,7 @@ mKM191GxZ7HD1K5I.post = (args: { transition: string | number | { id: string | nu
  * @see app/Http/Controllers/Api/V1/Admission/ReadmissionController.php:363
  * @route '/api/v1/readmissions/{transition}/rollback'
  */
-    const mKM191GxZ7HD1K5IForm = (args: { transition: string | number | { id: string | number } } | [transition: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const mKM191GxZ7HD1K5IForm = (args: { transition: number | { id: number } } | [transition: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: mKM191GxZ7HD1K5I.url(args, options),
         method: 'post',
     })
@@ -8032,7 +8032,7 @@ mKM191GxZ7HD1K5I.post = (args: { transition: string | number | { id: string | nu
  * @see app/Http/Controllers/Api/V1/Admission/ReadmissionController.php:363
  * @route '/api/v1/readmissions/{transition}/rollback'
  */
-        mKM191GxZ7HD1K5IForm.post = (args: { transition: string | number | { id: string | number } } | [transition: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        mKM191GxZ7HD1K5IForm.post = (args: { transition: number | { id: number } } | [transition: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: mKM191GxZ7HD1K5I.url(args, options),
             method: 'post',
         })
@@ -8121,7 +8121,7 @@ O67DexgruJXVZjWk.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
  * @see app/Http/Controllers/Api/V1/Fees/StudentLedgerController.php:642
  * @route '/api/v1/fees/ledger/download-receipt/{payment}'
  */
-export const HrNm1XEZYi66rV0P = (args: { payment: string | number | { id: string | number } } | [payment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const HrNm1XEZYi66rV0P = (args: { payment: number | { id: number } } | [payment: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: HrNm1XEZYi66rV0P.url(args, options),
     method: 'get',
 })
@@ -8136,7 +8136,7 @@ HrNm1XEZYi66rV0P.definition = {
  * @see app/Http/Controllers/Api/V1/Fees/StudentLedgerController.php:642
  * @route '/api/v1/fees/ledger/download-receipt/{payment}'
  */
-HrNm1XEZYi66rV0P.url = (args: { payment: string | number | { id: string | number } } | [payment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+HrNm1XEZYi66rV0P.url = (args: { payment: number | { id: number } } | [payment: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { payment: args }
     }
@@ -8169,7 +8169,7 @@ HrNm1XEZYi66rV0P.url = (args: { payment: string | number | { id: string | number
  * @see app/Http/Controllers/Api/V1/Fees/StudentLedgerController.php:642
  * @route '/api/v1/fees/ledger/download-receipt/{payment}'
  */
-HrNm1XEZYi66rV0P.get = (args: { payment: string | number | { id: string | number } } | [payment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+HrNm1XEZYi66rV0P.get = (args: { payment: number | { id: number } } | [payment: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: HrNm1XEZYi66rV0P.url(args, options),
     method: 'get',
 })
@@ -8178,7 +8178,7 @@ HrNm1XEZYi66rV0P.get = (args: { payment: string | number | { id: string | number
  * @see app/Http/Controllers/Api/V1/Fees/StudentLedgerController.php:642
  * @route '/api/v1/fees/ledger/download-receipt/{payment}'
  */
-HrNm1XEZYi66rV0P.head = (args: { payment: string | number | { id: string | number } } | [payment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+HrNm1XEZYi66rV0P.head = (args: { payment: number | { id: number } } | [payment: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: HrNm1XEZYi66rV0P.url(args, options),
     method: 'head',
 })
@@ -8188,7 +8188,7 @@ HrNm1XEZYi66rV0P.head = (args: { payment: string | number | { id: string | numbe
  * @see app/Http/Controllers/Api/V1/Fees/StudentLedgerController.php:642
  * @route '/api/v1/fees/ledger/download-receipt/{payment}'
  */
-    const HrNm1XEZYi66rV0PForm = (args: { payment: string | number | { id: string | number } } | [payment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const HrNm1XEZYi66rV0PForm = (args: { payment: number | { id: number } } | [payment: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: HrNm1XEZYi66rV0P.url(args, options),
         method: 'get',
     })
@@ -8198,7 +8198,7 @@ HrNm1XEZYi66rV0P.head = (args: { payment: string | number | { id: string | numbe
  * @see app/Http/Controllers/Api/V1/Fees/StudentLedgerController.php:642
  * @route '/api/v1/fees/ledger/download-receipt/{payment}'
  */
-        HrNm1XEZYi66rV0PForm.get = (args: { payment: string | number | { id: string | number } } | [payment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        HrNm1XEZYi66rV0PForm.get = (args: { payment: number | { id: number } } | [payment: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: HrNm1XEZYi66rV0P.url(args, options),
             method: 'get',
         })
@@ -8207,7 +8207,7 @@ HrNm1XEZYi66rV0P.head = (args: { payment: string | number | { id: string | numbe
  * @see app/Http/Controllers/Api/V1/Fees/StudentLedgerController.php:642
  * @route '/api/v1/fees/ledger/download-receipt/{payment}'
  */
-        HrNm1XEZYi66rV0PForm.head = (args: { payment: string | number | { id: string | number } } | [payment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        HrNm1XEZYi66rV0PForm.head = (args: { payment: number | { id: number } } | [payment: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: HrNm1XEZYi66rV0P.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -8223,7 +8223,7 @@ HrNm1XEZYi66rV0P.head = (args: { payment: string | number | { id: string | numbe
  * @see app/Http/Controllers/Api/V1/Fees/StudentLedgerController.php:976
  * @route '/api/v1/fees/ledger/family/receipt/{payment}'
  */
-export const method52GwdKHt8aDidOgm = (args: { payment: string | number | { id: string | number } } | [payment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const method52GwdKHt8aDidOgm = (args: { payment: number | { id: number } } | [payment: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: method52GwdKHt8aDidOgm.url(args, options),
     method: 'get',
 })
@@ -8238,7 +8238,7 @@ method52GwdKHt8aDidOgm.definition = {
  * @see app/Http/Controllers/Api/V1/Fees/StudentLedgerController.php:976
  * @route '/api/v1/fees/ledger/family/receipt/{payment}'
  */
-method52GwdKHt8aDidOgm.url = (args: { payment: string | number | { id: string | number } } | [payment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+method52GwdKHt8aDidOgm.url = (args: { payment: number | { id: number } } | [payment: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { payment: args }
     }
@@ -8271,7 +8271,7 @@ method52GwdKHt8aDidOgm.url = (args: { payment: string | number | { id: string | 
  * @see app/Http/Controllers/Api/V1/Fees/StudentLedgerController.php:976
  * @route '/api/v1/fees/ledger/family/receipt/{payment}'
  */
-method52GwdKHt8aDidOgm.get = (args: { payment: string | number | { id: string | number } } | [payment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+method52GwdKHt8aDidOgm.get = (args: { payment: number | { id: number } } | [payment: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: method52GwdKHt8aDidOgm.url(args, options),
     method: 'get',
 })
@@ -8280,7 +8280,7 @@ method52GwdKHt8aDidOgm.get = (args: { payment: string | number | { id: string | 
  * @see app/Http/Controllers/Api/V1/Fees/StudentLedgerController.php:976
  * @route '/api/v1/fees/ledger/family/receipt/{payment}'
  */
-method52GwdKHt8aDidOgm.head = (args: { payment: string | number | { id: string | number } } | [payment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+method52GwdKHt8aDidOgm.head = (args: { payment: number | { id: number } } | [payment: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: method52GwdKHt8aDidOgm.url(args, options),
     method: 'head',
 })
@@ -8290,7 +8290,7 @@ method52GwdKHt8aDidOgm.head = (args: { payment: string | number | { id: string |
  * @see app/Http/Controllers/Api/V1/Fees/StudentLedgerController.php:976
  * @route '/api/v1/fees/ledger/family/receipt/{payment}'
  */
-    const method52GwdKHt8aDidOgmForm = (args: { payment: string | number | { id: string | number } } | [payment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const method52GwdKHt8aDidOgmForm = (args: { payment: number | { id: number } } | [payment: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: method52GwdKHt8aDidOgm.url(args, options),
         method: 'get',
     })
@@ -8300,7 +8300,7 @@ method52GwdKHt8aDidOgm.head = (args: { payment: string | number | { id: string |
  * @see app/Http/Controllers/Api/V1/Fees/StudentLedgerController.php:976
  * @route '/api/v1/fees/ledger/family/receipt/{payment}'
  */
-        method52GwdKHt8aDidOgmForm.get = (args: { payment: string | number | { id: string | number } } | [payment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        method52GwdKHt8aDidOgmForm.get = (args: { payment: number | { id: number } } | [payment: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: method52GwdKHt8aDidOgm.url(args, options),
             method: 'get',
         })
@@ -8309,7 +8309,7 @@ method52GwdKHt8aDidOgm.head = (args: { payment: string | number | { id: string |
  * @see app/Http/Controllers/Api/V1/Fees/StudentLedgerController.php:976
  * @route '/api/v1/fees/ledger/family/receipt/{payment}'
  */
-        method52GwdKHt8aDidOgmForm.head = (args: { payment: string | number | { id: string | number } } | [payment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        method52GwdKHt8aDidOgmForm.head = (args: { payment: number | { id: number } } | [payment: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: method52GwdKHt8aDidOgm.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -9302,7 +9302,7 @@ method7Xzj3lyuACsVyVKn.post = (options?: RouteQueryOptions): RouteDefinition<'po
     method7Xzj3lyuACsVyVKn.form = method7Xzj3lyuACsVyVKnForm
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::wr2BqzA5pKKBUuiq
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:154
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:193
  * @route '/api/v1/fees/ad-hoc-charges'
  */
 export const wr2BqzA5pKKBUuiq = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -9317,7 +9317,7 @@ wr2BqzA5pKKBUuiq.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::wr2BqzA5pKKBUuiq
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:154
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:193
  * @route '/api/v1/fees/ad-hoc-charges'
  */
 wr2BqzA5pKKBUuiq.url = (options?: RouteQueryOptions) => {
@@ -9326,7 +9326,7 @@ wr2BqzA5pKKBUuiq.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::wr2BqzA5pKKBUuiq
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:154
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:193
  * @route '/api/v1/fees/ad-hoc-charges'
  */
 wr2BqzA5pKKBUuiq.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -9335,7 +9335,7 @@ wr2BqzA5pKKBUuiq.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::wr2BqzA5pKKBUuiq
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:154
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:193
  * @route '/api/v1/fees/ad-hoc-charges'
  */
 wr2BqzA5pKKBUuiq.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -9345,7 +9345,7 @@ wr2BqzA5pKKBUuiq.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
 
     /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::wr2BqzA5pKKBUuiq
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:154
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:193
  * @route '/api/v1/fees/ad-hoc-charges'
  */
     const wr2BqzA5pKKBUuiqForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -9355,7 +9355,7 @@ wr2BqzA5pKKBUuiq.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
 
             /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::wr2BqzA5pKKBUuiq
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:154
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:193
  * @route '/api/v1/fees/ad-hoc-charges'
  */
         wr2BqzA5pKKBUuiqForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -9364,7 +9364,7 @@ wr2BqzA5pKKBUuiq.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::wr2BqzA5pKKBUuiq
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:154
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:193
  * @route '/api/v1/fees/ad-hoc-charges'
  */
         wr2BqzA5pKKBUuiqForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -9380,7 +9380,7 @@ wr2BqzA5pKKBUuiq.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
     wr2BqzA5pKKBUuiq.form = wr2BqzA5pKKBUuiqForm
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::A4hnWGpAfY9IJmZq
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:100
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:101
  * @route '/api/v1/fees/ad-hoc-charges/batches'
  */
 export const A4hnWGpAfY9IJmZq = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -9395,7 +9395,7 @@ A4hnWGpAfY9IJmZq.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::A4hnWGpAfY9IJmZq
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:100
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:101
  * @route '/api/v1/fees/ad-hoc-charges/batches'
  */
 A4hnWGpAfY9IJmZq.url = (options?: RouteQueryOptions) => {
@@ -9404,7 +9404,7 @@ A4hnWGpAfY9IJmZq.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::A4hnWGpAfY9IJmZq
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:100
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:101
  * @route '/api/v1/fees/ad-hoc-charges/batches'
  */
 A4hnWGpAfY9IJmZq.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -9413,7 +9413,7 @@ A4hnWGpAfY9IJmZq.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::A4hnWGpAfY9IJmZq
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:100
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:101
  * @route '/api/v1/fees/ad-hoc-charges/batches'
  */
 A4hnWGpAfY9IJmZq.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -9423,7 +9423,7 @@ A4hnWGpAfY9IJmZq.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
 
     /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::A4hnWGpAfY9IJmZq
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:100
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:101
  * @route '/api/v1/fees/ad-hoc-charges/batches'
  */
     const A4hnWGpAfY9IJmZqForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -9433,7 +9433,7 @@ A4hnWGpAfY9IJmZq.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
 
             /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::A4hnWGpAfY9IJmZq
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:100
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:101
  * @route '/api/v1/fees/ad-hoc-charges/batches'
  */
         A4hnWGpAfY9IJmZqForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -9442,7 +9442,7 @@ A4hnWGpAfY9IJmZq.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::A4hnWGpAfY9IJmZq
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:100
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:101
  * @route '/api/v1/fees/ad-hoc-charges/batches'
  */
         A4hnWGpAfY9IJmZqForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -9458,7 +9458,7 @@ A4hnWGpAfY9IJmZq.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
     A4hnWGpAfY9IJmZq.form = A4hnWGpAfY9IJmZqForm
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::nQHroII8eINoJuRU
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:16
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:17
  * @route '/api/v1/fees/ad-hoc-charges'
  */
 export const nQHroII8eINoJuRU = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -9473,7 +9473,7 @@ nQHroII8eINoJuRU.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::nQHroII8eINoJuRU
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:16
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:17
  * @route '/api/v1/fees/ad-hoc-charges'
  */
 nQHroII8eINoJuRU.url = (options?: RouteQueryOptions) => {
@@ -9482,7 +9482,7 @@ nQHroII8eINoJuRU.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::nQHroII8eINoJuRU
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:16
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:17
  * @route '/api/v1/fees/ad-hoc-charges'
  */
 nQHroII8eINoJuRU.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -9492,7 +9492,7 @@ nQHroII8eINoJuRU.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =
 
     /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::nQHroII8eINoJuRU
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:16
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:17
  * @route '/api/v1/fees/ad-hoc-charges'
  */
     const nQHroII8eINoJuRUForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -9502,7 +9502,7 @@ nQHroII8eINoJuRU.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =
 
             /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::nQHroII8eINoJuRU
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:16
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:17
  * @route '/api/v1/fees/ad-hoc-charges'
  */
         nQHroII8eINoJuRUForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -9513,7 +9513,7 @@ nQHroII8eINoJuRU.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =
     nQHroII8eINoJuRU.form = nQHroII8eINoJuRUForm
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::W6QwrY1PDmiZcxuy
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:276
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:315
  * @route '/api/v1/fees/ad-hoc-charges/bulk-delete'
  */
 export const W6QwrY1PDmiZcxuy = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -9528,7 +9528,7 @@ W6QwrY1PDmiZcxuy.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::W6QwrY1PDmiZcxuy
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:276
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:315
  * @route '/api/v1/fees/ad-hoc-charges/bulk-delete'
  */
 W6QwrY1PDmiZcxuy.url = (options?: RouteQueryOptions) => {
@@ -9537,7 +9537,7 @@ W6QwrY1PDmiZcxuy.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::W6QwrY1PDmiZcxuy
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:276
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:315
  * @route '/api/v1/fees/ad-hoc-charges/bulk-delete'
  */
 W6QwrY1PDmiZcxuy.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -9547,7 +9547,7 @@ W6QwrY1PDmiZcxuy.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =
 
     /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::W6QwrY1PDmiZcxuy
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:276
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:315
  * @route '/api/v1/fees/ad-hoc-charges/bulk-delete'
  */
     const W6QwrY1PDmiZcxuyForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -9557,7 +9557,7 @@ W6QwrY1PDmiZcxuy.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =
 
             /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::W6QwrY1PDmiZcxuy
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:276
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:315
  * @route '/api/v1/fees/ad-hoc-charges/bulk-delete'
  */
         W6QwrY1PDmiZcxuyForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -9568,7 +9568,7 @@ W6QwrY1PDmiZcxuy.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =
     W6QwrY1PDmiZcxuy.form = W6QwrY1PDmiZcxuyForm
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::ixsHYNg4o74wwFMT
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:225
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:264
  * @route '/api/v1/fees/ad-hoc-charges/{id}'
  */
 export const ixsHYNg4o74wwFMT = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -9583,7 +9583,7 @@ ixsHYNg4o74wwFMT.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::ixsHYNg4o74wwFMT
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:225
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:264
  * @route '/api/v1/fees/ad-hoc-charges/{id}'
  */
 ixsHYNg4o74wwFMT.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -9611,7 +9611,7 @@ ixsHYNg4o74wwFMT.url = (args: { id: string | number } | [id: string | number ] |
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::ixsHYNg4o74wwFMT
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:225
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:264
  * @route '/api/v1/fees/ad-hoc-charges/{id}'
  */
 ixsHYNg4o74wwFMT.put = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -9621,7 +9621,7 @@ ixsHYNg4o74wwFMT.put = (args: { id: string | number } | [id: string | number ] |
 
     /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::ixsHYNg4o74wwFMT
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:225
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:264
  * @route '/api/v1/fees/ad-hoc-charges/{id}'
  */
     const ixsHYNg4o74wwFMTForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -9636,7 +9636,7 @@ ixsHYNg4o74wwFMT.put = (args: { id: string | number } | [id: string | number ] |
 
             /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::ixsHYNg4o74wwFMT
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:225
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:264
  * @route '/api/v1/fees/ad-hoc-charges/{id}'
  */
         ixsHYNg4o74wwFMTForm.put = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -9652,7 +9652,7 @@ ixsHYNg4o74wwFMT.put = (args: { id: string | number } | [id: string | number ] |
     ixsHYNg4o74wwFMT.form = ixsHYNg4o74wwFMTForm
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::ORCzwAsXsDjgl6F7
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:254
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:293
  * @route '/api/v1/fees/ad-hoc-charges/{id}'
  */
 export const ORCzwAsXsDjgl6F7 = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -9667,7 +9667,7 @@ ORCzwAsXsDjgl6F7.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::ORCzwAsXsDjgl6F7
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:254
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:293
  * @route '/api/v1/fees/ad-hoc-charges/{id}'
  */
 ORCzwAsXsDjgl6F7.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -9695,7 +9695,7 @@ ORCzwAsXsDjgl6F7.url = (args: { id: string | number } | [id: string | number ] |
 
 /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::ORCzwAsXsDjgl6F7
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:254
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:293
  * @route '/api/v1/fees/ad-hoc-charges/{id}'
  */
 ORCzwAsXsDjgl6F7.delete = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -9705,7 +9705,7 @@ ORCzwAsXsDjgl6F7.delete = (args: { id: string | number } | [id: string | number 
 
     /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::ORCzwAsXsDjgl6F7
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:254
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:293
  * @route '/api/v1/fees/ad-hoc-charges/{id}'
  */
     const ORCzwAsXsDjgl6F7Form = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -9720,7 +9720,7 @@ ORCzwAsXsDjgl6F7.delete = (args: { id: string | number } | [id: string | number 
 
             /**
 * @see \App\Http\Controllers\Api\V1\Fees\AdHocChargeController::ORCzwAsXsDjgl6F7
- * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:254
+ * @see app/Http/Controllers/Api/V1/Fees/AdHocChargeController.php:293
  * @route '/api/v1/fees/ad-hoc-charges/{id}'
  */
         ORCzwAsXsDjgl6F7Form.delete = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -10449,7 +10449,7 @@ JKpM2L2vYxv9mcC0.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
  * @see app/Http/Controllers/Api/V1/Expense/ExpenseController.php:161
  * @route '/api/v1/expenses/{expense}/approve'
  */
-export const LfP3d6S5Pw0AH2Ft = (args: { expense: string | number | { id: string | number } } | [expense: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const LfP3d6S5Pw0AH2Ft = (args: { expense: number | { id: number } } | [expense: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: LfP3d6S5Pw0AH2Ft.url(args, options),
     method: 'post',
 })
@@ -10464,7 +10464,7 @@ LfP3d6S5Pw0AH2Ft.definition = {
  * @see app/Http/Controllers/Api/V1/Expense/ExpenseController.php:161
  * @route '/api/v1/expenses/{expense}/approve'
  */
-LfP3d6S5Pw0AH2Ft.url = (args: { expense: string | number | { id: string | number } } | [expense: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+LfP3d6S5Pw0AH2Ft.url = (args: { expense: number | { id: number } } | [expense: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { expense: args }
     }
@@ -10497,7 +10497,7 @@ LfP3d6S5Pw0AH2Ft.url = (args: { expense: string | number | { id: string | number
  * @see app/Http/Controllers/Api/V1/Expense/ExpenseController.php:161
  * @route '/api/v1/expenses/{expense}/approve'
  */
-LfP3d6S5Pw0AH2Ft.post = (args: { expense: string | number | { id: string | number } } | [expense: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+LfP3d6S5Pw0AH2Ft.post = (args: { expense: number | { id: number } } | [expense: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: LfP3d6S5Pw0AH2Ft.url(args, options),
     method: 'post',
 })
@@ -10507,7 +10507,7 @@ LfP3d6S5Pw0AH2Ft.post = (args: { expense: string | number | { id: string | numbe
  * @see app/Http/Controllers/Api/V1/Expense/ExpenseController.php:161
  * @route '/api/v1/expenses/{expense}/approve'
  */
-    const LfP3d6S5Pw0AH2FtForm = (args: { expense: string | number | { id: string | number } } | [expense: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const LfP3d6S5Pw0AH2FtForm = (args: { expense: number | { id: number } } | [expense: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: LfP3d6S5Pw0AH2Ft.url(args, options),
         method: 'post',
     })
@@ -10517,7 +10517,7 @@ LfP3d6S5Pw0AH2Ft.post = (args: { expense: string | number | { id: string | numbe
  * @see app/Http/Controllers/Api/V1/Expense/ExpenseController.php:161
  * @route '/api/v1/expenses/{expense}/approve'
  */
-        LfP3d6S5Pw0AH2FtForm.post = (args: { expense: string | number | { id: string | number } } | [expense: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        LfP3d6S5Pw0AH2FtForm.post = (args: { expense: number | { id: number } } | [expense: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: LfP3d6S5Pw0AH2Ft.url(args, options),
             method: 'post',
         })
@@ -10528,7 +10528,7 @@ LfP3d6S5Pw0AH2Ft.post = (args: { expense: string | number | { id: string | numbe
  * @see app/Http/Controllers/Api/V1/Expense/ExpenseController.php:180
  * @route '/api/v1/expenses/{expense}/reject'
  */
-export const TyNVDtdY9XDRQY3l = (args: { expense: string | number | { id: string | number } } | [expense: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const TyNVDtdY9XDRQY3l = (args: { expense: number | { id: number } } | [expense: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: TyNVDtdY9XDRQY3l.url(args, options),
     method: 'post',
 })
@@ -10543,7 +10543,7 @@ TyNVDtdY9XDRQY3l.definition = {
  * @see app/Http/Controllers/Api/V1/Expense/ExpenseController.php:180
  * @route '/api/v1/expenses/{expense}/reject'
  */
-TyNVDtdY9XDRQY3l.url = (args: { expense: string | number | { id: string | number } } | [expense: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+TyNVDtdY9XDRQY3l.url = (args: { expense: number | { id: number } } | [expense: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { expense: args }
     }
@@ -10576,7 +10576,7 @@ TyNVDtdY9XDRQY3l.url = (args: { expense: string | number | { id: string | number
  * @see app/Http/Controllers/Api/V1/Expense/ExpenseController.php:180
  * @route '/api/v1/expenses/{expense}/reject'
  */
-TyNVDtdY9XDRQY3l.post = (args: { expense: string | number | { id: string | number } } | [expense: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+TyNVDtdY9XDRQY3l.post = (args: { expense: number | { id: number } } | [expense: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: TyNVDtdY9XDRQY3l.url(args, options),
     method: 'post',
 })
@@ -10586,7 +10586,7 @@ TyNVDtdY9XDRQY3l.post = (args: { expense: string | number | { id: string | numbe
  * @see app/Http/Controllers/Api/V1/Expense/ExpenseController.php:180
  * @route '/api/v1/expenses/{expense}/reject'
  */
-    const TyNVDtdY9XDRQY3lForm = (args: { expense: string | number | { id: string | number } } | [expense: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const TyNVDtdY9XDRQY3lForm = (args: { expense: number | { id: number } } | [expense: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: TyNVDtdY9XDRQY3l.url(args, options),
         method: 'post',
     })
@@ -10596,7 +10596,7 @@ TyNVDtdY9XDRQY3l.post = (args: { expense: string | number | { id: string | numbe
  * @see app/Http/Controllers/Api/V1/Expense/ExpenseController.php:180
  * @route '/api/v1/expenses/{expense}/reject'
  */
-        TyNVDtdY9XDRQY3lForm.post = (args: { expense: string | number | { id: string | number } } | [expense: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        TyNVDtdY9XDRQY3lForm.post = (args: { expense: number | { id: number } } | [expense: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: TyNVDtdY9XDRQY3l.url(args, options),
             method: 'post',
         })
@@ -12264,7 +12264,7 @@ method4WYCmNjbePDVIHpB.patch = (options?: RouteQueryOptions): RouteDefinition<'p
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryItemController.php:189
  * @route '/api/v1/inventory/items/{inventory_item}/batches'
  */
-export const Z60FD11TqFqvsiyZ = (args: { inventory_item: string | number | { id: string | number } } | [inventory_item: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const Z60FD11TqFqvsiyZ = (args: { inventory_item: number | { id: number } } | [inventory_item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: Z60FD11TqFqvsiyZ.url(args, options),
     method: 'get',
 })
@@ -12279,7 +12279,7 @@ Z60FD11TqFqvsiyZ.definition = {
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryItemController.php:189
  * @route '/api/v1/inventory/items/{inventory_item}/batches'
  */
-Z60FD11TqFqvsiyZ.url = (args: { inventory_item: string | number | { id: string | number } } | [inventory_item: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+Z60FD11TqFqvsiyZ.url = (args: { inventory_item: number | { id: number } } | [inventory_item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { inventory_item: args }
     }
@@ -12312,7 +12312,7 @@ Z60FD11TqFqvsiyZ.url = (args: { inventory_item: string | number | { id: string |
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryItemController.php:189
  * @route '/api/v1/inventory/items/{inventory_item}/batches'
  */
-Z60FD11TqFqvsiyZ.get = (args: { inventory_item: string | number | { id: string | number } } | [inventory_item: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+Z60FD11TqFqvsiyZ.get = (args: { inventory_item: number | { id: number } } | [inventory_item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: Z60FD11TqFqvsiyZ.url(args, options),
     method: 'get',
 })
@@ -12321,7 +12321,7 @@ Z60FD11TqFqvsiyZ.get = (args: { inventory_item: string | number | { id: string |
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryItemController.php:189
  * @route '/api/v1/inventory/items/{inventory_item}/batches'
  */
-Z60FD11TqFqvsiyZ.head = (args: { inventory_item: string | number | { id: string | number } } | [inventory_item: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+Z60FD11TqFqvsiyZ.head = (args: { inventory_item: number | { id: number } } | [inventory_item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: Z60FD11TqFqvsiyZ.url(args, options),
     method: 'head',
 })
@@ -12331,7 +12331,7 @@ Z60FD11TqFqvsiyZ.head = (args: { inventory_item: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryItemController.php:189
  * @route '/api/v1/inventory/items/{inventory_item}/batches'
  */
-    const Z60FD11TqFqvsiyZForm = (args: { inventory_item: string | number | { id: string | number } } | [inventory_item: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const Z60FD11TqFqvsiyZForm = (args: { inventory_item: number | { id: number } } | [inventory_item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: Z60FD11TqFqvsiyZ.url(args, options),
         method: 'get',
     })
@@ -12341,7 +12341,7 @@ Z60FD11TqFqvsiyZ.head = (args: { inventory_item: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryItemController.php:189
  * @route '/api/v1/inventory/items/{inventory_item}/batches'
  */
-        Z60FD11TqFqvsiyZForm.get = (args: { inventory_item: string | number | { id: string | number } } | [inventory_item: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        Z60FD11TqFqvsiyZForm.get = (args: { inventory_item: number | { id: number } } | [inventory_item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: Z60FD11TqFqvsiyZ.url(args, options),
             method: 'get',
         })
@@ -12350,7 +12350,7 @@ Z60FD11TqFqvsiyZ.head = (args: { inventory_item: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryItemController.php:189
  * @route '/api/v1/inventory/items/{inventory_item}/batches'
  */
-        Z60FD11TqFqvsiyZForm.head = (args: { inventory_item: string | number | { id: string | number } } | [inventory_item: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        Z60FD11TqFqvsiyZForm.head = (args: { inventory_item: number | { id: number } } | [inventory_item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: Z60FD11TqFqvsiyZ.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -12499,7 +12499,7 @@ method84rwDmzLi35gCfo5.post = (options?: RouteQueryOptions): RouteDefinition<'po
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryMovementController.php:101
  * @route '/api/v1/inventory/movements/{inventory_movement}'
  */
-export const gKV7eGhInWmUtFaa = (args: { inventory_movement: string | number | { id: string | number } } | [inventory_movement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const gKV7eGhInWmUtFaa = (args: { inventory_movement: number | { id: number } } | [inventory_movement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: gKV7eGhInWmUtFaa.url(args, options),
     method: 'get',
 })
@@ -12514,7 +12514,7 @@ gKV7eGhInWmUtFaa.definition = {
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryMovementController.php:101
  * @route '/api/v1/inventory/movements/{inventory_movement}'
  */
-gKV7eGhInWmUtFaa.url = (args: { inventory_movement: string | number | { id: string | number } } | [inventory_movement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+gKV7eGhInWmUtFaa.url = (args: { inventory_movement: number | { id: number } } | [inventory_movement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { inventory_movement: args }
     }
@@ -12547,7 +12547,7 @@ gKV7eGhInWmUtFaa.url = (args: { inventory_movement: string | number | { id: stri
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryMovementController.php:101
  * @route '/api/v1/inventory/movements/{inventory_movement}'
  */
-gKV7eGhInWmUtFaa.get = (args: { inventory_movement: string | number | { id: string | number } } | [inventory_movement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+gKV7eGhInWmUtFaa.get = (args: { inventory_movement: number | { id: number } } | [inventory_movement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: gKV7eGhInWmUtFaa.url(args, options),
     method: 'get',
 })
@@ -12556,7 +12556,7 @@ gKV7eGhInWmUtFaa.get = (args: { inventory_movement: string | number | { id: stri
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryMovementController.php:101
  * @route '/api/v1/inventory/movements/{inventory_movement}'
  */
-gKV7eGhInWmUtFaa.head = (args: { inventory_movement: string | number | { id: string | number } } | [inventory_movement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+gKV7eGhInWmUtFaa.head = (args: { inventory_movement: number | { id: number } } | [inventory_movement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: gKV7eGhInWmUtFaa.url(args, options),
     method: 'head',
 })
@@ -12566,7 +12566,7 @@ gKV7eGhInWmUtFaa.head = (args: { inventory_movement: string | number | { id: str
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryMovementController.php:101
  * @route '/api/v1/inventory/movements/{inventory_movement}'
  */
-    const gKV7eGhInWmUtFaaForm = (args: { inventory_movement: string | number | { id: string | number } } | [inventory_movement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const gKV7eGhInWmUtFaaForm = (args: { inventory_movement: number | { id: number } } | [inventory_movement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: gKV7eGhInWmUtFaa.url(args, options),
         method: 'get',
     })
@@ -12576,7 +12576,7 @@ gKV7eGhInWmUtFaa.head = (args: { inventory_movement: string | number | { id: str
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryMovementController.php:101
  * @route '/api/v1/inventory/movements/{inventory_movement}'
  */
-        gKV7eGhInWmUtFaaForm.get = (args: { inventory_movement: string | number | { id: string | number } } | [inventory_movement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        gKV7eGhInWmUtFaaForm.get = (args: { inventory_movement: number | { id: number } } | [inventory_movement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: gKV7eGhInWmUtFaa.url(args, options),
             method: 'get',
         })
@@ -12585,7 +12585,7 @@ gKV7eGhInWmUtFaa.head = (args: { inventory_movement: string | number | { id: str
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryMovementController.php:101
  * @route '/api/v1/inventory/movements/{inventory_movement}'
  */
-        gKV7eGhInWmUtFaaForm.head = (args: { inventory_movement: string | number | { id: string | number } } | [inventory_movement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        gKV7eGhInWmUtFaaForm.head = (args: { inventory_movement: number | { id: number } } | [inventory_movement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: gKV7eGhInWmUtFaa.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -12601,7 +12601,7 @@ gKV7eGhInWmUtFaa.head = (args: { inventory_movement: string | number | { id: str
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryMovementController.php:110
  * @route '/api/v1/inventory/movements/{inventory_movement}/revert'
  */
-export const kQ9Rso8fAqj48vZt = (args: { inventory_movement: string | number | { id: string | number } } | [inventory_movement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const kQ9Rso8fAqj48vZt = (args: { inventory_movement: number | { id: number } } | [inventory_movement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: kQ9Rso8fAqj48vZt.url(args, options),
     method: 'post',
 })
@@ -12616,7 +12616,7 @@ kQ9Rso8fAqj48vZt.definition = {
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryMovementController.php:110
  * @route '/api/v1/inventory/movements/{inventory_movement}/revert'
  */
-kQ9Rso8fAqj48vZt.url = (args: { inventory_movement: string | number | { id: string | number } } | [inventory_movement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+kQ9Rso8fAqj48vZt.url = (args: { inventory_movement: number | { id: number } } | [inventory_movement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { inventory_movement: args }
     }
@@ -12649,7 +12649,7 @@ kQ9Rso8fAqj48vZt.url = (args: { inventory_movement: string | number | { id: stri
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryMovementController.php:110
  * @route '/api/v1/inventory/movements/{inventory_movement}/revert'
  */
-kQ9Rso8fAqj48vZt.post = (args: { inventory_movement: string | number | { id: string | number } } | [inventory_movement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+kQ9Rso8fAqj48vZt.post = (args: { inventory_movement: number | { id: number } } | [inventory_movement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: kQ9Rso8fAqj48vZt.url(args, options),
     method: 'post',
 })
@@ -12659,7 +12659,7 @@ kQ9Rso8fAqj48vZt.post = (args: { inventory_movement: string | number | { id: str
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryMovementController.php:110
  * @route '/api/v1/inventory/movements/{inventory_movement}/revert'
  */
-    const kQ9Rso8fAqj48vZtForm = (args: { inventory_movement: string | number | { id: string | number } } | [inventory_movement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const kQ9Rso8fAqj48vZtForm = (args: { inventory_movement: number | { id: number } } | [inventory_movement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: kQ9Rso8fAqj48vZt.url(args, options),
         method: 'post',
     })
@@ -12669,7 +12669,7 @@ kQ9Rso8fAqj48vZt.post = (args: { inventory_movement: string | number | { id: str
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryMovementController.php:110
  * @route '/api/v1/inventory/movements/{inventory_movement}/revert'
  */
-        kQ9Rso8fAqj48vZtForm.post = (args: { inventory_movement: string | number | { id: string | number } } | [inventory_movement: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        kQ9Rso8fAqj48vZtForm.post = (args: { inventory_movement: number | { id: number } } | [inventory_movement: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: kQ9Rso8fAqj48vZt.url(args, options),
             method: 'post',
         })
@@ -12969,7 +12969,7 @@ method37ShmS2QIPNZCwwH.post = (options?: RouteQueryOptions): RouteDefinition<'po
  * @see app/Http/Controllers/Api/V1/Inventory/InventorySaleController.php:166
  * @route '/api/v1/inventory/sales/{inventory_sale}'
  */
-export const RzetkiYxYqwSC0KG = (args: { inventory_sale: string | number | { id: string | number } } | [inventory_sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const RzetkiYxYqwSC0KG = (args: { inventory_sale: number | { id: number } } | [inventory_sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: RzetkiYxYqwSC0KG.url(args, options),
     method: 'get',
 })
@@ -12984,7 +12984,7 @@ RzetkiYxYqwSC0KG.definition = {
  * @see app/Http/Controllers/Api/V1/Inventory/InventorySaleController.php:166
  * @route '/api/v1/inventory/sales/{inventory_sale}'
  */
-RzetkiYxYqwSC0KG.url = (args: { inventory_sale: string | number | { id: string | number } } | [inventory_sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+RzetkiYxYqwSC0KG.url = (args: { inventory_sale: number | { id: number } } | [inventory_sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { inventory_sale: args }
     }
@@ -13017,7 +13017,7 @@ RzetkiYxYqwSC0KG.url = (args: { inventory_sale: string | number | { id: string |
  * @see app/Http/Controllers/Api/V1/Inventory/InventorySaleController.php:166
  * @route '/api/v1/inventory/sales/{inventory_sale}'
  */
-RzetkiYxYqwSC0KG.get = (args: { inventory_sale: string | number | { id: string | number } } | [inventory_sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+RzetkiYxYqwSC0KG.get = (args: { inventory_sale: number | { id: number } } | [inventory_sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: RzetkiYxYqwSC0KG.url(args, options),
     method: 'get',
 })
@@ -13026,7 +13026,7 @@ RzetkiYxYqwSC0KG.get = (args: { inventory_sale: string | number | { id: string |
  * @see app/Http/Controllers/Api/V1/Inventory/InventorySaleController.php:166
  * @route '/api/v1/inventory/sales/{inventory_sale}'
  */
-RzetkiYxYqwSC0KG.head = (args: { inventory_sale: string | number | { id: string | number } } | [inventory_sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+RzetkiYxYqwSC0KG.head = (args: { inventory_sale: number | { id: number } } | [inventory_sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: RzetkiYxYqwSC0KG.url(args, options),
     method: 'head',
 })
@@ -13036,7 +13036,7 @@ RzetkiYxYqwSC0KG.head = (args: { inventory_sale: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Inventory/InventorySaleController.php:166
  * @route '/api/v1/inventory/sales/{inventory_sale}'
  */
-    const RzetkiYxYqwSC0KGForm = (args: { inventory_sale: string | number | { id: string | number } } | [inventory_sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const RzetkiYxYqwSC0KGForm = (args: { inventory_sale: number | { id: number } } | [inventory_sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: RzetkiYxYqwSC0KG.url(args, options),
         method: 'get',
     })
@@ -13046,7 +13046,7 @@ RzetkiYxYqwSC0KG.head = (args: { inventory_sale: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Inventory/InventorySaleController.php:166
  * @route '/api/v1/inventory/sales/{inventory_sale}'
  */
-        RzetkiYxYqwSC0KGForm.get = (args: { inventory_sale: string | number | { id: string | number } } | [inventory_sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        RzetkiYxYqwSC0KGForm.get = (args: { inventory_sale: number | { id: number } } | [inventory_sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: RzetkiYxYqwSC0KG.url(args, options),
             method: 'get',
         })
@@ -13055,7 +13055,7 @@ RzetkiYxYqwSC0KG.head = (args: { inventory_sale: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Inventory/InventorySaleController.php:166
  * @route '/api/v1/inventory/sales/{inventory_sale}'
  */
-        RzetkiYxYqwSC0KGForm.head = (args: { inventory_sale: string | number | { id: string | number } } | [inventory_sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        RzetkiYxYqwSC0KGForm.head = (args: { inventory_sale: number | { id: number } } | [inventory_sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: RzetkiYxYqwSC0KG.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -13071,7 +13071,7 @@ RzetkiYxYqwSC0KG.head = (args: { inventory_sale: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Inventory/InventorySaleController.php:256
  * @route '/api/v1/inventory/sales/{inventory_sale}'
  */
-export const qwL0BBnfh2r0Ikh8 = (args: { inventory_sale: string | number | { id: string | number } } | [inventory_sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+export const qwL0BBnfh2r0Ikh8 = (args: { inventory_sale: number | { id: number } } | [inventory_sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: qwL0BBnfh2r0Ikh8.url(args, options),
     method: 'put',
 })
@@ -13086,7 +13086,7 @@ qwL0BBnfh2r0Ikh8.definition = {
  * @see app/Http/Controllers/Api/V1/Inventory/InventorySaleController.php:256
  * @route '/api/v1/inventory/sales/{inventory_sale}'
  */
-qwL0BBnfh2r0Ikh8.url = (args: { inventory_sale: string | number | { id: string | number } } | [inventory_sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+qwL0BBnfh2r0Ikh8.url = (args: { inventory_sale: number | { id: number } } | [inventory_sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { inventory_sale: args }
     }
@@ -13119,7 +13119,7 @@ qwL0BBnfh2r0Ikh8.url = (args: { inventory_sale: string | number | { id: string |
  * @see app/Http/Controllers/Api/V1/Inventory/InventorySaleController.php:256
  * @route '/api/v1/inventory/sales/{inventory_sale}'
  */
-qwL0BBnfh2r0Ikh8.put = (args: { inventory_sale: string | number | { id: string | number } } | [inventory_sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+qwL0BBnfh2r0Ikh8.put = (args: { inventory_sale: number | { id: number } } | [inventory_sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: qwL0BBnfh2r0Ikh8.url(args, options),
     method: 'put',
 })
@@ -13129,7 +13129,7 @@ qwL0BBnfh2r0Ikh8.put = (args: { inventory_sale: string | number | { id: string |
  * @see app/Http/Controllers/Api/V1/Inventory/InventorySaleController.php:256
  * @route '/api/v1/inventory/sales/{inventory_sale}'
  */
-    const qwL0BBnfh2r0Ikh8Form = (args: { inventory_sale: string | number | { id: string | number } } | [inventory_sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const qwL0BBnfh2r0Ikh8Form = (args: { inventory_sale: number | { id: number } } | [inventory_sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: qwL0BBnfh2r0Ikh8.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'PUT',
@@ -13144,7 +13144,7 @@ qwL0BBnfh2r0Ikh8.put = (args: { inventory_sale: string | number | { id: string |
  * @see app/Http/Controllers/Api/V1/Inventory/InventorySaleController.php:256
  * @route '/api/v1/inventory/sales/{inventory_sale}'
  */
-        qwL0BBnfh2r0Ikh8Form.put = (args: { inventory_sale: string | number | { id: string | number } } | [inventory_sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        qwL0BBnfh2r0Ikh8Form.put = (args: { inventory_sale: number | { id: number } } | [inventory_sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: qwL0BBnfh2r0Ikh8.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PUT',
@@ -13160,7 +13160,7 @@ qwL0BBnfh2r0Ikh8.put = (args: { inventory_sale: string | number | { id: string |
  * @see app/Http/Controllers/Api/V1/Inventory/InventorySaleController.php:296
  * @route '/api/v1/inventory/sales/{inventory_sale}/return'
  */
-export const btDg7rTw9bO18pY7 = (args: { inventory_sale: string | number | { id: string | number } } | [inventory_sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const btDg7rTw9bO18pY7 = (args: { inventory_sale: number | { id: number } } | [inventory_sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: btDg7rTw9bO18pY7.url(args, options),
     method: 'post',
 })
@@ -13175,7 +13175,7 @@ btDg7rTw9bO18pY7.definition = {
  * @see app/Http/Controllers/Api/V1/Inventory/InventorySaleController.php:296
  * @route '/api/v1/inventory/sales/{inventory_sale}/return'
  */
-btDg7rTw9bO18pY7.url = (args: { inventory_sale: string | number | { id: string | number } } | [inventory_sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+btDg7rTw9bO18pY7.url = (args: { inventory_sale: number | { id: number } } | [inventory_sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { inventory_sale: args }
     }
@@ -13208,7 +13208,7 @@ btDg7rTw9bO18pY7.url = (args: { inventory_sale: string | number | { id: string |
  * @see app/Http/Controllers/Api/V1/Inventory/InventorySaleController.php:296
  * @route '/api/v1/inventory/sales/{inventory_sale}/return'
  */
-btDg7rTw9bO18pY7.post = (args: { inventory_sale: string | number | { id: string | number } } | [inventory_sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+btDg7rTw9bO18pY7.post = (args: { inventory_sale: number | { id: number } } | [inventory_sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: btDg7rTw9bO18pY7.url(args, options),
     method: 'post',
 })
@@ -13218,7 +13218,7 @@ btDg7rTw9bO18pY7.post = (args: { inventory_sale: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Inventory/InventorySaleController.php:296
  * @route '/api/v1/inventory/sales/{inventory_sale}/return'
  */
-    const btDg7rTw9bO18pY7Form = (args: { inventory_sale: string | number | { id: string | number } } | [inventory_sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const btDg7rTw9bO18pY7Form = (args: { inventory_sale: number | { id: number } } | [inventory_sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: btDg7rTw9bO18pY7.url(args, options),
         method: 'post',
     })
@@ -13228,7 +13228,7 @@ btDg7rTw9bO18pY7.post = (args: { inventory_sale: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Inventory/InventorySaleController.php:296
  * @route '/api/v1/inventory/sales/{inventory_sale}/return'
  */
-        btDg7rTw9bO18pY7Form.post = (args: { inventory_sale: string | number | { id: string | number } } | [inventory_sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        btDg7rTw9bO18pY7Form.post = (args: { inventory_sale: number | { id: number } } | [inventory_sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: btDg7rTw9bO18pY7.url(args, options),
             method: 'post',
         })
@@ -13239,7 +13239,7 @@ btDg7rTw9bO18pY7.post = (args: { inventory_sale: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Inventory/InventorySaleController.php:177
  * @route '/api/v1/inventory/sales/{inventory_sale}/confirm'
  */
-export const WZcIKrWvnuOG2u2Y = (args: { inventory_sale: string | number | { id: string | number } } | [inventory_sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const WZcIKrWvnuOG2u2Y = (args: { inventory_sale: number | { id: number } } | [inventory_sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: WZcIKrWvnuOG2u2Y.url(args, options),
     method: 'post',
 })
@@ -13254,7 +13254,7 @@ WZcIKrWvnuOG2u2Y.definition = {
  * @see app/Http/Controllers/Api/V1/Inventory/InventorySaleController.php:177
  * @route '/api/v1/inventory/sales/{inventory_sale}/confirm'
  */
-WZcIKrWvnuOG2u2Y.url = (args: { inventory_sale: string | number | { id: string | number } } | [inventory_sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+WZcIKrWvnuOG2u2Y.url = (args: { inventory_sale: number | { id: number } } | [inventory_sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { inventory_sale: args }
     }
@@ -13287,7 +13287,7 @@ WZcIKrWvnuOG2u2Y.url = (args: { inventory_sale: string | number | { id: string |
  * @see app/Http/Controllers/Api/V1/Inventory/InventorySaleController.php:177
  * @route '/api/v1/inventory/sales/{inventory_sale}/confirm'
  */
-WZcIKrWvnuOG2u2Y.post = (args: { inventory_sale: string | number | { id: string | number } } | [inventory_sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+WZcIKrWvnuOG2u2Y.post = (args: { inventory_sale: number | { id: number } } | [inventory_sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: WZcIKrWvnuOG2u2Y.url(args, options),
     method: 'post',
 })
@@ -13297,7 +13297,7 @@ WZcIKrWvnuOG2u2Y.post = (args: { inventory_sale: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Inventory/InventorySaleController.php:177
  * @route '/api/v1/inventory/sales/{inventory_sale}/confirm'
  */
-    const WZcIKrWvnuOG2u2YForm = (args: { inventory_sale: string | number | { id: string | number } } | [inventory_sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const WZcIKrWvnuOG2u2YForm = (args: { inventory_sale: number | { id: number } } | [inventory_sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: WZcIKrWvnuOG2u2Y.url(args, options),
         method: 'post',
     })
@@ -13307,7 +13307,7 @@ WZcIKrWvnuOG2u2Y.post = (args: { inventory_sale: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Inventory/InventorySaleController.php:177
  * @route '/api/v1/inventory/sales/{inventory_sale}/confirm'
  */
-        WZcIKrWvnuOG2u2YForm.post = (args: { inventory_sale: string | number | { id: string | number } } | [inventory_sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        WZcIKrWvnuOG2u2YForm.post = (args: { inventory_sale: number | { id: number } } | [inventory_sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: WZcIKrWvnuOG2u2Y.url(args, options),
             method: 'post',
         })
@@ -13318,7 +13318,7 @@ WZcIKrWvnuOG2u2Y.post = (args: { inventory_sale: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryVendorController.php:166
  * @route '/api/v1/inventory/vendors/{inventory_vendor}/ledger'
  */
-export const gut7MWf7mxY6voYJ = (args: { inventory_vendor: string | number | { id: string | number } } | [inventory_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const gut7MWf7mxY6voYJ = (args: { inventory_vendor: number | { id: number } } | [inventory_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: gut7MWf7mxY6voYJ.url(args, options),
     method: 'get',
 })
@@ -13333,7 +13333,7 @@ gut7MWf7mxY6voYJ.definition = {
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryVendorController.php:166
  * @route '/api/v1/inventory/vendors/{inventory_vendor}/ledger'
  */
-gut7MWf7mxY6voYJ.url = (args: { inventory_vendor: string | number | { id: string | number } } | [inventory_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+gut7MWf7mxY6voYJ.url = (args: { inventory_vendor: number | { id: number } } | [inventory_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { inventory_vendor: args }
     }
@@ -13366,7 +13366,7 @@ gut7MWf7mxY6voYJ.url = (args: { inventory_vendor: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryVendorController.php:166
  * @route '/api/v1/inventory/vendors/{inventory_vendor}/ledger'
  */
-gut7MWf7mxY6voYJ.get = (args: { inventory_vendor: string | number | { id: string | number } } | [inventory_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+gut7MWf7mxY6voYJ.get = (args: { inventory_vendor: number | { id: number } } | [inventory_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: gut7MWf7mxY6voYJ.url(args, options),
     method: 'get',
 })
@@ -13375,7 +13375,7 @@ gut7MWf7mxY6voYJ.get = (args: { inventory_vendor: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryVendorController.php:166
  * @route '/api/v1/inventory/vendors/{inventory_vendor}/ledger'
  */
-gut7MWf7mxY6voYJ.head = (args: { inventory_vendor: string | number | { id: string | number } } | [inventory_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+gut7MWf7mxY6voYJ.head = (args: { inventory_vendor: number | { id: number } } | [inventory_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: gut7MWf7mxY6voYJ.url(args, options),
     method: 'head',
 })
@@ -13385,7 +13385,7 @@ gut7MWf7mxY6voYJ.head = (args: { inventory_vendor: string | number | { id: strin
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryVendorController.php:166
  * @route '/api/v1/inventory/vendors/{inventory_vendor}/ledger'
  */
-    const gut7MWf7mxY6voYJForm = (args: { inventory_vendor: string | number | { id: string | number } } | [inventory_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const gut7MWf7mxY6voYJForm = (args: { inventory_vendor: number | { id: number } } | [inventory_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: gut7MWf7mxY6voYJ.url(args, options),
         method: 'get',
     })
@@ -13395,7 +13395,7 @@ gut7MWf7mxY6voYJ.head = (args: { inventory_vendor: string | number | { id: strin
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryVendorController.php:166
  * @route '/api/v1/inventory/vendors/{inventory_vendor}/ledger'
  */
-        gut7MWf7mxY6voYJForm.get = (args: { inventory_vendor: string | number | { id: string | number } } | [inventory_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        gut7MWf7mxY6voYJForm.get = (args: { inventory_vendor: number | { id: number } } | [inventory_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: gut7MWf7mxY6voYJ.url(args, options),
             method: 'get',
         })
@@ -13404,7 +13404,7 @@ gut7MWf7mxY6voYJ.head = (args: { inventory_vendor: string | number | { id: strin
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryVendorController.php:166
  * @route '/api/v1/inventory/vendors/{inventory_vendor}/ledger'
  */
-        gut7MWf7mxY6voYJForm.head = (args: { inventory_vendor: string | number | { id: string | number } } | [inventory_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        gut7MWf7mxY6voYJForm.head = (args: { inventory_vendor: number | { id: number } } | [inventory_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: gut7MWf7mxY6voYJ.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -13420,7 +13420,7 @@ gut7MWf7mxY6voYJ.head = (args: { inventory_vendor: string | number | { id: strin
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryVendorController.php:215
  * @route '/api/v1/inventory/vendors/{inventory_vendor}/settle'
  */
-export const CD5JqWwAGjiqomF3 = (args: { inventory_vendor: string | number | { id: string | number } } | [inventory_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const CD5JqWwAGjiqomF3 = (args: { inventory_vendor: number | { id: number } } | [inventory_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: CD5JqWwAGjiqomF3.url(args, options),
     method: 'post',
 })
@@ -13435,7 +13435,7 @@ CD5JqWwAGjiqomF3.definition = {
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryVendorController.php:215
  * @route '/api/v1/inventory/vendors/{inventory_vendor}/settle'
  */
-CD5JqWwAGjiqomF3.url = (args: { inventory_vendor: string | number | { id: string | number } } | [inventory_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+CD5JqWwAGjiqomF3.url = (args: { inventory_vendor: number | { id: number } } | [inventory_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { inventory_vendor: args }
     }
@@ -13468,7 +13468,7 @@ CD5JqWwAGjiqomF3.url = (args: { inventory_vendor: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryVendorController.php:215
  * @route '/api/v1/inventory/vendors/{inventory_vendor}/settle'
  */
-CD5JqWwAGjiqomF3.post = (args: { inventory_vendor: string | number | { id: string | number } } | [inventory_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+CD5JqWwAGjiqomF3.post = (args: { inventory_vendor: number | { id: number } } | [inventory_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: CD5JqWwAGjiqomF3.url(args, options),
     method: 'post',
 })
@@ -13478,7 +13478,7 @@ CD5JqWwAGjiqomF3.post = (args: { inventory_vendor: string | number | { id: strin
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryVendorController.php:215
  * @route '/api/v1/inventory/vendors/{inventory_vendor}/settle'
  */
-    const CD5JqWwAGjiqomF3Form = (args: { inventory_vendor: string | number | { id: string | number } } | [inventory_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const CD5JqWwAGjiqomF3Form = (args: { inventory_vendor: number | { id: number } } | [inventory_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: CD5JqWwAGjiqomF3.url(args, options),
         method: 'post',
     })
@@ -13488,7 +13488,7 @@ CD5JqWwAGjiqomF3.post = (args: { inventory_vendor: string | number | { id: strin
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryVendorController.php:215
  * @route '/api/v1/inventory/vendors/{inventory_vendor}/settle'
  */
-        CD5JqWwAGjiqomF3Form.post = (args: { inventory_vendor: string | number | { id: string | number } } | [inventory_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        CD5JqWwAGjiqomF3Form.post = (args: { inventory_vendor: number | { id: number } } | [inventory_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: CD5JqWwAGjiqomF3.url(args, options),
             method: 'post',
         })
@@ -13710,7 +13710,7 @@ Md9MkZPeqxnlLbwZ.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryPurchaseController.php:265
  * @route '/api/v1/inventory/purchases/{inventory_purchase}'
  */
-export const RUziWrtJJ1jFLVVc = (args: { inventory_purchase: string | number | { id: string | number } } | [inventory_purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const RUziWrtJJ1jFLVVc = (args: { inventory_purchase: number | { id: number } } | [inventory_purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: RUziWrtJJ1jFLVVc.url(args, options),
     method: 'get',
 })
@@ -13725,7 +13725,7 @@ RUziWrtJJ1jFLVVc.definition = {
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryPurchaseController.php:265
  * @route '/api/v1/inventory/purchases/{inventory_purchase}'
  */
-RUziWrtJJ1jFLVVc.url = (args: { inventory_purchase: string | number | { id: string | number } } | [inventory_purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+RUziWrtJJ1jFLVVc.url = (args: { inventory_purchase: number | { id: number } } | [inventory_purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { inventory_purchase: args }
     }
@@ -13758,7 +13758,7 @@ RUziWrtJJ1jFLVVc.url = (args: { inventory_purchase: string | number | { id: stri
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryPurchaseController.php:265
  * @route '/api/v1/inventory/purchases/{inventory_purchase}'
  */
-RUziWrtJJ1jFLVVc.get = (args: { inventory_purchase: string | number | { id: string | number } } | [inventory_purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+RUziWrtJJ1jFLVVc.get = (args: { inventory_purchase: number | { id: number } } | [inventory_purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: RUziWrtJJ1jFLVVc.url(args, options),
     method: 'get',
 })
@@ -13767,7 +13767,7 @@ RUziWrtJJ1jFLVVc.get = (args: { inventory_purchase: string | number | { id: stri
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryPurchaseController.php:265
  * @route '/api/v1/inventory/purchases/{inventory_purchase}'
  */
-RUziWrtJJ1jFLVVc.head = (args: { inventory_purchase: string | number | { id: string | number } } | [inventory_purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+RUziWrtJJ1jFLVVc.head = (args: { inventory_purchase: number | { id: number } } | [inventory_purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: RUziWrtJJ1jFLVVc.url(args, options),
     method: 'head',
 })
@@ -13777,7 +13777,7 @@ RUziWrtJJ1jFLVVc.head = (args: { inventory_purchase: string | number | { id: str
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryPurchaseController.php:265
  * @route '/api/v1/inventory/purchases/{inventory_purchase}'
  */
-    const RUziWrtJJ1jFLVVcForm = (args: { inventory_purchase: string | number | { id: string | number } } | [inventory_purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const RUziWrtJJ1jFLVVcForm = (args: { inventory_purchase: number | { id: number } } | [inventory_purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: RUziWrtJJ1jFLVVc.url(args, options),
         method: 'get',
     })
@@ -13787,7 +13787,7 @@ RUziWrtJJ1jFLVVc.head = (args: { inventory_purchase: string | number | { id: str
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryPurchaseController.php:265
  * @route '/api/v1/inventory/purchases/{inventory_purchase}'
  */
-        RUziWrtJJ1jFLVVcForm.get = (args: { inventory_purchase: string | number | { id: string | number } } | [inventory_purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        RUziWrtJJ1jFLVVcForm.get = (args: { inventory_purchase: number | { id: number } } | [inventory_purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: RUziWrtJJ1jFLVVc.url(args, options),
             method: 'get',
         })
@@ -13796,7 +13796,7 @@ RUziWrtJJ1jFLVVc.head = (args: { inventory_purchase: string | number | { id: str
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryPurchaseController.php:265
  * @route '/api/v1/inventory/purchases/{inventory_purchase}'
  */
-        RUziWrtJJ1jFLVVcForm.head = (args: { inventory_purchase: string | number | { id: string | number } } | [inventory_purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        RUziWrtJJ1jFLVVcForm.head = (args: { inventory_purchase: number | { id: number } } | [inventory_purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: RUziWrtJJ1jFLVVc.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -13812,7 +13812,7 @@ RUziWrtJJ1jFLVVc.head = (args: { inventory_purchase: string | number | { id: str
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryPurchaseController.php:277
  * @route '/api/v1/inventory/purchases/{inventory_purchase}'
  */
-export const M4NYXOnBMFf2wHgH = (args: { inventory_purchase: string | number | { id: string | number } } | [inventory_purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+export const M4NYXOnBMFf2wHgH = (args: { inventory_purchase: number | { id: number } } | [inventory_purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: M4NYXOnBMFf2wHgH.url(args, options),
     method: 'put',
 })
@@ -13827,7 +13827,7 @@ M4NYXOnBMFf2wHgH.definition = {
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryPurchaseController.php:277
  * @route '/api/v1/inventory/purchases/{inventory_purchase}'
  */
-M4NYXOnBMFf2wHgH.url = (args: { inventory_purchase: string | number | { id: string | number } } | [inventory_purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+M4NYXOnBMFf2wHgH.url = (args: { inventory_purchase: number | { id: number } } | [inventory_purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { inventory_purchase: args }
     }
@@ -13860,7 +13860,7 @@ M4NYXOnBMFf2wHgH.url = (args: { inventory_purchase: string | number | { id: stri
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryPurchaseController.php:277
  * @route '/api/v1/inventory/purchases/{inventory_purchase}'
  */
-M4NYXOnBMFf2wHgH.put = (args: { inventory_purchase: string | number | { id: string | number } } | [inventory_purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+M4NYXOnBMFf2wHgH.put = (args: { inventory_purchase: number | { id: number } } | [inventory_purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: M4NYXOnBMFf2wHgH.url(args, options),
     method: 'put',
 })
@@ -13870,7 +13870,7 @@ M4NYXOnBMFf2wHgH.put = (args: { inventory_purchase: string | number | { id: stri
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryPurchaseController.php:277
  * @route '/api/v1/inventory/purchases/{inventory_purchase}'
  */
-    const M4NYXOnBMFf2wHgHForm = (args: { inventory_purchase: string | number | { id: string | number } } | [inventory_purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const M4NYXOnBMFf2wHgHForm = (args: { inventory_purchase: number | { id: number } } | [inventory_purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: M4NYXOnBMFf2wHgH.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'PUT',
@@ -13885,7 +13885,7 @@ M4NYXOnBMFf2wHgH.put = (args: { inventory_purchase: string | number | { id: stri
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryPurchaseController.php:277
  * @route '/api/v1/inventory/purchases/{inventory_purchase}'
  */
-        M4NYXOnBMFf2wHgHForm.put = (args: { inventory_purchase: string | number | { id: string | number } } | [inventory_purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        M4NYXOnBMFf2wHgHForm.put = (args: { inventory_purchase: number | { id: number } } | [inventory_purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: M4NYXOnBMFf2wHgH.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PUT',
@@ -13901,7 +13901,7 @@ M4NYXOnBMFf2wHgH.put = (args: { inventory_purchase: string | number | { id: stri
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryPurchaseController.php:578
  * @route '/api/v1/inventory/purchases/{inventory_purchase}/revert'
  */
-export const iWakCaLUflSo1rU3 = (args: { inventory_purchase: string | number | { id: string | number } } | [inventory_purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const iWakCaLUflSo1rU3 = (args: { inventory_purchase: number | { id: number } } | [inventory_purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: iWakCaLUflSo1rU3.url(args, options),
     method: 'post',
 })
@@ -13916,7 +13916,7 @@ iWakCaLUflSo1rU3.definition = {
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryPurchaseController.php:578
  * @route '/api/v1/inventory/purchases/{inventory_purchase}/revert'
  */
-iWakCaLUflSo1rU3.url = (args: { inventory_purchase: string | number | { id: string | number } } | [inventory_purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+iWakCaLUflSo1rU3.url = (args: { inventory_purchase: number | { id: number } } | [inventory_purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { inventory_purchase: args }
     }
@@ -13949,7 +13949,7 @@ iWakCaLUflSo1rU3.url = (args: { inventory_purchase: string | number | { id: stri
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryPurchaseController.php:578
  * @route '/api/v1/inventory/purchases/{inventory_purchase}/revert'
  */
-iWakCaLUflSo1rU3.post = (args: { inventory_purchase: string | number | { id: string | number } } | [inventory_purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+iWakCaLUflSo1rU3.post = (args: { inventory_purchase: number | { id: number } } | [inventory_purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: iWakCaLUflSo1rU3.url(args, options),
     method: 'post',
 })
@@ -13959,7 +13959,7 @@ iWakCaLUflSo1rU3.post = (args: { inventory_purchase: string | number | { id: str
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryPurchaseController.php:578
  * @route '/api/v1/inventory/purchases/{inventory_purchase}/revert'
  */
-    const iWakCaLUflSo1rU3Form = (args: { inventory_purchase: string | number | { id: string | number } } | [inventory_purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const iWakCaLUflSo1rU3Form = (args: { inventory_purchase: number | { id: number } } | [inventory_purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: iWakCaLUflSo1rU3.url(args, options),
         method: 'post',
     })
@@ -13969,7 +13969,7 @@ iWakCaLUflSo1rU3.post = (args: { inventory_purchase: string | number | { id: str
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryPurchaseController.php:578
  * @route '/api/v1/inventory/purchases/{inventory_purchase}/revert'
  */
-        iWakCaLUflSo1rU3Form.post = (args: { inventory_purchase: string | number | { id: string | number } } | [inventory_purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        iWakCaLUflSo1rU3Form.post = (args: { inventory_purchase: number | { id: number } } | [inventory_purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: iWakCaLUflSo1rU3.url(args, options),
             method: 'post',
         })
@@ -14113,7 +14113,7 @@ GzanhD5Sy81TKBQN.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryIssueController.php:224
  * @route '/api/v1/inventory/issues/{inventory_issue}'
  */
-export const vhFAMIQPdT51CT3x = (args: { inventory_issue: string | number | { id: string | number } } | [inventory_issue: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const vhFAMIQPdT51CT3x = (args: { inventory_issue: number | { id: number } } | [inventory_issue: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: vhFAMIQPdT51CT3x.url(args, options),
     method: 'get',
 })
@@ -14128,7 +14128,7 @@ vhFAMIQPdT51CT3x.definition = {
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryIssueController.php:224
  * @route '/api/v1/inventory/issues/{inventory_issue}'
  */
-vhFAMIQPdT51CT3x.url = (args: { inventory_issue: string | number | { id: string | number } } | [inventory_issue: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+vhFAMIQPdT51CT3x.url = (args: { inventory_issue: number | { id: number } } | [inventory_issue: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { inventory_issue: args }
     }
@@ -14161,7 +14161,7 @@ vhFAMIQPdT51CT3x.url = (args: { inventory_issue: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryIssueController.php:224
  * @route '/api/v1/inventory/issues/{inventory_issue}'
  */
-vhFAMIQPdT51CT3x.get = (args: { inventory_issue: string | number | { id: string | number } } | [inventory_issue: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+vhFAMIQPdT51CT3x.get = (args: { inventory_issue: number | { id: number } } | [inventory_issue: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: vhFAMIQPdT51CT3x.url(args, options),
     method: 'get',
 })
@@ -14170,7 +14170,7 @@ vhFAMIQPdT51CT3x.get = (args: { inventory_issue: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryIssueController.php:224
  * @route '/api/v1/inventory/issues/{inventory_issue}'
  */
-vhFAMIQPdT51CT3x.head = (args: { inventory_issue: string | number | { id: string | number } } | [inventory_issue: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+vhFAMIQPdT51CT3x.head = (args: { inventory_issue: number | { id: number } } | [inventory_issue: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: vhFAMIQPdT51CT3x.url(args, options),
     method: 'head',
 })
@@ -14180,7 +14180,7 @@ vhFAMIQPdT51CT3x.head = (args: { inventory_issue: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryIssueController.php:224
  * @route '/api/v1/inventory/issues/{inventory_issue}'
  */
-    const vhFAMIQPdT51CT3xForm = (args: { inventory_issue: string | number | { id: string | number } } | [inventory_issue: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const vhFAMIQPdT51CT3xForm = (args: { inventory_issue: number | { id: number } } | [inventory_issue: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: vhFAMIQPdT51CT3x.url(args, options),
         method: 'get',
     })
@@ -14190,7 +14190,7 @@ vhFAMIQPdT51CT3x.head = (args: { inventory_issue: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryIssueController.php:224
  * @route '/api/v1/inventory/issues/{inventory_issue}'
  */
-        vhFAMIQPdT51CT3xForm.get = (args: { inventory_issue: string | number | { id: string | number } } | [inventory_issue: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        vhFAMIQPdT51CT3xForm.get = (args: { inventory_issue: number | { id: number } } | [inventory_issue: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: vhFAMIQPdT51CT3x.url(args, options),
             method: 'get',
         })
@@ -14199,7 +14199,7 @@ vhFAMIQPdT51CT3x.head = (args: { inventory_issue: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryIssueController.php:224
  * @route '/api/v1/inventory/issues/{inventory_issue}'
  */
-        vhFAMIQPdT51CT3xForm.head = (args: { inventory_issue: string | number | { id: string | number } } | [inventory_issue: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        vhFAMIQPdT51CT3xForm.head = (args: { inventory_issue: number | { id: number } } | [inventory_issue: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: vhFAMIQPdT51CT3x.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -14215,7 +14215,7 @@ vhFAMIQPdT51CT3x.head = (args: { inventory_issue: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryIssueController.php:239
  * @route '/api/v1/inventory/issues/{inventory_issue}/return'
  */
-export const HspbBq1iG1Lp8bEX = (args: { inventory_issue: string | number | { id: string | number } } | [inventory_issue: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const HspbBq1iG1Lp8bEX = (args: { inventory_issue: number | { id: number } } | [inventory_issue: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: HspbBq1iG1Lp8bEX.url(args, options),
     method: 'post',
 })
@@ -14230,7 +14230,7 @@ HspbBq1iG1Lp8bEX.definition = {
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryIssueController.php:239
  * @route '/api/v1/inventory/issues/{inventory_issue}/return'
  */
-HspbBq1iG1Lp8bEX.url = (args: { inventory_issue: string | number | { id: string | number } } | [inventory_issue: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+HspbBq1iG1Lp8bEX.url = (args: { inventory_issue: number | { id: number } } | [inventory_issue: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { inventory_issue: args }
     }
@@ -14263,7 +14263,7 @@ HspbBq1iG1Lp8bEX.url = (args: { inventory_issue: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryIssueController.php:239
  * @route '/api/v1/inventory/issues/{inventory_issue}/return'
  */
-HspbBq1iG1Lp8bEX.post = (args: { inventory_issue: string | number | { id: string | number } } | [inventory_issue: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+HspbBq1iG1Lp8bEX.post = (args: { inventory_issue: number | { id: number } } | [inventory_issue: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: HspbBq1iG1Lp8bEX.url(args, options),
     method: 'post',
 })
@@ -14273,7 +14273,7 @@ HspbBq1iG1Lp8bEX.post = (args: { inventory_issue: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryIssueController.php:239
  * @route '/api/v1/inventory/issues/{inventory_issue}/return'
  */
-    const HspbBq1iG1Lp8bEXForm = (args: { inventory_issue: string | number | { id: string | number } } | [inventory_issue: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const HspbBq1iG1Lp8bEXForm = (args: { inventory_issue: number | { id: number } } | [inventory_issue: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: HspbBq1iG1Lp8bEX.url(args, options),
         method: 'post',
     })
@@ -14283,7 +14283,7 @@ HspbBq1iG1Lp8bEX.post = (args: { inventory_issue: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Inventory/InventoryIssueController.php:239
  * @route '/api/v1/inventory/issues/{inventory_issue}/return'
  */
-        HspbBq1iG1Lp8bEXForm.post = (args: { inventory_issue: string | number | { id: string | number } } | [inventory_issue: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        HspbBq1iG1Lp8bEXForm.post = (args: { inventory_issue: number | { id: number } } | [inventory_issue: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: HspbBq1iG1Lp8bEX.url(args, options),
             method: 'post',
         })
@@ -14294,7 +14294,7 @@ HspbBq1iG1Lp8bEX.post = (args: { inventory_issue: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Transport/TransportRouteController.php:123
  * @route '/api/v1/transport/routes/{transport_route}/stops'
  */
-export const DEJ8XGHHyiXwUNXP = (args: { transport_route: string | number | { id: string | number } } | [transport_route: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const DEJ8XGHHyiXwUNXP = (args: { transport_route: number | { id: number } } | [transport_route: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: DEJ8XGHHyiXwUNXP.url(args, options),
     method: 'get',
 })
@@ -14309,7 +14309,7 @@ DEJ8XGHHyiXwUNXP.definition = {
  * @see app/Http/Controllers/Api/V1/Transport/TransportRouteController.php:123
  * @route '/api/v1/transport/routes/{transport_route}/stops'
  */
-DEJ8XGHHyiXwUNXP.url = (args: { transport_route: string | number | { id: string | number } } | [transport_route: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+DEJ8XGHHyiXwUNXP.url = (args: { transport_route: number | { id: number } } | [transport_route: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { transport_route: args }
     }
@@ -14342,7 +14342,7 @@ DEJ8XGHHyiXwUNXP.url = (args: { transport_route: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Transport/TransportRouteController.php:123
  * @route '/api/v1/transport/routes/{transport_route}/stops'
  */
-DEJ8XGHHyiXwUNXP.get = (args: { transport_route: string | number | { id: string | number } } | [transport_route: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+DEJ8XGHHyiXwUNXP.get = (args: { transport_route: number | { id: number } } | [transport_route: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: DEJ8XGHHyiXwUNXP.url(args, options),
     method: 'get',
 })
@@ -14351,7 +14351,7 @@ DEJ8XGHHyiXwUNXP.get = (args: { transport_route: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Transport/TransportRouteController.php:123
  * @route '/api/v1/transport/routes/{transport_route}/stops'
  */
-DEJ8XGHHyiXwUNXP.head = (args: { transport_route: string | number | { id: string | number } } | [transport_route: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+DEJ8XGHHyiXwUNXP.head = (args: { transport_route: number | { id: number } } | [transport_route: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: DEJ8XGHHyiXwUNXP.url(args, options),
     method: 'head',
 })
@@ -14361,7 +14361,7 @@ DEJ8XGHHyiXwUNXP.head = (args: { transport_route: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Transport/TransportRouteController.php:123
  * @route '/api/v1/transport/routes/{transport_route}/stops'
  */
-    const DEJ8XGHHyiXwUNXPForm = (args: { transport_route: string | number | { id: string | number } } | [transport_route: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const DEJ8XGHHyiXwUNXPForm = (args: { transport_route: number | { id: number } } | [transport_route: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: DEJ8XGHHyiXwUNXP.url(args, options),
         method: 'get',
     })
@@ -14371,7 +14371,7 @@ DEJ8XGHHyiXwUNXP.head = (args: { transport_route: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Transport/TransportRouteController.php:123
  * @route '/api/v1/transport/routes/{transport_route}/stops'
  */
-        DEJ8XGHHyiXwUNXPForm.get = (args: { transport_route: string | number | { id: string | number } } | [transport_route: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        DEJ8XGHHyiXwUNXPForm.get = (args: { transport_route: number | { id: number } } | [transport_route: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: DEJ8XGHHyiXwUNXP.url(args, options),
             method: 'get',
         })
@@ -14380,7 +14380,7 @@ DEJ8XGHHyiXwUNXP.head = (args: { transport_route: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Transport/TransportRouteController.php:123
  * @route '/api/v1/transport/routes/{transport_route}/stops'
  */
-        DEJ8XGHHyiXwUNXPForm.head = (args: { transport_route: string | number | { id: string | number } } | [transport_route: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        DEJ8XGHHyiXwUNXPForm.head = (args: { transport_route: number | { id: number } } | [transport_route: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: DEJ8XGHHyiXwUNXP.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -14396,7 +14396,7 @@ DEJ8XGHHyiXwUNXP.head = (args: { transport_route: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Transport/TransportRouteController.php:134
  * @route '/api/v1/transport/routes/{transport_route}/stops'
  */
-export const method8EBuziYH38VAz1i4 = (args: { transport_route: string | number | { id: string | number } } | [transport_route: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const method8EBuziYH38VAz1i4 = (args: { transport_route: number | { id: number } } | [transport_route: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: method8EBuziYH38VAz1i4.url(args, options),
     method: 'post',
 })
@@ -14411,7 +14411,7 @@ method8EBuziYH38VAz1i4.definition = {
  * @see app/Http/Controllers/Api/V1/Transport/TransportRouteController.php:134
  * @route '/api/v1/transport/routes/{transport_route}/stops'
  */
-method8EBuziYH38VAz1i4.url = (args: { transport_route: string | number | { id: string | number } } | [transport_route: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+method8EBuziYH38VAz1i4.url = (args: { transport_route: number | { id: number } } | [transport_route: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { transport_route: args }
     }
@@ -14444,7 +14444,7 @@ method8EBuziYH38VAz1i4.url = (args: { transport_route: string | number | { id: s
  * @see app/Http/Controllers/Api/V1/Transport/TransportRouteController.php:134
  * @route '/api/v1/transport/routes/{transport_route}/stops'
  */
-method8EBuziYH38VAz1i4.post = (args: { transport_route: string | number | { id: string | number } } | [transport_route: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+method8EBuziYH38VAz1i4.post = (args: { transport_route: number | { id: number } } | [transport_route: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: method8EBuziYH38VAz1i4.url(args, options),
     method: 'post',
 })
@@ -14454,7 +14454,7 @@ method8EBuziYH38VAz1i4.post = (args: { transport_route: string | number | { id: 
  * @see app/Http/Controllers/Api/V1/Transport/TransportRouteController.php:134
  * @route '/api/v1/transport/routes/{transport_route}/stops'
  */
-    const method8EBuziYH38VAz1i4Form = (args: { transport_route: string | number | { id: string | number } } | [transport_route: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const method8EBuziYH38VAz1i4Form = (args: { transport_route: number | { id: number } } | [transport_route: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: method8EBuziYH38VAz1i4.url(args, options),
         method: 'post',
     })
@@ -14464,7 +14464,7 @@ method8EBuziYH38VAz1i4.post = (args: { transport_route: string | number | { id: 
  * @see app/Http/Controllers/Api/V1/Transport/TransportRouteController.php:134
  * @route '/api/v1/transport/routes/{transport_route}/stops'
  */
-        method8EBuziYH38VAz1i4Form.post = (args: { transport_route: string | number | { id: string | number } } | [transport_route: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        method8EBuziYH38VAz1i4Form.post = (args: { transport_route: number | { id: number } } | [transport_route: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: method8EBuziYH38VAz1i4.url(args, options),
             method: 'post',
         })
@@ -14475,7 +14475,7 @@ method8EBuziYH38VAz1i4.post = (args: { transport_route: string | number | { id: 
  * @see app/Http/Controllers/Api/V1/Transport/TransportRouteController.php:155
  * @route '/api/v1/transport/routes/{transport_route}/stops'
  */
-export const fBwySocb04HwF8tm = (args: { transport_route: string | number | { id: string | number } } | [transport_route: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+export const fBwySocb04HwF8tm = (args: { transport_route: number | { id: number } } | [transport_route: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: fBwySocb04HwF8tm.url(args, options),
     method: 'put',
 })
@@ -14490,7 +14490,7 @@ fBwySocb04HwF8tm.definition = {
  * @see app/Http/Controllers/Api/V1/Transport/TransportRouteController.php:155
  * @route '/api/v1/transport/routes/{transport_route}/stops'
  */
-fBwySocb04HwF8tm.url = (args: { transport_route: string | number | { id: string | number } } | [transport_route: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+fBwySocb04HwF8tm.url = (args: { transport_route: number | { id: number } } | [transport_route: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { transport_route: args }
     }
@@ -14523,7 +14523,7 @@ fBwySocb04HwF8tm.url = (args: { transport_route: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Transport/TransportRouteController.php:155
  * @route '/api/v1/transport/routes/{transport_route}/stops'
  */
-fBwySocb04HwF8tm.put = (args: { transport_route: string | number | { id: string | number } } | [transport_route: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+fBwySocb04HwF8tm.put = (args: { transport_route: number | { id: number } } | [transport_route: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: fBwySocb04HwF8tm.url(args, options),
     method: 'put',
 })
@@ -14533,7 +14533,7 @@ fBwySocb04HwF8tm.put = (args: { transport_route: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Transport/TransportRouteController.php:155
  * @route '/api/v1/transport/routes/{transport_route}/stops'
  */
-    const fBwySocb04HwF8tmForm = (args: { transport_route: string | number | { id: string | number } } | [transport_route: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const fBwySocb04HwF8tmForm = (args: { transport_route: number | { id: number } } | [transport_route: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: fBwySocb04HwF8tm.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'PUT',
@@ -14548,7 +14548,7 @@ fBwySocb04HwF8tm.put = (args: { transport_route: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Transport/TransportRouteController.php:155
  * @route '/api/v1/transport/routes/{transport_route}/stops'
  */
-        fBwySocb04HwF8tmForm.put = (args: { transport_route: string | number | { id: string | number } } | [transport_route: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        fBwySocb04HwF8tmForm.put = (args: { transport_route: number | { id: number } } | [transport_route: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: fBwySocb04HwF8tm.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PUT',
@@ -14564,7 +14564,7 @@ fBwySocb04HwF8tm.put = (args: { transport_route: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Transport/TransportRouteController.php:188
  * @route '/api/v1/transport/routes/{transport_route}/stops/{route_stop_id}'
  */
-export const KvR8Gbsyxszgix0c = (args: { transport_route: string | number | { id: string | number }, route_stop_id: string | number } | [transport_route: string | number | { id: string | number }, route_stop_id: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const KvR8Gbsyxszgix0c = (args: { transport_route: number | { id: number }, route_stop_id: string | number } | [transport_route: number | { id: number }, route_stop_id: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: KvR8Gbsyxszgix0c.url(args, options),
     method: 'delete',
 })
@@ -14579,7 +14579,7 @@ KvR8Gbsyxszgix0c.definition = {
  * @see app/Http/Controllers/Api/V1/Transport/TransportRouteController.php:188
  * @route '/api/v1/transport/routes/{transport_route}/stops/{route_stop_id}'
  */
-KvR8Gbsyxszgix0c.url = (args: { transport_route: string | number | { id: string | number }, route_stop_id: string | number } | [transport_route: string | number | { id: string | number }, route_stop_id: string | number ], options?: RouteQueryOptions) => {
+KvR8Gbsyxszgix0c.url = (args: { transport_route: number | { id: number }, route_stop_id: string | number } | [transport_route: number | { id: number }, route_stop_id: string | number ], options?: RouteQueryOptions) => {
     if (Array.isArray(args)) {
         args = {
                     transport_route: args[0],
@@ -14607,7 +14607,7 @@ KvR8Gbsyxszgix0c.url = (args: { transport_route: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Transport/TransportRouteController.php:188
  * @route '/api/v1/transport/routes/{transport_route}/stops/{route_stop_id}'
  */
-KvR8Gbsyxszgix0c.delete = (args: { transport_route: string | number | { id: string | number }, route_stop_id: string | number } | [transport_route: string | number | { id: string | number }, route_stop_id: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+KvR8Gbsyxszgix0c.delete = (args: { transport_route: number | { id: number }, route_stop_id: string | number } | [transport_route: number | { id: number }, route_stop_id: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: KvR8Gbsyxszgix0c.url(args, options),
     method: 'delete',
 })
@@ -14617,7 +14617,7 @@ KvR8Gbsyxszgix0c.delete = (args: { transport_route: string | number | { id: stri
  * @see app/Http/Controllers/Api/V1/Transport/TransportRouteController.php:188
  * @route '/api/v1/transport/routes/{transport_route}/stops/{route_stop_id}'
  */
-    const KvR8Gbsyxszgix0cForm = (args: { transport_route: string | number | { id: string | number }, route_stop_id: string | number } | [transport_route: string | number | { id: string | number }, route_stop_id: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const KvR8Gbsyxszgix0cForm = (args: { transport_route: number | { id: number }, route_stop_id: string | number } | [transport_route: number | { id: number }, route_stop_id: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: KvR8Gbsyxszgix0c.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'DELETE',
@@ -14632,7 +14632,7 @@ KvR8Gbsyxszgix0c.delete = (args: { transport_route: string | number | { id: stri
  * @see app/Http/Controllers/Api/V1/Transport/TransportRouteController.php:188
  * @route '/api/v1/transport/routes/{transport_route}/stops/{route_stop_id}'
  */
-        KvR8Gbsyxszgix0cForm.delete = (args: { transport_route: string | number | { id: string | number }, route_stop_id: string | number } | [transport_route: string | number | { id: string | number }, route_stop_id: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        KvR8Gbsyxszgix0cForm.delete = (args: { transport_route: number | { id: number }, route_stop_id: string | number } | [transport_route: number | { id: number }, route_stop_id: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: KvR8Gbsyxszgix0c.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'DELETE',
@@ -15544,7 +15544,7 @@ IaMkIM96XyGLuw4k.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
  * @see app/Http/Controllers/Api/V1/Transport/TransportFuelVendorController.php:152
  * @route '/api/v1/transport/fuel-vendors/{fuel_vendor}/ledger'
  */
-export const kuNwFRKf068y5pc9 = (args: { fuel_vendor: string | number | { id: string | number } } | [fuel_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const kuNwFRKf068y5pc9 = (args: { fuel_vendor: number | { id: number } } | [fuel_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: kuNwFRKf068y5pc9.url(args, options),
     method: 'get',
 })
@@ -15559,7 +15559,7 @@ kuNwFRKf068y5pc9.definition = {
  * @see app/Http/Controllers/Api/V1/Transport/TransportFuelVendorController.php:152
  * @route '/api/v1/transport/fuel-vendors/{fuel_vendor}/ledger'
  */
-kuNwFRKf068y5pc9.url = (args: { fuel_vendor: string | number | { id: string | number } } | [fuel_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+kuNwFRKf068y5pc9.url = (args: { fuel_vendor: number | { id: number } } | [fuel_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { fuel_vendor: args }
     }
@@ -15592,7 +15592,7 @@ kuNwFRKf068y5pc9.url = (args: { fuel_vendor: string | number | { id: string | nu
  * @see app/Http/Controllers/Api/V1/Transport/TransportFuelVendorController.php:152
  * @route '/api/v1/transport/fuel-vendors/{fuel_vendor}/ledger'
  */
-kuNwFRKf068y5pc9.get = (args: { fuel_vendor: string | number | { id: string | number } } | [fuel_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+kuNwFRKf068y5pc9.get = (args: { fuel_vendor: number | { id: number } } | [fuel_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: kuNwFRKf068y5pc9.url(args, options),
     method: 'get',
 })
@@ -15601,7 +15601,7 @@ kuNwFRKf068y5pc9.get = (args: { fuel_vendor: string | number | { id: string | nu
  * @see app/Http/Controllers/Api/V1/Transport/TransportFuelVendorController.php:152
  * @route '/api/v1/transport/fuel-vendors/{fuel_vendor}/ledger'
  */
-kuNwFRKf068y5pc9.head = (args: { fuel_vendor: string | number | { id: string | number } } | [fuel_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+kuNwFRKf068y5pc9.head = (args: { fuel_vendor: number | { id: number } } | [fuel_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: kuNwFRKf068y5pc9.url(args, options),
     method: 'head',
 })
@@ -15611,7 +15611,7 @@ kuNwFRKf068y5pc9.head = (args: { fuel_vendor: string | number | { id: string | n
  * @see app/Http/Controllers/Api/V1/Transport/TransportFuelVendorController.php:152
  * @route '/api/v1/transport/fuel-vendors/{fuel_vendor}/ledger'
  */
-    const kuNwFRKf068y5pc9Form = (args: { fuel_vendor: string | number | { id: string | number } } | [fuel_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const kuNwFRKf068y5pc9Form = (args: { fuel_vendor: number | { id: number } } | [fuel_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: kuNwFRKf068y5pc9.url(args, options),
         method: 'get',
     })
@@ -15621,7 +15621,7 @@ kuNwFRKf068y5pc9.head = (args: { fuel_vendor: string | number | { id: string | n
  * @see app/Http/Controllers/Api/V1/Transport/TransportFuelVendorController.php:152
  * @route '/api/v1/transport/fuel-vendors/{fuel_vendor}/ledger'
  */
-        kuNwFRKf068y5pc9Form.get = (args: { fuel_vendor: string | number | { id: string | number } } | [fuel_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        kuNwFRKf068y5pc9Form.get = (args: { fuel_vendor: number | { id: number } } | [fuel_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: kuNwFRKf068y5pc9.url(args, options),
             method: 'get',
         })
@@ -15630,7 +15630,7 @@ kuNwFRKf068y5pc9.head = (args: { fuel_vendor: string | number | { id: string | n
  * @see app/Http/Controllers/Api/V1/Transport/TransportFuelVendorController.php:152
  * @route '/api/v1/transport/fuel-vendors/{fuel_vendor}/ledger'
  */
-        kuNwFRKf068y5pc9Form.head = (args: { fuel_vendor: string | number | { id: string | number } } | [fuel_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        kuNwFRKf068y5pc9Form.head = (args: { fuel_vendor: number | { id: number } } | [fuel_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: kuNwFRKf068y5pc9.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -15646,7 +15646,7 @@ kuNwFRKf068y5pc9.head = (args: { fuel_vendor: string | number | { id: string | n
  * @see app/Http/Controllers/Api/V1/Transport/TransportFuelVendorController.php:199
  * @route '/api/v1/transport/fuel-vendors/{fuel_vendor}/settle'
  */
-export const u797AVEidIRVX5yD = (args: { fuel_vendor: string | number | { id: string | number } } | [fuel_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const u797AVEidIRVX5yD = (args: { fuel_vendor: number | { id: number } } | [fuel_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: u797AVEidIRVX5yD.url(args, options),
     method: 'post',
 })
@@ -15661,7 +15661,7 @@ u797AVEidIRVX5yD.definition = {
  * @see app/Http/Controllers/Api/V1/Transport/TransportFuelVendorController.php:199
  * @route '/api/v1/transport/fuel-vendors/{fuel_vendor}/settle'
  */
-u797AVEidIRVX5yD.url = (args: { fuel_vendor: string | number | { id: string | number } } | [fuel_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+u797AVEidIRVX5yD.url = (args: { fuel_vendor: number | { id: number } } | [fuel_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { fuel_vendor: args }
     }
@@ -15694,7 +15694,7 @@ u797AVEidIRVX5yD.url = (args: { fuel_vendor: string | number | { id: string | nu
  * @see app/Http/Controllers/Api/V1/Transport/TransportFuelVendorController.php:199
  * @route '/api/v1/transport/fuel-vendors/{fuel_vendor}/settle'
  */
-u797AVEidIRVX5yD.post = (args: { fuel_vendor: string | number | { id: string | number } } | [fuel_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+u797AVEidIRVX5yD.post = (args: { fuel_vendor: number | { id: number } } | [fuel_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: u797AVEidIRVX5yD.url(args, options),
     method: 'post',
 })
@@ -15704,7 +15704,7 @@ u797AVEidIRVX5yD.post = (args: { fuel_vendor: string | number | { id: string | n
  * @see app/Http/Controllers/Api/V1/Transport/TransportFuelVendorController.php:199
  * @route '/api/v1/transport/fuel-vendors/{fuel_vendor}/settle'
  */
-    const u797AVEidIRVX5yDForm = (args: { fuel_vendor: string | number | { id: string | number } } | [fuel_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const u797AVEidIRVX5yDForm = (args: { fuel_vendor: number | { id: number } } | [fuel_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: u797AVEidIRVX5yD.url(args, options),
         method: 'post',
     })
@@ -15714,7 +15714,7 @@ u797AVEidIRVX5yD.post = (args: { fuel_vendor: string | number | { id: string | n
  * @see app/Http/Controllers/Api/V1/Transport/TransportFuelVendorController.php:199
  * @route '/api/v1/transport/fuel-vendors/{fuel_vendor}/settle'
  */
-        u797AVEidIRVX5yDForm.post = (args: { fuel_vendor: string | number | { id: string | number } } | [fuel_vendor: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        u797AVEidIRVX5yDForm.post = (args: { fuel_vendor: number | { id: number } } | [fuel_vendor: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: u797AVEidIRVX5yD.url(args, options),
             method: 'post',
         })
@@ -16501,7 +16501,7 @@ TZOdSQDx1Vm4RC1N.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
  * @see app/Http/Controllers/Api/V1/Library/LibraryIssueController.php:126
  * @route '/api/v1/library/issues/{library_issue}/return'
  */
-export const CfmAxLqCB4jlA20m = (args: { library_issue: string | number | { id: string | number } } | [library_issue: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const CfmAxLqCB4jlA20m = (args: { library_issue: number | { id: number } } | [library_issue: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: CfmAxLqCB4jlA20m.url(args, options),
     method: 'post',
 })
@@ -16516,7 +16516,7 @@ CfmAxLqCB4jlA20m.definition = {
  * @see app/Http/Controllers/Api/V1/Library/LibraryIssueController.php:126
  * @route '/api/v1/library/issues/{library_issue}/return'
  */
-CfmAxLqCB4jlA20m.url = (args: { library_issue: string | number | { id: string | number } } | [library_issue: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+CfmAxLqCB4jlA20m.url = (args: { library_issue: number | { id: number } } | [library_issue: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { library_issue: args }
     }
@@ -16549,7 +16549,7 @@ CfmAxLqCB4jlA20m.url = (args: { library_issue: string | number | { id: string | 
  * @see app/Http/Controllers/Api/V1/Library/LibraryIssueController.php:126
  * @route '/api/v1/library/issues/{library_issue}/return'
  */
-CfmAxLqCB4jlA20m.post = (args: { library_issue: string | number | { id: string | number } } | [library_issue: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+CfmAxLqCB4jlA20m.post = (args: { library_issue: number | { id: number } } | [library_issue: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: CfmAxLqCB4jlA20m.url(args, options),
     method: 'post',
 })
@@ -16559,7 +16559,7 @@ CfmAxLqCB4jlA20m.post = (args: { library_issue: string | number | { id: string |
  * @see app/Http/Controllers/Api/V1/Library/LibraryIssueController.php:126
  * @route '/api/v1/library/issues/{library_issue}/return'
  */
-    const CfmAxLqCB4jlA20mForm = (args: { library_issue: string | number | { id: string | number } } | [library_issue: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const CfmAxLqCB4jlA20mForm = (args: { library_issue: number | { id: number } } | [library_issue: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: CfmAxLqCB4jlA20m.url(args, options),
         method: 'post',
     })
@@ -16569,7 +16569,7 @@ CfmAxLqCB4jlA20m.post = (args: { library_issue: string | number | { id: string |
  * @see app/Http/Controllers/Api/V1/Library/LibraryIssueController.php:126
  * @route '/api/v1/library/issues/{library_issue}/return'
  */
-        CfmAxLqCB4jlA20mForm.post = (args: { library_issue: string | number | { id: string | number } } | [library_issue: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        CfmAxLqCB4jlA20mForm.post = (args: { library_issue: number | { id: number } } | [library_issue: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: CfmAxLqCB4jlA20m.url(args, options),
             method: 'post',
         })
@@ -17556,7 +17556,7 @@ itWr9arZnBlL2Ox4.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
  * @see app/Http/Controllers/Api/V1/Timetable/TimetableController.php:70
  * @route '/api/v1/timetable/timetables/{timetable}/entries'
  */
-export const hDuBaoLQqZ0NZim6 = (args: { timetable: string | number | { id: string | number } } | [timetable: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const hDuBaoLQqZ0NZim6 = (args: { timetable: number | { id: number } } | [timetable: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: hDuBaoLQqZ0NZim6.url(args, options),
     method: 'post',
 })
@@ -17571,7 +17571,7 @@ hDuBaoLQqZ0NZim6.definition = {
  * @see app/Http/Controllers/Api/V1/Timetable/TimetableController.php:70
  * @route '/api/v1/timetable/timetables/{timetable}/entries'
  */
-hDuBaoLQqZ0NZim6.url = (args: { timetable: string | number | { id: string | number } } | [timetable: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+hDuBaoLQqZ0NZim6.url = (args: { timetable: number | { id: number } } | [timetable: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { timetable: args }
     }
@@ -17604,7 +17604,7 @@ hDuBaoLQqZ0NZim6.url = (args: { timetable: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Timetable/TimetableController.php:70
  * @route '/api/v1/timetable/timetables/{timetable}/entries'
  */
-hDuBaoLQqZ0NZim6.post = (args: { timetable: string | number | { id: string | number } } | [timetable: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+hDuBaoLQqZ0NZim6.post = (args: { timetable: number | { id: number } } | [timetable: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: hDuBaoLQqZ0NZim6.url(args, options),
     method: 'post',
 })
@@ -17614,7 +17614,7 @@ hDuBaoLQqZ0NZim6.post = (args: { timetable: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Timetable/TimetableController.php:70
  * @route '/api/v1/timetable/timetables/{timetable}/entries'
  */
-    const hDuBaoLQqZ0NZim6Form = (args: { timetable: string | number | { id: string | number } } | [timetable: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const hDuBaoLQqZ0NZim6Form = (args: { timetable: number | { id: number } } | [timetable: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: hDuBaoLQqZ0NZim6.url(args, options),
         method: 'post',
     })
@@ -17624,7 +17624,7 @@ hDuBaoLQqZ0NZim6.post = (args: { timetable: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Timetable/TimetableController.php:70
  * @route '/api/v1/timetable/timetables/{timetable}/entries'
  */
-        hDuBaoLQqZ0NZim6Form.post = (args: { timetable: string | number | { id: string | number } } | [timetable: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        hDuBaoLQqZ0NZim6Form.post = (args: { timetable: number | { id: number } } | [timetable: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: hDuBaoLQqZ0NZim6.url(args, options),
             method: 'post',
         })
@@ -17635,7 +17635,7 @@ hDuBaoLQqZ0NZim6.post = (args: { timetable: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Timetable/TimetableController.php:87
  * @route '/api/v1/timetable/timetables/{timetable}/publish'
  */
-export const JjODxm76fVdvpUBU = (args: { timetable: string | number | { id: string | number } } | [timetable: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const JjODxm76fVdvpUBU = (args: { timetable: number | { id: number } } | [timetable: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: JjODxm76fVdvpUBU.url(args, options),
     method: 'post',
 })
@@ -17650,7 +17650,7 @@ JjODxm76fVdvpUBU.definition = {
  * @see app/Http/Controllers/Api/V1/Timetable/TimetableController.php:87
  * @route '/api/v1/timetable/timetables/{timetable}/publish'
  */
-JjODxm76fVdvpUBU.url = (args: { timetable: string | number | { id: string | number } } | [timetable: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+JjODxm76fVdvpUBU.url = (args: { timetable: number | { id: number } } | [timetable: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { timetable: args }
     }
@@ -17683,7 +17683,7 @@ JjODxm76fVdvpUBU.url = (args: { timetable: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Timetable/TimetableController.php:87
  * @route '/api/v1/timetable/timetables/{timetable}/publish'
  */
-JjODxm76fVdvpUBU.post = (args: { timetable: string | number | { id: string | number } } | [timetable: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+JjODxm76fVdvpUBU.post = (args: { timetable: number | { id: number } } | [timetable: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: JjODxm76fVdvpUBU.url(args, options),
     method: 'post',
 })
@@ -17693,7 +17693,7 @@ JjODxm76fVdvpUBU.post = (args: { timetable: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Timetable/TimetableController.php:87
  * @route '/api/v1/timetable/timetables/{timetable}/publish'
  */
-    const JjODxm76fVdvpUBUForm = (args: { timetable: string | number | { id: string | number } } | [timetable: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const JjODxm76fVdvpUBUForm = (args: { timetable: number | { id: number } } | [timetable: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: JjODxm76fVdvpUBU.url(args, options),
         method: 'post',
     })
@@ -17703,7 +17703,7 @@ JjODxm76fVdvpUBU.post = (args: { timetable: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Timetable/TimetableController.php:87
  * @route '/api/v1/timetable/timetables/{timetable}/publish'
  */
-        JjODxm76fVdvpUBUForm.post = (args: { timetable: string | number | { id: string | number } } | [timetable: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        JjODxm76fVdvpUBUForm.post = (args: { timetable: number | { id: number } } | [timetable: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: JjODxm76fVdvpUBU.url(args, options),
             method: 'post',
         })
@@ -18003,7 +18003,7 @@ vvHhiAQXZjbwUFUK.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassController.php:261
  * @route '/api/v1/lms/classes/{lms_class}/allocations'
  */
-export const HT7DaW3mQ7dapxJC = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const HT7DaW3mQ7dapxJC = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: HT7DaW3mQ7dapxJC.url(args, options),
     method: 'get',
 })
@@ -18018,7 +18018,7 @@ HT7DaW3mQ7dapxJC.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassController.php:261
  * @route '/api/v1/lms/classes/{lms_class}/allocations'
  */
-HT7DaW3mQ7dapxJC.url = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+HT7DaW3mQ7dapxJC.url = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { lms_class: args }
     }
@@ -18051,7 +18051,7 @@ HT7DaW3mQ7dapxJC.url = (args: { lms_class: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassController.php:261
  * @route '/api/v1/lms/classes/{lms_class}/allocations'
  */
-HT7DaW3mQ7dapxJC.get = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+HT7DaW3mQ7dapxJC.get = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: HT7DaW3mQ7dapxJC.url(args, options),
     method: 'get',
 })
@@ -18060,7 +18060,7 @@ HT7DaW3mQ7dapxJC.get = (args: { lms_class: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassController.php:261
  * @route '/api/v1/lms/classes/{lms_class}/allocations'
  */
-HT7DaW3mQ7dapxJC.head = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+HT7DaW3mQ7dapxJC.head = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: HT7DaW3mQ7dapxJC.url(args, options),
     method: 'head',
 })
@@ -18070,7 +18070,7 @@ HT7DaW3mQ7dapxJC.head = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassController.php:261
  * @route '/api/v1/lms/classes/{lms_class}/allocations'
  */
-    const HT7DaW3mQ7dapxJCForm = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const HT7DaW3mQ7dapxJCForm = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: HT7DaW3mQ7dapxJC.url(args, options),
         method: 'get',
     })
@@ -18080,7 +18080,7 @@ HT7DaW3mQ7dapxJC.head = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassController.php:261
  * @route '/api/v1/lms/classes/{lms_class}/allocations'
  */
-        HT7DaW3mQ7dapxJCForm.get = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        HT7DaW3mQ7dapxJCForm.get = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: HT7DaW3mQ7dapxJC.url(args, options),
             method: 'get',
         })
@@ -18089,7 +18089,7 @@ HT7DaW3mQ7dapxJC.head = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassController.php:261
  * @route '/api/v1/lms/classes/{lms_class}/allocations'
  */
-        HT7DaW3mQ7dapxJCForm.head = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        HT7DaW3mQ7dapxJCForm.head = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: HT7DaW3mQ7dapxJC.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -18105,7 +18105,7 @@ HT7DaW3mQ7dapxJC.head = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/ClassSubjectAllocationController.php:17
  * @route '/api/v1/lms/classes/{lms_class}/allocations'
  */
-export const HVGriQ3LezEU2F9e = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const HVGriQ3LezEU2F9e = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: HVGriQ3LezEU2F9e.url(args, options),
     method: 'post',
 })
@@ -18120,7 +18120,7 @@ HVGriQ3LezEU2F9e.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/ClassSubjectAllocationController.php:17
  * @route '/api/v1/lms/classes/{lms_class}/allocations'
  */
-HVGriQ3LezEU2F9e.url = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+HVGriQ3LezEU2F9e.url = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { lms_class: args }
     }
@@ -18153,7 +18153,7 @@ HVGriQ3LezEU2F9e.url = (args: { lms_class: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Lms/ClassSubjectAllocationController.php:17
  * @route '/api/v1/lms/classes/{lms_class}/allocations'
  */
-HVGriQ3LezEU2F9e.post = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+HVGriQ3LezEU2F9e.post = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: HVGriQ3LezEU2F9e.url(args, options),
     method: 'post',
 })
@@ -18163,7 +18163,7 @@ HVGriQ3LezEU2F9e.post = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/ClassSubjectAllocationController.php:17
  * @route '/api/v1/lms/classes/{lms_class}/allocations'
  */
-    const HVGriQ3LezEU2F9eForm = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const HVGriQ3LezEU2F9eForm = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: HVGriQ3LezEU2F9e.url(args, options),
         method: 'post',
     })
@@ -18173,7 +18173,7 @@ HVGriQ3LezEU2F9e.post = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/ClassSubjectAllocationController.php:17
  * @route '/api/v1/lms/classes/{lms_class}/allocations'
  */
-        HVGriQ3LezEU2F9eForm.post = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        HVGriQ3LezEU2F9eForm.post = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: HVGriQ3LezEU2F9e.url(args, options),
             method: 'post',
         })
@@ -18184,7 +18184,7 @@ HVGriQ3LezEU2F9e.post = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/ClassSubjectAllocationController.php:55
  * @route '/api/v1/lms/allocations/{class_subject_allocation}'
  */
-export const method8Mkow2JVsJLoSIW0 = (args: { class_subject_allocation: string | number | { id: string | number } } | [class_subject_allocation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+export const method8Mkow2JVsJLoSIW0 = (args: { class_subject_allocation: number | { id: number } } | [class_subject_allocation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: method8Mkow2JVsJLoSIW0.url(args, options),
     method: 'put',
 })
@@ -18199,7 +18199,7 @@ method8Mkow2JVsJLoSIW0.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/ClassSubjectAllocationController.php:55
  * @route '/api/v1/lms/allocations/{class_subject_allocation}'
  */
-method8Mkow2JVsJLoSIW0.url = (args: { class_subject_allocation: string | number | { id: string | number } } | [class_subject_allocation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+method8Mkow2JVsJLoSIW0.url = (args: { class_subject_allocation: number | { id: number } } | [class_subject_allocation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { class_subject_allocation: args }
     }
@@ -18232,7 +18232,7 @@ method8Mkow2JVsJLoSIW0.url = (args: { class_subject_allocation: string | number 
  * @see app/Http/Controllers/Api/V1/Lms/ClassSubjectAllocationController.php:55
  * @route '/api/v1/lms/allocations/{class_subject_allocation}'
  */
-method8Mkow2JVsJLoSIW0.put = (args: { class_subject_allocation: string | number | { id: string | number } } | [class_subject_allocation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+method8Mkow2JVsJLoSIW0.put = (args: { class_subject_allocation: number | { id: number } } | [class_subject_allocation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: method8Mkow2JVsJLoSIW0.url(args, options),
     method: 'put',
 })
@@ -18242,7 +18242,7 @@ method8Mkow2JVsJLoSIW0.put = (args: { class_subject_allocation: string | number 
  * @see app/Http/Controllers/Api/V1/Lms/ClassSubjectAllocationController.php:55
  * @route '/api/v1/lms/allocations/{class_subject_allocation}'
  */
-    const method8Mkow2JVsJLoSIW0Form = (args: { class_subject_allocation: string | number | { id: string | number } } | [class_subject_allocation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const method8Mkow2JVsJLoSIW0Form = (args: { class_subject_allocation: number | { id: number } } | [class_subject_allocation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: method8Mkow2JVsJLoSIW0.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'PUT',
@@ -18257,7 +18257,7 @@ method8Mkow2JVsJLoSIW0.put = (args: { class_subject_allocation: string | number 
  * @see app/Http/Controllers/Api/V1/Lms/ClassSubjectAllocationController.php:55
  * @route '/api/v1/lms/allocations/{class_subject_allocation}'
  */
-        method8Mkow2JVsJLoSIW0Form.put = (args: { class_subject_allocation: string | number | { id: string | number } } | [class_subject_allocation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        method8Mkow2JVsJLoSIW0Form.put = (args: { class_subject_allocation: number | { id: number } } | [class_subject_allocation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: method8Mkow2JVsJLoSIW0.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PUT',
@@ -18273,7 +18273,7 @@ method8Mkow2JVsJLoSIW0.put = (args: { class_subject_allocation: string | number 
  * @see app/Http/Controllers/Api/V1/Lms/ClassSubjectAllocationController.php:79
  * @route '/api/v1/lms/allocations/{class_subject_allocation}'
  */
-export const Qb1PnOg29K4qYOse = (args: { class_subject_allocation: string | number | { id: string | number } } | [class_subject_allocation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const Qb1PnOg29K4qYOse = (args: { class_subject_allocation: number | { id: number } } | [class_subject_allocation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: Qb1PnOg29K4qYOse.url(args, options),
     method: 'delete',
 })
@@ -18288,7 +18288,7 @@ Qb1PnOg29K4qYOse.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/ClassSubjectAllocationController.php:79
  * @route '/api/v1/lms/allocations/{class_subject_allocation}'
  */
-Qb1PnOg29K4qYOse.url = (args: { class_subject_allocation: string | number | { id: string | number } } | [class_subject_allocation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+Qb1PnOg29K4qYOse.url = (args: { class_subject_allocation: number | { id: number } } | [class_subject_allocation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { class_subject_allocation: args }
     }
@@ -18321,7 +18321,7 @@ Qb1PnOg29K4qYOse.url = (args: { class_subject_allocation: string | number | { id
  * @see app/Http/Controllers/Api/V1/Lms/ClassSubjectAllocationController.php:79
  * @route '/api/v1/lms/allocations/{class_subject_allocation}'
  */
-Qb1PnOg29K4qYOse.delete = (args: { class_subject_allocation: string | number | { id: string | number } } | [class_subject_allocation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+Qb1PnOg29K4qYOse.delete = (args: { class_subject_allocation: number | { id: number } } | [class_subject_allocation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: Qb1PnOg29K4qYOse.url(args, options),
     method: 'delete',
 })
@@ -18331,7 +18331,7 @@ Qb1PnOg29K4qYOse.delete = (args: { class_subject_allocation: string | number | {
  * @see app/Http/Controllers/Api/V1/Lms/ClassSubjectAllocationController.php:79
  * @route '/api/v1/lms/allocations/{class_subject_allocation}'
  */
-    const Qb1PnOg29K4qYOseForm = (args: { class_subject_allocation: string | number | { id: string | number } } | [class_subject_allocation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const Qb1PnOg29K4qYOseForm = (args: { class_subject_allocation: number | { id: number } } | [class_subject_allocation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: Qb1PnOg29K4qYOse.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'DELETE',
@@ -18346,7 +18346,7 @@ Qb1PnOg29K4qYOse.delete = (args: { class_subject_allocation: string | number | {
  * @see app/Http/Controllers/Api/V1/Lms/ClassSubjectAllocationController.php:79
  * @route '/api/v1/lms/allocations/{class_subject_allocation}'
  */
-        Qb1PnOg29K4qYOseForm.delete = (args: { class_subject_allocation: string | number | { id: string | number } } | [class_subject_allocation: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        Qb1PnOg29K4qYOseForm.delete = (args: { class_subject_allocation: number | { id: number } } | [class_subject_allocation: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: Qb1PnOg29K4qYOse.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'DELETE',
@@ -18362,7 +18362,7 @@ Qb1PnOg29K4qYOse.delete = (args: { class_subject_allocation: string | number | {
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:106
  * @route '/api/v1/lms/classes/{lms_class}/available-students'
  */
-export const Zg44LrHbGzqNQ3cL = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const Zg44LrHbGzqNQ3cL = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: Zg44LrHbGzqNQ3cL.url(args, options),
     method: 'get',
 })
@@ -18377,7 +18377,7 @@ Zg44LrHbGzqNQ3cL.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:106
  * @route '/api/v1/lms/classes/{lms_class}/available-students'
  */
-Zg44LrHbGzqNQ3cL.url = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+Zg44LrHbGzqNQ3cL.url = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { lms_class: args }
     }
@@ -18410,7 +18410,7 @@ Zg44LrHbGzqNQ3cL.url = (args: { lms_class: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:106
  * @route '/api/v1/lms/classes/{lms_class}/available-students'
  */
-Zg44LrHbGzqNQ3cL.get = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+Zg44LrHbGzqNQ3cL.get = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: Zg44LrHbGzqNQ3cL.url(args, options),
     method: 'get',
 })
@@ -18419,7 +18419,7 @@ Zg44LrHbGzqNQ3cL.get = (args: { lms_class: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:106
  * @route '/api/v1/lms/classes/{lms_class}/available-students'
  */
-Zg44LrHbGzqNQ3cL.head = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+Zg44LrHbGzqNQ3cL.head = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: Zg44LrHbGzqNQ3cL.url(args, options),
     method: 'head',
 })
@@ -18429,7 +18429,7 @@ Zg44LrHbGzqNQ3cL.head = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:106
  * @route '/api/v1/lms/classes/{lms_class}/available-students'
  */
-    const Zg44LrHbGzqNQ3cLForm = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const Zg44LrHbGzqNQ3cLForm = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: Zg44LrHbGzqNQ3cL.url(args, options),
         method: 'get',
     })
@@ -18439,7 +18439,7 @@ Zg44LrHbGzqNQ3cL.head = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:106
  * @route '/api/v1/lms/classes/{lms_class}/available-students'
  */
-        Zg44LrHbGzqNQ3cLForm.get = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        Zg44LrHbGzqNQ3cLForm.get = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: Zg44LrHbGzqNQ3cL.url(args, options),
             method: 'get',
         })
@@ -18448,7 +18448,7 @@ Zg44LrHbGzqNQ3cL.head = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:106
  * @route '/api/v1/lms/classes/{lms_class}/available-students'
  */
-        Zg44LrHbGzqNQ3cLForm.head = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        Zg44LrHbGzqNQ3cLForm.head = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: Zg44LrHbGzqNQ3cL.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -18464,7 +18464,7 @@ Zg44LrHbGzqNQ3cL.head = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassController.php:425
  * @route '/api/v1/lms/classes/{lms_class}/fee-structures'
  */
-export const e53j1puccb2Oqx3D = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const e53j1puccb2Oqx3D = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: e53j1puccb2Oqx3D.url(args, options),
     method: 'get',
 })
@@ -18479,7 +18479,7 @@ e53j1puccb2Oqx3D.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassController.php:425
  * @route '/api/v1/lms/classes/{lms_class}/fee-structures'
  */
-e53j1puccb2Oqx3D.url = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+e53j1puccb2Oqx3D.url = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { lms_class: args }
     }
@@ -18512,7 +18512,7 @@ e53j1puccb2Oqx3D.url = (args: { lms_class: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassController.php:425
  * @route '/api/v1/lms/classes/{lms_class}/fee-structures'
  */
-e53j1puccb2Oqx3D.get = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+e53j1puccb2Oqx3D.get = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: e53j1puccb2Oqx3D.url(args, options),
     method: 'get',
 })
@@ -18521,7 +18521,7 @@ e53j1puccb2Oqx3D.get = (args: { lms_class: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassController.php:425
  * @route '/api/v1/lms/classes/{lms_class}/fee-structures'
  */
-e53j1puccb2Oqx3D.head = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+e53j1puccb2Oqx3D.head = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: e53j1puccb2Oqx3D.url(args, options),
     method: 'head',
 })
@@ -18531,7 +18531,7 @@ e53j1puccb2Oqx3D.head = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassController.php:425
  * @route '/api/v1/lms/classes/{lms_class}/fee-structures'
  */
-    const e53j1puccb2Oqx3DForm = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const e53j1puccb2Oqx3DForm = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: e53j1puccb2Oqx3D.url(args, options),
         method: 'get',
     })
@@ -18541,7 +18541,7 @@ e53j1puccb2Oqx3D.head = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassController.php:425
  * @route '/api/v1/lms/classes/{lms_class}/fee-structures'
  */
-        e53j1puccb2Oqx3DForm.get = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        e53j1puccb2Oqx3DForm.get = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: e53j1puccb2Oqx3D.url(args, options),
             method: 'get',
         })
@@ -18550,7 +18550,7 @@ e53j1puccb2Oqx3D.head = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassController.php:425
  * @route '/api/v1/lms/classes/{lms_class}/fee-structures'
  */
-        e53j1puccb2Oqx3DForm.head = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        e53j1puccb2Oqx3DForm.head = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: e53j1puccb2Oqx3D.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -18566,7 +18566,7 @@ e53j1puccb2Oqx3D.head = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassController.php:439
  * @route '/api/v1/lms/classes/{lms_class}/fee-structures'
  */
-export const Ior2XcOJm4SX6UAI = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const Ior2XcOJm4SX6UAI = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: Ior2XcOJm4SX6UAI.url(args, options),
     method: 'post',
 })
@@ -18581,7 +18581,7 @@ Ior2XcOJm4SX6UAI.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassController.php:439
  * @route '/api/v1/lms/classes/{lms_class}/fee-structures'
  */
-Ior2XcOJm4SX6UAI.url = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+Ior2XcOJm4SX6UAI.url = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { lms_class: args }
     }
@@ -18614,7 +18614,7 @@ Ior2XcOJm4SX6UAI.url = (args: { lms_class: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassController.php:439
  * @route '/api/v1/lms/classes/{lms_class}/fee-structures'
  */
-Ior2XcOJm4SX6UAI.post = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+Ior2XcOJm4SX6UAI.post = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: Ior2XcOJm4SX6UAI.url(args, options),
     method: 'post',
 })
@@ -18624,7 +18624,7 @@ Ior2XcOJm4SX6UAI.post = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassController.php:439
  * @route '/api/v1/lms/classes/{lms_class}/fee-structures'
  */
-    const Ior2XcOJm4SX6UAIForm = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const Ior2XcOJm4SX6UAIForm = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: Ior2XcOJm4SX6UAI.url(args, options),
         method: 'post',
     })
@@ -18634,7 +18634,7 @@ Ior2XcOJm4SX6UAI.post = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassController.php:439
  * @route '/api/v1/lms/classes/{lms_class}/fee-structures'
  */
-        Ior2XcOJm4SX6UAIForm.post = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        Ior2XcOJm4SX6UAIForm.post = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: Ior2XcOJm4SX6UAI.url(args, options),
             method: 'post',
         })
@@ -18645,7 +18645,7 @@ Ior2XcOJm4SX6UAI.post = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:17
  * @route '/api/v1/lms/classes/{lms_class}/enrollments'
  */
-export const method7RRA26Ts91NDPmZ2 = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const method7RRA26Ts91NDPmZ2 = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: method7RRA26Ts91NDPmZ2.url(args, options),
     method: 'get',
 })
@@ -18660,7 +18660,7 @@ method7RRA26Ts91NDPmZ2.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:17
  * @route '/api/v1/lms/classes/{lms_class}/enrollments'
  */
-method7RRA26Ts91NDPmZ2.url = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+method7RRA26Ts91NDPmZ2.url = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { lms_class: args }
     }
@@ -18693,7 +18693,7 @@ method7RRA26Ts91NDPmZ2.url = (args: { lms_class: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:17
  * @route '/api/v1/lms/classes/{lms_class}/enrollments'
  */
-method7RRA26Ts91NDPmZ2.get = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+method7RRA26Ts91NDPmZ2.get = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: method7RRA26Ts91NDPmZ2.url(args, options),
     method: 'get',
 })
@@ -18702,7 +18702,7 @@ method7RRA26Ts91NDPmZ2.get = (args: { lms_class: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:17
  * @route '/api/v1/lms/classes/{lms_class}/enrollments'
  */
-method7RRA26Ts91NDPmZ2.head = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+method7RRA26Ts91NDPmZ2.head = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: method7RRA26Ts91NDPmZ2.url(args, options),
     method: 'head',
 })
@@ -18712,7 +18712,7 @@ method7RRA26Ts91NDPmZ2.head = (args: { lms_class: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:17
  * @route '/api/v1/lms/classes/{lms_class}/enrollments'
  */
-    const method7RRA26Ts91NDPmZ2Form = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const method7RRA26Ts91NDPmZ2Form = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: method7RRA26Ts91NDPmZ2.url(args, options),
         method: 'get',
     })
@@ -18722,7 +18722,7 @@ method7RRA26Ts91NDPmZ2.head = (args: { lms_class: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:17
  * @route '/api/v1/lms/classes/{lms_class}/enrollments'
  */
-        method7RRA26Ts91NDPmZ2Form.get = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        method7RRA26Ts91NDPmZ2Form.get = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: method7RRA26Ts91NDPmZ2.url(args, options),
             method: 'get',
         })
@@ -18731,7 +18731,7 @@ method7RRA26Ts91NDPmZ2.head = (args: { lms_class: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:17
  * @route '/api/v1/lms/classes/{lms_class}/enrollments'
  */
-        method7RRA26Ts91NDPmZ2Form.head = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        method7RRA26Ts91NDPmZ2Form.head = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: method7RRA26Ts91NDPmZ2.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -18747,7 +18747,7 @@ method7RRA26Ts91NDPmZ2.head = (args: { lms_class: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:48
  * @route '/api/v1/lms/classes/{lms_class}/enrollments'
  */
-export const RlRLjLoephkZB8ak = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const RlRLjLoephkZB8ak = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: RlRLjLoephkZB8ak.url(args, options),
     method: 'post',
 })
@@ -18762,7 +18762,7 @@ RlRLjLoephkZB8ak.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:48
  * @route '/api/v1/lms/classes/{lms_class}/enrollments'
  */
-RlRLjLoephkZB8ak.url = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+RlRLjLoephkZB8ak.url = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { lms_class: args }
     }
@@ -18795,7 +18795,7 @@ RlRLjLoephkZB8ak.url = (args: { lms_class: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:48
  * @route '/api/v1/lms/classes/{lms_class}/enrollments'
  */
-RlRLjLoephkZB8ak.post = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+RlRLjLoephkZB8ak.post = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: RlRLjLoephkZB8ak.url(args, options),
     method: 'post',
 })
@@ -18805,7 +18805,7 @@ RlRLjLoephkZB8ak.post = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:48
  * @route '/api/v1/lms/classes/{lms_class}/enrollments'
  */
-    const RlRLjLoephkZB8akForm = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const RlRLjLoephkZB8akForm = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: RlRLjLoephkZB8ak.url(args, options),
         method: 'post',
     })
@@ -18815,7 +18815,7 @@ RlRLjLoephkZB8ak.post = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:48
  * @route '/api/v1/lms/classes/{lms_class}/enrollments'
  */
-        RlRLjLoephkZB8akForm.post = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        RlRLjLoephkZB8akForm.post = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: RlRLjLoephkZB8ak.url(args, options),
             method: 'post',
         })
@@ -18826,7 +18826,7 @@ RlRLjLoephkZB8ak.post = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:88
  * @route '/api/v1/lms/classes/{lms_class}/enrollments/{user_id}'
  */
-export const gMSrslj0V5k4eQB9 = (args: { lms_class: string | number | { id: string | number }, user_id: string | number } | [lms_class: string | number | { id: string | number }, user_id: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const gMSrslj0V5k4eQB9 = (args: { lms_class: number | { id: number }, user_id: string | number } | [lms_class: number | { id: number }, user_id: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: gMSrslj0V5k4eQB9.url(args, options),
     method: 'delete',
 })
@@ -18841,7 +18841,7 @@ gMSrslj0V5k4eQB9.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:88
  * @route '/api/v1/lms/classes/{lms_class}/enrollments/{user_id}'
  */
-gMSrslj0V5k4eQB9.url = (args: { lms_class: string | number | { id: string | number }, user_id: string | number } | [lms_class: string | number | { id: string | number }, user_id: string | number ], options?: RouteQueryOptions) => {
+gMSrslj0V5k4eQB9.url = (args: { lms_class: number | { id: number }, user_id: string | number } | [lms_class: number | { id: number }, user_id: string | number ], options?: RouteQueryOptions) => {
     if (Array.isArray(args)) {
         args = {
                     lms_class: args[0],
@@ -18869,7 +18869,7 @@ gMSrslj0V5k4eQB9.url = (args: { lms_class: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:88
  * @route '/api/v1/lms/classes/{lms_class}/enrollments/{user_id}'
  */
-gMSrslj0V5k4eQB9.delete = (args: { lms_class: string | number | { id: string | number }, user_id: string | number } | [lms_class: string | number | { id: string | number }, user_id: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+gMSrslj0V5k4eQB9.delete = (args: { lms_class: number | { id: number }, user_id: string | number } | [lms_class: number | { id: number }, user_id: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: gMSrslj0V5k4eQB9.url(args, options),
     method: 'delete',
 })
@@ -18879,7 +18879,7 @@ gMSrslj0V5k4eQB9.delete = (args: { lms_class: string | number | { id: string | n
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:88
  * @route '/api/v1/lms/classes/{lms_class}/enrollments/{user_id}'
  */
-    const gMSrslj0V5k4eQB9Form = (args: { lms_class: string | number | { id: string | number }, user_id: string | number } | [lms_class: string | number | { id: string | number }, user_id: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const gMSrslj0V5k4eQB9Form = (args: { lms_class: number | { id: number }, user_id: string | number } | [lms_class: number | { id: number }, user_id: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: gMSrslj0V5k4eQB9.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'DELETE',
@@ -18894,7 +18894,7 @@ gMSrslj0V5k4eQB9.delete = (args: { lms_class: string | number | { id: string | n
  * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:88
  * @route '/api/v1/lms/classes/{lms_class}/enrollments/{user_id}'
  */
-        gMSrslj0V5k4eQB9Form.delete = (args: { lms_class: string | number | { id: string | number }, user_id: string | number } | [lms_class: string | number | { id: string | number }, user_id: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        gMSrslj0V5k4eQB9Form.delete = (args: { lms_class: number | { id: number }, user_id: string | number } | [lms_class: number | { id: number }, user_id: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: gMSrslj0V5k4eQB9.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'DELETE',
@@ -18910,7 +18910,7 @@ gMSrslj0V5k4eQB9.delete = (args: { lms_class: string | number | { id: string | n
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:30
  * @route '/api/v1/lms/classes/{lms_class}/transfer-options'
  */
-export const x0kuWNX8UDjh464x = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const x0kuWNX8UDjh464x = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: x0kuWNX8UDjh464x.url(args, options),
     method: 'get',
 })
@@ -18925,7 +18925,7 @@ x0kuWNX8UDjh464x.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:30
  * @route '/api/v1/lms/classes/{lms_class}/transfer-options'
  */
-x0kuWNX8UDjh464x.url = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+x0kuWNX8UDjh464x.url = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { lms_class: args }
     }
@@ -18958,7 +18958,7 @@ x0kuWNX8UDjh464x.url = (args: { lms_class: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:30
  * @route '/api/v1/lms/classes/{lms_class}/transfer-options'
  */
-x0kuWNX8UDjh464x.get = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+x0kuWNX8UDjh464x.get = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: x0kuWNX8UDjh464x.url(args, options),
     method: 'get',
 })
@@ -18967,7 +18967,7 @@ x0kuWNX8UDjh464x.get = (args: { lms_class: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:30
  * @route '/api/v1/lms/classes/{lms_class}/transfer-options'
  */
-x0kuWNX8UDjh464x.head = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+x0kuWNX8UDjh464x.head = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: x0kuWNX8UDjh464x.url(args, options),
     method: 'head',
 })
@@ -18977,7 +18977,7 @@ x0kuWNX8UDjh464x.head = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:30
  * @route '/api/v1/lms/classes/{lms_class}/transfer-options'
  */
-    const x0kuWNX8UDjh464xForm = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const x0kuWNX8UDjh464xForm = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: x0kuWNX8UDjh464x.url(args, options),
         method: 'get',
     })
@@ -18987,7 +18987,7 @@ x0kuWNX8UDjh464x.head = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:30
  * @route '/api/v1/lms/classes/{lms_class}/transfer-options'
  */
-        x0kuWNX8UDjh464xForm.get = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        x0kuWNX8UDjh464xForm.get = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: x0kuWNX8UDjh464x.url(args, options),
             method: 'get',
         })
@@ -18996,7 +18996,7 @@ x0kuWNX8UDjh464x.head = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:30
  * @route '/api/v1/lms/classes/{lms_class}/transfer-options'
  */
-        x0kuWNX8UDjh464xForm.head = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        x0kuWNX8UDjh464xForm.head = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: x0kuWNX8UDjh464x.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -19012,7 +19012,7 @@ x0kuWNX8UDjh464x.head = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:116
  * @route '/api/v1/lms/classes/{lms_class}/transfer-students'
  */
-export const JW234rfGuuSECjY3 = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const JW234rfGuuSECjY3 = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: JW234rfGuuSECjY3.url(args, options),
     method: 'post',
 })
@@ -19027,7 +19027,7 @@ JW234rfGuuSECjY3.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:116
  * @route '/api/v1/lms/classes/{lms_class}/transfer-students'
  */
-JW234rfGuuSECjY3.url = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+JW234rfGuuSECjY3.url = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { lms_class: args }
     }
@@ -19060,7 +19060,7 @@ JW234rfGuuSECjY3.url = (args: { lms_class: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:116
  * @route '/api/v1/lms/classes/{lms_class}/transfer-students'
  */
-JW234rfGuuSECjY3.post = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+JW234rfGuuSECjY3.post = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: JW234rfGuuSECjY3.url(args, options),
     method: 'post',
 })
@@ -19070,7 +19070,7 @@ JW234rfGuuSECjY3.post = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:116
  * @route '/api/v1/lms/classes/{lms_class}/transfer-students'
  */
-    const JW234rfGuuSECjY3Form = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const JW234rfGuuSECjY3Form = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: JW234rfGuuSECjY3.url(args, options),
         method: 'post',
     })
@@ -19080,7 +19080,7 @@ JW234rfGuuSECjY3.post = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:116
  * @route '/api/v1/lms/classes/{lms_class}/transfer-students'
  */
-        JW234rfGuuSECjY3Form.post = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        JW234rfGuuSECjY3Form.post = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: JW234rfGuuSECjY3.url(args, options),
             method: 'post',
         })
@@ -19091,7 +19091,7 @@ JW234rfGuuSECjY3.post = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:31
  * @route '/api/v1/lms/classes/{lms_class}/students-summary'
  */
-export const method51EYvU52VopZx0PM = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const method51EYvU52VopZx0PM = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: method51EYvU52VopZx0PM.url(args, options),
     method: 'get',
 })
@@ -19106,7 +19106,7 @@ method51EYvU52VopZx0PM.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:31
  * @route '/api/v1/lms/classes/{lms_class}/students-summary'
  */
-method51EYvU52VopZx0PM.url = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+method51EYvU52VopZx0PM.url = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { lms_class: args }
     }
@@ -19139,7 +19139,7 @@ method51EYvU52VopZx0PM.url = (args: { lms_class: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:31
  * @route '/api/v1/lms/classes/{lms_class}/students-summary'
  */
-method51EYvU52VopZx0PM.get = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+method51EYvU52VopZx0PM.get = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: method51EYvU52VopZx0PM.url(args, options),
     method: 'get',
 })
@@ -19148,7 +19148,7 @@ method51EYvU52VopZx0PM.get = (args: { lms_class: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:31
  * @route '/api/v1/lms/classes/{lms_class}/students-summary'
  */
-method51EYvU52VopZx0PM.head = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+method51EYvU52VopZx0PM.head = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: method51EYvU52VopZx0PM.url(args, options),
     method: 'head',
 })
@@ -19158,7 +19158,7 @@ method51EYvU52VopZx0PM.head = (args: { lms_class: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:31
  * @route '/api/v1/lms/classes/{lms_class}/students-summary'
  */
-    const method51EYvU52VopZx0PMForm = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const method51EYvU52VopZx0PMForm = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: method51EYvU52VopZx0PM.url(args, options),
         method: 'get',
     })
@@ -19168,7 +19168,7 @@ method51EYvU52VopZx0PM.head = (args: { lms_class: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:31
  * @route '/api/v1/lms/classes/{lms_class}/students-summary'
  */
-        method51EYvU52VopZx0PMForm.get = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        method51EYvU52VopZx0PMForm.get = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: method51EYvU52VopZx0PM.url(args, options),
             method: 'get',
         })
@@ -19177,7 +19177,7 @@ method51EYvU52VopZx0PM.head = (args: { lms_class: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:31
  * @route '/api/v1/lms/classes/{lms_class}/students-summary'
  */
-        method51EYvU52VopZx0PMForm.head = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        method51EYvU52VopZx0PMForm.head = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: method51EYvU52VopZx0PM.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -19193,7 +19193,7 @@ method51EYvU52VopZx0PM.head = (args: { lms_class: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:239
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/360'
  */
-export const method6j6tsRXZ6OCZUvCv = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const method6j6tsRXZ6OCZUvCv = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: method6j6tsRXZ6OCZUvCv.url(args, options),
     method: 'get',
 })
@@ -19208,7 +19208,7 @@ method6j6tsRXZ6OCZUvCv.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:239
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/360'
  */
-method6j6tsRXZ6OCZUvCv.url = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions) => {
+method6j6tsRXZ6OCZUvCv.url = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions) => {
     if (Array.isArray(args)) {
         args = {
                     lms_class: args[0],
@@ -19238,7 +19238,7 @@ method6j6tsRXZ6OCZUvCv.url = (args: { lms_class: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:239
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/360'
  */
-method6j6tsRXZ6OCZUvCv.get = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+method6j6tsRXZ6OCZUvCv.get = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: method6j6tsRXZ6OCZUvCv.url(args, options),
     method: 'get',
 })
@@ -19247,7 +19247,7 @@ method6j6tsRXZ6OCZUvCv.get = (args: { lms_class: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:239
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/360'
  */
-method6j6tsRXZ6OCZUvCv.head = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+method6j6tsRXZ6OCZUvCv.head = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: method6j6tsRXZ6OCZUvCv.url(args, options),
     method: 'head',
 })
@@ -19257,7 +19257,7 @@ method6j6tsRXZ6OCZUvCv.head = (args: { lms_class: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:239
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/360'
  */
-    const method6j6tsRXZ6OCZUvCvForm = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const method6j6tsRXZ6OCZUvCvForm = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: method6j6tsRXZ6OCZUvCv.url(args, options),
         method: 'get',
     })
@@ -19267,7 +19267,7 @@ method6j6tsRXZ6OCZUvCv.head = (args: { lms_class: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:239
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/360'
  */
-        method6j6tsRXZ6OCZUvCvForm.get = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        method6j6tsRXZ6OCZUvCvForm.get = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: method6j6tsRXZ6OCZUvCv.url(args, options),
             method: 'get',
         })
@@ -19276,7 +19276,7 @@ method6j6tsRXZ6OCZUvCv.head = (args: { lms_class: string | number | { id: string
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:239
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/360'
  */
-        method6j6tsRXZ6OCZUvCvForm.head = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        method6j6tsRXZ6OCZUvCvForm.head = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: method6j6tsRXZ6OCZUvCv.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -19496,7 +19496,7 @@ BZkCRllFLyPK3cKn.head = (args: { student_user: string | number | { id: string | 
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:22
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-export const IQD2fYKb0WpUhyYv = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const IQD2fYKb0WpUhyYv = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: IQD2fYKb0WpUhyYv.url(args, options),
     method: 'get',
 })
@@ -19511,7 +19511,7 @@ IQD2fYKb0WpUhyYv.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:22
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-IQD2fYKb0WpUhyYv.url = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions) => {
+IQD2fYKb0WpUhyYv.url = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions) => {
     if (Array.isArray(args)) {
         args = {
                     lms_class: args[0],
@@ -19541,7 +19541,7 @@ IQD2fYKb0WpUhyYv.url = (args: { lms_class: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:22
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-IQD2fYKb0WpUhyYv.get = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+IQD2fYKb0WpUhyYv.get = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: IQD2fYKb0WpUhyYv.url(args, options),
     method: 'get',
 })
@@ -19550,7 +19550,7 @@ IQD2fYKb0WpUhyYv.get = (args: { lms_class: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:22
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-IQD2fYKb0WpUhyYv.head = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+IQD2fYKb0WpUhyYv.head = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: IQD2fYKb0WpUhyYv.url(args, options),
     method: 'head',
 })
@@ -19560,7 +19560,7 @@ IQD2fYKb0WpUhyYv.head = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:22
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-    const IQD2fYKb0WpUhyYvForm = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const IQD2fYKb0WpUhyYvForm = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: IQD2fYKb0WpUhyYv.url(args, options),
         method: 'get',
     })
@@ -19570,7 +19570,7 @@ IQD2fYKb0WpUhyYv.head = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:22
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-        IQD2fYKb0WpUhyYvForm.get = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        IQD2fYKb0WpUhyYvForm.get = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: IQD2fYKb0WpUhyYv.url(args, options),
             method: 'get',
         })
@@ -19579,7 +19579,7 @@ IQD2fYKb0WpUhyYv.head = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:22
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-        IQD2fYKb0WpUhyYvForm.head = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        IQD2fYKb0WpUhyYvForm.head = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: IQD2fYKb0WpUhyYv.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -19595,7 +19595,7 @@ IQD2fYKb0WpUhyYv.head = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:49
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-export const rGvUQ0eXBrVzSR7X = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const rGvUQ0eXBrVzSR7X = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: rGvUQ0eXBrVzSR7X.url(args, options),
     method: 'post',
 })
@@ -19610,7 +19610,7 @@ rGvUQ0eXBrVzSR7X.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:49
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-rGvUQ0eXBrVzSR7X.url = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions) => {
+rGvUQ0eXBrVzSR7X.url = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions) => {
     if (Array.isArray(args)) {
         args = {
                     lms_class: args[0],
@@ -19640,7 +19640,7 @@ rGvUQ0eXBrVzSR7X.url = (args: { lms_class: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:49
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-rGvUQ0eXBrVzSR7X.post = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+rGvUQ0eXBrVzSR7X.post = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: rGvUQ0eXBrVzSR7X.url(args, options),
     method: 'post',
 })
@@ -19650,7 +19650,7 @@ rGvUQ0eXBrVzSR7X.post = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:49
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-    const rGvUQ0eXBrVzSR7XForm = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const rGvUQ0eXBrVzSR7XForm = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: rGvUQ0eXBrVzSR7X.url(args, options),
         method: 'post',
     })
@@ -19660,7 +19660,7 @@ rGvUQ0eXBrVzSR7X.post = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:49
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-        rGvUQ0eXBrVzSR7XForm.post = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        rGvUQ0eXBrVzSR7XForm.post = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: rGvUQ0eXBrVzSR7X.url(args, options),
             method: 'post',
         })
@@ -19671,7 +19671,7 @@ rGvUQ0eXBrVzSR7X.post = (args: { lms_class: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:202
  * @route '/api/v1/lms/leaves/{leave}/status'
  */
-export const vH631jLJqwkRTY7r = (args: { leave: string | number | { id: string | number } } | [leave: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+export const vH631jLJqwkRTY7r = (args: { leave: number | { id: number } } | [leave: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: vH631jLJqwkRTY7r.url(args, options),
     method: 'patch',
 })
@@ -19686,7 +19686,7 @@ vH631jLJqwkRTY7r.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:202
  * @route '/api/v1/lms/leaves/{leave}/status'
  */
-vH631jLJqwkRTY7r.url = (args: { leave: string | number | { id: string | number } } | [leave: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+vH631jLJqwkRTY7r.url = (args: { leave: number | { id: number } } | [leave: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { leave: args }
     }
@@ -19719,7 +19719,7 @@ vH631jLJqwkRTY7r.url = (args: { leave: string | number | { id: string | number }
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:202
  * @route '/api/v1/lms/leaves/{leave}/status'
  */
-vH631jLJqwkRTY7r.patch = (args: { leave: string | number | { id: string | number } } | [leave: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+vH631jLJqwkRTY7r.patch = (args: { leave: number | { id: number } } | [leave: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: vH631jLJqwkRTY7r.url(args, options),
     method: 'patch',
 })
@@ -19729,7 +19729,7 @@ vH631jLJqwkRTY7r.patch = (args: { leave: string | number | { id: string | number
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:202
  * @route '/api/v1/lms/leaves/{leave}/status'
  */
-    const vH631jLJqwkRTY7rForm = (args: { leave: string | number | { id: string | number } } | [leave: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const vH631jLJqwkRTY7rForm = (args: { leave: number | { id: number } } | [leave: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: vH631jLJqwkRTY7r.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'PATCH',
@@ -19744,7 +19744,7 @@ vH631jLJqwkRTY7r.patch = (args: { leave: string | number | { id: string | number
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:202
  * @route '/api/v1/lms/leaves/{leave}/status'
  */
-        vH631jLJqwkRTY7rForm.patch = (args: { leave: string | number | { id: string | number } } | [leave: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        vH631jLJqwkRTY7rForm.patch = (args: { leave: number | { id: number } } | [leave: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: vH631jLJqwkRTY7r.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PATCH',
@@ -19760,7 +19760,7 @@ vH631jLJqwkRTY7r.patch = (args: { leave: string | number | { id: string | number
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:260
  * @route '/api/v1/lms/leaves/{leave}'
  */
-export const EG3zBL0KDmMKto42 = (args: { leave: string | number | { id: string | number } } | [leave: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const EG3zBL0KDmMKto42 = (args: { leave: number | { id: number } } | [leave: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: EG3zBL0KDmMKto42.url(args, options),
     method: 'delete',
 })
@@ -19775,7 +19775,7 @@ EG3zBL0KDmMKto42.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:260
  * @route '/api/v1/lms/leaves/{leave}'
  */
-EG3zBL0KDmMKto42.url = (args: { leave: string | number | { id: string | number } } | [leave: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+EG3zBL0KDmMKto42.url = (args: { leave: number | { id: number } } | [leave: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { leave: args }
     }
@@ -19808,7 +19808,7 @@ EG3zBL0KDmMKto42.url = (args: { leave: string | number | { id: string | number }
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:260
  * @route '/api/v1/lms/leaves/{leave}'
  */
-EG3zBL0KDmMKto42.delete = (args: { leave: string | number | { id: string | number } } | [leave: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+EG3zBL0KDmMKto42.delete = (args: { leave: number | { id: number } } | [leave: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: EG3zBL0KDmMKto42.url(args, options),
     method: 'delete',
 })
@@ -19818,7 +19818,7 @@ EG3zBL0KDmMKto42.delete = (args: { leave: string | number | { id: string | numbe
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:260
  * @route '/api/v1/lms/leaves/{leave}'
  */
-    const EG3zBL0KDmMKto42Form = (args: { leave: string | number | { id: string | number } } | [leave: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const EG3zBL0KDmMKto42Form = (args: { leave: number | { id: number } } | [leave: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: EG3zBL0KDmMKto42.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'DELETE',
@@ -19833,7 +19833,7 @@ EG3zBL0KDmMKto42.delete = (args: { leave: string | number | { id: string | numbe
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:260
  * @route '/api/v1/lms/leaves/{leave}'
  */
-        EG3zBL0KDmMKto42Form.delete = (args: { leave: string | number | { id: string | number } } | [leave: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        EG3zBL0KDmMKto42Form.delete = (args: { leave: number | { id: number } } | [leave: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: EG3zBL0KDmMKto42.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'DELETE',
@@ -26023,7 +26023,7 @@ oK6o9YPC4gzcf6SL.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
  * @see app/Http/Controllers/Api/V1/StudentDashboard/StudentFinancialLedgerController.php:141
  * @route '/api/v1/student/financial-ledger/receipt/{payment}'
  */
-export const WgSndNh6DstnCsPb = (args: { payment: string | number | { id: string | number } } | [payment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const WgSndNh6DstnCsPb = (args: { payment: number | { id: number } } | [payment: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: WgSndNh6DstnCsPb.url(args, options),
     method: 'get',
 })
@@ -26038,7 +26038,7 @@ WgSndNh6DstnCsPb.definition = {
  * @see app/Http/Controllers/Api/V1/StudentDashboard/StudentFinancialLedgerController.php:141
  * @route '/api/v1/student/financial-ledger/receipt/{payment}'
  */
-WgSndNh6DstnCsPb.url = (args: { payment: string | number | { id: string | number } } | [payment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+WgSndNh6DstnCsPb.url = (args: { payment: number | { id: number } } | [payment: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { payment: args }
     }
@@ -26071,7 +26071,7 @@ WgSndNh6DstnCsPb.url = (args: { payment: string | number | { id: string | number
  * @see app/Http/Controllers/Api/V1/StudentDashboard/StudentFinancialLedgerController.php:141
  * @route '/api/v1/student/financial-ledger/receipt/{payment}'
  */
-WgSndNh6DstnCsPb.get = (args: { payment: string | number | { id: string | number } } | [payment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+WgSndNh6DstnCsPb.get = (args: { payment: number | { id: number } } | [payment: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: WgSndNh6DstnCsPb.url(args, options),
     method: 'get',
 })
@@ -26080,7 +26080,7 @@ WgSndNh6DstnCsPb.get = (args: { payment: string | number | { id: string | number
  * @see app/Http/Controllers/Api/V1/StudentDashboard/StudentFinancialLedgerController.php:141
  * @route '/api/v1/student/financial-ledger/receipt/{payment}'
  */
-WgSndNh6DstnCsPb.head = (args: { payment: string | number | { id: string | number } } | [payment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+WgSndNh6DstnCsPb.head = (args: { payment: number | { id: number } } | [payment: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: WgSndNh6DstnCsPb.url(args, options),
     method: 'head',
 })
@@ -26090,7 +26090,7 @@ WgSndNh6DstnCsPb.head = (args: { payment: string | number | { id: string | numbe
  * @see app/Http/Controllers/Api/V1/StudentDashboard/StudentFinancialLedgerController.php:141
  * @route '/api/v1/student/financial-ledger/receipt/{payment}'
  */
-    const WgSndNh6DstnCsPbForm = (args: { payment: string | number | { id: string | number } } | [payment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const WgSndNh6DstnCsPbForm = (args: { payment: number | { id: number } } | [payment: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: WgSndNh6DstnCsPb.url(args, options),
         method: 'get',
     })
@@ -26100,7 +26100,7 @@ WgSndNh6DstnCsPb.head = (args: { payment: string | number | { id: string | numbe
  * @see app/Http/Controllers/Api/V1/StudentDashboard/StudentFinancialLedgerController.php:141
  * @route '/api/v1/student/financial-ledger/receipt/{payment}'
  */
-        WgSndNh6DstnCsPbForm.get = (args: { payment: string | number | { id: string | number } } | [payment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        WgSndNh6DstnCsPbForm.get = (args: { payment: number | { id: number } } | [payment: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: WgSndNh6DstnCsPb.url(args, options),
             method: 'get',
         })
@@ -26109,7 +26109,7 @@ WgSndNh6DstnCsPb.head = (args: { payment: string | number | { id: string | numbe
  * @see app/Http/Controllers/Api/V1/StudentDashboard/StudentFinancialLedgerController.php:141
  * @route '/api/v1/student/financial-ledger/receipt/{payment}'
  */
-        WgSndNh6DstnCsPbForm.head = (args: { payment: string | number | { id: string | number } } | [payment: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        WgSndNh6DstnCsPbForm.head = (args: { payment: number | { id: number } } | [payment: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: WgSndNh6DstnCsPb.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',

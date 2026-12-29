@@ -4,7 +4,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFo
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:31
  * @route '/api/v1/lms/classes/{lms_class}/students-summary'
  */
-export const studentsSummary = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const studentsSummary = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: studentsSummary.url(args, options),
     method: 'get',
 })
@@ -19,7 +19,7 @@ studentsSummary.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:31
  * @route '/api/v1/lms/classes/{lms_class}/students-summary'
  */
-studentsSummary.url = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+studentsSummary.url = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { lms_class: args }
     }
@@ -52,7 +52,7 @@ studentsSummary.url = (args: { lms_class: string | number | { id: string | numbe
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:31
  * @route '/api/v1/lms/classes/{lms_class}/students-summary'
  */
-studentsSummary.get = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+studentsSummary.get = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: studentsSummary.url(args, options),
     method: 'get',
 })
@@ -61,7 +61,7 @@ studentsSummary.get = (args: { lms_class: string | number | { id: string | numbe
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:31
  * @route '/api/v1/lms/classes/{lms_class}/students-summary'
  */
-studentsSummary.head = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+studentsSummary.head = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: studentsSummary.url(args, options),
     method: 'head',
 })
@@ -71,7 +71,7 @@ studentsSummary.head = (args: { lms_class: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:31
  * @route '/api/v1/lms/classes/{lms_class}/students-summary'
  */
-    const studentsSummaryForm = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const studentsSummaryForm = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: studentsSummary.url(args, options),
         method: 'get',
     })
@@ -81,7 +81,7 @@ studentsSummary.head = (args: { lms_class: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:31
  * @route '/api/v1/lms/classes/{lms_class}/students-summary'
  */
-        studentsSummaryForm.get = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        studentsSummaryForm.get = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: studentsSummary.url(args, options),
             method: 'get',
         })
@@ -90,7 +90,7 @@ studentsSummary.head = (args: { lms_class: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:31
  * @route '/api/v1/lms/classes/{lms_class}/students-summary'
  */
-        studentsSummaryForm.head = (args: { lms_class: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        studentsSummaryForm.head = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: studentsSummary.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -106,7 +106,7 @@ studentsSummary.head = (args: { lms_class: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:239
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/360'
  */
-export const student360 = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const student360 = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: student360.url(args, options),
     method: 'get',
 })
@@ -121,7 +121,7 @@ student360.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:239
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/360'
  */
-student360.url = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions) => {
+student360.url = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions) => {
     if (Array.isArray(args)) {
         args = {
                     lms_class: args[0],
@@ -151,7 +151,7 @@ student360.url = (args: { lms_class: string | number | { id: string | number }, 
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:239
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/360'
  */
-student360.get = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+student360.get = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: student360.url(args, options),
     method: 'get',
 })
@@ -160,7 +160,7 @@ student360.get = (args: { lms_class: string | number | { id: string | number }, 
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:239
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/360'
  */
-student360.head = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+student360.head = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: student360.url(args, options),
     method: 'head',
 })
@@ -170,7 +170,7 @@ student360.head = (args: { lms_class: string | number | { id: string | number },
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:239
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/360'
  */
-    const student360Form = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const student360Form = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: student360.url(args, options),
         method: 'get',
     })
@@ -180,7 +180,7 @@ student360.head = (args: { lms_class: string | number | { id: string | number },
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:239
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/360'
  */
-        student360Form.get = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        student360Form.get = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: student360.url(args, options),
             method: 'get',
         })
@@ -189,7 +189,7 @@ student360.head = (args: { lms_class: string | number | { id: string | number },
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:239
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/360'
  */
-        student360Form.head = (args: { lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } } | [lms_class: string | number | { id: string | number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        student360Form.head = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: student360.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
