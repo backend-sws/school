@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Api\V1\Organization;
 
+use App\Models\ClassSubjectAllocation;
+use App\Models\LmsClass;
 use App\Models\Subject;
 use App\Traits\Filterable;
 use Illuminate\Http\Request;
@@ -98,10 +100,23 @@ class SubjectController extends BaseController
             'status' => 'integer|in:0,1'
         ]);
 
+        $name = trim($validated['name']);
+        $normalizedName = strtolower($name);
         $subjects = [];
-        foreach ($validated['stream_ids'] as $streamId) {
-            $subjects[] = Subject::create([
-                'name' => $validated['name'],
+        $skippedCount = 0;
+
+        foreach (array_unique($validated['stream_ids']) as $streamId) {
+            $alreadyExists = Subject::where('stream_id', $streamId)
+                ->whereRaw('LOWER(TRIM(name)) = ?', [$normalizedName])
+                ->exists();
+
+            if ($alreadyExists) {
+                $skippedCount++;
+                continue;
+            }
+
+            $subject = Subject::create([
+                'name' => $name,
                 'stream_id' => $streamId,
                 'subject_group_id' => $validated['subject_group_id'] ?? null,
                 'parent_id' => $validated['parent_id'] ?? null,
@@ -109,9 +124,26 @@ class SubjectController extends BaseController
                 'is_practical' => $validated['is_practical'] ?? false,
                 'status' => $validated['status'] ?? 1,
             ]);
+
+            if ((int) $subject->status === 1) {
+                $this->syncClassAllocationsForSubject($subject);
+            }
+
+            $subjects[] = $subject;
         }
 
-        return $this->created(reset($subjects));
+        if (empty($subjects)) {
+            return $this->error('This subject already exists in all selected classes.', 422);
+        }
+
+        $createdCount = count($subjects);
+        $message = $skippedCount > 0
+            ? "Created {$createdCount} subject(s). Skipped {$skippedCount} duplicate(s) already existing in selected classes."
+            : ($createdCount > 1
+                ? "Created subject across {$createdCount} classes successfully."
+                : 'Subject created successfully.');
+
+        return $this->created(reset($subjects), $message);
     }
     /**
      * Display the specified resource.
@@ -168,9 +200,23 @@ class SubjectController extends BaseController
             'code' => 'sometimes|string|max:50'
         ]);
 
+        if (isset($validated['name'])) {
+            $validated['name'] = trim($validated['name']);
+            $duplicateExists = Subject::where('stream_id', $subject->stream_id)
+                ->where('id', '!=', $subject->id)
+                ->whereRaw('LOWER(TRIM(name)) = ?', [strtolower($validated['name'])])
+                ->exists();
 
+            if ($duplicateExists) {
+                return $this->error('A subject with this name already exists in this class.', 422);
+            }
+        }
 
         $subject->update($validated);
+        if ((int) $subject->status === 1) {
+            $this->syncClassAllocationsForSubject($subject);
+        }
+
         return $this->successWithMap($subject, 'passthrough');
     }
 
@@ -247,8 +293,66 @@ class SubjectController extends BaseController
         $subject->status = !$subject->status;
         $subject->save();
 
+        if ((int) $subject->status === 1) {
+            $this->syncClassAllocationsForSubject($subject);
+        }
+
         $statusLabel = $subject->status ? 'Active' : 'Inactive';
         return $this->success(null, "Subject status changed to $statusLabel successfully.");
+    }
+
+    /**
+     * Sync active subjects into existing LMS Classrooms (creates missing ClassSubjectAllocations without overwriting existing instructors).
+     */
+    public function syncAllocations()
+    {
+        $subjects = Subject::where('status', 1)->get();
+        $synced = 0;
+
+        foreach ($subjects as $subject) {
+            $synced += $this->syncClassAllocationsForSubject($subject);
+        }
+
+        $message = $synced > 0
+            ? "Synced {$synced} subject allocation(s) to existing classrooms."
+            : 'All existing classrooms already have active subjects synced.';
+
+        return $this->success(['synced_count' => $synced], $message);
+    }
+
+    private function syncClassAllocationsForSubject(Subject $subject): int
+    {
+        if (!$subject->stream_id) {
+            return 0;
+        }
+
+        $targets = LmsClass::withoutGlobalScopes()
+            ->where('institution_id', $subject->institution_id)
+            ->where('stream_id', $subject->stream_id)
+            ->whereNotNull('session_id')
+            ->select('institution_id', 'stream_id', 'session_id')
+            ->distinct()
+            ->get();
+
+        $created = 0;
+        foreach ($targets as $target) {
+            $allocation = ClassSubjectAllocation::withoutGlobalScopes()->firstOrCreate(
+                [
+                    'institution_id' => $target->institution_id,
+                    'stream_id' => $target->stream_id,
+                    'session_id' => $target->session_id,
+                    'subject_id' => $subject->id,
+                ],
+                [
+                    'instructor_id' => null,
+                ]
+            );
+            if ($allocation->wasRecentlyCreated) {
+                $created++;
+            }
+        }
+
+        return $created;
     }
 
     /**

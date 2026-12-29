@@ -231,6 +231,7 @@ Route::prefix(env('API_VERSION', 'v1'))->name('api.')->group(function () {
                 Route::apiResource('main-streams', \App\Http\Controllers\Api\V1\Organization\MainStreamController::class)->except(['index', 'show']);
                 Route::patch('streams/{id}/toggle-status', [\App\Http\Controllers\Api\V1\Organization\StreamController::class, 'toggleStatus']);
                 Route::apiResource('streams', \App\Http\Controllers\Api\V1\Organization\StreamController::class)->except(['index', 'show']);
+                Route::post('subjects/sync-allocations', [\App\Http\Controllers\Api\V1\Organization\SubjectController::class, 'syncAllocations']);
                 Route::patch('subjects/{id}/toggle-status', [\App\Http\Controllers\Api\V1\Organization\SubjectController::class, 'toggleStatus']);
                 Route::apiResource('subjects', \App\Http\Controllers\Api\V1\Organization\SubjectController::class)->except(['index', 'show']);
                 Route::apiResource('subject-categories', \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::class)->except(['index', 'show']);

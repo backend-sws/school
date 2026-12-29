@@ -21,6 +21,7 @@ const subjectApi = {
   // Custom
   getMappedCategories: (subjectId: number | string) =>
     api.get(`${BASE}/${subjectId}/mapped-categories`),
+  syncAllocations: () => api.post(`${BASE}/sync-allocations`),
 };
 
 export default subjectApi;

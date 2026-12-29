@@ -18,7 +18,8 @@ import useSearchFilter from "@/hooks/useSearchfilter";
 import { Head } from "@inertiajs/react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { queryClient } from "@/lib/query.client";
-import { Book, Eye, Pencil, Plus, Trash2 } from "lucide-react";
+import { Book, Eye, Pencil, Plus, RefreshCw, Trash2 } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { FilterBar } from "@/components/filter-bar";
 import { useCollegeStreams } from "@/hooks/useCollegeStreams";
@@ -104,7 +105,7 @@ const Subjects = () => {
   const { streams } = useCollegeStreams();
   const streamOptions = [
     { value: null, text: CONTENT.filterStreamAll },
-    ...streams.map((s) => ({ value: s.value, text: s.text })),
+    ...streams.map((s: { value: string | number; text: string }) => ({ value: s.value, text: s.text })),
   ];
 
   const { data: subjectGroupData } = useQuery({
@@ -136,6 +137,16 @@ const Subjects = () => {
       deleteSubjectMutation.mutate(deleteDisclosure.data.id);
     }
   };
+
+  const syncAllocationsMutation = useMutation({
+    mutationFn: () => subjectApi.syncAllocations(),
+    onSuccess: (res: any) => {
+      toast.success(res?.data?.message || "Subjects synced to classrooms.");
+    },
+    onError: (err: any) => {
+      toast.error(err?.response?.data?.message || "Failed to sync subjects to classrooms.");
+    },
+  });
 
   const handleFilterChange = (updates: Record<string, any>) => {
     handleFilter({ ...updates, page: 1 });
@@ -179,7 +190,19 @@ const Subjects = () => {
             />
 
             {/* Action bar — always render the wrapper, gate only the button */}
-            <div className="flex justify-end">
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              {(canCreate || canEdit) && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => syncAllocationsMutation.mutate()}
+                  disabled={syncAllocationsMutation.isPending}
+                  className="w-full sm:w-auto"
+                >
+                  <RefreshCw className={`size-4 ${syncAllocationsMutation.isPending ? "animate-spin" : ""}`} />
+                  {syncAllocationsMutation.isPending ? "Syncing..." : "Sync to Classrooms"}
+                </Button>
+              )}
               {canCreate && (
                 <Button
                   id="new-subject-btn"
@@ -194,23 +217,48 @@ const Subjects = () => {
             {/* Table */}
             <Card>
               <CardHeader className="pb-4">
-                <FilterBar values={filter} onChange={handleFilterChange}>
-                  <FilterBar.Renderer config={{
-                    filters: [
-                      { name: "stream_id", type: "select", label: CONTENT.filterStreamPlaceholder, placeholder: CONTENT.filterStreamPlaceholder, options: streamOptions },
-                      ...(canViewSubjectGroups ? [{ name: "subject_group_id", type: "select", label: CONTENT.filterGroupPlaceholder, placeholder: CONTENT.filterGroupPlaceholder, options: subjectGroupOptions }] : []),
-                    ],
-                    searchGroup: {
-                      selectName: "search_by",
-                      searchName: "search",
-                      options: [
-                        { value: "name", label: "Name" },
-                        { value: "code", label: "Code" },
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="w-full sm:w-64">
+                    <Select
+                      value={filter.stream_id ?? "__all__"}
+                      onValueChange={(val) =>
+                        handleFilterChange({
+                          stream_id: val === "__all__" ? null : val,
+                        })
+                      }
+                    >
+                      <SelectTrigger className="h-9 rounded-xl">
+                        <SelectValue placeholder={CONTENT.filterStreamPlaceholder} />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="__all__">{CONTENT.filterStreamAll}</SelectItem>
+                        {streams.map((s: { value: string | number; text: string }) => (
+                          <SelectItem key={String(s.value)} value={String(s.value)}>
+                            {s.text}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <FilterBar values={filter} onChange={handleFilterChange} className="w-full sm:w-auto">
+                    <FilterBar.Renderer config={{
+                      filters: [
+                        { name: "stream_id", type: "select", label: CONTENT.filterStreamPlaceholder, placeholder: CONTENT.filterStreamPlaceholder, options: streamOptions },
+                        ...(canViewSubjectGroups ? [{ name: "subject_group_id", type: "select", label: CONTENT.filterGroupPlaceholder, placeholder: CONTENT.filterGroupPlaceholder, options: subjectGroupOptions }] : []),
                       ],
-                      placeholder: CONTENT.searchPlaceholder,
-                    },
-                  }} />
-                </FilterBar>
+                      searchGroup: {
+                        selectName: "search_by",
+                        searchName: "search",
+                        options: [
+                          { value: "name", label: "Name" },
+                          { value: "code", label: "Code" },
+                        ],
+                        placeholder: CONTENT.searchPlaceholder,
+                      },
+                    }} />
+                  </FilterBar>
+                </div>
               </CardHeader>
               <CardContent className="pt-0" id="subjects-table">
                 <DataTable

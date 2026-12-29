@@ -74,7 +74,7 @@ export function SubjectDialog({ open, onClose, data }: SubjectDialogProps) {
         };
       }
       if (form.name === "stream_id") {
-        return { ...form, options: streams };
+        return { ...form, options: streams, disabled: isEditMode };
       }
       return form;
     });
@@ -119,6 +119,11 @@ export function SubjectDialog({ open, onClose, data }: SubjectDialogProps) {
       isLoading={isSaving || isLoadingDetail}
     >
       <div className="grid gap-1">
+        {!isEditMode && (
+          <p className="text-xs text-muted-foreground mb-2 rounded-lg bg-muted/50 px-3 py-2 border border-border/50">
+            Tip: You can select multiple classes at once to bind this subject across all of them together.
+          </p>
+        )}
         <Each
           of={formLayout}
           render={(form: any) => (
