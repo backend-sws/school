@@ -76,6 +76,44 @@ export const STAFF_CATEGORY_OPTIONS = [
   { key: "233", text: "Non-teaching staff", value: "233" },
 ];
 
+export const STAFF_GENDER_OPTIONS = [
+  { value: "Male", label: "Male" },
+  { value: "Female", label: "Female" },
+  { value: "Other", label: "Other" },
+];
+
+export const STAFF_BLOOD_GROUP_OPTIONS = [
+  "A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-",
+].map((bg) => ({ value: bg, label: bg }));
+
+export const STAFF_MARITAL_STATUS_OPTIONS = [
+  { value: "Single", label: "Single" },
+  { value: "Married", label: "Married" },
+  { value: "Divorced", label: "Divorced" },
+  { value: "Widowed", label: "Widowed" },
+];
+
+export const STAFF_APPOINTMENT_TYPE_OPTIONS = [
+  { value: "Regular", label: "Regular / Permanent" },
+  { value: "Contract", label: "Contractual" },
+  { value: "Part-Time", label: "Part-Time / Visiting" },
+  { value: "Probation", label: "Probation" },
+];
+
+export const STAFF_DOCUMENT_TYPE_OPTIONS = [
+  { value: "aadhaar_card", label: "Aadhaar Card" },
+  { value: "pan_card", label: "PAN Card" },
+  { value: "photo_id", label: "Passport / Voter ID / DL" },
+  { value: "qualification_certificate", label: "Qualification Certificate / Degree" },
+  { value: "professional_certificate", label: "B.Ed / M.Ed / D.El.Ed / Training Cert" },
+  { value: "resume_cv", label: "Resume / CV" },
+  { value: "experience_letter", label: "Previous Experience / Relieving Letter" },
+  { value: "joining_letter", label: "Appointment / Joining Letter" },
+  { value: "bank_passbook", label: "Bank Passbook / Cancelled Cheque" },
+  { value: "police_verification", label: "Police Verification Certificate" },
+  { value: "other", label: "Other Document" },
+];
+
 export const ADD_STAFF_FORM_LAYOUT = [
   {
     name: "avatar",

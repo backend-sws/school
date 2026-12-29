@@ -1745,7 +1745,7 @@ J65IuypDqWDxYaVA.patch = (args: { id: string | number } | [id: string | number ]
  * @see app/Http/Controllers/Api/V1/Auth/UserController.php:255
  * @route '/api/v1/users/{user}/roles'
  */
-export const pfxkS7Pl1LQvBH2G = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const pfxkS7Pl1LQvBH2G = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: pfxkS7Pl1LQvBH2G.url(args, options),
     method: 'post',
 })
@@ -1760,7 +1760,7 @@ pfxkS7Pl1LQvBH2G.definition = {
  * @see app/Http/Controllers/Api/V1/Auth/UserController.php:255
  * @route '/api/v1/users/{user}/roles'
  */
-pfxkS7Pl1LQvBH2G.url = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+pfxkS7Pl1LQvBH2G.url = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { user: args }
     }
@@ -1793,7 +1793,7 @@ pfxkS7Pl1LQvBH2G.url = (args: { user: string | number | { id: string | number } 
  * @see app/Http/Controllers/Api/V1/Auth/UserController.php:255
  * @route '/api/v1/users/{user}/roles'
  */
-pfxkS7Pl1LQvBH2G.post = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+pfxkS7Pl1LQvBH2G.post = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: pfxkS7Pl1LQvBH2G.url(args, options),
     method: 'post',
 })
@@ -1803,7 +1803,7 @@ pfxkS7Pl1LQvBH2G.post = (args: { user: string | number | { id: string | number }
  * @see app/Http/Controllers/Api/V1/Auth/UserController.php:255
  * @route '/api/v1/users/{user}/roles'
  */
-    const pfxkS7Pl1LQvBH2GForm = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const pfxkS7Pl1LQvBH2GForm = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: pfxkS7Pl1LQvBH2G.url(args, options),
         method: 'post',
     })
@@ -1813,7 +1813,7 @@ pfxkS7Pl1LQvBH2G.post = (args: { user: string | number | { id: string | number }
  * @see app/Http/Controllers/Api/V1/Auth/UserController.php:255
  * @route '/api/v1/users/{user}/roles'
  */
-        pfxkS7Pl1LQvBH2GForm.post = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        pfxkS7Pl1LQvBH2GForm.post = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: pfxkS7Pl1LQvBH2G.url(args, options),
             method: 'post',
         })
@@ -1824,7 +1824,7 @@ pfxkS7Pl1LQvBH2G.post = (args: { user: string | number | { id: string | number }
  * @see app/Http/Controllers/Api/V1/Auth/UserController.php:302
  * @route '/api/v1/users/{user}/roles/{role}'
  */
-export const UPWtGKmZmlde2C6V = (args: { user: string | number | { id: string | number }, role: string | number } | [user: string | number | { id: string | number }, role: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const UPWtGKmZmlde2C6V = (args: { user: number | { id: number }, role: string | number } | [user: number | { id: number }, role: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: UPWtGKmZmlde2C6V.url(args, options),
     method: 'delete',
 })
@@ -1839,7 +1839,7 @@ UPWtGKmZmlde2C6V.definition = {
  * @see app/Http/Controllers/Api/V1/Auth/UserController.php:302
  * @route '/api/v1/users/{user}/roles/{role}'
  */
-UPWtGKmZmlde2C6V.url = (args: { user: string | number | { id: string | number }, role: string | number } | [user: string | number | { id: string | number }, role: string | number ], options?: RouteQueryOptions) => {
+UPWtGKmZmlde2C6V.url = (args: { user: number | { id: number }, role: string | number } | [user: number | { id: number }, role: string | number ], options?: RouteQueryOptions) => {
     if (Array.isArray(args)) {
         args = {
                     user: args[0],
@@ -1867,7 +1867,7 @@ UPWtGKmZmlde2C6V.url = (args: { user: string | number | { id: string | number },
  * @see app/Http/Controllers/Api/V1/Auth/UserController.php:302
  * @route '/api/v1/users/{user}/roles/{role}'
  */
-UPWtGKmZmlde2C6V.delete = (args: { user: string | number | { id: string | number }, role: string | number } | [user: string | number | { id: string | number }, role: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+UPWtGKmZmlde2C6V.delete = (args: { user: number | { id: number }, role: string | number } | [user: number | { id: number }, role: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: UPWtGKmZmlde2C6V.url(args, options),
     method: 'delete',
 })
@@ -1877,7 +1877,7 @@ UPWtGKmZmlde2C6V.delete = (args: { user: string | number | { id: string | number
  * @see app/Http/Controllers/Api/V1/Auth/UserController.php:302
  * @route '/api/v1/users/{user}/roles/{role}'
  */
-    const UPWtGKmZmlde2C6VForm = (args: { user: string | number | { id: string | number }, role: string | number } | [user: string | number | { id: string | number }, role: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const UPWtGKmZmlde2C6VForm = (args: { user: number | { id: number }, role: string | number } | [user: number | { id: number }, role: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: UPWtGKmZmlde2C6V.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'DELETE',
@@ -1892,7 +1892,7 @@ UPWtGKmZmlde2C6V.delete = (args: { user: string | number | { id: string | number
  * @see app/Http/Controllers/Api/V1/Auth/UserController.php:302
  * @route '/api/v1/users/{user}/roles/{role}'
  */
-        UPWtGKmZmlde2C6VForm.delete = (args: { user: string | number | { id: string | number }, role: string | number } | [user: string | number | { id: string | number }, role: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        UPWtGKmZmlde2C6VForm.delete = (args: { user: number | { id: number }, role: string | number } | [user: number | { id: number }, role: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: UPWtGKmZmlde2C6V.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'DELETE',
@@ -1908,7 +1908,7 @@ UPWtGKmZmlde2C6V.delete = (args: { user: string | number | { id: string | number
  * @see app/Http/Controllers/Api/V1/Auth/StaffPermissionController.php:24
  * @route '/api/v1/staff/{user}/permissions'
  */
-export const Vcdq75V5IO7bqEMA = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const Vcdq75V5IO7bqEMA = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: Vcdq75V5IO7bqEMA.url(args, options),
     method: 'get',
 })
@@ -1923,7 +1923,7 @@ Vcdq75V5IO7bqEMA.definition = {
  * @see app/Http/Controllers/Api/V1/Auth/StaffPermissionController.php:24
  * @route '/api/v1/staff/{user}/permissions'
  */
-Vcdq75V5IO7bqEMA.url = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+Vcdq75V5IO7bqEMA.url = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { user: args }
     }
@@ -1956,7 +1956,7 @@ Vcdq75V5IO7bqEMA.url = (args: { user: string | number | { id: string | number } 
  * @see app/Http/Controllers/Api/V1/Auth/StaffPermissionController.php:24
  * @route '/api/v1/staff/{user}/permissions'
  */
-Vcdq75V5IO7bqEMA.get = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+Vcdq75V5IO7bqEMA.get = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: Vcdq75V5IO7bqEMA.url(args, options),
     method: 'get',
 })
@@ -1965,7 +1965,7 @@ Vcdq75V5IO7bqEMA.get = (args: { user: string | number | { id: string | number } 
  * @see app/Http/Controllers/Api/V1/Auth/StaffPermissionController.php:24
  * @route '/api/v1/staff/{user}/permissions'
  */
-Vcdq75V5IO7bqEMA.head = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+Vcdq75V5IO7bqEMA.head = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: Vcdq75V5IO7bqEMA.url(args, options),
     method: 'head',
 })
@@ -1975,7 +1975,7 @@ Vcdq75V5IO7bqEMA.head = (args: { user: string | number | { id: string | number }
  * @see app/Http/Controllers/Api/V1/Auth/StaffPermissionController.php:24
  * @route '/api/v1/staff/{user}/permissions'
  */
-    const Vcdq75V5IO7bqEMAForm = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const Vcdq75V5IO7bqEMAForm = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: Vcdq75V5IO7bqEMA.url(args, options),
         method: 'get',
     })
@@ -1985,7 +1985,7 @@ Vcdq75V5IO7bqEMA.head = (args: { user: string | number | { id: string | number }
  * @see app/Http/Controllers/Api/V1/Auth/StaffPermissionController.php:24
  * @route '/api/v1/staff/{user}/permissions'
  */
-        Vcdq75V5IO7bqEMAForm.get = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        Vcdq75V5IO7bqEMAForm.get = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: Vcdq75V5IO7bqEMA.url(args, options),
             method: 'get',
         })
@@ -1994,7 +1994,7 @@ Vcdq75V5IO7bqEMA.head = (args: { user: string | number | { id: string | number }
  * @see app/Http/Controllers/Api/V1/Auth/StaffPermissionController.php:24
  * @route '/api/v1/staff/{user}/permissions'
  */
-        Vcdq75V5IO7bqEMAForm.head = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        Vcdq75V5IO7bqEMAForm.head = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: Vcdq75V5IO7bqEMA.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -2010,7 +2010,7 @@ Vcdq75V5IO7bqEMA.head = (args: { user: string | number | { id: string | number }
  * @see app/Http/Controllers/Api/V1/Auth/StaffPermissionController.php:52
  * @route '/api/v1/staff/{user}/workflows'
  */
-export const method8O2fXZzDXiri59eW = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const method8O2fXZzDXiri59eW = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: method8O2fXZzDXiri59eW.url(args, options),
     method: 'post',
 })
@@ -2025,7 +2025,7 @@ method8O2fXZzDXiri59eW.definition = {
  * @see app/Http/Controllers/Api/V1/Auth/StaffPermissionController.php:52
  * @route '/api/v1/staff/{user}/workflows'
  */
-method8O2fXZzDXiri59eW.url = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+method8O2fXZzDXiri59eW.url = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { user: args }
     }
@@ -2058,7 +2058,7 @@ method8O2fXZzDXiri59eW.url = (args: { user: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Auth/StaffPermissionController.php:52
  * @route '/api/v1/staff/{user}/workflows'
  */
-method8O2fXZzDXiri59eW.post = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+method8O2fXZzDXiri59eW.post = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: method8O2fXZzDXiri59eW.url(args, options),
     method: 'post',
 })
@@ -2068,7 +2068,7 @@ method8O2fXZzDXiri59eW.post = (args: { user: string | number | { id: string | nu
  * @see app/Http/Controllers/Api/V1/Auth/StaffPermissionController.php:52
  * @route '/api/v1/staff/{user}/workflows'
  */
-    const method8O2fXZzDXiri59eWForm = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const method8O2fXZzDXiri59eWForm = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: method8O2fXZzDXiri59eW.url(args, options),
         method: 'post',
     })
@@ -2078,7 +2078,7 @@ method8O2fXZzDXiri59eW.post = (args: { user: string | number | { id: string | nu
  * @see app/Http/Controllers/Api/V1/Auth/StaffPermissionController.php:52
  * @route '/api/v1/staff/{user}/workflows'
  */
-        method8O2fXZzDXiri59eWForm.post = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        method8O2fXZzDXiri59eWForm.post = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: method8O2fXZzDXiri59eW.url(args, options),
             method: 'post',
         })
@@ -2089,7 +2089,7 @@ method8O2fXZzDXiri59eW.post = (args: { user: string | number | { id: string | nu
  * @see app/Http/Controllers/Api/V1/Auth/StaffPermissionController.php:74
  * @route '/api/v1/staff/{user}/overrides'
  */
-export const Bagp49lRCaaxvACz = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const Bagp49lRCaaxvACz = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: Bagp49lRCaaxvACz.url(args, options),
     method: 'post',
 })
@@ -2104,7 +2104,7 @@ Bagp49lRCaaxvACz.definition = {
  * @see app/Http/Controllers/Api/V1/Auth/StaffPermissionController.php:74
  * @route '/api/v1/staff/{user}/overrides'
  */
-Bagp49lRCaaxvACz.url = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+Bagp49lRCaaxvACz.url = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { user: args }
     }
@@ -2137,7 +2137,7 @@ Bagp49lRCaaxvACz.url = (args: { user: string | number | { id: string | number } 
  * @see app/Http/Controllers/Api/V1/Auth/StaffPermissionController.php:74
  * @route '/api/v1/staff/{user}/overrides'
  */
-Bagp49lRCaaxvACz.post = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+Bagp49lRCaaxvACz.post = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: Bagp49lRCaaxvACz.url(args, options),
     method: 'post',
 })
@@ -2147,7 +2147,7 @@ Bagp49lRCaaxvACz.post = (args: { user: string | number | { id: string | number }
  * @see app/Http/Controllers/Api/V1/Auth/StaffPermissionController.php:74
  * @route '/api/v1/staff/{user}/overrides'
  */
-    const Bagp49lRCaaxvACzForm = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const Bagp49lRCaaxvACzForm = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: Bagp49lRCaaxvACz.url(args, options),
         method: 'post',
     })
@@ -2157,7 +2157,7 @@ Bagp49lRCaaxvACz.post = (args: { user: string | number | { id: string | number }
  * @see app/Http/Controllers/Api/V1/Auth/StaffPermissionController.php:74
  * @route '/api/v1/staff/{user}/overrides'
  */
-        Bagp49lRCaaxvACzForm.post = (args: { user: string | number | { id: string | number } } | [user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        Bagp49lRCaaxvACzForm.post = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: Bagp49lRCaaxvACz.url(args, options),
             method: 'post',
         })
@@ -2165,7 +2165,7 @@ Bagp49lRCaaxvACz.post = (args: { user: string | number | { id: string | number }
     Bagp49lRCaaxvACz.form = Bagp49lRCaaxvACzForm
 /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::QEdstAU0wrVmkKKv
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:71
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:55
  * @route '/api/v1/staff/{staff}/resend-invitation'
  */
 export const QEdstAU0wrVmkKKv = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -2180,7 +2180,7 @@ QEdstAU0wrVmkKKv.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::QEdstAU0wrVmkKKv
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:71
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:55
  * @route '/api/v1/staff/{staff}/resend-invitation'
  */
 QEdstAU0wrVmkKKv.url = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -2208,7 +2208,7 @@ QEdstAU0wrVmkKKv.url = (args: { staff: string | number } | [staff: string | numb
 
 /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::QEdstAU0wrVmkKKv
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:71
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:55
  * @route '/api/v1/staff/{staff}/resend-invitation'
  */
 QEdstAU0wrVmkKKv.post = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -2218,7 +2218,7 @@ QEdstAU0wrVmkKKv.post = (args: { staff: string | number } | [staff: string | num
 
     /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::QEdstAU0wrVmkKKv
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:71
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:55
  * @route '/api/v1/staff/{staff}/resend-invitation'
  */
     const QEdstAU0wrVmkKKvForm = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -2228,7 +2228,7 @@ QEdstAU0wrVmkKKv.post = (args: { staff: string | number } | [staff: string | num
 
             /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::QEdstAU0wrVmkKKv
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:71
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:55
  * @route '/api/v1/staff/{staff}/resend-invitation'
  */
         QEdstAU0wrVmkKKvForm.post = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -2320,7 +2320,7 @@ pCzpkGuRIyAj4FZx.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
  * @see app/Http/Controllers/Api/V1/Auth/RoleController.php:254
  * @route '/api/v1/roles/{role}/workflows'
  */
-export const YLL1FZkkSR1h7tsL = (args: { role: string | number | { id: string | number } } | [role: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const YLL1FZkkSR1h7tsL = (args: { role: number | { id: number } } | [role: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: YLL1FZkkSR1h7tsL.url(args, options),
     method: 'post',
 })
@@ -2335,7 +2335,7 @@ YLL1FZkkSR1h7tsL.definition = {
  * @see app/Http/Controllers/Api/V1/Auth/RoleController.php:254
  * @route '/api/v1/roles/{role}/workflows'
  */
-YLL1FZkkSR1h7tsL.url = (args: { role: string | number | { id: string | number } } | [role: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+YLL1FZkkSR1h7tsL.url = (args: { role: number | { id: number } } | [role: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { role: args }
     }
@@ -2368,7 +2368,7 @@ YLL1FZkkSR1h7tsL.url = (args: { role: string | number | { id: string | number } 
  * @see app/Http/Controllers/Api/V1/Auth/RoleController.php:254
  * @route '/api/v1/roles/{role}/workflows'
  */
-YLL1FZkkSR1h7tsL.post = (args: { role: string | number | { id: string | number } } | [role: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+YLL1FZkkSR1h7tsL.post = (args: { role: number | { id: number } } | [role: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: YLL1FZkkSR1h7tsL.url(args, options),
     method: 'post',
 })
@@ -2378,7 +2378,7 @@ YLL1FZkkSR1h7tsL.post = (args: { role: string | number | { id: string | number }
  * @see app/Http/Controllers/Api/V1/Auth/RoleController.php:254
  * @route '/api/v1/roles/{role}/workflows'
  */
-    const YLL1FZkkSR1h7tsLForm = (args: { role: string | number | { id: string | number } } | [role: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const YLL1FZkkSR1h7tsLForm = (args: { role: number | { id: number } } | [role: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: YLL1FZkkSR1h7tsL.url(args, options),
         method: 'post',
     })
@@ -2388,7 +2388,7 @@ YLL1FZkkSR1h7tsL.post = (args: { role: string | number | { id: string | number }
  * @see app/Http/Controllers/Api/V1/Auth/RoleController.php:254
  * @route '/api/v1/roles/{role}/workflows'
  */
-        YLL1FZkkSR1h7tsLForm.post = (args: { role: string | number | { id: string | number } } | [role: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        YLL1FZkkSR1h7tsLForm.post = (args: { role: number | { id: number } } | [role: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: YLL1FZkkSR1h7tsL.url(args, options),
             method: 'post',
         })
@@ -2399,7 +2399,7 @@ YLL1FZkkSR1h7tsL.post = (args: { role: string | number | { id: string | number }
  * @see app/Http/Controllers/Api/V1/Auth/RoleController.php:222
  * @route '/api/v1/roles/{role}/permissions'
  */
-export const wtUC0zNzfLDgove5 = (args: { role: string | number | { id: string | number } } | [role: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const wtUC0zNzfLDgove5 = (args: { role: number | { id: number } } | [role: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: wtUC0zNzfLDgove5.url(args, options),
     method: 'post',
 })
@@ -2414,7 +2414,7 @@ wtUC0zNzfLDgove5.definition = {
  * @see app/Http/Controllers/Api/V1/Auth/RoleController.php:222
  * @route '/api/v1/roles/{role}/permissions'
  */
-wtUC0zNzfLDgove5.url = (args: { role: string | number | { id: string | number } } | [role: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+wtUC0zNzfLDgove5.url = (args: { role: number | { id: number } } | [role: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { role: args }
     }
@@ -2447,7 +2447,7 @@ wtUC0zNzfLDgove5.url = (args: { role: string | number | { id: string | number } 
  * @see app/Http/Controllers/Api/V1/Auth/RoleController.php:222
  * @route '/api/v1/roles/{role}/permissions'
  */
-wtUC0zNzfLDgove5.post = (args: { role: string | number | { id: string | number } } | [role: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+wtUC0zNzfLDgove5.post = (args: { role: number | { id: number } } | [role: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: wtUC0zNzfLDgove5.url(args, options),
     method: 'post',
 })
@@ -2457,7 +2457,7 @@ wtUC0zNzfLDgove5.post = (args: { role: string | number | { id: string | number }
  * @see app/Http/Controllers/Api/V1/Auth/RoleController.php:222
  * @route '/api/v1/roles/{role}/permissions'
  */
-    const wtUC0zNzfLDgove5Form = (args: { role: string | number | { id: string | number } } | [role: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const wtUC0zNzfLDgove5Form = (args: { role: number | { id: number } } | [role: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: wtUC0zNzfLDgove5.url(args, options),
         method: 'post',
     })
@@ -2467,7 +2467,7 @@ wtUC0zNzfLDgove5.post = (args: { role: string | number | { id: string | number }
  * @see app/Http/Controllers/Api/V1/Auth/RoleController.php:222
  * @route '/api/v1/roles/{role}/permissions'
  */
-        wtUC0zNzfLDgove5Form.post = (args: { role: string | number | { id: string | number } } | [role: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        wtUC0zNzfLDgove5Form.post = (args: { role: number | { id: number } } | [role: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: wtUC0zNzfLDgove5.url(args, options),
             method: 'post',
         })
@@ -2478,7 +2478,7 @@ wtUC0zNzfLDgove5.post = (args: { role: string | number | { id: string | number }
  * @see app/Http/Controllers/Api/V1/Auth/WorkflowController.php:121
  * @route '/api/v1/workflows/{workflow}/permissions'
  */
-export const X4WkPrRWZTqEqgsR = (args: { workflow: string | number | { id: string | number } } | [workflow: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const X4WkPrRWZTqEqgsR = (args: { workflow: number | { id: number } } | [workflow: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: X4WkPrRWZTqEqgsR.url(args, options),
     method: 'post',
 })
@@ -2493,7 +2493,7 @@ X4WkPrRWZTqEqgsR.definition = {
  * @see app/Http/Controllers/Api/V1/Auth/WorkflowController.php:121
  * @route '/api/v1/workflows/{workflow}/permissions'
  */
-X4WkPrRWZTqEqgsR.url = (args: { workflow: string | number | { id: string | number } } | [workflow: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+X4WkPrRWZTqEqgsR.url = (args: { workflow: number | { id: number } } | [workflow: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { workflow: args }
     }
@@ -2526,7 +2526,7 @@ X4WkPrRWZTqEqgsR.url = (args: { workflow: string | number | { id: string | numbe
  * @see app/Http/Controllers/Api/V1/Auth/WorkflowController.php:121
  * @route '/api/v1/workflows/{workflow}/permissions'
  */
-X4WkPrRWZTqEqgsR.post = (args: { workflow: string | number | { id: string | number } } | [workflow: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+X4WkPrRWZTqEqgsR.post = (args: { workflow: number | { id: number } } | [workflow: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: X4WkPrRWZTqEqgsR.url(args, options),
     method: 'post',
 })
@@ -2536,7 +2536,7 @@ X4WkPrRWZTqEqgsR.post = (args: { workflow: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Auth/WorkflowController.php:121
  * @route '/api/v1/workflows/{workflow}/permissions'
  */
-    const X4WkPrRWZTqEqgsRForm = (args: { workflow: string | number | { id: string | number } } | [workflow: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const X4WkPrRWZTqEqgsRForm = (args: { workflow: number | { id: number } } | [workflow: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: X4WkPrRWZTqEqgsR.url(args, options),
         method: 'post',
     })
@@ -2546,7 +2546,7 @@ X4WkPrRWZTqEqgsR.post = (args: { workflow: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Auth/WorkflowController.php:121
  * @route '/api/v1/workflows/{workflow}/permissions'
  */
-        X4WkPrRWZTqEqgsRForm.post = (args: { workflow: string | number | { id: string | number } } | [workflow: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        X4WkPrRWZTqEqgsRForm.post = (args: { workflow: number | { id: number } } | [workflow: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: X4WkPrRWZTqEqgsR.url(args, options),
             method: 'post',
         })
@@ -2635,7 +2635,7 @@ ayhURXFJeU2rLHKN.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
  * @see app/Http/Controllers/Api/V1/Organization/OrganizationController.php:101
  * @route '/api/v1/organizations/{organization}/institutions'
  */
-export const method8iv3aPrDPNay4k2V = (args: { organization: string | number | { id: string | number } } | [organization: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const method8iv3aPrDPNay4k2V = (args: { organization: number | { id: number } } | [organization: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: method8iv3aPrDPNay4k2V.url(args, options),
     method: 'get',
 })
@@ -2650,7 +2650,7 @@ method8iv3aPrDPNay4k2V.definition = {
  * @see app/Http/Controllers/Api/V1/Organization/OrganizationController.php:101
  * @route '/api/v1/organizations/{organization}/institutions'
  */
-method8iv3aPrDPNay4k2V.url = (args: { organization: string | number | { id: string | number } } | [organization: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+method8iv3aPrDPNay4k2V.url = (args: { organization: number | { id: number } } | [organization: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { organization: args }
     }
@@ -2683,7 +2683,7 @@ method8iv3aPrDPNay4k2V.url = (args: { organization: string | number | { id: stri
  * @see app/Http/Controllers/Api/V1/Organization/OrganizationController.php:101
  * @route '/api/v1/organizations/{organization}/institutions'
  */
-method8iv3aPrDPNay4k2V.get = (args: { organization: string | number | { id: string | number } } | [organization: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+method8iv3aPrDPNay4k2V.get = (args: { organization: number | { id: number } } | [organization: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: method8iv3aPrDPNay4k2V.url(args, options),
     method: 'get',
 })
@@ -2692,7 +2692,7 @@ method8iv3aPrDPNay4k2V.get = (args: { organization: string | number | { id: stri
  * @see app/Http/Controllers/Api/V1/Organization/OrganizationController.php:101
  * @route '/api/v1/organizations/{organization}/institutions'
  */
-method8iv3aPrDPNay4k2V.head = (args: { organization: string | number | { id: string | number } } | [organization: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+method8iv3aPrDPNay4k2V.head = (args: { organization: number | { id: number } } | [organization: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: method8iv3aPrDPNay4k2V.url(args, options),
     method: 'head',
 })
@@ -2702,7 +2702,7 @@ method8iv3aPrDPNay4k2V.head = (args: { organization: string | number | { id: str
  * @see app/Http/Controllers/Api/V1/Organization/OrganizationController.php:101
  * @route '/api/v1/organizations/{organization}/institutions'
  */
-    const method8iv3aPrDPNay4k2VForm = (args: { organization: string | number | { id: string | number } } | [organization: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const method8iv3aPrDPNay4k2VForm = (args: { organization: number | { id: number } } | [organization: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: method8iv3aPrDPNay4k2V.url(args, options),
         method: 'get',
     })
@@ -2712,7 +2712,7 @@ method8iv3aPrDPNay4k2V.head = (args: { organization: string | number | { id: str
  * @see app/Http/Controllers/Api/V1/Organization/OrganizationController.php:101
  * @route '/api/v1/organizations/{organization}/institutions'
  */
-        method8iv3aPrDPNay4k2VForm.get = (args: { organization: string | number | { id: string | number } } | [organization: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        method8iv3aPrDPNay4k2VForm.get = (args: { organization: number | { id: number } } | [organization: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: method8iv3aPrDPNay4k2V.url(args, options),
             method: 'get',
         })
@@ -2721,7 +2721,7 @@ method8iv3aPrDPNay4k2V.head = (args: { organization: string | number | { id: str
  * @see app/Http/Controllers/Api/V1/Organization/OrganizationController.php:101
  * @route '/api/v1/organizations/{organization}/institutions'
  */
-        method8iv3aPrDPNay4k2VForm.head = (args: { organization: string | number | { id: string | number } } | [organization: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        method8iv3aPrDPNay4k2VForm.head = (args: { organization: number | { id: number } } | [organization: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: method8iv3aPrDPNay4k2V.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -3262,7 +3262,7 @@ method8zPEqnNm7wqyamjn.head = (options?: RouteQueryOptions): RouteDefinition<'he
  * @see app/Http/Controllers/Api/V1/Settings/AuditLogController.php:71
  * @route '/api/v1/audit-logs/{auditLog}'
  */
-export const BoA42dCSgSKuUNC7 = (args: { auditLog: string | number | { id: string | number } } | [auditLog: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const BoA42dCSgSKuUNC7 = (args: { auditLog: number | { id: number } } | [auditLog: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: BoA42dCSgSKuUNC7.url(args, options),
     method: 'get',
 })
@@ -3277,7 +3277,7 @@ BoA42dCSgSKuUNC7.definition = {
  * @see app/Http/Controllers/Api/V1/Settings/AuditLogController.php:71
  * @route '/api/v1/audit-logs/{auditLog}'
  */
-BoA42dCSgSKuUNC7.url = (args: { auditLog: string | number | { id: string | number } } | [auditLog: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+BoA42dCSgSKuUNC7.url = (args: { auditLog: number | { id: number } } | [auditLog: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { auditLog: args }
     }
@@ -3310,7 +3310,7 @@ BoA42dCSgSKuUNC7.url = (args: { auditLog: string | number | { id: string | numbe
  * @see app/Http/Controllers/Api/V1/Settings/AuditLogController.php:71
  * @route '/api/v1/audit-logs/{auditLog}'
  */
-BoA42dCSgSKuUNC7.get = (args: { auditLog: string | number | { id: string | number } } | [auditLog: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+BoA42dCSgSKuUNC7.get = (args: { auditLog: number | { id: number } } | [auditLog: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: BoA42dCSgSKuUNC7.url(args, options),
     method: 'get',
 })
@@ -3319,7 +3319,7 @@ BoA42dCSgSKuUNC7.get = (args: { auditLog: string | number | { id: string | numbe
  * @see app/Http/Controllers/Api/V1/Settings/AuditLogController.php:71
  * @route '/api/v1/audit-logs/{auditLog}'
  */
-BoA42dCSgSKuUNC7.head = (args: { auditLog: string | number | { id: string | number } } | [auditLog: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+BoA42dCSgSKuUNC7.head = (args: { auditLog: number | { id: number } } | [auditLog: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: BoA42dCSgSKuUNC7.url(args, options),
     method: 'head',
 })
@@ -3329,7 +3329,7 @@ BoA42dCSgSKuUNC7.head = (args: { auditLog: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Settings/AuditLogController.php:71
  * @route '/api/v1/audit-logs/{auditLog}'
  */
-    const BoA42dCSgSKuUNC7Form = (args: { auditLog: string | number | { id: string | number } } | [auditLog: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const BoA42dCSgSKuUNC7Form = (args: { auditLog: number | { id: number } } | [auditLog: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: BoA42dCSgSKuUNC7.url(args, options),
         method: 'get',
     })
@@ -3339,7 +3339,7 @@ BoA42dCSgSKuUNC7.head = (args: { auditLog: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Settings/AuditLogController.php:71
  * @route '/api/v1/audit-logs/{auditLog}'
  */
-        BoA42dCSgSKuUNC7Form.get = (args: { auditLog: string | number | { id: string | number } } | [auditLog: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        BoA42dCSgSKuUNC7Form.get = (args: { auditLog: number | { id: number } } | [auditLog: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: BoA42dCSgSKuUNC7.url(args, options),
             method: 'get',
         })
@@ -3348,7 +3348,7 @@ BoA42dCSgSKuUNC7.head = (args: { auditLog: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Settings/AuditLogController.php:71
  * @route '/api/v1/audit-logs/{auditLog}'
  */
-        BoA42dCSgSKuUNC7Form.head = (args: { auditLog: string | number | { id: string | number } } | [auditLog: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        BoA42dCSgSKuUNC7Form.head = (args: { auditLog: number | { id: number } } | [auditLog: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: BoA42dCSgSKuUNC7.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -7655,7 +7655,7 @@ ikax9Ut7EUhYdflu.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
  * @see app/Http/Controllers/Api/V1/Admission/ReadmissionController.php:48
  * @route '/api/v1/readmissions/prefill/{studentProfile}'
  */
-export const bumcSyx77wPvjCwD = (args: { studentProfile: string | number | { id: string | number } } | [studentProfile: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const bumcSyx77wPvjCwD = (args: { studentProfile: number | { id: number } } | [studentProfile: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: bumcSyx77wPvjCwD.url(args, options),
     method: 'get',
 })
@@ -7670,7 +7670,7 @@ bumcSyx77wPvjCwD.definition = {
  * @see app/Http/Controllers/Api/V1/Admission/ReadmissionController.php:48
  * @route '/api/v1/readmissions/prefill/{studentProfile}'
  */
-bumcSyx77wPvjCwD.url = (args: { studentProfile: string | number | { id: string | number } } | [studentProfile: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+bumcSyx77wPvjCwD.url = (args: { studentProfile: number | { id: number } } | [studentProfile: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { studentProfile: args }
     }
@@ -7703,7 +7703,7 @@ bumcSyx77wPvjCwD.url = (args: { studentProfile: string | number | { id: string |
  * @see app/Http/Controllers/Api/V1/Admission/ReadmissionController.php:48
  * @route '/api/v1/readmissions/prefill/{studentProfile}'
  */
-bumcSyx77wPvjCwD.get = (args: { studentProfile: string | number | { id: string | number } } | [studentProfile: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+bumcSyx77wPvjCwD.get = (args: { studentProfile: number | { id: number } } | [studentProfile: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: bumcSyx77wPvjCwD.url(args, options),
     method: 'get',
 })
@@ -7712,7 +7712,7 @@ bumcSyx77wPvjCwD.get = (args: { studentProfile: string | number | { id: string |
  * @see app/Http/Controllers/Api/V1/Admission/ReadmissionController.php:48
  * @route '/api/v1/readmissions/prefill/{studentProfile}'
  */
-bumcSyx77wPvjCwD.head = (args: { studentProfile: string | number | { id: string | number } } | [studentProfile: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+bumcSyx77wPvjCwD.head = (args: { studentProfile: number | { id: number } } | [studentProfile: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: bumcSyx77wPvjCwD.url(args, options),
     method: 'head',
 })
@@ -7722,7 +7722,7 @@ bumcSyx77wPvjCwD.head = (args: { studentProfile: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Admission/ReadmissionController.php:48
  * @route '/api/v1/readmissions/prefill/{studentProfile}'
  */
-    const bumcSyx77wPvjCwDForm = (args: { studentProfile: string | number | { id: string | number } } | [studentProfile: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const bumcSyx77wPvjCwDForm = (args: { studentProfile: number | { id: number } } | [studentProfile: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: bumcSyx77wPvjCwD.url(args, options),
         method: 'get',
     })
@@ -7732,7 +7732,7 @@ bumcSyx77wPvjCwD.head = (args: { studentProfile: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Admission/ReadmissionController.php:48
  * @route '/api/v1/readmissions/prefill/{studentProfile}'
  */
-        bumcSyx77wPvjCwDForm.get = (args: { studentProfile: string | number | { id: string | number } } | [studentProfile: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        bumcSyx77wPvjCwDForm.get = (args: { studentProfile: number | { id: number } } | [studentProfile: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: bumcSyx77wPvjCwD.url(args, options),
             method: 'get',
         })
@@ -7741,7 +7741,7 @@ bumcSyx77wPvjCwD.head = (args: { studentProfile: string | number | { id: string 
  * @see app/Http/Controllers/Api/V1/Admission/ReadmissionController.php:48
  * @route '/api/v1/readmissions/prefill/{studentProfile}'
  */
-        bumcSyx77wPvjCwDForm.head = (args: { studentProfile: string | number | { id: string | number } } | [studentProfile: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        bumcSyx77wPvjCwDForm.head = (args: { studentProfile: number | { id: number } } | [studentProfile: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: bumcSyx77wPvjCwD.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -11492,7 +11492,7 @@ s6CzAs5coGoJeOfe.head = (args: { id: string | number } | [id: string | number ] 
  * @see app/Http/Controllers/Api/V1/Grievance/GrievanceController.php:234
  * @route '/api/v1/grievances/{grievance}/resolve'
  */
-export const GC86c3vpy9eWEkik = (args: { grievance: string | number | { id: string | number } } | [grievance: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const GC86c3vpy9eWEkik = (args: { grievance: number | { id: number } } | [grievance: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: GC86c3vpy9eWEkik.url(args, options),
     method: 'post',
 })
@@ -11507,7 +11507,7 @@ GC86c3vpy9eWEkik.definition = {
  * @see app/Http/Controllers/Api/V1/Grievance/GrievanceController.php:234
  * @route '/api/v1/grievances/{grievance}/resolve'
  */
-GC86c3vpy9eWEkik.url = (args: { grievance: string | number | { id: string | number } } | [grievance: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+GC86c3vpy9eWEkik.url = (args: { grievance: number | { id: number } } | [grievance: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { grievance: args }
     }
@@ -11540,7 +11540,7 @@ GC86c3vpy9eWEkik.url = (args: { grievance: string | number | { id: string | numb
  * @see app/Http/Controllers/Api/V1/Grievance/GrievanceController.php:234
  * @route '/api/v1/grievances/{grievance}/resolve'
  */
-GC86c3vpy9eWEkik.post = (args: { grievance: string | number | { id: string | number } } | [grievance: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+GC86c3vpy9eWEkik.post = (args: { grievance: number | { id: number } } | [grievance: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: GC86c3vpy9eWEkik.url(args, options),
     method: 'post',
 })
@@ -11550,7 +11550,7 @@ GC86c3vpy9eWEkik.post = (args: { grievance: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Grievance/GrievanceController.php:234
  * @route '/api/v1/grievances/{grievance}/resolve'
  */
-    const GC86c3vpy9eWEkikForm = (args: { grievance: string | number | { id: string | number } } | [grievance: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const GC86c3vpy9eWEkikForm = (args: { grievance: number | { id: number } } | [grievance: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: GC86c3vpy9eWEkik.url(args, options),
         method: 'post',
     })
@@ -11560,7 +11560,7 @@ GC86c3vpy9eWEkik.post = (args: { grievance: string | number | { id: string | num
  * @see app/Http/Controllers/Api/V1/Grievance/GrievanceController.php:234
  * @route '/api/v1/grievances/{grievance}/resolve'
  */
-        GC86c3vpy9eWEkikForm.post = (args: { grievance: string | number | { id: string | number } } | [grievance: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        GC86c3vpy9eWEkikForm.post = (args: { grievance: number | { id: number } } | [grievance: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: GC86c3vpy9eWEkik.url(args, options),
             method: 'post',
         })
@@ -19193,7 +19193,7 @@ method51EYvU52VopZx0PM.head = (args: { lms_class: number | { id: number } } | [l
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:239
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/360'
  */
-export const method6j6tsRXZ6OCZUvCv = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const method6j6tsRXZ6OCZUvCv = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: method6j6tsRXZ6OCZUvCv.url(args, options),
     method: 'get',
 })
@@ -19208,7 +19208,7 @@ method6j6tsRXZ6OCZUvCv.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:239
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/360'
  */
-method6j6tsRXZ6OCZUvCv.url = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions) => {
+method6j6tsRXZ6OCZUvCv.url = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions) => {
     if (Array.isArray(args)) {
         args = {
                     lms_class: args[0],
@@ -19238,7 +19238,7 @@ method6j6tsRXZ6OCZUvCv.url = (args: { lms_class: number | { id: number }, studen
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:239
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/360'
  */
-method6j6tsRXZ6OCZUvCv.get = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+method6j6tsRXZ6OCZUvCv.get = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: method6j6tsRXZ6OCZUvCv.url(args, options),
     method: 'get',
 })
@@ -19247,7 +19247,7 @@ method6j6tsRXZ6OCZUvCv.get = (args: { lms_class: number | { id: number }, studen
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:239
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/360'
  */
-method6j6tsRXZ6OCZUvCv.head = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+method6j6tsRXZ6OCZUvCv.head = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: method6j6tsRXZ6OCZUvCv.url(args, options),
     method: 'head',
 })
@@ -19257,7 +19257,7 @@ method6j6tsRXZ6OCZUvCv.head = (args: { lms_class: number | { id: number }, stude
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:239
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/360'
  */
-    const method6j6tsRXZ6OCZUvCvForm = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const method6j6tsRXZ6OCZUvCvForm = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: method6j6tsRXZ6OCZUvCv.url(args, options),
         method: 'get',
     })
@@ -19267,7 +19267,7 @@ method6j6tsRXZ6OCZUvCv.head = (args: { lms_class: number | { id: number }, stude
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:239
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/360'
  */
-        method6j6tsRXZ6OCZUvCvForm.get = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        method6j6tsRXZ6OCZUvCvForm.get = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: method6j6tsRXZ6OCZUvCv.url(args, options),
             method: 'get',
         })
@@ -19276,7 +19276,7 @@ method6j6tsRXZ6OCZUvCv.head = (args: { lms_class: number | { id: number }, stude
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:239
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/360'
  */
-        method6j6tsRXZ6OCZUvCvForm.head = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        method6j6tsRXZ6OCZUvCvForm.head = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: method6j6tsRXZ6OCZUvCv.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -19292,7 +19292,7 @@ method6j6tsRXZ6OCZUvCv.head = (args: { lms_class: number | { id: number }, stude
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:260
  * @route '/api/v1/lms/students/{student_user}/global-360'
  */
-export const OCtRGrhWY8rruqYE = (args: { student_user: string | number | { id: string | number } } | [student_user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const OCtRGrhWY8rruqYE = (args: { student_user: number | { id: number } } | [student_user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: OCtRGrhWY8rruqYE.url(args, options),
     method: 'get',
 })
@@ -19307,7 +19307,7 @@ OCtRGrhWY8rruqYE.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:260
  * @route '/api/v1/lms/students/{student_user}/global-360'
  */
-OCtRGrhWY8rruqYE.url = (args: { student_user: string | number | { id: string | number } } | [student_user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+OCtRGrhWY8rruqYE.url = (args: { student_user: number | { id: number } } | [student_user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { student_user: args }
     }
@@ -19340,7 +19340,7 @@ OCtRGrhWY8rruqYE.url = (args: { student_user: string | number | { id: string | n
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:260
  * @route '/api/v1/lms/students/{student_user}/global-360'
  */
-OCtRGrhWY8rruqYE.get = (args: { student_user: string | number | { id: string | number } } | [student_user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+OCtRGrhWY8rruqYE.get = (args: { student_user: number | { id: number } } | [student_user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: OCtRGrhWY8rruqYE.url(args, options),
     method: 'get',
 })
@@ -19349,7 +19349,7 @@ OCtRGrhWY8rruqYE.get = (args: { student_user: string | number | { id: string | n
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:260
  * @route '/api/v1/lms/students/{student_user}/global-360'
  */
-OCtRGrhWY8rruqYE.head = (args: { student_user: string | number | { id: string | number } } | [student_user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+OCtRGrhWY8rruqYE.head = (args: { student_user: number | { id: number } } | [student_user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: OCtRGrhWY8rruqYE.url(args, options),
     method: 'head',
 })
@@ -19359,7 +19359,7 @@ OCtRGrhWY8rruqYE.head = (args: { student_user: string | number | { id: string | 
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:260
  * @route '/api/v1/lms/students/{student_user}/global-360'
  */
-    const OCtRGrhWY8rruqYEForm = (args: { student_user: string | number | { id: string | number } } | [student_user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const OCtRGrhWY8rruqYEForm = (args: { student_user: number | { id: number } } | [student_user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: OCtRGrhWY8rruqYE.url(args, options),
         method: 'get',
     })
@@ -19369,7 +19369,7 @@ OCtRGrhWY8rruqYE.head = (args: { student_user: string | number | { id: string | 
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:260
  * @route '/api/v1/lms/students/{student_user}/global-360'
  */
-        OCtRGrhWY8rruqYEForm.get = (args: { student_user: string | number | { id: string | number } } | [student_user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        OCtRGrhWY8rruqYEForm.get = (args: { student_user: number | { id: number } } | [student_user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: OCtRGrhWY8rruqYE.url(args, options),
             method: 'get',
         })
@@ -19378,7 +19378,7 @@ OCtRGrhWY8rruqYE.head = (args: { student_user: string | number | { id: string | 
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:260
  * @route '/api/v1/lms/students/{student_user}/global-360'
  */
-        OCtRGrhWY8rruqYEForm.head = (args: { student_user: string | number | { id: string | number } } | [student_user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        OCtRGrhWY8rruqYEForm.head = (args: { student_user: number | { id: number } } | [student_user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: OCtRGrhWY8rruqYE.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -19394,7 +19394,7 @@ OCtRGrhWY8rruqYE.head = (args: { student_user: string | number | { id: string | 
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:308
  * @route '/api/v1/lms/students/{student_user}/lifetime-history'
  */
-export const BZkCRllFLyPK3cKn = (args: { student_user: string | number | { id: string | number } } | [student_user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const BZkCRllFLyPK3cKn = (args: { student_user: number | { id: number } } | [student_user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: BZkCRllFLyPK3cKn.url(args, options),
     method: 'get',
 })
@@ -19409,7 +19409,7 @@ BZkCRllFLyPK3cKn.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:308
  * @route '/api/v1/lms/students/{student_user}/lifetime-history'
  */
-BZkCRllFLyPK3cKn.url = (args: { student_user: string | number | { id: string | number } } | [student_user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+BZkCRllFLyPK3cKn.url = (args: { student_user: number | { id: number } } | [student_user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { student_user: args }
     }
@@ -19442,7 +19442,7 @@ BZkCRllFLyPK3cKn.url = (args: { student_user: string | number | { id: string | n
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:308
  * @route '/api/v1/lms/students/{student_user}/lifetime-history'
  */
-BZkCRllFLyPK3cKn.get = (args: { student_user: string | number | { id: string | number } } | [student_user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+BZkCRllFLyPK3cKn.get = (args: { student_user: number | { id: number } } | [student_user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: BZkCRllFLyPK3cKn.url(args, options),
     method: 'get',
 })
@@ -19451,7 +19451,7 @@ BZkCRllFLyPK3cKn.get = (args: { student_user: string | number | { id: string | n
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:308
  * @route '/api/v1/lms/students/{student_user}/lifetime-history'
  */
-BZkCRllFLyPK3cKn.head = (args: { student_user: string | number | { id: string | number } } | [student_user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+BZkCRllFLyPK3cKn.head = (args: { student_user: number | { id: number } } | [student_user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: BZkCRllFLyPK3cKn.url(args, options),
     method: 'head',
 })
@@ -19461,7 +19461,7 @@ BZkCRllFLyPK3cKn.head = (args: { student_user: string | number | { id: string | 
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:308
  * @route '/api/v1/lms/students/{student_user}/lifetime-history'
  */
-    const BZkCRllFLyPK3cKnForm = (args: { student_user: string | number | { id: string | number } } | [student_user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const BZkCRllFLyPK3cKnForm = (args: { student_user: number | { id: number } } | [student_user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: BZkCRllFLyPK3cKn.url(args, options),
         method: 'get',
     })
@@ -19471,7 +19471,7 @@ BZkCRllFLyPK3cKn.head = (args: { student_user: string | number | { id: string | 
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:308
  * @route '/api/v1/lms/students/{student_user}/lifetime-history'
  */
-        BZkCRllFLyPK3cKnForm.get = (args: { student_user: string | number | { id: string | number } } | [student_user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        BZkCRllFLyPK3cKnForm.get = (args: { student_user: number | { id: number } } | [student_user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: BZkCRllFLyPK3cKn.url(args, options),
             method: 'get',
         })
@@ -19480,7 +19480,7 @@ BZkCRllFLyPK3cKn.head = (args: { student_user: string | number | { id: string | 
  * @see app/Http/Controllers/Api/V1/Lms/ClassStudentRosterController.php:308
  * @route '/api/v1/lms/students/{student_user}/lifetime-history'
  */
-        BZkCRllFLyPK3cKnForm.head = (args: { student_user: string | number | { id: string | number } } | [student_user: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        BZkCRllFLyPK3cKnForm.head = (args: { student_user: number | { id: number } } | [student_user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: BZkCRllFLyPK3cKn.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -19496,7 +19496,7 @@ BZkCRllFLyPK3cKn.head = (args: { student_user: string | number | { id: string | 
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:22
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-export const IQD2fYKb0WpUhyYv = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const IQD2fYKb0WpUhyYv = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: IQD2fYKb0WpUhyYv.url(args, options),
     method: 'get',
 })
@@ -19511,7 +19511,7 @@ IQD2fYKb0WpUhyYv.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:22
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-IQD2fYKb0WpUhyYv.url = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions) => {
+IQD2fYKb0WpUhyYv.url = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions) => {
     if (Array.isArray(args)) {
         args = {
                     lms_class: args[0],
@@ -19541,7 +19541,7 @@ IQD2fYKb0WpUhyYv.url = (args: { lms_class: number | { id: number }, student_user
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:22
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-IQD2fYKb0WpUhyYv.get = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+IQD2fYKb0WpUhyYv.get = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: IQD2fYKb0WpUhyYv.url(args, options),
     method: 'get',
 })
@@ -19550,7 +19550,7 @@ IQD2fYKb0WpUhyYv.get = (args: { lms_class: number | { id: number }, student_user
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:22
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-IQD2fYKb0WpUhyYv.head = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+IQD2fYKb0WpUhyYv.head = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: IQD2fYKb0WpUhyYv.url(args, options),
     method: 'head',
 })
@@ -19560,7 +19560,7 @@ IQD2fYKb0WpUhyYv.head = (args: { lms_class: number | { id: number }, student_use
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:22
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-    const IQD2fYKb0WpUhyYvForm = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const IQD2fYKb0WpUhyYvForm = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: IQD2fYKb0WpUhyYv.url(args, options),
         method: 'get',
     })
@@ -19570,7 +19570,7 @@ IQD2fYKb0WpUhyYv.head = (args: { lms_class: number | { id: number }, student_use
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:22
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-        IQD2fYKb0WpUhyYvForm.get = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        IQD2fYKb0WpUhyYvForm.get = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: IQD2fYKb0WpUhyYv.url(args, options),
             method: 'get',
         })
@@ -19579,7 +19579,7 @@ IQD2fYKb0WpUhyYv.head = (args: { lms_class: number | { id: number }, student_use
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:22
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-        IQD2fYKb0WpUhyYvForm.head = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        IQD2fYKb0WpUhyYvForm.head = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: IQD2fYKb0WpUhyYv.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -19595,7 +19595,7 @@ IQD2fYKb0WpUhyYv.head = (args: { lms_class: number | { id: number }, student_use
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:49
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-export const rGvUQ0eXBrVzSR7X = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const rGvUQ0eXBrVzSR7X = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: rGvUQ0eXBrVzSR7X.url(args, options),
     method: 'post',
 })
@@ -19610,7 +19610,7 @@ rGvUQ0eXBrVzSR7X.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:49
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-rGvUQ0eXBrVzSR7X.url = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions) => {
+rGvUQ0eXBrVzSR7X.url = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions) => {
     if (Array.isArray(args)) {
         args = {
                     lms_class: args[0],
@@ -19640,7 +19640,7 @@ rGvUQ0eXBrVzSR7X.url = (args: { lms_class: number | { id: number }, student_user
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:49
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-rGvUQ0eXBrVzSR7X.post = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+rGvUQ0eXBrVzSR7X.post = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: rGvUQ0eXBrVzSR7X.url(args, options),
     method: 'post',
 })
@@ -19650,7 +19650,7 @@ rGvUQ0eXBrVzSR7X.post = (args: { lms_class: number | { id: number }, student_use
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:49
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-    const rGvUQ0eXBrVzSR7XForm = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const rGvUQ0eXBrVzSR7XForm = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: rGvUQ0eXBrVzSR7X.url(args, options),
         method: 'post',
     })
@@ -19660,7 +19660,7 @@ rGvUQ0eXBrVzSR7X.post = (args: { lms_class: number | { id: number }, student_use
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:49
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-        rGvUQ0eXBrVzSR7XForm.post = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        rGvUQ0eXBrVzSR7XForm.post = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: rGvUQ0eXBrVzSR7X.url(args, options),
             method: 'post',
         })

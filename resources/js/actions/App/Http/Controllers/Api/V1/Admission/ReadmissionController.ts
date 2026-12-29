@@ -82,7 +82,7 @@ eligible.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
  * @see app/Http/Controllers/Api/V1/Admission/ReadmissionController.php:48
  * @route '/api/v1/readmissions/prefill/{studentProfile}'
  */
-export const prefill = (args: { studentProfile: string | number | { id: string | number } } | [studentProfile: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const prefill = (args: { studentProfile: number | { id: number } } | [studentProfile: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: prefill.url(args, options),
     method: 'get',
 })
@@ -97,7 +97,7 @@ prefill.definition = {
  * @see app/Http/Controllers/Api/V1/Admission/ReadmissionController.php:48
  * @route '/api/v1/readmissions/prefill/{studentProfile}'
  */
-prefill.url = (args: { studentProfile: string | number | { id: string | number } } | [studentProfile: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+prefill.url = (args: { studentProfile: number | { id: number } } | [studentProfile: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { studentProfile: args }
     }
@@ -130,7 +130,7 @@ prefill.url = (args: { studentProfile: string | number | { id: string | number }
  * @see app/Http/Controllers/Api/V1/Admission/ReadmissionController.php:48
  * @route '/api/v1/readmissions/prefill/{studentProfile}'
  */
-prefill.get = (args: { studentProfile: string | number | { id: string | number } } | [studentProfile: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+prefill.get = (args: { studentProfile: number | { id: number } } | [studentProfile: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: prefill.url(args, options),
     method: 'get',
 })
@@ -139,7 +139,7 @@ prefill.get = (args: { studentProfile: string | number | { id: string | number }
  * @see app/Http/Controllers/Api/V1/Admission/ReadmissionController.php:48
  * @route '/api/v1/readmissions/prefill/{studentProfile}'
  */
-prefill.head = (args: { studentProfile: string | number | { id: string | number } } | [studentProfile: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+prefill.head = (args: { studentProfile: number | { id: number } } | [studentProfile: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: prefill.url(args, options),
     method: 'head',
 })
@@ -149,7 +149,7 @@ prefill.head = (args: { studentProfile: string | number | { id: string | number 
  * @see app/Http/Controllers/Api/V1/Admission/ReadmissionController.php:48
  * @route '/api/v1/readmissions/prefill/{studentProfile}'
  */
-    const prefillForm = (args: { studentProfile: string | number | { id: string | number } } | [studentProfile: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const prefillForm = (args: { studentProfile: number | { id: number } } | [studentProfile: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: prefill.url(args, options),
         method: 'get',
     })
@@ -159,7 +159,7 @@ prefill.head = (args: { studentProfile: string | number | { id: string | number 
  * @see app/Http/Controllers/Api/V1/Admission/ReadmissionController.php:48
  * @route '/api/v1/readmissions/prefill/{studentProfile}'
  */
-        prefillForm.get = (args: { studentProfile: string | number | { id: string | number } } | [studentProfile: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        prefillForm.get = (args: { studentProfile: number | { id: number } } | [studentProfile: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: prefill.url(args, options),
             method: 'get',
         })
@@ -168,7 +168,7 @@ prefill.head = (args: { studentProfile: string | number | { id: string | number 
  * @see app/Http/Controllers/Api/V1/Admission/ReadmissionController.php:48
  * @route '/api/v1/readmissions/prefill/{studentProfile}'
  */
-        prefillForm.head = (args: { studentProfile: string | number | { id: string | number } } | [studentProfile: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        prefillForm.head = (args: { studentProfile: number | { id: number } } | [studentProfile: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: prefill.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',

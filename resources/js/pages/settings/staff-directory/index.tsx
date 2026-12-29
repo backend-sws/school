@@ -25,7 +25,7 @@ import { useDepartments } from "@/hooks/useDepartments";
 import { useCollegeSubject } from "@/hooks/useSubjects";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Eye, Mail, Plus, Trash2 } from "lucide-react";
+import { Eye, Mail, Pencil, Plus, Trash2 } from "lucide-react";
 import { Link } from "@inertiajs/react";
 import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import { TooltipWrapper } from "@/components/shared/TooltipWrapper";
@@ -221,7 +221,16 @@ const StaffDirectoryIndex = () => {
                           )}
                         </TableCell>
                         <TableCell className="font-medium">
-                          {String(row.name ?? "-")}
+                          <div>{String(row.name ?? "-")}</div>
+                          {((row as any).employee_id || (row as any).designation) && (
+                            <div className="text-[11px] text-muted-foreground flex items-center gap-1.5 mt-0.5">
+                              {(row as any).employee_id && (
+                                <span className="font-mono text-primary font-semibold">{String((row as any).employee_id)}</span>
+                              )}
+                              {(row as any).employee_id && (row as any).designation && <span>•</span>}
+                              {(row as any).designation && <span>{String((row as any).designation)}</span>}
+                            </div>
+                          )}
                         </TableCell>
                         <TableCell className="text-muted-foreground">
                           {String(row.email ?? "-")}
@@ -261,6 +270,23 @@ const StaffDirectoryIndex = () => {
                         </TableCell>
                         <TableCell>
                           <div className="flex items-center gap-1">
+                            <PermissionGate can="view_users">
+                              <TooltipWrapper content="View Full Profile & Documents">
+                                <Button
+                                  size="icon-sm"
+                                  variant="ghost"
+                                  asChild
+                                  className="text-muted-foreground hover:text-primary"
+                                >
+                                  <Link
+                                    href={`/settings/staff-directory/${row.id}`}
+                                    className="inline-flex"
+                                  >
+                                    <Eye className="size-4" />
+                                  </Link>
+                                </Button>
+                              </TooltipWrapper>
+                            </PermissionGate>
                             <PermissionGate can="update_users">
                               {(row as any).status === 2 && (
                                 <TooltipWrapper content="Resend Invitation">
@@ -275,7 +301,7 @@ const StaffDirectoryIndex = () => {
                                   </Button>
                                 </TooltipWrapper>
                               )}
-                              <TooltipWrapper content="Edit user">
+                              <TooltipWrapper content="Edit Staff">
                                 <Button
                                   size="icon-sm"
                                   variant="ghost"
@@ -286,7 +312,7 @@ const StaffDirectoryIndex = () => {
                                     href={`/settings/staff-directory/${row.id}/edit`}
                                     className="inline-flex"
                                   >
-                                    <Eye className="size-4" />
+                                    <Pencil className="size-4" />
                                   </Link>
                                 </Button>
                               </TooltipWrapper>

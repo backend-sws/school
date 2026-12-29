@@ -940,6 +940,12 @@ class AttendanceController extends BaseController
             return;
         }
         if ($classSubjectAllocationId === null) {
+            if ($action === 'view') {
+                if (!AcademicScopeService::isUserAssignedToClass($user, $class)) {
+                    abort(403, 'You can only view attendance for your assigned classes.');
+                }
+                return;
+            }
             if (!AcademicScopeService::isUserClassTeacher($user, $class)) {
                 abort(403, 'You can only ' . $action . ' daily attendance for your assigned class.');
             }

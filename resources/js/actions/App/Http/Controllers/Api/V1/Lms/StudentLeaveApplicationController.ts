@@ -4,7 +4,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFo
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:22
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-export const index = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const index = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(args, options),
     method: 'get',
 })
@@ -19,7 +19,7 @@ index.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:22
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-index.url = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions) => {
+index.url = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions) => {
     if (Array.isArray(args)) {
         args = {
                     lms_class: args[0],
@@ -49,7 +49,7 @@ index.url = (args: { lms_class: number | { id: number }, student_user: string | 
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:22
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-index.get = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+index.get = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(args, options),
     method: 'get',
 })
@@ -58,7 +58,7 @@ index.get = (args: { lms_class: number | { id: number }, student_user: string | 
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:22
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-index.head = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+index.head = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: index.url(args, options),
     method: 'head',
 })
@@ -68,7 +68,7 @@ index.head = (args: { lms_class: number | { id: number }, student_user: string |
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:22
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-    const indexForm = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const indexForm = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: index.url(args, options),
         method: 'get',
     })
@@ -78,7 +78,7 @@ index.head = (args: { lms_class: number | { id: number }, student_user: string |
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:22
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-        indexForm.get = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        indexForm.get = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: index.url(args, options),
             method: 'get',
         })
@@ -87,7 +87,7 @@ index.head = (args: { lms_class: number | { id: number }, student_user: string |
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:22
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-        indexForm.head = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        indexForm.head = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: index.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -103,7 +103,7 @@ index.head = (args: { lms_class: number | { id: number }, student_user: string |
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:49
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-export const store = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const store = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: store.url(args, options),
     method: 'post',
 })
@@ -118,7 +118,7 @@ store.definition = {
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:49
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-store.url = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions) => {
+store.url = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions) => {
     if (Array.isArray(args)) {
         args = {
                     lms_class: args[0],
@@ -148,7 +148,7 @@ store.url = (args: { lms_class: number | { id: number }, student_user: string | 
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:49
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-store.post = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+store.post = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: store.url(args, options),
     method: 'post',
 })
@@ -158,7 +158,7 @@ store.post = (args: { lms_class: number | { id: number }, student_user: string |
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:49
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-    const storeForm = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const storeForm = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: store.url(args, options),
         method: 'post',
     })
@@ -168,7 +168,7 @@ store.post = (args: { lms_class: number | { id: number }, student_user: string |
  * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:49
  * @route '/api/v1/lms/classes/{lms_class}/students/{student_user}/leaves'
  */
-        storeForm.post = (args: { lms_class: number | { id: number }, student_user: string | number | { id: string | number } } | [lms_class: number | { id: number }, student_user: string | number | { id: string | number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        storeForm.post = (args: { lms_class: number | { id: number }, student_user: number | { id: number } } | [lms_class: number | { id: number }, student_user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: store.url(args, options),
             method: 'post',
         })

@@ -153,7 +153,7 @@ SzEbnuIMpYAyexRV.patch = (options?: RouteQueryOptions): RouteDefinition<'patch'>
  * @see app/Http/Controllers/Api/V1/Website/SliderController.php:177
  * @route '/api/v1/website/sliders/{slider}/toggle-status'
  */
-export const e1sC3U6VrmoaCk4F = (args: { slider: string | number | { id: string | number } } | [slider: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+export const e1sC3U6VrmoaCk4F = (args: { slider: number | { id: number } } | [slider: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: e1sC3U6VrmoaCk4F.url(args, options),
     method: 'patch',
 })
@@ -168,7 +168,7 @@ e1sC3U6VrmoaCk4F.definition = {
  * @see app/Http/Controllers/Api/V1/Website/SliderController.php:177
  * @route '/api/v1/website/sliders/{slider}/toggle-status'
  */
-e1sC3U6VrmoaCk4F.url = (args: { slider: string | number | { id: string | number } } | [slider: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+e1sC3U6VrmoaCk4F.url = (args: { slider: number | { id: number } } | [slider: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { slider: args }
     }
@@ -201,7 +201,7 @@ e1sC3U6VrmoaCk4F.url = (args: { slider: string | number | { id: string | number 
  * @see app/Http/Controllers/Api/V1/Website/SliderController.php:177
  * @route '/api/v1/website/sliders/{slider}/toggle-status'
  */
-e1sC3U6VrmoaCk4F.patch = (args: { slider: string | number | { id: string | number } } | [slider: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+e1sC3U6VrmoaCk4F.patch = (args: { slider: number | { id: number } } | [slider: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: e1sC3U6VrmoaCk4F.url(args, options),
     method: 'patch',
 })
@@ -211,7 +211,7 @@ e1sC3U6VrmoaCk4F.patch = (args: { slider: string | number | { id: string | numbe
  * @see app/Http/Controllers/Api/V1/Website/SliderController.php:177
  * @route '/api/v1/website/sliders/{slider}/toggle-status'
  */
-    const e1sC3U6VrmoaCk4FForm = (args: { slider: string | number | { id: string | number } } | [slider: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const e1sC3U6VrmoaCk4FForm = (args: { slider: number | { id: number } } | [slider: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: e1sC3U6VrmoaCk4F.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'PATCH',
@@ -226,7 +226,7 @@ e1sC3U6VrmoaCk4F.patch = (args: { slider: string | number | { id: string | numbe
  * @see app/Http/Controllers/Api/V1/Website/SliderController.php:177
  * @route '/api/v1/website/sliders/{slider}/toggle-status'
  */
-        e1sC3U6VrmoaCk4FForm.patch = (args: { slider: string | number | { id: string | number } } | [slider: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        e1sC3U6VrmoaCk4FForm.patch = (args: { slider: number | { id: number } } | [slider: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: e1sC3U6VrmoaCk4F.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PATCH',
@@ -242,7 +242,7 @@ e1sC3U6VrmoaCk4F.patch = (args: { slider: string | number | { id: string | numbe
  * @see app/Http/Controllers/Api/V1/Website/NewsController.php:183
  * @route '/api/v1/website/news/{news}/toggle-status'
  */
-export const sWCw5GAgs4KJ4n1X = (args: { news: string | number | { id: string | number } } | [news: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+export const sWCw5GAgs4KJ4n1X = (args: { news: number | { id: number } } | [news: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: sWCw5GAgs4KJ4n1X.url(args, options),
     method: 'patch',
 })
@@ -257,7 +257,7 @@ sWCw5GAgs4KJ4n1X.definition = {
  * @see app/Http/Controllers/Api/V1/Website/NewsController.php:183
  * @route '/api/v1/website/news/{news}/toggle-status'
  */
-sWCw5GAgs4KJ4n1X.url = (args: { news: string | number | { id: string | number } } | [news: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+sWCw5GAgs4KJ4n1X.url = (args: { news: number | { id: number } } | [news: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { news: args }
     }
@@ -290,7 +290,7 @@ sWCw5GAgs4KJ4n1X.url = (args: { news: string | number | { id: string | number } 
  * @see app/Http/Controllers/Api/V1/Website/NewsController.php:183
  * @route '/api/v1/website/news/{news}/toggle-status'
  */
-sWCw5GAgs4KJ4n1X.patch = (args: { news: string | number | { id: string | number } } | [news: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+sWCw5GAgs4KJ4n1X.patch = (args: { news: number | { id: number } } | [news: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: sWCw5GAgs4KJ4n1X.url(args, options),
     method: 'patch',
 })
@@ -300,7 +300,7 @@ sWCw5GAgs4KJ4n1X.patch = (args: { news: string | number | { id: string | number 
  * @see app/Http/Controllers/Api/V1/Website/NewsController.php:183
  * @route '/api/v1/website/news/{news}/toggle-status'
  */
-    const sWCw5GAgs4KJ4n1XForm = (args: { news: string | number | { id: string | number } } | [news: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const sWCw5GAgs4KJ4n1XForm = (args: { news: number | { id: number } } | [news: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: sWCw5GAgs4KJ4n1X.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'PATCH',
@@ -315,7 +315,7 @@ sWCw5GAgs4KJ4n1X.patch = (args: { news: string | number | { id: string | number 
  * @see app/Http/Controllers/Api/V1/Website/NewsController.php:183
  * @route '/api/v1/website/news/{news}/toggle-status'
  */
-        sWCw5GAgs4KJ4n1XForm.patch = (args: { news: string | number | { id: string | number } } | [news: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        sWCw5GAgs4KJ4n1XForm.patch = (args: { news: number | { id: number } } | [news: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: sWCw5GAgs4KJ4n1X.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PATCH',

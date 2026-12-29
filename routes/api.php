@@ -220,24 +220,33 @@ Route::prefix(env('API_VERSION', 'v1'))->name('api.')->group(function () {
                 Route::get('{importLogId}/status', [\App\Http\Controllers\Api\V1\Organization\BulkImportController::class, 'status']);
             });
 
-            // ─── Academic Setup ────────────────────────────────────────
+            // ─── Academic Setup (Create / Edit / Delete / Toggle) ──────
             Route::middleware(config('route_permissions.middleware.academic_setup'))->group(function () {
                 Route::patch('departments/{id}/toggle-status', [\App\Http\Controllers\Api\V1\Organization\DepartmentController::class, 'toggleStatus']);
-                Route::apiResource('departments', \App\Http\Controllers\Api\V1\Organization\DepartmentController::class);
-                Route::get('sessions/current', [\App\Http\Controllers\Api\V1\Organization\SessionController::class, 'current']);
+                Route::apiResource('departments', \App\Http\Controllers\Api\V1\Organization\DepartmentController::class)->except(['index', 'show']);
                 Route::get('sessions/suggested-years', [\App\Http\Controllers\Api\V1\Organization\SessionController::class, 'suggestedYears']);
                 Route::patch('sessions/{id}/toggle-status', [\App\Http\Controllers\Api\V1\Organization\SessionController::class, 'toggleStatus']);
-                Route::apiResource('sessions', \App\Http\Controllers\Api\V1\Organization\SessionController::class);
+                Route::apiResource('sessions', \App\Http\Controllers\Api\V1\Organization\SessionController::class)->except(['index', 'show']);
                 Route::patch('main-streams/{id}/toggle-status', [\App\Http\Controllers\Api\V1\Organization\MainStreamController::class, 'toggleStatus']);
-                Route::apiResource('main-streams', \App\Http\Controllers\Api\V1\Organization\MainStreamController::class);
+                Route::apiResource('main-streams', \App\Http\Controllers\Api\V1\Organization\MainStreamController::class)->except(['index', 'show']);
                 Route::patch('streams/{id}/toggle-status', [\App\Http\Controllers\Api\V1\Organization\StreamController::class, 'toggleStatus']);
-                Route::apiResource('streams', \App\Http\Controllers\Api\V1\Organization\StreamController::class);
+                Route::apiResource('streams', \App\Http\Controllers\Api\V1\Organization\StreamController::class)->except(['index', 'show']);
                 Route::patch('subjects/{id}/toggle-status', [\App\Http\Controllers\Api\V1\Organization\SubjectController::class, 'toggleStatus']);
-                Route::apiResource('subjects', \App\Http\Controllers\Api\V1\Organization\SubjectController::class);
-                Route::apiResource('subject-categories', \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::class);
+                Route::apiResource('subjects', \App\Http\Controllers\Api\V1\Organization\SubjectController::class)->except(['index', 'show']);
+                Route::apiResource('subject-categories', \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::class)->except(['index', 'show']);
                 Route::apiResource('subject-category-mappings', \App\Http\Controllers\Api\V1\Organization\SubjectCategoryMappingController::class);
-                Route::apiResource('subject-groups', \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::class);
+                Route::apiResource('subject-groups', \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::class)->except(['index', 'show']);
             });
+
+            // Read-only Academic Reference endpoints (shared by Teachers/LMS/Attendance/Exams/Fee Hub)
+            Route::get('sessions/current', [\App\Http\Controllers\Api\V1\Organization\SessionController::class, 'current']);
+            Route::apiResource('sessions', \App\Http\Controllers\Api\V1\Organization\SessionController::class)->only(['index', 'show']);
+            Route::apiResource('departments', \App\Http\Controllers\Api\V1\Organization\DepartmentController::class)->only(['index', 'show']);
+            Route::apiResource('main-streams', \App\Http\Controllers\Api\V1\Organization\MainStreamController::class)->only(['index', 'show']);
+            Route::apiResource('streams', \App\Http\Controllers\Api\V1\Organization\StreamController::class)->only(['index', 'show']);
+            Route::apiResource('subjects', \App\Http\Controllers\Api\V1\Organization\SubjectController::class)->only(['index', 'show']);
+            Route::apiResource('subject-categories', \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::class)->only(['index', 'show']);
+            Route::apiResource('subject-groups', \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::class)->only(['index', 'show']);
 
             // ─── Office Registry (Students & Staff) ───────────────────
             Route::middleware(config('route_permissions.middleware.office_registry'))->group(function () {

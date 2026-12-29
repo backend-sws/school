@@ -2,8 +2,12 @@
 
 namespace App\Services;
 
+use App\Models\Department;
 use App\Models\Institution;
 use App\Models\Role;
+use App\Models\StaffDocument;
+use App\Models\StaffProfile;
+use App\Models\Subject;
 use App\Models\User;
 use App\Support\InstitutionContext;
 use Illuminate\Http\Request;
@@ -67,17 +71,22 @@ class StaffService
             }
 
             $category = isset($data['category']) ? (int) $data['category'] : null;
-            $staffProfileId = DB::table('staff_profiles')->insertGetId([
+            $profileData = array_merge([
                 'user_id' => $user->id,
                 'institution_id' => $collegeId,
                 'category' => $category,
+                'photo_url' => $data['photo_url'] ?? null,
                 'status' => $status,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
+            ], $this->extractProfileFields($data));
+
+            $profile = StaffProfile::create($profileData);
+
+            if (array_key_exists('documents', $data) && is_array($data['documents'])) {
+                $this->syncStaffDocuments($profile, $data['documents']);
+            }
 
             if (!$isSchool) {
-                $this->syncStaffProfileLinks($staffProfileId, $data);
+                $this->syncStaffProfileLinks($profile->id, $data);
             }
 
             return $user;
@@ -91,7 +100,102 @@ class StaffService
             }
         }
 
-        return $user->load('roles');
+        return $user->load(['roles', 'staffProfile.documents']);
+    }
+
+    /**
+     * Extract normalized StaffProfile columns from validated payload.
+     */
+    private function extractProfileFields(array $data): array
+    {
+        $stringFields = [
+            'employee_id',
+            'designation',
+            'gender',
+            'blood_group',
+            'father_spouse_name',
+            'marital_status',
+            'aadhaar_no',
+            'pan_no',
+            'alternate_mobile',
+            'leaving_reason',
+            'qualification',
+            'professional_qualification',
+            'appointment_type',
+            'previous_organization',
+            'emergency_contact_name',
+            'emergency_contact_relation',
+            'emergency_contact_phone',
+            'address',
+            'city',
+            'state',
+            'pincode',
+            'bank_name',
+            'bank_account_no',
+            'bank_ifsc',
+            'bio',
+            'photo_url',
+        ];
+
+        $out = [];
+        foreach ($stringFields as $field) {
+            if (array_key_exists($field, $data)) {
+                $val = is_string($data[$field]) ? trim($data[$field]) : $data[$field];
+                $out[$field] = ($val === '' || $val === null) ? null : $val;
+            }
+        }
+
+        foreach (['dob', 'joining_date', 'leaving_date'] as $dateField) {
+            if (array_key_exists($dateField, $data)) {
+                $val = is_string($data[$dateField]) ? trim($data[$dateField]) : $data[$dateField];
+                $out[$dateField] = ($val === '' || $val === null) ? null : $val;
+            }
+        }
+
+        if (array_key_exists('trained_status', $data)) {
+            $out['trained_status'] = (bool) $data['trained_status'];
+        }
+
+        if (array_key_exists('experience_years', $data)) {
+            $val = $data['experience_years'];
+            $out['experience_years'] = ($val === '' || $val === null) ? null : (float) $val;
+        }
+
+        return $out;
+    }
+
+    /**
+     * Replace uploaded documents list for a StaffProfile cleanly.
+     */
+    private function syncStaffDocuments(StaffProfile $profile, array $documents): void
+    {
+        $profile->documents()->delete();
+
+        $now = now();
+        $rows = [];
+        foreach ($documents as $doc) {
+            $docType = trim((string) ($doc['doc_type'] ?? ''));
+            $fileUrl = trim((string) ($doc['file_url'] ?? ''));
+            if ($docType === '' || $fileUrl === '') {
+                continue;
+            }
+
+            $rows[] = [
+                'staff_profile_id' => $profile->id,
+                'user_id' => $profile->user_id,
+                'institution_id' => $profile->institution_id,
+                'doc_type' => $docType,
+                'doc_title' => isset($doc['doc_title']) && trim((string) $doc['doc_title']) !== '' ? trim((string) $doc['doc_title']) : null,
+                'file_url' => $fileUrl,
+                'remarks' => isset($doc['remarks']) && trim((string) $doc['remarks']) !== '' ? trim((string) $doc['remarks']) : null,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ];
+        }
+
+        if ($rows !== []) {
+            StaffDocument::insert($rows);
+        }
     }
 
     /**
@@ -243,7 +347,7 @@ class StaffService
 
         if ($collegeId && $paginator->count() > 0) {
             $userIds = $paginator->getCollection()->pluck('id')->all();
-            $profiles = DB::table('staff_profiles')
+            $profiles = StaffProfile::withCount('documents')
                 ->where('institution_id', $collegeId)
                 ->whereIn('user_id', $userIds)
                 ->get()
@@ -251,6 +355,10 @@ class StaffService
             foreach ($paginator->getCollection() as $user) {
                 $profile = $profiles->get($user->id);
                 $user->setAttribute('category', $profile?->category);
+                $user->setAttribute('employee_id', $profile?->employee_id);
+                $user->setAttribute('designation', $profile?->designation);
+                $user->setAttribute('joining_date', $profile?->joining_date?->format('Y-m-d'));
+                $user->setAttribute('documents_count', $profile?->documents_count ?? 0);
             }
         }
 
@@ -267,20 +375,33 @@ class StaffService
 
         $collegeId = InstitutionContext::getActiveInstitutionId(auth()->user());
         if ($collegeId) {
-            $profile = DB::table('staff_profiles')->where('user_id', $user->id)->where('institution_id', $collegeId)->first();
+            $profile = StaffProfile::with('documents')
+                ->where('user_id', $user->id)
+                ->where('institution_id', $collegeId)
+                ->first();
+
             if ($profile) {
                 $institutionType = Institution::find($collegeId)?->type?->value ?? config('ems.default_institution_type');
                 $isSchool = $institutionType === 'school';
 
                 $user->setAttribute('category', $profile->category);
+                $user->setRelation('staffProfile', $profile);
+                $user->setAttribute('documents', $profile->documents->values()->all());
 
                 if (!$isSchool) {
                     $links = DB::table('staff_profile_links')->where('staff_profile_id', $profile->id)->get();
-                    $user->setAttribute('department_ids', $links->where('link_type', 'department')->pluck('link_id')->values()->all());
-                    $user->setAttribute('subject_ids', $links->where('link_type', 'subject')->pluck('link_id')->values()->all());
+                    $deptIds = $links->where('link_type', 'department')->pluck('link_id')->values()->all();
+                    $subjIds = $links->where('link_type', 'subject')->pluck('link_id')->values()->all();
+
+                    $user->setAttribute('department_ids', $deptIds);
+                    $user->setAttribute('subject_ids', $subjIds);
+                    $user->setAttribute('departments', $deptIds ? Department::whereIn('id', $deptIds)->get(['id', 'name', 'code'])->toArray() : []);
+                    $user->setAttribute('subjects', $subjIds ? Subject::whereIn('id', $subjIds)->get(['id', 'name', 'code'])->toArray() : []);
                 } else {
                     $user->setAttribute('department_ids', []);
                     $user->setAttribute('subject_ids', []);
+                    $user->setAttribute('departments', []);
+                    $user->setAttribute('subjects', []);
                 }
             }
         }
@@ -316,30 +437,35 @@ class StaffService
 
         $collegeId = InstitutionContext::getActiveInstitutionId(auth()->user());
         if ($collegeId) {
-            $profile = DB::table('staff_profiles')->where('user_id', $user->id)->where('institution_id', $collegeId)->first();
-            if ($profile) {
-                $institutionType = Institution::find($collegeId)?->type?->value ?? config('ems.default_institution_type');
-                $isSchool = $institutionType === 'school';
+            $profile = StaffProfile::firstOrNew([
+                'user_id' => $user->id,
+                'institution_id' => $collegeId,
+            ]);
+            if (array_key_exists('category', $data) && $data['category'] !== null && $data['category'] !== '') {
+                $profile->category = (int) $data['category'];
+            }
+            if (array_key_exists('status', $data)) {
+                $profile->status = (int) $data['status'];
+            }
+            $extraFields = $this->extractProfileFields($data);
+            foreach ($extraFields as $key => $val) {
+                $profile->{$key} = $val;
+            }
+            $profile->save();
 
-                $profileUpdates = ['updated_at' => now()];
-                if (array_key_exists('category', $data)) {
-                    $profileUpdates['category'] = (int) $data['category'];
-                }
-                if (array_key_exists('status', $data)) {
-                    $profileUpdates['status'] = (int) $data['status'];
-                }
-                if (count($profileUpdates) > 1) {
-                    DB::table('staff_profiles')->where('id', $profile->id)->update($profileUpdates);
-                }
+            if (array_key_exists('documents', $data) && is_array($data['documents'])) {
+                $this->syncStaffDocuments($profile, $data['documents']);
+            }
 
-                if (!$isSchool) {
-                    DB::table('staff_profile_links')->where('staff_profile_id', $profile->id)->delete();
-                    $this->syncStaffProfileLinks((int) $profile->id, $data);
-                }
+            $institutionType = Institution::find($collegeId)?->type?->value ?? config('ems.default_institution_type');
+            $isSchool = $institutionType === 'school';
+            if (!$isSchool) {
+                DB::table('staff_profile_links')->where('staff_profile_id', $profile->id)->delete();
+                $this->syncStaffProfileLinks((int) $profile->id, $data);
             }
         }
 
-        return $user->fresh('roles');
+        return $this->show($user->id);
     }
 
     public function resendInvitation(int $id): User
