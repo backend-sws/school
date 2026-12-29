@@ -133,6 +133,48 @@ trait ResolvesUserContext
         return $this->only(self::SAFE_USER_FIELDS);
     }
 
+    /**
+     * User profile fields + resolved role context for API / mobile clients.
+     */
+    public function toAuthUserArray(?int $institutionId = null): array
+    {
+        $instId = $institutionId ?? $this->activeInstitutionId() ?? $this->institution_id;
+        $instId = $instId ? (int) $instId : null;
+
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'email' => $this->email,
+            'mobile' => $this->mobile,
+            'photo_url' => $this->photo_url,
+            'avatar_url' => $this->avatar_url,
+            'status' => $this->status,
+            'institution_id' => $instId,
+            'reg_no' => $this->reg_no,
+            'student_id' => $this->student_id,
+            'role' => $this->activeRoleKey($instId),
+            'roles' => $this->resolveRolesWithContext()->values()->all(),
+        ];
+    }
+
+    /**
+     * Standard API auth payload with user, active role key, role list, and effective permissions.
+     */
+    public function toAuthPayload(?int $institutionId = null): array
+    {
+        $instId = $institutionId ?? $this->activeInstitutionId() ?? $this->institution_id;
+        $instId = $instId ? (int) $instId : null;
+        $userArray = $this->toAuthUserArray($instId);
+
+        return [
+            'user' => $userArray,
+            'role' => $userArray['role'],
+            'roles' => $userArray['roles'],
+            'permissions' => $this->resolveEffectivePermissionKeys($instId),
+            'current_institution_id' => $instId,
+        ];
+    }
+
     /* ── Internal ─────────────────────────────────────────────────────── */
 
     /**

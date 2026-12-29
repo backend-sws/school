@@ -9,7 +9,9 @@ use App\Notifications\FeePaymentReceiptNotification;
 use App\Services\ApiResponseMapService;
 use App\Services\FeeCollectionService;
 use App\Services\FeeRecipientResolver;
+use App\Services\Fees\FamilyFeeService;
 use App\Services\Fees\StudentFeePeriodBalanceProjector;
+use App\Services\FinancialDocuments\AssembleFamilyFeePaymentReceipt;
 use App\Services\FinancialDocuments\AssembleFeePaymentReceipt;
 use App\Services\FinancialDocuments\FinancialPdfRenderer;
 use App\Services\FinancialDocuments\LedgerSnapshotFactory;
@@ -29,6 +31,8 @@ class StudentLedgerController extends BaseController
         private LedgerSnapshotFactory $ledgerSnapshotFactory,
         private StudentFeePeriodBalanceProjector $periodBalanceProjector,
         private AssembleFeePaymentReceipt $assembleFeePaymentReceipt,
+        private AssembleFamilyFeePaymentReceipt $assembleFamilyFeePaymentReceipt,
+        private FamilyFeeService $familyFeeService,
         private FinancialPdfRenderer $financialPdfRenderer,
     ) {
     }
@@ -111,9 +115,22 @@ class StudentLedgerController extends BaseController
             ->orderByDesc('start_year')
             ->get(['id', 'name']);
 
+        $familyGroup = $institutionId ? $this->familyFeeService->getFamilyGroupForStudent($student, $institutionId) : ['students' => collect(), 'parent' => null];
+        $familyMembers = $familyGroup['students']->count() > 1
+            ? $familyGroup['students']->map(fn (User $m) => [
+                'id' => $m->id,
+                'name' => $m->name,
+                'student_id' => $m->studentProfile?->student_id ?? $m->student_id,
+                'reg_no' => $m->studentProfile?->reg_no ?? $m->reg_no,
+                'class_name' => $m->studentProfile?->stream?->name,
+            ])->values()->all()
+            : [];
+
         return $this->success([
             'student' => $student,
             'class' => $result['class'],
+            'family_members' => $familyMembers,
+            'family_parent' => $familyGroup['parent'],
             'collection_settings' => [
                 'fee_collection_frequency' => $result['frequency'],
                 'fee_due_day_of_month' => $result['institutionSettings']['fee_due_day_of_month'] ?? 5,
@@ -394,10 +411,19 @@ class StudentLedgerController extends BaseController
             $snapshot = is_array($payment->ledger_snapshot)
                 ? $payment->ledger_snapshot
                 : (json_decode($payment->ledger_snapshot ?? '', true) ?: []);
+            $familyBatchId = $snapshot['family_batch_id'] ?? null;
             $batchId = $snapshot['advance_batch_id'] ?? null;
             $isAdvance = str_starts_with($payment->payment_id, 'PAY-ADV-') || str_contains($payment->remarks ?? '', '[Advance:');
 
-            if ($batchId) {
+            if ($familyBatchId) {
+                $batchPayments = FeePayment::where('institution_id', $payment->institution_id)
+                    ->whereIn('payment_status', ['paid', 'success'])
+                    ->where('ledger_snapshot->family_batch_id', $familyBatchId)
+                    ->get();
+                if ($batchPayments->isNotEmpty()) {
+                    $paymentsToRevert = $batchPayments;
+                }
+            } elseif ($batchId) {
                 $batchPayments = FeePayment::where('institution_id', $payment->institution_id)
                     ->where('user_id', $payment->user_id)
                     ->whereIn('payment_status', ['paid', 'success'])
@@ -495,8 +521,15 @@ class StudentLedgerController extends BaseController
 
             if ($institutionId) {
                 \App\Services\FeeCollectionService::clearCache();
-                if ($student) {
-                    $this->periodBalanceProjector->projectAll($student, $institutionId);
+                $affectedUserIds = $paymentsToRevert->pluck('user_id')->filter()->unique()->values();
+                if ($affectedUserIds->isEmpty() && $student) {
+                    $affectedUserIds = collect([$student->id]);
+                }
+                foreach ($affectedUserIds as $uid) {
+                    $affectedStudent = User::with(['studentProfile.session', 'studentProfile.stream'])->find($uid);
+                    if ($affectedStudent) {
+                        $this->periodBalanceProjector->projectAll($affectedStudent, $institutionId);
+                    }
                 }
             }
         });
@@ -640,8 +673,16 @@ class StudentLedgerController extends BaseController
         $student = $payment->user;
 
         $branding = $this->brandingService->resolve($payment->institution_id);
-        $document = $this->assembleFeePaymentReceipt->assemble($payment, $student);
-        $fileName = 'Receipt_' . ($payment->receipt_no ?? $payment->payment_id) . '.pdf';
+        $snap = is_array($payment->ledger_snapshot) ? $payment->ledger_snapshot : (json_decode($payment->ledger_snapshot ?? '', true) ?: []);
+        $useFamilyReceipt = !empty($snap['family_batch_id']) && $request->query('scope') !== 'single';
+
+        if ($useFamilyReceipt) {
+            $document = $this->assembleFamilyFeePaymentReceipt->assemble($payment);
+            $fileName = 'Family_Receipt_' . ($snap['family_receipt_no'] ?? $payment->receipt_no ?? $payment->payment_id) . '.pdf';
+        } else {
+            $document = $this->assembleFeePaymentReceipt->assemble($payment, $student);
+            $fileName = 'Receipt_' . ($payment->receipt_no ?? $payment->payment_id) . '.pdf';
+        }
 
         return $this->financialPdfRenderer->renderDownload($document, $branding, $fileName)
             ->header('Access-Control-Expose-Headers', 'Content-Disposition');
@@ -831,5 +872,133 @@ class StudentLedgerController extends BaseController
             new \App\Exports\StudentLedgerExport($student, $result),
             $filename
         );
+    }
+
+    // ─── FAMILY / SIBLING FEE LEDGER ENDPOINTS ───────────────────────────
+
+    /**
+     * GET /fees/ledger/families?search=...
+     * Search students by name, ID, reg no, father name, or father mobile and cluster by family.
+     */
+    public function searchFamilies(Request $request): JsonResponse
+    {
+        $search = trim((string) $request->query('search', ''));
+        $institutionId = (int) self::getActiveInstitutionId($request->user());
+        if (strlen($search) < 2 || !$institutionId) {
+            return $this->success(['families' => []]);
+        }
+
+        $families = $this->familyFeeService->searchFamilies($search, $institutionId);
+
+        return $this->success(['families' => $families]);
+    }
+
+    /**
+     * GET /fees/ledger/family/{studentId}
+     * Load the combined fee ledger for all siblings of a student (via guardian link + father_mobile).
+     */
+    public function getFamilyLedger(Request $request, int $studentId): JsonResponse
+    {
+        $validated = $request->validate([
+            'session_id' => 'nullable|integer|exists:academic_sessions,id',
+        ]);
+
+        $institutionId = (int) self::getActiveInstitutionId($request->user());
+        $anchor = User::with(['studentProfile.session', 'studentProfile.stream'])->findOrFail($studentId);
+        $group = $this->familyFeeService->getFamilyGroupForStudent($anchor, $institutionId);
+
+        $sessionId = isset($validated['session_id']) ? (int) $validated['session_id'] : null;
+        $ledger = $this->familyFeeService->buildFamilyLedger(
+            $group['students'],
+            $institutionId,
+            $sessionId,
+            $group['parent']
+        );
+
+        return $this->success($ledger);
+    }
+
+    /**
+     * POST /fees/ledger/family/collect
+     * Collect fees across multiple siblings & periods in a single payment transaction.
+     */
+    public function collectFamily(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'items' => 'required|array|min:1',
+            'items.*.user_id' => 'required|integer|exists:users,id',
+            'items.*.months' => 'required|array|min:1',
+            'items.*.months.*' => 'required|string|regex:/^\d{4}-\d{2}$/',
+            'session_id' => 'nullable|integer|exists:academic_sessions,id',
+            'payment_mode' => 'required|string|in:cash,online,cheque,dd,split,concession',
+            'cash_amount' => 'nullable|numeric|min:0',
+            'online_amount' => 'nullable|numeric|min:0',
+            'online_transaction_id' => 'nullable|string|max:150',
+            'cheque_number' => 'nullable|string|max:50',
+            'bank_name' => 'nullable|string|max:100',
+            'receipt_no' => 'nullable|string|max:50',
+            'remarks' => 'nullable|string|max:500',
+            'discount_amount' => 'nullable|numeric|min:0',
+            'discount_reason' => 'nullable|string|max:500',
+            'payment_date' => 'nullable|date',
+            'include_late_fee' => 'nullable|boolean',
+        ]);
+
+        $institutionId = (int) self::getActiveInstitutionId($request->user());
+        $sessionId = isset($validated['session_id']) ? (int) $validated['session_id'] : null;
+
+        try {
+            $result = $this->familyFeeService->collectFamilyPayments(
+                $request->user(),
+                $validated['items'],
+                $validated,
+                $institutionId,
+                $sessionId
+            );
+        } catch (\RuntimeException $e) {
+            return $this->error($e->getMessage(), 422);
+        }
+
+        return $this->created([
+            'family_batch_id' => $result['family_batch_id'],
+            'family_receipt_no' => $result['family_receipt_no'],
+            'anchor_payment_id' => $result['anchor_payment']?->id,
+            'total_collected' => $result['total_collected'],
+            'children_count' => $result['children_count'],
+            'months_count' => $result['months_count'],
+        ], "Combined fee of ₹" . number_format($result['total_collected'], 2) . " collected for {$result['children_count']} child(ren) across {$result['months_count']} period(s).");
+    }
+
+    /**
+     * GET /fees/ledger/family/receipt/{payment}
+     * Download the combined Family Fee Receipt PDF for any payment in a family batch.
+     */
+    public function downloadFamilyReceipt(Request $request, FeePayment $payment)
+    {
+        $user = $request->user();
+        if (!$user) {
+            abort(401, 'Unauthenticated.');
+        }
+
+        $effectiveStudentId = \App\Support\EffectiveStudentContext::getEffectiveStudentId($user);
+        $hasStaffAccess = $user->isSuperAdmin()
+            || $user->hasAnyAbility(['download_fee_receipt', 'view_student_ledger', 'view_fee_payments', 'collect_fees', 'view_fee_reports']);
+
+        if (!$hasStaffAccess) {
+            $institutionId = (int) ($payment->institution_id ?? config('ems.default_institution_id'));
+            $group = $this->familyFeeService->getFamilyGroupForPortalUser($user, $institutionId);
+            $allowedIds = $group['students']->pluck('id')->all();
+            if ((int) $payment->user_id !== (int) $effectiveStudentId && !in_array((int) $payment->user_id, $allowedIds, true)) {
+                abort(403, 'You are not authorized to download this family receipt.');
+            }
+        }
+
+        $branding = $this->brandingService->resolve($payment->institution_id);
+        $document = $this->assembleFamilyFeePaymentReceipt->assemble($payment);
+        $snap = is_array($payment->ledger_snapshot) ? $payment->ledger_snapshot : (json_decode($payment->ledger_snapshot ?? '', true) ?: []);
+        $receiptNo = $snap['family_receipt_no'] ?? $payment->receipt_no ?? $payment->payment_id;
+
+        return $this->financialPdfRenderer->renderDownload($document, $branding, "Family_Receipt_{$receiptNo}.pdf")
+            ->header('Access-Control-Expose-Headers', 'Content-Disposition');
     }
 }

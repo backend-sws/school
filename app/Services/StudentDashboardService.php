@@ -174,7 +174,8 @@ class StudentDashboardService
                              $ssq->whereRaw('LOWER(reg_no) LIKE ?', [$search])
                                  ->orWhereRaw('LOWER(roll_no) LIKE ?', [$search])
                                  ->orWhereRaw('LOWER(student_id) LIKE ?', [$search])
-                                 ->orWhereRaw('LOWER(father_name) LIKE ?', [$search]);
+                                 ->orWhereRaw('LOWER(father_name) LIKE ?', [$search])
+                                 ->orWhere('father_mobile', 'like', $search);
                          });
                   });
             });

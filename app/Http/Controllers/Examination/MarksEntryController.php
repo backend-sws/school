@@ -7,17 +7,49 @@ use App\Models\ExamSchedule;
 use App\Models\ExamMark;
 use App\Models\StudentProfile;
 use App\Models\LmsClass;
+use App\Services\AcademicScopeService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class MarksEntryController extends Controller
 {
+    private function authorizeScheduleAccess(Request $request, ExamSchedule $schedule, bool $write = false): void
+    {
+        $user = $request->user();
+        if (!$user) {
+            abort(401);
+        }
+
+        $required = $write ? ['enter_marks', 'enter_all_marks', 'manage_all_exams'] : ['view_marks', 'enter_marks', 'view_all_marks', 'enter_all_marks', 'manage_all_exams'];
+        if (!$user->isSuperAdmin() && !$user->hasAnyAbility($required)) {
+            abort(403, 'You do not have permission to access marks entry.');
+        }
+
+        $bypassAbilities = $write ? ['enter_all_marks', 'manage_all_exams'] : ['view_all_marks', 'enter_all_marks', 'manage_all_exams'];
+        if ($user->isSuperAdmin() || $user->hasAnyAbility($bypassAbilities)) {
+            return;
+        }
+
+        $class = $schedule->lmsClass ?? LmsClass::find($schedule->lms_class_id);
+        if (!$class) {
+            abort(403, 'Class not found for this exam schedule.');
+        }
+
+        $allowed = AcademicScopeService::isUserClassTeacher($user, $class)
+            || AcademicScopeService::isUserSubjectInstructor($user, $class, (int) $schedule->subject_id);
+
+        if (!$allowed) {
+            abort(403, 'You can only view or enter marks for your assigned classes or subjects.');
+        }
+    }
+
     /**
      * Display the grid for a specific exam schedule (Class + Subject).
      */
-    public function showGrid(ExamSchedule $schedule)
+    public function showGrid(Request $request, ExamSchedule $schedule)
     {
         $schedule->load(['exam', 'lmsClass', 'subject']);
+        $this->authorizeScheduleAccess($request, $schedule, false);
         
         // Fetch all students in the class
         $students = StudentProfile::with('user:id,name,email')
@@ -60,6 +92,9 @@ class MarksEntryController extends Controller
      */
     public function saveBatch(Request $request, ExamSchedule $schedule)
     {
+        $schedule->loadMissing(['lmsClass']);
+        $this->authorizeScheduleAccess($request, $schedule, true);
+
         $validated = $request->validate([
             'marks' => 'required|array',
             'marks.*.student_profile_id' => 'required|exists:student_profiles,id',

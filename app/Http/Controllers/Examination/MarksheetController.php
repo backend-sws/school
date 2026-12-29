@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Examination;
 use App\Http\Controllers\Controller;
 use App\Models\Exam;
 use App\Models\StudentProfile;
+use App\Services\AcademicScopeService;
 use App\Services\ExaminationService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -21,8 +22,18 @@ class MarksheetController extends Controller
     /**
      * Show marksheet for a specific student and exam (Admin/Teacher view)
      */
-    public function show(Exam $exam, StudentProfile $student)
+    public function show(Request $request, Exam $exam, StudentProfile $student)
     {
+        $user = $request->user();
+        if (!$user || (!$user->isSuperAdmin() && !$user->hasAnyAbility(['view_marksheets', 'view_marks', 'view_all_marks', 'manage_all_exams', 'publish_results']))) {
+            abort(403, 'You do not have permission to view marksheets.');
+        }
+
+        if (!$user->isSuperAdmin() && !$user->hasAnyAbility(['view_all_marks', 'manage_all_exams', 'publish_results'])) {
+            if (!$student->user_id || !AcademicScopeService::canUserAccessStudent($user, $student->user_id, $exam->institution_id)) {
+                abort(403, 'You can only view marksheets for students in your assigned classes.');
+            }
+        }
         $student->load(['user', 'lmsAllocations.lmsClass', 'institution']);
         $marksheetData = $this->examinationService->generateMarksheet($exam, $student);
         

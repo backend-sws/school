@@ -10,11 +10,35 @@ use App\Services\AlertRuleEngine;
 use App\Services\SmsService;
 use App\Services\WhatsappService;
 use App\Support\ApiErrorMap;
+use App\Support\InstitutionContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class CommunicationsController extends Controller
 {
+    private function getInstitutionId(Request $request): int
+    {
+        return (int) (InstitutionContext::getActiveInstitutionId($request->user()) ?? config('ems.default_institution_id'));
+    }
+
+    private function authorizeCommunications(Request $request, bool $write = false): ?JsonResponse
+    {
+        $user = $request->user();
+        if (!$user) {
+            return response()->json(['message' => 'Unauthenticated.'], 401);
+        }
+
+        $abilities = $write
+            ? ['create_notices', 'send_fee_reminders', 'update_settings', 'view_all_support_tickets']
+            : ['view_dashboard', 'view_audit', 'view_notices', 'create_notices', 'send_fee_reminders', 'view_settings', 'update_settings', 'view_fee_dues'];
+
+        if (!$user->isSuperAdmin() && !$user->hasAnyAbility($abilities)) {
+            return response()->json(['message' => 'You do not have permission to access communications.'], 403);
+        }
+
+        return null;
+    }
+
     // ── Unified Logs ───────────────────────────────────────────────
 
     /**
@@ -22,7 +46,10 @@ class CommunicationsController extends Controller
      */
     public function logs(Request $request): JsonResponse
     {
-        $institutionId = config('ems.default_institution_id');
+        if ($denied = $this->authorizeCommunications($request, false)) {
+            return $denied;
+        }
+        $institutionId = $this->getInstitutionId($request);
 
         $query = CommunicationLog::forInstitution($institutionId)
             ->with('sender:id,name');
@@ -47,7 +74,10 @@ class CommunicationsController extends Controller
 
     public function smsLogs(Request $request): JsonResponse
     {
-        $institutionId = config('ems.default_institution_id');
+        if ($denied = $this->authorizeCommunications($request, false)) {
+            return $denied;
+        }
+        $institutionId = $this->getInstitutionId($request);
 
         $query = CommunicationLog::forInstitution($institutionId)->sms()
             ->with('sender:id,name');
@@ -67,6 +97,9 @@ class CommunicationsController extends Controller
 
     public function sendSms(Request $request, SmsService $smsService): JsonResponse
     {
+        if ($denied = $this->authorizeCommunications($request, true)) {
+            return $denied;
+        }
         $validated = $request->validate([
             'recipients'           => 'required|array|min:1',
             'recipients.*.phone'   => 'required|string|max:20',
@@ -77,7 +110,7 @@ class CommunicationsController extends Controller
             'template_id'          => 'nullable|string',
         ]);
 
-        $institutionId = config('ems.default_institution_id');
+        $institutionId = $this->getInstitutionId($request);
 
         try {
             $logs = $smsService->sendBulk(
@@ -100,7 +133,10 @@ class CommunicationsController extends Controller
 
     public function smsStats(Request $request, SmsService $smsService): JsonResponse
     {
-        $institutionId = config('ems.default_institution_id');
+        if ($denied = $this->authorizeCommunications($request, false)) {
+            return $denied;
+        }
+        $institutionId = $this->getInstitutionId($request);
 
         $stats = $smsService->getStats(
             $institutionId,
@@ -115,7 +151,10 @@ class CommunicationsController extends Controller
 
     public function whatsappLogs(Request $request): JsonResponse
     {
-        $institutionId = config('ems.default_institution_id');
+        if ($denied = $this->authorizeCommunications($request, false)) {
+            return $denied;
+        }
+        $institutionId = $this->getInstitutionId($request);
 
         $query = CommunicationLog::forInstitution($institutionId)->whatsapp()
             ->with('sender:id,name');
@@ -135,6 +174,9 @@ class CommunicationsController extends Controller
 
     public function sendWhatsapp(Request $request, WhatsappService $whatsappService): JsonResponse
     {
+        if ($denied = $this->authorizeCommunications($request, true)) {
+            return $denied;
+        }
         $validated = $request->validate([
             'recipients'           => 'required|array|min:1',
             'recipients.*.phone'   => 'required|string|max:20',
@@ -147,7 +189,7 @@ class CommunicationsController extends Controller
             'media_type'           => 'nullable|in:image,document,video',
         ]);
 
-        $institutionId = config('ems.default_institution_id');
+        $institutionId = $this->getInstitutionId($request);
 
         try {
             $logs = $whatsappService->sendBulk(
@@ -172,7 +214,10 @@ class CommunicationsController extends Controller
 
     public function whatsappStats(Request $request, WhatsappService $whatsappService): JsonResponse
     {
-        $institutionId = config('ems.default_institution_id');
+        if ($denied = $this->authorizeCommunications($request, false)) {
+            return $denied;
+        }
+        $institutionId = $this->getInstitutionId($request);
 
         $stats = $whatsappService->getStats(
             $institutionId,
@@ -187,7 +232,10 @@ class CommunicationsController extends Controller
 
     public function alertRules(Request $request): JsonResponse
     {
-        $rules = AlertRule::forInstitution(config('ems.default_institution_id'))
+        if ($denied = $this->authorizeCommunications($request, false)) {
+            return $denied;
+        }
+        $rules = AlertRule::forInstitution($this->getInstitutionId($request))
             ->with('creator:id,name')
             ->orderByDesc('created_at')
             ->get();
@@ -197,6 +245,9 @@ class CommunicationsController extends Controller
 
     public function storeAlertRule(Request $request): JsonResponse
     {
+        if ($denied = $this->authorizeCommunications($request, true)) {
+            return $denied;
+        }
         $validated = $request->validate([
             'name'             => 'required|string|max:255',
             'trigger_event'    => 'required|in:' . implode(',', AlertRule::TRIGGER_EVENTS),
@@ -208,7 +259,7 @@ class CommunicationsController extends Controller
         ]);
 
         $rule = AlertRule::create([
-            'institution_id' => config('ems.default_institution_id'),
+            'institution_id' => $this->getInstitutionId($request),
             'created_by'     => $request->user()->id,
             ...$validated,
         ]);
@@ -218,7 +269,10 @@ class CommunicationsController extends Controller
 
     public function updateAlertRule(Request $request, int $id): JsonResponse
     {
-        $rule = AlertRule::forInstitution(config('ems.default_institution_id'))
+        if ($denied = $this->authorizeCommunications($request, true)) {
+            return $denied;
+        }
+        $rule = AlertRule::forInstitution($this->getInstitutionId($request))
             ->findOrFail($id);
 
         $validated = $request->validate([
@@ -237,9 +291,12 @@ class CommunicationsController extends Controller
         return response()->json(['data' => $rule]);
     }
 
-    public function destroyAlertRule(int $id): JsonResponse
+    public function destroyAlertRule(Request $request, int $id): JsonResponse
     {
-        $rule = AlertRule::forInstitution(config('ems.default_institution_id'))
+        if ($denied = $this->authorizeCommunications($request, true)) {
+            return $denied;
+        }
+        $rule = AlertRule::forInstitution($this->getInstitutionId($request))
             ->findOrFail($id);
 
         $rule->delete();
@@ -247,9 +304,12 @@ class CommunicationsController extends Controller
         return response()->json(['message' => 'Alert rule deleted.']);
     }
 
-    public function triggerAlertRules(AlertRuleEngine $engine): JsonResponse
+    public function triggerAlertRules(Request $request, AlertRuleEngine $engine): JsonResponse
     {
-        $institutionId = config('ems.default_institution_id');
+        if ($denied = $this->authorizeCommunications($request, true)) {
+            return $denied;
+        }
+        $institutionId = $this->getInstitutionId($request);
         $results = $engine->processAll($institutionId);
 
         return response()->json(['data' => $results]);

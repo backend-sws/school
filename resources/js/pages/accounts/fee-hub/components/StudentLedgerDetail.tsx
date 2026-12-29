@@ -11,7 +11,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
-    CreditCard, AlertCircle, Mail, Bell, Link2, Download, CheckCircle2, Check, Receipt, Send, Loader2, CalendarRange, RotateCcw, AlertTriangle, User, Calendar, Pencil, Zap, Layers, Plus, CheckSquare, ChevronLeft, ChevronRight, MoveHorizontal, Wallet, BusFront, Building2, GraduationCap
+    CreditCard, AlertCircle, Mail, Bell, Link2, Download, CheckCircle2, Check, Receipt, Send, Loader2, CalendarRange, RotateCcw, AlertTriangle, User, Calendar, Pencil, Zap, Layers, Plus, CheckSquare, ChevronLeft, ChevronRight, MoveHorizontal, Wallet, BusFront, Building2, GraduationCap, Users
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -237,9 +237,11 @@ interface StudentLedgerDetailProps {
     onBack?: () => void;
     onLoaded?: (name: string) => void;
     isStudentPortal?: boolean;
+    onOpenFamilyLedger?: (studentId: number) => void;
+    onSelectSibling?: (studentId: number) => void;
 }
 
-export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStudentPortal }: StudentLedgerDetailProps) {
+export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStudentPortal, onOpenFamilyLedger, onSelectSibling }: StudentLedgerDetailProps) {
     const { can } = useAuth();
     const canEditFeeLedger = can('edit_fee_ledger') || can('collect_fees');
     const canRevertFeeOverrides = can('revert_fee_overrides') || can('collect_fees') || can('edit_fee_ledger');
@@ -315,7 +317,13 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
     // ─── Data Fetching ───────────────────────────────────────────────────────
     const { data: ledgerRes, isLoading, isError } = useQuery({
         queryKey: ["student-ledger-matrix", studentId, selectedSession, isStudentPortal],
-        queryFn: () => api.get(isStudentPortal ? `/student/financial-ledger` : `/fees/ledger/student/${studentId}`, { params: { session_id: selectedSession === "current" ? null : selectedSession } }),
+        queryFn: () =>
+            api.get(isStudentPortal ? `/student/financial-ledger` : `/fees/ledger/student/${studentId}`, {
+                params: {
+                    session_id: selectedSession === "current" ? null : selectedSession,
+                    ...(isStudentPortal && studentId ? { student_id: studentId } : {}),
+                },
+            }),
     });
 
     // ─── Monthly Override Mutations ──────────────────────────────────────────
@@ -432,17 +440,18 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
 
     const openAdHocModal = (row: any | null, editing: any | null = null) => {
         const defaultMonth = row?.month_key || matrix?.[0]?.month_key || new Date().toISOString().slice(0, 7);
-        const customParticulars = allParticulars.filter(p => !['Monthly Fee', 'Fees', 'Tuition', 'Tuition Fee'].includes(p));
-        const isOther = editing?.target_column === "other";
-        const isExisting = editing && customParticulars.includes(editing?.name);
+        const editableParticulars = Array.from(new Set([...allParticulars, "Tuition Fee", "Monthly Fee", "Transport", "Hostel & Mess", "Admission"]));
+        const targetRaw = editing?.target_column ? String(editing.target_column) : "";
+        const isOther = targetRaw.toLowerCase() === "other";
+        const isExisting = Boolean(editing && !isOther && targetRaw !== "" && targetRaw.toLowerCase() !== "custom");
 
         setAdHocModal({
             open: true,
             row,
             editing,
-            targetColumn: isOther ? "other" : (isExisting ? "existing" : "other"),
+            targetColumn: isOther || !editing ? "other" : (isExisting ? "existing" : "custom"),
             customColumnName: editing && !isOther && !isExisting ? editing.name : "",
-            existingColumnName: editing?.name || (customParticulars[0] ?? ""),
+            existingColumnName: targetRaw || (editableParticulars[0] ?? ""),
             monthScope: "single",
             selectedMonths: [defaultMonth],
         });
@@ -468,7 +477,16 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
             targetCol = "other";
             if (!finalName) finalName = "Other Charge";
         } else if (adHocModal.targetColumn === "existing") {
-            finalName = adHocModal.existingColumnName || finalName;
+            const chosen = adHocModal.existingColumnName || finalName;
+            const lowerChosen = chosen.toLowerCase();
+            targetCol = lowerChosen === "transport"
+                ? "transport"
+                : lowerChosen === "hostel & mess" || lowerChosen === "hostel"
+                ? "hostel"
+                : lowerChosen === "admission"
+                ? "admission"
+                : chosen;
+            if (!finalName) finalName = chosen;
         } else {
             finalName = adHocModal.customColumnName.trim() || finalName;
         }
@@ -564,6 +582,8 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
     const oneTimeCharges = data?.one_time_charges || [];
     const availableSessions = data?.available_sessions || [];
     const revertedHistory = data?.reverted_history || [];
+    const familyMembers: any[] = data?.family_members || [];
+    const familyParent: any = data?.family_parent || null;
     const contextCards = getContextCards(labels);
 
     const allParticulars = (() => {
@@ -573,7 +593,9 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
         return names.length > 0 ? names : ["Fees"];
     })();
 
-    const customParticulars = allParticulars.filter(p => !['Monthly Fee', 'Fees', 'Tuition', 'Tuition Fee'].includes(p));
+    const existingColumnChoices = Array.from(
+        new Set([...allParticulars, "Transport", "Hostel & Mess", "Admission"].filter(Boolean))
+    );
 
     const visibleMetrics = admissionSummary
         ? ADMISSION_METRICS.filter(m => !m.conditionalOnPositive || Number(admissionSummary?.[m.field] ?? 0) > 0)
@@ -728,6 +750,76 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
         print: () => window.print(),
     };
 
+    const [portalPayingMonth, setPortalPayingMonth] = useState<string | null>(null);
+
+    const handlePortalMonthPay = async (row: any) => {
+        if (!student?.id || !row?.month_key) return;
+        setPortalPayingMonth(row.month_key);
+        try {
+            const orderRes = await api.post("/student/family-ledger/create-order", {
+                items: [{ user_id: student.id, months: [row.month_key] }],
+            });
+            const orderData = orderRes?.data?.data || orderRes?.data;
+            if (!orderData?.order_id) {
+                toast.error("Unable to initialize online payment.");
+                setPortalPayingMonth(null);
+                return;
+            }
+
+            const openRazorpay = () => {
+                const rzp = new (window as any).Razorpay({
+                    key: orderData.razorpay_key,
+                    amount: orderData.amount,
+                    currency: orderData.currency || "INR",
+                    name: "School Fee Portal",
+                    description: `${student.name} - ${row.month_name}`,
+                    order_id: orderData.order_id,
+                    prefill: {
+                        name: orderData.parent?.name || student.name || "",
+                        email: orderData.parent?.email || student.email || "",
+                        contact: orderData.parent?.mobile || student.mobile || "",
+                    },
+                    theme: { color: "#2563eb" },
+                    modal: { ondismiss: () => setPortalPayingMonth(null) },
+                    handler: async (response: any) => {
+                        try {
+                            const verifyRes = await api.post("/student/family-ledger/verify-payment", {
+                                razorpay_order_id: response.razorpay_order_id || orderData.order_id,
+                                razorpay_payment_id: response.razorpay_payment_id,
+                                razorpay_signature: response.razorpay_signature,
+                            });
+                            toast.success(verifyRes?.data?.message || "Payment successful! Receipt generated.");
+                            queryClient.invalidateQueries({ queryKey: ["student-ledger-matrix"] });
+                            queryClient.invalidateQueries({ queryKey: ["family-fee-ledger"] });
+                        } catch (err: any) {
+                            toast.error(err?.response?.data?.message || "Payment verification failed.");
+                        } finally {
+                            setPortalPayingMonth(null);
+                        }
+                    },
+                });
+                rzp.open();
+            };
+
+            if ((window as any).Razorpay) {
+                openRazorpay();
+            } else {
+                const script = document.createElement("script");
+                script.src = "https://checkout.razorpay.com/v1/checkout.js";
+                script.async = true;
+                script.onload = openRazorpay;
+                script.onerror = () => {
+                    toast.error("Failed to load Razorpay checkout.");
+                    setPortalPayingMonth(null);
+                };
+                document.body.appendChild(script);
+            }
+        } catch (err: any) {
+            toast.info(err?.response?.data?.message || "Online payment is not available right now. Please pay at school counter.");
+            setPortalPayingMonth(null);
+        }
+    };
+
     const rowActionHandlers: RowActionHandlers = {
         resendReceipt: (paymentId, via) => resendReceiptMutation.mutate({ paymentId, via }),
         downloadReceipt: (paymentId: number) => {
@@ -848,6 +940,61 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
                         </div>
                     </CardContent>
                 </Card>
+
+                {/* ─── Sibling / Family Switcher Banner ───────────────────── */}
+                {!isStudentPortal && familyMembers.length > 1 && student?.id && (
+                    <Card className="max-w-[1400px] mx-auto w-full border-primary/25 bg-primary/[0.03] rounded-2xl shadow-sm">
+                        <CardContent className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div className="flex flex-wrap items-center gap-2.5">
+                                <div className="size-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                                    <Users className="size-4" />
+                                </div>
+                                <div className="mr-2">
+                                    <p className="text-xs font-extrabold text-foreground">
+                                        {familyMembers.length} Siblings in Same Family
+                                        {familyParent?.name ? ` (${familyParent.name})` : ""}
+                                    </p>
+                                    <p className="text-[11px] text-muted-foreground">
+                                        Switch child quickly or pay all siblings together
+                                    </p>
+                                </div>
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                    {familyMembers.map((sib: any) => {
+                                        const isCurrent = Number(sib.id) === Number(student.id);
+                                        return (
+                                            <Button
+                                                key={sib.id}
+                                                type="button"
+                                                size="sm"
+                                                variant={isCurrent ? "default" : "outline"}
+                                                className="h-7 rounded-lg text-xs font-semibold px-2.5"
+                                                onClick={() => {
+                                                    if (isCurrent) return;
+                                                    if (onSelectSibling) onSelectSibling(sib.id);
+                                                    else window.location.href = `/accounts/fee-hub/students?student=${sib.id}`;
+                                                }}
+                                            >
+                                                {sib.name}
+                                            </Button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                            <Button
+                                type="button"
+                                size="sm"
+                                className="rounded-xl font-bold gap-1.5 shrink-0"
+                                onClick={() => {
+                                    if (onOpenFamilyLedger) onOpenFamilyLedger(student.id);
+                                    else window.location.href = `/accounts/fee-hub/students?family=${student.id}`;
+                                }}
+                            >
+                                <Users className="size-3.5" />
+                                Combined Family Ledger
+                            </Button>
+                        </CardContent>
+                    </Card>
+                )}
 
                 {/* ─── Context Cards ───────────────────────────────────────── */}
                 <div className="max-w-[1400px] mx-auto w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1450,26 +1597,47 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
                                                     of={allParticulars}
                                                     keyExtractor={(pName) => pName}
                                                     render={(pName) => {
-                                                        const ep = (row.expected_particulars || []).find((ep: any) => ep.name === pName);
-                                                        const isFallbackFees = pName === "Fees" && allParticulars.length === 1 && !ep;
+                                                        const matchingEps = (row.expected_particulars || []).filter((ep: any) => ep.name === pName);
+                                                        const ep = matchingEps[0];
+                                                        const sumMatching = matchingEps.reduce((acc: number, item: any) => acc + Number(item.amount ?? 0), 0);
+                                                        const adHocAdditions: any[] = matchingEps.flatMap((item: any) => item.ad_hoc_additions || []);
+                                                        const isFallbackFees = pName === "Fees" && allParticulars.length === 1 && matchingEps.length === 0;
                                                         const fallbackAcademicFee = Math.max(
                                                             0,
                                                             Number(row.monthly_total ?? 0) - 
                                                             (row.admission_fee > 0 ? 0 : Number(row.transport_fee ?? 0)) - 
                                                             (row.admission_fee > 0 ? 0 : Number(row.hostel_fee ?? 0))
                                                         );
-                                                        const pValue = ep?.amount ?? (isFallbackFees ? fallbackAcademicFee : 0);
-                                                        const isAdHoc = ep?.type === "ad_hoc";
+                                                        const pValue = matchingEps.length > 0 ? sumMatching : (isFallbackFees ? fallbackAcademicFee : 0);
+                                                        const isAdHoc = matchingEps.length > 0 && matchingEps.every((item: any) => item.type === "ad_hoc");
                                                         const isMonthlyFee = pName.toLowerCase().includes("monthly") || pName.toLowerCase() === "fees" || pName.toLowerCase() === "tuition" || pName.toLowerCase() === "tuition fee";
 
                                                         return (
-                                                            <TableCell className={cn("text-right py-4 tabular-nums text-sm font-medium border-r border-b opacity-70", pValue < 0 && "text-emerald-600 font-bold opacity-100")}>
+                                                            <TableCell className={cn("text-right py-4 tabular-nums text-sm font-medium border-r border-b opacity-70", (pValue < 0 || adHocAdditions.length > 0) && "opacity-100", pValue < 0 && "text-emerald-600 font-bold")}>
                                                                 {pValue !== 0 ? (
                                                                     isMonthlyFee && !isStudentPortal ? (
                                                                         <div className="inline-flex items-center justify-end gap-1.5 group/monthly">
                                                                             <span className={cn("font-semibold", ep?.is_overridden ? "text-violet-700 font-bold" : "text-foreground")}>
                                                                                 {formatCurrency(pValue)}
                                                                             </span>
+                                                                            {adHocAdditions.length > 0 && (
+                                                                                <Tooltip>
+                                                                                    <TooltipTrigger asChild>
+                                                                                        <Badge variant="outline" className="text-[9px] px-1 py-0 h-4 border-primary/40 text-primary cursor-help">
+                                                                                            +{adHocAdditions.length}
+                                                                                        </Badge>
+                                                                                    </TooltipTrigger>
+                                                                                    <TooltipContent side="top" className="max-w-xs p-2.5 space-y-1 bg-popover text-popover-foreground border shadow-xl text-xs">
+                                                                                        <p className="font-bold border-b pb-1">Added to {pName}</p>
+                                                                                        {adHocAdditions.map((ad: any) => (
+                                                                                            <div key={ad.id} className="flex items-center justify-between gap-3">
+                                                                                                <span className="truncate">{ad.name}</span>
+                                                                                                <span className="font-mono font-bold">+{formatCurrency(ad.amount)}</span>
+                                                                                            </div>
+                                                                                        ))}
+                                                                                    </TooltipContent>
+                                                                                </Tooltip>
+                                                                            )}
                                                                             {ep?.is_overridden && (
                                                                                 <Tooltip>
                                                                                     <TooltipTrigger asChild>
@@ -1554,7 +1722,27 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
                                                                             )}
                                                                         </div>
                                                                     ) : (
-                                                                        pValue > 0 ? formatCurrency(pValue) : `-${formatCurrency(Math.abs(pValue))}`
+                                                                        <div className="inline-flex items-center justify-end gap-1">
+                                                                            <span>{pValue > 0 ? formatCurrency(pValue) : `-${formatCurrency(Math.abs(pValue))}`}</span>
+                                                                            {adHocAdditions.length > 0 && (
+                                                                                <Tooltip>
+                                                                                    <TooltipTrigger asChild>
+                                                                                        <Badge variant="outline" className="text-[9px] px-1 py-0 h-4 border-primary/40 text-primary cursor-help">
+                                                                                            +{adHocAdditions.length}
+                                                                                        </Badge>
+                                                                                    </TooltipTrigger>
+                                                                                    <TooltipContent side="top" className="max-w-xs p-2.5 space-y-1 bg-popover text-popover-foreground border shadow-xl text-xs">
+                                                                                        <p className="font-bold border-b pb-1">Added to {pName}</p>
+                                                                                        {adHocAdditions.map((ad: any) => (
+                                                                                            <div key={ad.id} className="flex items-center justify-between gap-3">
+                                                                                                <span className="truncate">{ad.name}</span>
+                                                                                                <span className="font-mono font-bold">+{formatCurrency(ad.amount)}</span>
+                                                                                            </div>
+                                                                                        ))}
+                                                                                    </TooltipContent>
+                                                                                </Tooltip>
+                                                                            )}
+                                                                        </div>
                                                                     )
                                                                 ) : "—"}
                                                             </TableCell>
@@ -1612,10 +1800,11 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
                                                                             isStudentPortal ? (
                                                                                 <Button
                                                                                     size="sm" variant="secondary"
-                                                                                    onClick={() => alert("Payment Gateway Integration Pending")}
+                                                                                    onClick={() => handlePortalMonthPay(row)}
+                                                                                    disabled={portalPayingMonth === row.month_key}
                                                                                     className="h-7 px-3 rounded-lg bg-primary text-white hover:bg-primary/90 flex items-center justify-center gap-1.5 transition-all text-[10px] font-bold uppercase tracking-wider disabled:opacity-30 disabled:grayscale"
                                                                                 >
-                                                                                    <CreditCard className="size-3" /> Pay Now
+                                                                                    {portalPayingMonth === row.month_key ? <Loader2 className="size-3 animate-spin" /> : <CreditCard className="size-3" />} Pay Now
                                                                                 </Button>
                                                                             ) : (
                                                                             <div className="flex items-center justify-center gap-1.5">
@@ -1865,8 +2054,10 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
                                             render={(pName) => (
                                                 <TableCell className="text-right py-4 tabular-nums text-sm font-bold border-r border-b">
                                                     {formatCurrency(matrix.reduce((sum: number, row: any) => {
-                                                        const ep = (row.expected_particulars || []).find((ep: any) => ep.name === pName);
-                                                        return sum + (ep?.amount ?? 0);
+                                                        const rowSum = (row.expected_particulars || [])
+                                                            .filter((ep: any) => ep.name === pName)
+                                                            .reduce((s: number, ep: any) => s + Number(ep.amount ?? 0), 0);
+                                                        return sum + rowSum;
                                                     }, 0))}
                                                 </TableCell>
                                             )}
@@ -1899,8 +2090,10 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
                                                     return sum + matrix.reduce((s: number, r: any) => s + Number(r[c.rowField!] ?? 0), 0);
                                                 }, 0) + allParticulars.reduce((sum: number, pName: string) => {
                                                     return sum + matrix.reduce((s: number, r: any) => {
-                                                        const ep = (r.expected_particulars || []).find((ep: any) => ep.name === pName);
-                                                        return s + (ep?.amount ?? 0);
+                                                        const rowSum = (r.expected_particulars || [])
+                                                            .filter((ep: any) => ep.name === pName)
+                                                            .reduce((ps: number, ep: any) => ps + Number(ep.amount ?? 0), 0);
+                                                        return s + rowSum;
                                                     }, 0);
                                                 }, 0) + matrix.reduce((s: number, r: any) => s + Number(r.late_fee ?? 0), 0);
                                                 const totalDiscountSum = matrix.reduce((sum: number, r: any) => sum + Number(r.discount ?? 0), 0);
@@ -2142,7 +2335,7 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
                                         </div>
                                     </label>
 
-                                    {customParticulars.length > 0 && (
+                                    {existingColumnChoices.length > 0 && (
                                         <label className={cn(
                                             "flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all",
                                             adHocModal.targetColumn === "existing"
@@ -2152,21 +2345,21 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
                                             <RadioGroupItem value="existing" className="mt-0.5 text-violet-600" />
                                             <div className="space-y-1.5 w-full">
                                                 <div className="text-xs font-bold text-foreground">
-                                                    Add into existing custom column
+                                                    Add into existing column
                                                 </div>
                                                 <p className="text-[11px] text-muted-foreground leading-snug">
                                                     Merges this charge into an already existing fee column.
                                                 </p>
                                                 {adHocModal.targetColumn === "existing" && (
                                                     <Select
-                                                        value={adHocModal.existingColumnName || customParticulars[0]}
+                                                        value={adHocModal.existingColumnName || existingColumnChoices[0]}
                                                         onValueChange={v => setAdHocModal(m => ({ ...m, existingColumnName: v }))}
                                                     >
                                                         <SelectTrigger className="h-8 text-xs bg-background">
                                                             <SelectValue placeholder="Select column" />
                                                         </SelectTrigger>
                                                         <SelectContent>
-                                                            {customParticulars.map(cp => (
+                                                            {existingColumnChoices.map(cp => (
                                                                 <SelectItem key={cp} value={cp}>{cp}</SelectItem>
                                                             ))}
                                                         </SelectContent>

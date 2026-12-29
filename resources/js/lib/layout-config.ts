@@ -57,7 +57,6 @@ export const PAGE_LAYOUT_MAP: Record<string, LayoutKey> = {
     "admission/readmissions/new":            "fullpage",
     "students/show":                         "fullpage",
     "students/edit":                         "fullpage",
-    "accounts/fee-hub/StudentLedgers":       "fullpage",
     "accounts/fee-hub/ClassRegulation":      "fullpage",
     "accounts/fee-hub/FeeProfileForm":       "fullpage",
     "certificates/id-cards/templates/create": "fullpage",

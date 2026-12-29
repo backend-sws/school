@@ -819,29 +819,79 @@ class FeeCollectionService
 
             $otherFeesAdHoc = 0.0;
             $otherFeesDetails = [];
+            $admissionAdHoc = 0.0;
 
             foreach ($adHocCharges as $charge) {
-                $monthExpected += (float) $charge->amount;
-                $monthGross += (float) $charge->amount;
+                $chargeAmount = (float) $charge->amount;
+                $monthExpected += $chargeAmount;
+                $monthGross += $chargeAmount;
 
-                $targetCol = strtolower(trim((string) ($charge->target_column ?? '')));
+                $targetColRaw = trim((string) ($charge->target_column ?? ''));
+                $targetCol = strtolower($targetColRaw);
+
+                $detailPayload = [
+                    'id'            => $charge->id,
+                    'name'          => $charge->name,
+                    'amount'        => $chargeAmount,
+                    'for_month'     => $charge->for_month,
+                    'remarks'       => $charge->remarks,
+                    'type'          => 'ad_hoc',
+                    'target_column' => $targetColRaw !== '' ? $targetColRaw : null,
+                ];
+
                 if ($targetCol === 'other') {
                     // Routes to the existing standard OTHER column
-                    $otherFeesAdHoc += (float) $charge->amount;
-                    $otherFeesDetails[] = [
-                        'id'            => $charge->id,
-                        'name'          => $charge->name,
-                        'amount'        => (float) $charge->amount,
-                        'for_month'     => $charge->for_month,
-                        'remarks'       => $charge->remarks,
-                        'type'          => 'ad_hoc',
-                        'target_column' => 'other',
-                    ];
+                    $otherFeesAdHoc += $chargeAmount;
+                    $otherFeesDetails[] = array_merge($detailPayload, ['target_column' => 'other']);
+                } elseif ($targetCol === 'admission') {
+                    $admissionAdHoc += $chargeAmount;
+                } elseif ($targetCol === 'transport') {
+                    $tAmount += $chargeAmount;
+                } elseif ($targetCol === 'hostel') {
+                    $hAmount += $chargeAmount;
+                } elseif ($targetCol !== '' && $targetCol !== 'custom') {
+                    // Merge into an existing particular column (matched by target_column name, or fallback aliases)
+                    $searchName = $targetCol === 'existing'
+                        ? strtolower(trim((string) $charge->name))
+                        : $targetCol;
+                    $monthlyAliases = ['monthly fee', 'fees', 'tuition', 'tuition fee'];
+
+                    $mergedIndex = null;
+                    foreach ($monthParticulars as $idx => $part) {
+                        $partName = strtolower(trim((string) ($part['name'] ?? '')));
+                        if ($partName === $searchName) {
+                            $mergedIndex = $idx;
+                            break;
+                        }
+                        if (in_array($searchName, $monthlyAliases, true) && in_array($partName, $monthlyAliases, true)) {
+                            $mergedIndex = $idx;
+                            break;
+                        }
+                    }
+
+                    if ($mergedIndex !== null) {
+                        $monthParticulars[$mergedIndex]['amount'] = (float) ($monthParticulars[$mergedIndex]['amount'] ?? 0) + $chargeAmount;
+                        $monthParticulars[$mergedIndex]['ad_hoc_additions'] = array_merge(
+                            $monthParticulars[$mergedIndex]['ad_hoc_additions'] ?? [],
+                            [$detailPayload]
+                        );
+                    } else {
+                        $columnLabel = $targetCol === 'existing' ? $charge->name : $targetColRaw;
+                        $monthParticulars[] = [
+                            'id'               => $charge->id,
+                            'name'             => $columnLabel,
+                            'amount'           => $chargeAmount,
+                            'type'             => 'ad_hoc',
+                            'category'         => 'other',
+                            'target_column'    => $targetColRaw,
+                            'ad_hoc_additions' => [$detailPayload],
+                        ];
+                    }
                 } else {
                     $monthParticulars[] = [
                         'id'            => $charge->id,
                         'name'          => $charge->name,
-                        'amount'        => (float) $charge->amount,
+                        'amount'        => $chargeAmount,
                         'type'          => 'ad_hoc',
                         'category'      => 'other',
                         'target_column' => $charge->target_column,
@@ -853,7 +903,7 @@ class FeeCollectionService
             // Admission fee columns only appear on the first row to avoid visual duplication.
             // A separate Admission Fee Summary card already provides the full breakdown.
             // We map the recurring Transport and Hostel amounts to their respective static columns.
-            $rowAdmissionFee  = $i === $admissionPeriodIndex ? $admissionFeeDisplay['admission_fee'] : 0.0;
+            $rowAdmissionFee  = ($i === $admissionPeriodIndex ? $admissionFeeDisplay['admission_fee'] : 0.0) + $admissionAdHoc;
             $rowTransportFee  = ($i === $admissionPeriodIndex ? $admissionFeeDisplay['transport_fee'] : 0.0) + $tAmount;
             $rowHostelFee     = ($i === $admissionPeriodIndex ? $admissionFeeDisplay['hostel_fee']    : 0.0) + $hAmount;
             $rowOtherFees     = ($i === $admissionPeriodIndex ? $admissionFeeDisplay['other_fees']    : 0.0) + $otherFeesAdHoc;

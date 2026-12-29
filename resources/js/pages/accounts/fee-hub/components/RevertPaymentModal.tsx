@@ -39,13 +39,19 @@ export default function RevertPaymentModal({
     const [error, setError] = useState("");
     const [revertMode, setRevertMode] = useState<"batch" | "single">("batch");
 
+    const isFamilyBatch = Boolean(
+        (paymentRow?.receipt_no && paymentRow.receipt_no.includes("RCP-FAM")) ||
+        (paymentRow?.remarks && paymentRow.remarks.includes("[Family Batch "))
+    );
+
     const isAdvancePayment = Boolean(
+        isFamilyBatch ||
         paymentRow?.is_advance ||
         (paymentRow?.remarks && paymentRow.remarks.includes("[Advance:")) ||
         (paymentRow?.receipt_no && paymentRow.receipt_no.includes("RCP-ADV"))
     );
 
-    // Identify sibling payments from the same advance collection
+    // Identify sibling payments from the same advance or family batch collection
     const advanceSiblings = useMemo(() => {
         if (!isAdvancePayment || !matrix || matrix.length === 0) return paymentRow ? [paymentRow] : [];
 
@@ -60,7 +66,7 @@ export default function RevertPaymentModal({
                 if (rBase === baseReceipt) return true;
             }
             if (paymentRow?.remarks && r.remarks) {
-                const tagMatch = paymentRow.remarks.match(/\[Advance:[^\]]+\]/)?.[0];
+                const tagMatch = paymentRow.remarks.match(/\[(Advance|Family Batch):?[^\]]+\]/)?.[0];
                 if (tagMatch && r.remarks.includes(tagMatch)) return true;
             }
             return false;
@@ -69,7 +75,7 @@ export default function RevertPaymentModal({
         return matches.length > 0 ? matches : [paymentRow];
     }, [paymentRow, matrix, isAdvancePayment]);
 
-    const isBatch = advanceSiblings.length > 1;
+    const isBatch = isFamilyBatch || advanceSiblings.length > 1;
 
     const batchTotal = useMemo(
         () => advanceSiblings.reduce((sum, r) => sum + Number(r.paid_amount || 0), 0),
@@ -130,10 +136,12 @@ export default function RevertPaymentModal({
                         </div>
                         <div>
                             <DialogTitle className="text-lg font-bold text-foreground">
-                                {isBatch ? "Undo Advance Payment" : "Undo Fee Payment"}
+                                {isFamilyBatch ? "Undo Combined Family Receipt" : isBatch ? "Undo Advance Payment" : "Undo Fee Payment"}
                             </DialogTitle>
                             <DialogDescription className="text-xs text-muted-foreground mt-0.5">
-                                {isBatch
+                                {isFamilyBatch
+                                    ? "This payment is linked to a Combined Family Receipt across siblings"
+                                    : isBatch
                                     ? `Revert advance payments recorded for ${student?.name}`
                                     : "Revert a payment recorded by mistake"}
                             </DialogDescription>
@@ -142,15 +150,21 @@ export default function RevertPaymentModal({
                 </DialogHeader>
 
                 <form onSubmit={handleConfirm} className="p-6 pt-2 space-y-4">
-                    {/* Advance Batch Selection Card (shown when multiple months belong to the advance) */}
+                    {/* Advance / Family Batch Selection Card */}
                     {isBatch && (
                         <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-3.5 space-y-2.5">
                             <div className="flex items-center gap-1.5 text-sky-950 font-bold text-xs">
                                 <Sparkles className="size-4 text-sky-600 shrink-0" />
-                                <span>Advance Payment Collection ({advanceSiblings.length} Months)</span>
+                                <span>
+                                    {isFamilyBatch
+                                        ? "Combined Family Collection Batch"
+                                        : `Advance Payment Collection (${advanceSiblings.length} Months)`}
+                                </span>
                             </div>
                             <p className="text-[11px] text-sky-900/90 leading-relaxed">
-                                This payment was collected as part of a bulk advance for <strong>{batchMonthsText}</strong> (Total: <strong>{formatCurrency(batchTotal)}</strong>).
+                                {isFamilyBatch
+                                    ? "You can revert the entire Combined Family Receipt (across all siblings & months) or revert only this single month."
+                                    : <>This payment was collected as part of a bulk advance for <strong>{batchMonthsText}</strong> (Total: <strong>{formatCurrency(batchTotal)}</strong>).</>}
                             </p>
                             <div className="grid grid-cols-2 gap-2 pt-0.5">
                                 <button

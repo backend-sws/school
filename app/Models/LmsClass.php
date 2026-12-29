@@ -122,13 +122,24 @@ class LmsClass extends Model
 
     /**
      * Whether the user can access this class for read (view class, allocations, content).
-     * True if user has view_lms_classes OR (view_my_lms_classes AND is enrolled with status active).
+     * True if user has view_all_lms_classes, OR (view_lms_classes AND is assigned as class/subject teacher),
+     * OR (view_my_lms_classes / student_portal_classes AND is enrolled/instructing).
      */
     public static function userCanAccessForRead($user, int $lmsClassId): bool
     {
-        if ($user->hasAbility('view_lms_classes')) {
+        if ($user->isSuperAdmin() || $user->hasAnyAbility(['view_all_lms_classes', 'manage_all_lms_classes'])) {
             return true;
         }
+
+        $class = self::find($lmsClassId);
+        if (!$class) {
+            return false;
+        }
+
+        if ($user->hasAbility('view_lms_classes') && \App\Services\AcademicScopeService::isUserAssignedToClass($user, $class)) {
+            return true;
+        }
+
         if (!$user->hasAbility('view_my_lms_classes') && !$user->hasAbility('student_portal_classes')) {
             return false;
         }
@@ -153,37 +164,20 @@ class LmsClass extends Model
 
     /**
      * Whether the user can grade (score/feedback) submissions in this class.
-     * True if user has update_lms_classes, or is enrolled as teacher, or is instructor on any allocation for this class's stream+session.
+     * True if user has manage_all_lms_classes, or is class teacher / enrolled teacher / subject instructor for this class.
      */
     public static function userCanGradeInClass($user, int $lmsClassId): bool
     {
-        if ($user->hasAbility('update_lms_classes')) {
+        if ($user->isSuperAdmin() || $user->hasAbility('manage_all_lms_classes')) {
             return true;
         }
 
         $class = self::find($lmsClassId);
-        if (!$class || !$class->stream_id || !$class->session_id) {
+        if (!$class) {
             return false;
         }
 
-        $userId = $user->id;
-
-        if (
-            LmsClassEnrollment::query()
-                ->where('lms_class_id', $lmsClassId)
-                ->where('user_id', $userId)
-                ->where('status', 'active')
-                ->where('role', 'teacher')
-                ->exists()
-        ) {
-            return true;
-        }
-
-        return ClassSubjectAllocation::query()
-            ->where('stream_id', $class->stream_id)
-            ->where('session_id', $class->session_id)
-            ->where('instructor_id', $userId)
-            ->exists();
+        return \App\Services\AcademicScopeService::isUserAssignedToClass($user, $class);
     }
 
     /**

@@ -27,6 +27,23 @@ export const CATEGORY_OPTIONS = [
     { key: "BC-II", value: "BC-II", text: "BC-II" },
 ];
 
+export const RELIGION_OPTIONS = [
+    { key: "Hindu", value: "Hindu", text: "Hindu" },
+    { key: "Islam", value: "Islam", text: "Islam" },
+    { key: "Christian", value: "Christian", text: "Christian" },
+    { key: "Sikh", value: "Sikh", text: "Sikh" },
+    { key: "Buddhist", value: "Buddhist", text: "Buddhist" },
+    { key: "Jain", value: "Jain", text: "Jain" },
+    { key: "Parsi", value: "Parsi", text: "Parsi" },
+    { key: "Jewish", value: "Jewish", text: "Jewish" },
+    { key: "Other", value: "Other", text: "Other" },
+];
+
+export const NATIONALITY_OPTIONS = [
+    { key: "Indian", value: "Indian", text: "Indian" },
+    { key: "NRI", value: "NRI", text: "NRI" },
+];
+
 export const SEMESTER_OPTIONS = [
     { key: "1", value: "1", text: "SEM-I" },
     { key: "2", value: "2", text: "SEM-II" },

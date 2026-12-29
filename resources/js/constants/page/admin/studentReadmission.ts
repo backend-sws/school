@@ -1,5 +1,6 @@
 import { FORM_TYPE } from "@/constants/shared/form";
 import { GENDER_OPTIONS, CATEGORY_OPTIONS } from "./common";
+import { RELIGION_OPTIONS, NATIONALITY_OPTIONS } from "@/constants/shared/options";
 import type { FormFieldConfig } from "@/types/formTypes";
 
 export const STUDENT_READMISSION_FORM_INITIAL_DATA = {
@@ -156,14 +157,18 @@ export const STUDENT_READMISSION_FORM_FIELDS: FormFieldConfig[] = [
   {
     name: "nationality",
     label: "Nationality",
-    type: FORM_TYPE.TEXT,
+    type: FORM_TYPE.DROPDOWN,
+    placeholder: "Select nationality",
+    options: NATIONALITY_OPTIONS,
     permission: "field_readmission_nationality",
   },
   {
     name: "religion",
     label: "Religion",
-    type: FORM_TYPE.TEXT,
+    type: FORM_TYPE.DROPDOWN,
+    placeholder: "Select religion",
     required: true,
+    options: RELIGION_OPTIONS,
     permission: "field_readmission_religion",
   },
   {

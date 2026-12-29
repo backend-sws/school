@@ -134,7 +134,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::show
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:45
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:37
  * @route '/api/v1/staff/{staff}'
  */
 export const show = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -149,7 +149,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::show
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:45
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:37
  * @route '/api/v1/staff/{staff}'
  */
 show.url = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -177,7 +177,7 @@ show.url = (args: { staff: string | number } | [staff: string | number ] | strin
 
 /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::show
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:45
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:37
  * @route '/api/v1/staff/{staff}'
  */
 show.get = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -186,7 +186,7 @@ show.get = (args: { staff: string | number } | [staff: string | number ] | strin
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::show
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:45
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:37
  * @route '/api/v1/staff/{staff}'
  */
 show.head = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -196,7 +196,7 @@ show.head = (args: { staff: string | number } | [staff: string | number ] | stri
 
     /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::show
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:45
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:37
  * @route '/api/v1/staff/{staff}'
  */
     const showForm = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -206,7 +206,7 @@ show.head = (args: { staff: string | number } | [staff: string | number ] | stri
 
             /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::show
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:45
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:37
  * @route '/api/v1/staff/{staff}'
  */
         showForm.get = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -215,7 +215,7 @@ show.head = (args: { staff: string | number } | [staff: string | number ] | stri
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::show
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:45
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:37
  * @route '/api/v1/staff/{staff}'
  */
         showForm.head = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -231,7 +231,7 @@ show.head = (args: { staff: string | number } | [staff: string | number ] | stri
     show.form = showForm
 /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::update
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:51
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:43
  * @route '/api/v1/staff/{staff}'
  */
 export const update = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -246,7 +246,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::update
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:51
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:43
  * @route '/api/v1/staff/{staff}'
  */
 update.url = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -274,7 +274,7 @@ update.url = (args: { staff: string | number } | [staff: string | number ] | str
 
 /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::update
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:51
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:43
  * @route '/api/v1/staff/{staff}'
  */
 update.put = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -283,7 +283,7 @@ update.put = (args: { staff: string | number } | [staff: string | number ] | str
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::update
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:51
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:43
  * @route '/api/v1/staff/{staff}'
  */
 update.patch = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -293,7 +293,7 @@ update.patch = (args: { staff: string | number } | [staff: string | number ] | s
 
     /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::update
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:51
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:43
  * @route '/api/v1/staff/{staff}'
  */
     const updateForm = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -308,7 +308,7 @@ update.patch = (args: { staff: string | number } | [staff: string | number ] | s
 
             /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::update
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:51
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:43
  * @route '/api/v1/staff/{staff}'
  */
         updateForm.put = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -322,7 +322,7 @@ update.patch = (args: { staff: string | number } | [staff: string | number ] | s
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::update
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:51
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:43
  * @route '/api/v1/staff/{staff}'
  */
         updateForm.patch = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -338,7 +338,7 @@ update.patch = (args: { staff: string | number } | [staff: string | number ] | s
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::destroy
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:77
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:61
  * @route '/api/v1/staff/{staff}'
  */
 export const destroy = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -353,7 +353,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::destroy
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:77
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:61
  * @route '/api/v1/staff/{staff}'
  */
 destroy.url = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -381,7 +381,7 @@ destroy.url = (args: { staff: string | number } | [staff: string | number ] | st
 
 /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::destroy
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:77
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:61
  * @route '/api/v1/staff/{staff}'
  */
 destroy.delete = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -391,7 +391,7 @@ destroy.delete = (args: { staff: string | number } | [staff: string | number ] |
 
     /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::destroy
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:77
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:61
  * @route '/api/v1/staff/{staff}'
  */
     const destroyForm = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -406,7 +406,7 @@ destroy.delete = (args: { staff: string | number } | [staff: string | number ] |
 
             /**
 * @see \App\Http\Controllers\Api\V1\Staff\StaffController::destroy
- * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:77
+ * @see app/Http/Controllers/Api/V1/Staff/StaffController.php:61
  * @route '/api/v1/staff/{staff}'
  */
         destroyForm.delete = (args: { staff: string | number } | [staff: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

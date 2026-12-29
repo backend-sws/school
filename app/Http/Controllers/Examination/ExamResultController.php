@@ -9,6 +9,7 @@ use App\Models\ExamStudentReportMeta;
 use App\Models\LmsClass;
 use App\Models\LmsClassEnrollment;
 use App\Models\StudentProfile;
+use App\Services\AcademicScopeService;
 use App\Services\ExaminationService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -22,11 +23,20 @@ class ExamResultController extends Controller
         $this->examinationService = $examinationService;
     }
 
+    private function authorizeExamResultAbility(Request $request, array $abilities): void
+    {
+        $user = $request->user();
+        if (!$user || (!$user->isSuperAdmin() && !$user->hasAnyAbility($abilities))) {
+            abort(403, 'You do not have permission to access exam results.');
+        }
+    }
+
     /**
      * Display a list of all exams for result viewing.
      */
-    public function listExams()
+    public function listExams(Request $request)
     {
+        $this->authorizeExamResultAbility($request, ['view_marks', 'view_marksheets', 'view_all_marks', 'enter_marks', 'manage_all_exams', 'publish_results']);
         $exams = Exam::with(['term'])->where('institution_id', \App\Support\InstitutionContext::getActiveInstitutionId())->get();
         return Inertia::render('examination/results/list', ['exams' => $exams]);
     }
@@ -36,10 +46,17 @@ class ExamResultController extends Controller
      */
     public function index(Request $request, Exam $exam)
     {
+        $this->authorizeExamResultAbility($request, ['view_marks', 'view_marksheets', 'view_all_marks', 'manage_all_exams', 'publish_results']);
         $exam->load('schedules.lmsClass', 'term');
         
         // Find all unique class IDs associated with this exam's schedules
         $classIds = $exam->schedules->pluck('lms_class_id')->filter()->unique();
+
+        $user = $request->user();
+        if (!$user->isSuperAdmin() && !$user->hasAnyAbility(['view_all_marks', 'manage_all_exams', 'publish_results'])) {
+            $assignedIds = AcademicScopeService::getAssignedClassIds($user, $exam->institution_id);
+            $classIds = $classIds->intersect($assignedIds)->values();
+        }
         
         // Get all students enrolled in those classes
         $userIds = LmsClassEnrollment::whereIn('lms_class_id', $classIds)
@@ -85,6 +102,7 @@ class ExamResultController extends Controller
      */
     public function bulkPrint(Request $request, Exam $exam)
     {
+        $this->authorizeExamResultAbility($request, ['view_marksheets', 'view_marks', 'view_all_marks', 'manage_all_exams', 'publish_results']);
         $request->validate([
             'student_ids' => 'required|array',
             'student_ids.*' => 'exists:student_profiles,id',
@@ -95,6 +113,11 @@ class ExamResultController extends Controller
         $students = StudentProfile::with(['user', 'lmsAllocations.lmsClass', 'institution'])
             ->whereIn('id', $request->student_ids)
             ->get();
+
+        $user = $request->user();
+        if (!$user->isSuperAdmin() && !$user->hasAnyAbility(['view_all_marks', 'manage_all_exams', 'publish_results'])) {
+            $students = $students->filter(fn ($s) => $s->user_id && AcademicScopeService::canUserAccessStudent($user, $s->user_id, $exam->institution_id))->values();
+        }
             
         $institutionData = $this->examinationService->getReportCardInstitution($exam->institution_id);
 
@@ -133,6 +156,7 @@ class ExamResultController extends Controller
      */
     public function printSummary(Request $request, Exam $exam)
     {
+        $this->authorizeExamResultAbility($request, ['view_marksheets', 'view_marks', 'view_all_marks', 'manage_all_exams', 'publish_results']);
         $request->validate([
             'student_ids' => 'required|array',
             'student_ids.*' => 'exists:student_profiles,id',
@@ -143,6 +167,11 @@ class ExamResultController extends Controller
         $students = StudentProfile::with('user', 'lmsAllocations.lmsClass')
             ->whereIn('id', $request->student_ids)
             ->get();
+
+        $user = $request->user();
+        if (!$user->isSuperAdmin() && !$user->hasAnyAbility(['view_all_marks', 'manage_all_exams', 'publish_results'])) {
+            $students = $students->filter(fn ($s) => $s->user_id && AcademicScopeService::canUserAccessStudent($user, $s->user_id, $exam->institution_id))->values();
+        }
             
         $results = [];
         
@@ -175,6 +204,7 @@ class ExamResultController extends Controller
      */
     public function printBroadsheet(Request $request, Exam $exam)
     {
+        $this->authorizeExamResultAbility($request, ['view_marksheets', 'view_marks', 'view_all_marks', 'manage_all_exams', 'publish_results']);
         $request->validate([
             'student_ids' => 'required|array',
             'student_ids.*' => 'exists:student_profiles,id',
@@ -185,6 +215,11 @@ class ExamResultController extends Controller
         $students = StudentProfile::with('user', 'lmsAllocations.lmsClass')
             ->whereIn('id', $request->student_ids)
             ->get();
+
+        $user = $request->user();
+        if (!$user->isSuperAdmin() && !$user->hasAnyAbility(['view_all_marks', 'manage_all_exams', 'publish_results'])) {
+            $students = $students->filter(fn ($s) => $s->user_id && AcademicScopeService::canUserAccessStudent($user, $s->user_id, $exam->institution_id))->values();
+        }
             
         $marksheets = [];
         $allSubjects = [];
@@ -231,14 +266,24 @@ class ExamResultController extends Controller
      */
     public function coScholastic(Request $request, Exam $exam)
     {
+        $this->authorizeExamResultAbility($request, ['enter_marks', 'enter_all_marks', 'view_marks', 'view_all_marks', 'manage_all_exams']);
         $exam->load('schedules.lmsClass', 'term', 'session');
 
         $classIds = $exam->schedules->pluck('lms_class_id')->filter()->unique()->values();
+        $user = $request->user();
+        if (!$user->isSuperAdmin() && !$user->hasAnyAbility(['view_all_marks', 'enter_all_marks', 'manage_all_exams'])) {
+            $assignedIds = AcademicScopeService::getAssignedClassIds($user, $exam->institution_id);
+            $classIds = $classIds->intersect($assignedIds)->values();
+        }
         $classes = LmsClass::whereIn('id', $classIds)->orderBy('name')->get(['id', 'name']);
 
         $selectedClassId = $request->input('lms_class_id')
             ? (int) $request->input('lms_class_id')
             : ($classes->first()?->id ?? null);
+
+        if ($selectedClassId && !$classIds->contains($selectedClassId)) {
+            abort(403, 'You do not have access to this class for co-scholastic entry.');
+        }
 
         $rows = [];
         if ($selectedClassId) {
@@ -305,6 +350,7 @@ class ExamResultController extends Controller
      */
     public function saveCoScholastic(Request $request, Exam $exam)
     {
+        $this->authorizeExamResultAbility($request, ['enter_marks', 'enter_all_marks', 'manage_all_exams']);
         $validated = $request->validate([
             'entries' => 'required|array',
             'entries.*.student_profile_id' => 'required|exists:student_profiles,id',
@@ -317,9 +363,24 @@ class ExamResultController extends Controller
             'entries.*.total_attendance' => 'nullable|integer|min:0|max:366',
         ]);
 
-        $userId = auth()->id();
+        $user = $request->user();
+        $userId = $user->id;
+        $isInstitutionWide = $user->isSuperAdmin() || $user->hasAnyAbility(['enter_all_marks', 'manage_all_exams']);
+        $assignedClassIds = $isInstitutionWide ? [] : AcademicScopeService::getAssignedClassIds($user, $exam->institution_id);
 
         foreach ($validated['entries'] as $entry) {
+            if (!$isInstitutionWide) {
+                $entryClassId = isset($entry['lms_class_id']) ? (int) $entry['lms_class_id'] : null;
+                if ($entryClassId && !in_array($entryClassId, $assignedClassIds, true)) {
+                    abort(403, 'You can only save co-scholastic grades for your assigned classes.');
+                }
+                if (!$entryClassId) {
+                    $sp = StudentProfile::find($entry['student_profile_id']);
+                    if (!$sp || !$sp->user_id || !AcademicScopeService::canUserAccessStudent($user, $sp->user_id, $exam->institution_id)) {
+                        abort(403, 'You can only save co-scholastic grades for students in your assigned classes.');
+                    }
+                }
+            }
             ExamStudentReportMeta::updateOrCreate(
                 [
                     'exam_id' => $exam->id,

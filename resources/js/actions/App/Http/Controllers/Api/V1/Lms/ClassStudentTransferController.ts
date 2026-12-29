@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\ClassStudentTransferController::options
- * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:29
+ * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:30
  * @route '/api/v1/lms/classes/{lms_class}/transfer-options'
  */
 export const options = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, routeOptions?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ options.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\ClassStudentTransferController::options
- * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:29
+ * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:30
  * @route '/api/v1/lms/classes/{lms_class}/transfer-options'
  */
 options.url = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, routeOptions?: RouteQueryOptions) => {
@@ -50,7 +50,7 @@ options.url = (args: { lms_class: number | { id: number } } | [lms_class: number
 
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\ClassStudentTransferController::options
- * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:29
+ * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:30
  * @route '/api/v1/lms/classes/{lms_class}/transfer-options'
  */
 options.get = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, routeOptions?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -59,7 +59,7 @@ options.get = (args: { lms_class: number | { id: number } } | [lms_class: number
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\ClassStudentTransferController::options
- * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:29
+ * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:30
  * @route '/api/v1/lms/classes/{lms_class}/transfer-options'
  */
 options.head = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, routeOptions?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -69,7 +69,7 @@ options.head = (args: { lms_class: number | { id: number } } | [lms_class: numbe
 
     /**
 * @see \App\Http\Controllers\Api\V1\Lms\ClassStudentTransferController::options
- * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:29
+ * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:30
  * @route '/api/v1/lms/classes/{lms_class}/transfer-options'
  */
     const optionsForm = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, routeOptions?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -82,7 +82,7 @@ options.head = (args: { lms_class: number | { id: number } } | [lms_class: numbe
 
             /**
 * @see \App\Http\Controllers\Api\V1\Lms\ClassStudentTransferController::options
- * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:29
+ * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:30
  * @route '/api/v1/lms/classes/{lms_class}/transfer-options'
  */
         optionsForm.get = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, routeOptions?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -94,7 +94,7 @@ options.head = (args: { lms_class: number | { id: number } } | [lms_class: numbe
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Lms\ClassStudentTransferController::options
- * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:29
+ * @see app/Http/Controllers/Api/V1/Lms/ClassStudentTransferController.php:30
  * @route '/api/v1/lms/classes/{lms_class}/transfer-options'
  */
         optionsForm.head = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, routeOptions?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

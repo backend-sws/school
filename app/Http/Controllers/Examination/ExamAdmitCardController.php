@@ -13,6 +13,7 @@ use App\Support\InstitutionContext;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
+use App\Services\AcademicScopeService;
 use App\Services\ExaminationService;
 
 class ExamAdmitCardController extends Controller
@@ -22,6 +23,14 @@ class ExamAdmitCardController extends Controller
     public function __construct(ExaminationService $examinationService)
     {
         $this->examinationService = $examinationService;
+    }
+
+    private function authorizeAdmitCardAbility(Request $request): void
+    {
+        $user = $request->user();
+        if (!$user || (!$user->isSuperAdmin() && !$user->hasAnyAbility(['view_exams', 'view_all_exams', 'manage_exam_schedules', 'manage_all_exams']))) {
+            abort(403, 'You do not have permission to access admit cards.');
+        }
     }
 
     /**
@@ -41,19 +50,25 @@ class ExamAdmitCardController extends Controller
      */
     public function index(Request $request)
     {
+        $this->authorizeAdmitCardAbility($request);
         $institutionId = InstitutionContext::getActiveInstitutionId();
+        $user = $request->user();
 
         $exams = Exam::with(['term', 'session'])
             ->where('institution_id', $institutionId)
             ->orderBy('id', 'desc')
             ->get();
 
-        $classes = LmsClass::where('institution_id', $institutionId)
-            ->where('status', 1)
-            ->get();
+        $classesQuery = LmsClass::where('institution_id', $institutionId)
+            ->where('status', 1);
+        AcademicScopeService::scopeClassesForUser($classesQuery, $user, ['view_all_exams', 'manage_all_exams', 'manage_exam_schedules']);
+        $classes = $classesQuery->get();
 
         $selectedExamId = $request->input('exam_id') ? (int)$request->input('exam_id') : null;
         $selectedClassId = $request->input('lms_class_id') ? (int)$request->input('lms_class_id') : null;
+        if ($selectedClassId && !$classes->contains('id', $selectedClassId)) {
+            abort(403, 'You do not have access to this class admit cards.');
+        }
 
         $schedules = [];
         $students = [];
@@ -123,9 +138,11 @@ class ExamAdmitCardController extends Controller
                 $students[] = [
                     'id' => $student->id,
                     'user_id' => $student->user_id,
+                    'student_id' => $student->student_id ?? $student->admission_no ?? $student->reg_no ?? '—',
                     'name' => strtoupper($student->user->name ?? 'UNKNOWN'),
                     'father_name' => strtoupper($student->father_name ?? '—'),
                     'mother_name' => strtoupper($student->mother_name ?? '—'),
+                    'dob' => $student->dob ? $student->dob->format('d-m-Y') : '—',
                     'roll_no' => $student->roll_no ?? '—',
                     'reg_no' => $student->reg_no ?? $student->admission_no ?? '—',
                     'admission_no' => $student->admission_no ?? '—',
@@ -156,6 +173,7 @@ class ExamAdmitCardController extends Controller
      */
     public function bulkPrint(Request $request)
     {
+        $this->authorizeAdmitCardAbility($request);
         $request->validate([
             'exam_id' => 'required|exists:exams,id',
             'lms_class_id' => 'required|exists:lms_classes,id',
@@ -165,6 +183,13 @@ class ExamAdmitCardController extends Controller
 
         $exam = Exam::with(['term', 'session'])->findOrFail($request->exam_id);
         $lmsClass = LmsClass::findOrFail($request->lms_class_id);
+
+        $user = $request->user();
+        if (!$user->isSuperAdmin() && !$user->hasAnyAbility(['view_all_exams', 'manage_all_exams', 'manage_exam_schedules'])) {
+            if (!AcademicScopeService::isUserAssignedToClass($user, $lmsClass)) {
+                abort(403, 'You do not have access to print admit cards for this class.');
+            }
+        }
 
         $rawSchedules = ExamSchedule::with('subject')
             ->where('exam_id', $request->exam_id)
@@ -218,9 +243,11 @@ class ExamAdmitCardController extends Controller
             $admitCards[] = [
                 'student' => [
                     'id' => $student->id,
+                    'student_id' => $student->student_id ?? $student->admission_no ?? $student->reg_no ?? '—',
                     'name' => strtoupper($student->user?->name ?? 'UNKNOWN'),
                     'father_name' => strtoupper($student->father_name ?? '—'),
                     'mother_name' => strtoupper($student->mother_name ?? '—'),
+                    'dob' => $student->dob ? $student->dob->format('d-m-Y') : '—',
                     'roll_no' => $student->roll_no ?? '—',
                     'reg_no' => $student->reg_no ?? $student->admission_no ?? '—',
                     'admission_no' => $student->admission_no ?? '—',

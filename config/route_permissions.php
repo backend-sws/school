@@ -20,7 +20,8 @@ return [
         // Polymorphic: all access checks are permission-based, no hardcoded role lists.
         // If a user has ANY permission from the group, they can access the routes.
         'admin' => ['ensure-permission-group:admin_desk,admission_cell,office_registry,info_pr_hub,accounts_room,expense_tracker,academic_setup,service_branch,redressal_cell,system_console,my_organisation,inventory,transport,attendance,library,lms,timetable,question_bank,examination,hostel,gate_security'],
-        'portal' => ['ensure-permission-group:student_portal'],
+        'portal' => ['ensure-permission-group:student_portal,parent_portal'],
+        'lms_api' => ['ensure-permission-group:lms,student_portal,parent_portal'],
         'admin_desk' => ['ensure-permission-group:admin_desk'],
         'admission_cell' => ['ensure-permission-group:admission_cell'],
         'office_registry' => ['ensure-permission-group:office_registry'],
@@ -176,6 +177,10 @@ return [
         'create_sessions',
         'update_sessions',
         'delete_sessions',
+        'view_main_streams',
+        'create_main_streams',
+        'update_main_streams',
+        'delete_main_streams',
         'view_streams',
         'create_streams',
         'update_streams',
@@ -201,14 +206,19 @@ return [
 
     'examination' => [
         'view_exams',
+        'view_all_exams',
         'create_exams',
         'update_exams',
         'delete_exams',
+        'manage_all_exams',
         'manage_exam_schedules',
         'enter_marks',
+        'enter_all_marks',
         'view_marks',
+        'view_all_marks',
         'publish_results',
         'manage_grading_scales',
+        'view_marksheets',
     ],
 
 
@@ -295,12 +305,13 @@ return [
         'view_lms_allocations',
         'manage_lms_allocations',
         'view_lms_classes',
+        'view_all_lms_classes',
         'create_lms_classes',
         'update_lms_classes',
+        'manage_all_lms_classes',
         'delete_lms_classes',
         'manage_lms_enrollments',
-        'view_my_lms_classes',
-        'student_portal_classes',
+        'assign_lms_subject_teachers',
     ],
 
     'transport' => [
@@ -364,7 +375,9 @@ return [
 
     'attendance' => [
         'view_attendance',
+        'view_all_attendance',
         'mark_attendance',
+        'manage_all_attendance',
         'update_attendance',
         'delete_attendance',
         'view_attendance_reports',
@@ -405,15 +418,6 @@ return [
         'update_questions',
         'delete_questions',
     ],
-
-    'gate_security' => [
-        'view_gate_passes',
-        'create_gate_passes',
-        'checkout_gate_passes',
-        'update_gate_passes',
-        'delete_gate_passes',
-    ],
-
 
     /** Portal: student/candidate (student-portal-exclusive keys for route + nav gating) */
     'student_portal' => [

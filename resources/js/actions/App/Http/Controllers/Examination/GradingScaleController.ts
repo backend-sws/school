@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::index
- * @see app/Http/Controllers/Examination/GradingScaleController.php:13
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:21
  * @route '/examination/grading-scales'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::index
- * @see app/Http/Controllers/Examination/GradingScaleController.php:13
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:21
  * @route '/examination/grading-scales'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::index
- * @see app/Http/Controllers/Examination/GradingScaleController.php:13
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:21
  * @route '/examination/grading-scales'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::index
- * @see app/Http/Controllers/Examination/GradingScaleController.php:13
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:21
  * @route '/examination/grading-scales'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::index
- * @see app/Http/Controllers/Examination/GradingScaleController.php:13
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:21
  * @route '/examination/grading-scales'
  */
     const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -54,7 +54,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::index
- * @see app/Http/Controllers/Examination/GradingScaleController.php:13
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:21
  * @route '/examination/grading-scales'
  */
         indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -63,7 +63,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::index
- * @see app/Http/Controllers/Examination/GradingScaleController.php:13
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:21
  * @route '/examination/grading-scales'
  */
         indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -79,7 +79,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::create
- * @see app/Http/Controllers/Examination/GradingScaleController.php:22
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:31
  * @route '/examination/grading-scales/create'
  */
 export const create = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -94,7 +94,7 @@ create.definition = {
 
 /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::create
- * @see app/Http/Controllers/Examination/GradingScaleController.php:22
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:31
  * @route '/examination/grading-scales/create'
  */
 create.url = (options?: RouteQueryOptions) => {
@@ -103,7 +103,7 @@ create.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::create
- * @see app/Http/Controllers/Examination/GradingScaleController.php:22
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:31
  * @route '/examination/grading-scales/create'
  */
 create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -112,7 +112,7 @@ create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::create
- * @see app/Http/Controllers/Examination/GradingScaleController.php:22
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:31
  * @route '/examination/grading-scales/create'
  */
 create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -122,7 +122,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::create
- * @see app/Http/Controllers/Examination/GradingScaleController.php:22
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:31
  * @route '/examination/grading-scales/create'
  */
     const createForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -132,7 +132,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::create
- * @see app/Http/Controllers/Examination/GradingScaleController.php:22
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:31
  * @route '/examination/grading-scales/create'
  */
         createForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -141,7 +141,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::create
- * @see app/Http/Controllers/Examination/GradingScaleController.php:22
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:31
  * @route '/examination/grading-scales/create'
  */
         createForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -157,7 +157,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     create.form = createForm
 /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::store
- * @see app/Http/Controllers/Examination/GradingScaleController.php:27
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:37
  * @route '/examination/grading-scales'
  */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -172,7 +172,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::store
- * @see app/Http/Controllers/Examination/GradingScaleController.php:27
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:37
  * @route '/examination/grading-scales'
  */
 store.url = (options?: RouteQueryOptions) => {
@@ -181,7 +181,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::store
- * @see app/Http/Controllers/Examination/GradingScaleController.php:27
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:37
  * @route '/examination/grading-scales'
  */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -191,7 +191,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::store
- * @see app/Http/Controllers/Examination/GradingScaleController.php:27
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:37
  * @route '/examination/grading-scales'
  */
     const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -201,7 +201,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::store
- * @see app/Http/Controllers/Examination/GradingScaleController.php:27
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:37
  * @route '/examination/grading-scales'
  */
         storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -212,7 +212,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::edit
- * @see app/Http/Controllers/Examination/GradingScaleController.php:53
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:64
  * @route '/examination/grading-scales/{scale}/edit'
  */
 export const edit = (args: { scale: number | { id: number } } | [scale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -227,7 +227,7 @@ edit.definition = {
 
 /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::edit
- * @see app/Http/Controllers/Examination/GradingScaleController.php:53
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:64
  * @route '/examination/grading-scales/{scale}/edit'
  */
 edit.url = (args: { scale: number | { id: number } } | [scale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -260,7 +260,7 @@ edit.url = (args: { scale: number | { id: number } } | [scale: number | { id: nu
 
 /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::edit
- * @see app/Http/Controllers/Examination/GradingScaleController.php:53
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:64
  * @route '/examination/grading-scales/{scale}/edit'
  */
 edit.get = (args: { scale: number | { id: number } } | [scale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -269,7 +269,7 @@ edit.get = (args: { scale: number | { id: number } } | [scale: number | { id: nu
 })
 /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::edit
- * @see app/Http/Controllers/Examination/GradingScaleController.php:53
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:64
  * @route '/examination/grading-scales/{scale}/edit'
  */
 edit.head = (args: { scale: number | { id: number } } | [scale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -279,7 +279,7 @@ edit.head = (args: { scale: number | { id: number } } | [scale: number | { id: n
 
     /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::edit
- * @see app/Http/Controllers/Examination/GradingScaleController.php:53
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:64
  * @route '/examination/grading-scales/{scale}/edit'
  */
     const editForm = (args: { scale: number | { id: number } } | [scale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -289,7 +289,7 @@ edit.head = (args: { scale: number | { id: number } } | [scale: number | { id: n
 
             /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::edit
- * @see app/Http/Controllers/Examination/GradingScaleController.php:53
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:64
  * @route '/examination/grading-scales/{scale}/edit'
  */
         editForm.get = (args: { scale: number | { id: number } } | [scale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -298,7 +298,7 @@ edit.head = (args: { scale: number | { id: number } } | [scale: number | { id: n
         })
             /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::edit
- * @see app/Http/Controllers/Examination/GradingScaleController.php:53
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:64
  * @route '/examination/grading-scales/{scale}/edit'
  */
         editForm.head = (args: { scale: number | { id: number } } | [scale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -314,7 +314,7 @@ edit.head = (args: { scale: number | { id: number } } | [scale: number | { id: n
     edit.form = editForm
 /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::update
- * @see app/Http/Controllers/Examination/GradingScaleController.php:59
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:70
  * @route '/examination/grading-scales/{scale}'
  */
 export const update = (args: { scale: number | { id: number } } | [scale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -329,7 +329,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::update
- * @see app/Http/Controllers/Examination/GradingScaleController.php:59
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:70
  * @route '/examination/grading-scales/{scale}'
  */
 update.url = (args: { scale: number | { id: number } } | [scale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -362,7 +362,7 @@ update.url = (args: { scale: number | { id: number } } | [scale: number | { id: 
 
 /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::update
- * @see app/Http/Controllers/Examination/GradingScaleController.php:59
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:70
  * @route '/examination/grading-scales/{scale}'
  */
 update.put = (args: { scale: number | { id: number } } | [scale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -372,7 +372,7 @@ update.put = (args: { scale: number | { id: number } } | [scale: number | { id: 
 
     /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::update
- * @see app/Http/Controllers/Examination/GradingScaleController.php:59
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:70
  * @route '/examination/grading-scales/{scale}'
  */
     const updateForm = (args: { scale: number | { id: number } } | [scale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -387,7 +387,7 @@ update.put = (args: { scale: number | { id: number } } | [scale: number | { id: 
 
             /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::update
- * @see app/Http/Controllers/Examination/GradingScaleController.php:59
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:70
  * @route '/examination/grading-scales/{scale}'
  */
         updateForm.put = (args: { scale: number | { id: number } } | [scale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -403,7 +403,7 @@ update.put = (args: { scale: number | { id: number } } | [scale: number | { id: 
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::destroy
- * @see app/Http/Controllers/Examination/GradingScaleController.php:96
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:107
  * @route '/examination/grading-scales/{scale}'
  */
 export const destroy = (args: { scale: number | { id: number } } | [scale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -418,7 +418,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::destroy
- * @see app/Http/Controllers/Examination/GradingScaleController.php:96
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:107
  * @route '/examination/grading-scales/{scale}'
  */
 destroy.url = (args: { scale: number | { id: number } } | [scale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -451,7 +451,7 @@ destroy.url = (args: { scale: number | { id: number } } | [scale: number | { id:
 
 /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::destroy
- * @see app/Http/Controllers/Examination/GradingScaleController.php:96
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:107
  * @route '/examination/grading-scales/{scale}'
  */
 destroy.delete = (args: { scale: number | { id: number } } | [scale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -461,7 +461,7 @@ destroy.delete = (args: { scale: number | { id: number } } | [scale: number | { 
 
     /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::destroy
- * @see app/Http/Controllers/Examination/GradingScaleController.php:96
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:107
  * @route '/examination/grading-scales/{scale}'
  */
     const destroyForm = (args: { scale: number | { id: number } } | [scale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -476,7 +476,7 @@ destroy.delete = (args: { scale: number | { id: number } } | [scale: number | { 
 
             /**
 * @see \App\Http\Controllers\Examination\GradingScaleController::destroy
- * @see app/Http/Controllers/Examination/GradingScaleController.php:96
+ * @see app/Http/Controllers/Examination/GradingScaleController.php:107
  * @route '/examination/grading-scales/{scale}'
  */
         destroyForm.delete = (args: { scale: number | { id: number } } | [scale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

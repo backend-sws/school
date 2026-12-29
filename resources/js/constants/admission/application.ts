@@ -1,5 +1,11 @@
 import { FORM_TYPE } from "@/constants/shared/form";
-import { GENDER_OPTIONS, CATEGORY_OPTIONS, BLOOD_GROUP_OPTIONS } from "@/constants/shared/options";
+import {
+  GENDER_OPTIONS,
+  CATEGORY_OPTIONS,
+  BLOOD_GROUP_OPTIONS,
+  RELIGION_OPTIONS,
+  NATIONALITY_OPTIONS,
+} from "@/constants/shared/options";
 
 /** Application type for one-go flow: new student or re-admission */
 export type ApplicationDeskType = "new" | "re-admission";
@@ -252,19 +258,19 @@ export const APPLICATION_DESK_BASIC_FIELDS = [
   {
     name: "religion",
     label: "Religion",
-    type: FORM_TYPE.TEXT,
-    placeholder: "e.g. As per records",
+    type: FORM_TYPE.DROPDOWN,
+    placeholder: "Select religion",
     tooltip: "Religion as in official records.",
-    maxLength: 50,
+    options: RELIGION_OPTIONS,
     permission: "field_application_religion",
   },
   {
     name: "nationality",
     label: "Nationality",
-    type: FORM_TYPE.TEXT,
-    placeholder: "e.g. Indian",
+    type: FORM_TYPE.DROPDOWN,
+    placeholder: "Select nationality",
     tooltip: "Nationality of the applicant.",
-    maxLength: 50,
+    options: NATIONALITY_OPTIONS,
     permission: "field_application_nationality",
   },
   {

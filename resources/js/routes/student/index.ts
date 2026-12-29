@@ -1,6 +1,6 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../wayfinder'
 /**
- * @see routes/student.php:16
+ * @see [serialized-closure]:2
  * @route '/student-portal/register'
  */
 export const studentRegister = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -14,7 +14,7 @@ studentRegister.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/student.php:16
+ * @see [serialized-closure]:2
  * @route '/student-portal/register'
  */
 studentRegister.url = (options?: RouteQueryOptions) => {
@@ -22,7 +22,7 @@ studentRegister.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/student.php:16
+ * @see [serialized-closure]:2
  * @route '/student-portal/register'
  */
 studentRegister.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -30,7 +30,7 @@ studentRegister.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => (
     method: 'get',
 })
 /**
- * @see routes/student.php:16
+ * @see [serialized-closure]:2
  * @route '/student-portal/register'
  */
 studentRegister.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -39,7 +39,7 @@ studentRegister.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =>
 })
 
     /**
- * @see routes/student.php:16
+ * @see [serialized-closure]:2
  * @route '/student-portal/register'
  */
     const studentRegisterForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -48,7 +48,7 @@ studentRegister.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =>
     })
 
             /**
- * @see routes/student.php:16
+ * @see [serialized-closure]:2
  * @route '/student-portal/register'
  */
         studentRegisterForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -56,7 +56,7 @@ studentRegister.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =>
             method: 'get',
         })
             /**
- * @see routes/student.php:16
+ * @see [serialized-closure]:2
  * @route '/student-portal/register'
  */
         studentRegisterForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -71,7 +71,7 @@ studentRegister.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =>
     
     studentRegister.form = studentRegisterForm
 /**
- * @see routes/student.php:29
+ * @see [serialized-closure]:2
  * @route '/student-portal/dashboard'
  */
 export const studentDashboard = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -85,7 +85,7 @@ studentDashboard.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/student.php:29
+ * @see [serialized-closure]:2
  * @route '/student-portal/dashboard'
  */
 studentDashboard.url = (options?: RouteQueryOptions) => {
@@ -93,7 +93,7 @@ studentDashboard.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/student.php:29
+ * @see [serialized-closure]:2
  * @route '/student-portal/dashboard'
  */
 studentDashboard.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -101,7 +101,7 @@ studentDashboard.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
     method: 'get',
 })
 /**
- * @see routes/student.php:29
+ * @see [serialized-closure]:2
  * @route '/student-portal/dashboard'
  */
 studentDashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -110,7 +110,7 @@ studentDashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
 })
 
     /**
- * @see routes/student.php:29
+ * @see [serialized-closure]:2
  * @route '/student-portal/dashboard'
  */
     const studentDashboardForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -119,7 +119,7 @@ studentDashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
     })
 
             /**
- * @see routes/student.php:29
+ * @see [serialized-closure]:2
  * @route '/student-portal/dashboard'
  */
         studentDashboardForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -127,7 +127,7 @@ studentDashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
             method: 'get',
         })
             /**
- * @see routes/student.php:29
+ * @see [serialized-closure]:2
  * @route '/student-portal/dashboard'
  */
         studentDashboardForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -142,7 +142,7 @@ studentDashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
     
     studentDashboard.form = studentDashboardForm
 /**
- * @see routes/student.php:33
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-students'
  */
 export const myStudents = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -156,7 +156,7 @@ myStudents.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/student.php:33
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-students'
  */
 myStudents.url = (options?: RouteQueryOptions) => {
@@ -164,7 +164,7 @@ myStudents.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/student.php:33
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-students'
  */
 myStudents.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -172,7 +172,7 @@ myStudents.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/student.php:33
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-students'
  */
 myStudents.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -181,7 +181,7 @@ myStudents.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
     /**
- * @see routes/student.php:33
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-students'
  */
     const myStudentsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -190,7 +190,7 @@ myStudents.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     })
 
             /**
- * @see routes/student.php:33
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-students'
  */
         myStudentsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -198,7 +198,7 @@ myStudents.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
             method: 'get',
         })
             /**
- * @see routes/student.php:33
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-students'
  */
         myStudentsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -213,7 +213,7 @@ myStudents.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     
     myStudents.form = myStudentsForm
 /**
- * @see routes/student.php:37
+ * @see [serialized-closure]:2
  * @route '/student-portal/link-account/verify'
  */
 export const linkAccountVerify = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -227,7 +227,7 @@ linkAccountVerify.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/student.php:37
+ * @see [serialized-closure]:2
  * @route '/student-portal/link-account/verify'
  */
 linkAccountVerify.url = (options?: RouteQueryOptions) => {
@@ -235,7 +235,7 @@ linkAccountVerify.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/student.php:37
+ * @see [serialized-closure]:2
  * @route '/student-portal/link-account/verify'
  */
 linkAccountVerify.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -243,7 +243,7 @@ linkAccountVerify.get = (options?: RouteQueryOptions): RouteDefinition<'get'> =>
     method: 'get',
 })
 /**
- * @see routes/student.php:37
+ * @see [serialized-closure]:2
  * @route '/student-portal/link-account/verify'
  */
 linkAccountVerify.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -252,7 +252,7 @@ linkAccountVerify.head = (options?: RouteQueryOptions): RouteDefinition<'head'> 
 })
 
     /**
- * @see routes/student.php:37
+ * @see [serialized-closure]:2
  * @route '/student-portal/link-account/verify'
  */
     const linkAccountVerifyForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -261,7 +261,7 @@ linkAccountVerify.head = (options?: RouteQueryOptions): RouteDefinition<'head'> 
     })
 
             /**
- * @see routes/student.php:37
+ * @see [serialized-closure]:2
  * @route '/student-portal/link-account/verify'
  */
         linkAccountVerifyForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -269,7 +269,7 @@ linkAccountVerify.head = (options?: RouteQueryOptions): RouteDefinition<'head'> 
             method: 'get',
         })
             /**
- * @see routes/student.php:37
+ * @see [serialized-closure]:2
  * @route '/student-portal/link-account/verify'
  */
         linkAccountVerifyForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -284,7 +284,7 @@ linkAccountVerify.head = (options?: RouteQueryOptions): RouteDefinition<'head'> 
     
     linkAccountVerify.form = linkAccountVerifyForm
 /**
- * @see routes/student.php:43
+ * @see [serialized-closure]:2
  * @route '/student-portal/tickets'
  */
 export const studentTicket = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -298,7 +298,7 @@ studentTicket.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/student.php:43
+ * @see [serialized-closure]:2
  * @route '/student-portal/tickets'
  */
 studentTicket.url = (options?: RouteQueryOptions) => {
@@ -306,7 +306,7 @@ studentTicket.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/student.php:43
+ * @see [serialized-closure]:2
  * @route '/student-portal/tickets'
  */
 studentTicket.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -314,7 +314,7 @@ studentTicket.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/student.php:43
+ * @see [serialized-closure]:2
  * @route '/student-portal/tickets'
  */
 studentTicket.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -323,7 +323,7 @@ studentTicket.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
 })
 
     /**
- * @see routes/student.php:43
+ * @see [serialized-closure]:2
  * @route '/student-portal/tickets'
  */
     const studentTicketForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -332,7 +332,7 @@ studentTicket.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
     })
 
             /**
- * @see routes/student.php:43
+ * @see [serialized-closure]:2
  * @route '/student-portal/tickets'
  */
         studentTicketForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -340,7 +340,7 @@ studentTicket.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
             method: 'get',
         })
             /**
- * @see routes/student.php:43
+ * @see [serialized-closure]:2
  * @route '/student-portal/tickets'
  */
         studentTicketForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -355,7 +355,7 @@ studentTicket.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
     
     studentTicket.form = studentTicketForm
 /**
- * @see routes/student.php:46
+ * @see [serialized-closure]:2
  * @route '/student-portal/readmission'
  */
 export const studentReadmission = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -369,7 +369,7 @@ studentReadmission.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/student.php:46
+ * @see [serialized-closure]:2
  * @route '/student-portal/readmission'
  */
 studentReadmission.url = (options?: RouteQueryOptions) => {
@@ -377,7 +377,7 @@ studentReadmission.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/student.php:46
+ * @see [serialized-closure]:2
  * @route '/student-portal/readmission'
  */
 studentReadmission.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -385,7 +385,7 @@ studentReadmission.get = (options?: RouteQueryOptions): RouteDefinition<'get'> =
     method: 'get',
 })
 /**
- * @see routes/student.php:46
+ * @see [serialized-closure]:2
  * @route '/student-portal/readmission'
  */
 studentReadmission.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -394,7 +394,7 @@ studentReadmission.head = (options?: RouteQueryOptions): RouteDefinition<'head'>
 })
 
     /**
- * @see routes/student.php:46
+ * @see [serialized-closure]:2
  * @route '/student-portal/readmission'
  */
     const studentReadmissionForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -403,7 +403,7 @@ studentReadmission.head = (options?: RouteQueryOptions): RouteDefinition<'head'>
     })
 
             /**
- * @see routes/student.php:46
+ * @see [serialized-closure]:2
  * @route '/student-portal/readmission'
  */
         studentReadmissionForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -411,7 +411,7 @@ studentReadmission.head = (options?: RouteQueryOptions): RouteDefinition<'head'>
             method: 'get',
         })
             /**
- * @see routes/student.php:46
+ * @see [serialized-closure]:2
  * @route '/student-portal/readmission'
  */
         studentReadmissionForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -426,7 +426,7 @@ studentReadmission.head = (options?: RouteQueryOptions): RouteDefinition<'head'>
     
     studentReadmission.form = studentReadmissionForm
 /**
- * @see routes/student.php:49
+ * @see [serialized-closure]:2
  * @route '/student-portal/admission'
  */
 export const studentAdmission = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -440,7 +440,7 @@ studentAdmission.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/student.php:49
+ * @see [serialized-closure]:2
  * @route '/student-portal/admission'
  */
 studentAdmission.url = (options?: RouteQueryOptions) => {
@@ -448,7 +448,7 @@ studentAdmission.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/student.php:49
+ * @see [serialized-closure]:2
  * @route '/student-portal/admission'
  */
 studentAdmission.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -456,7 +456,7 @@ studentAdmission.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
     method: 'get',
 })
 /**
- * @see routes/student.php:49
+ * @see [serialized-closure]:2
  * @route '/student-portal/admission'
  */
 studentAdmission.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -465,7 +465,7 @@ studentAdmission.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
 })
 
     /**
- * @see routes/student.php:49
+ * @see [serialized-closure]:2
  * @route '/student-portal/admission'
  */
     const studentAdmissionForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -474,7 +474,7 @@ studentAdmission.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
     })
 
             /**
- * @see routes/student.php:49
+ * @see [serialized-closure]:2
  * @route '/student-portal/admission'
  */
         studentAdmissionForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -482,7 +482,7 @@ studentAdmission.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
             method: 'get',
         })
             /**
- * @see routes/student.php:49
+ * @see [serialized-closure]:2
  * @route '/student-portal/admission'
  */
         studentAdmissionForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -497,7 +497,7 @@ studentAdmission.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
     
     studentAdmission.form = studentAdmissionForm
 /**
- * @see routes/student.php:52
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-applications'
  */
 export const studentApplications = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -511,7 +511,7 @@ studentApplications.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/student.php:52
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-applications'
  */
 studentApplications.url = (options?: RouteQueryOptions) => {
@@ -519,7 +519,7 @@ studentApplications.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/student.php:52
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-applications'
  */
 studentApplications.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -527,7 +527,7 @@ studentApplications.get = (options?: RouteQueryOptions): RouteDefinition<'get'> 
     method: 'get',
 })
 /**
- * @see routes/student.php:52
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-applications'
  */
 studentApplications.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -536,7 +536,7 @@ studentApplications.head = (options?: RouteQueryOptions): RouteDefinition<'head'
 })
 
     /**
- * @see routes/student.php:52
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-applications'
  */
     const studentApplicationsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -545,7 +545,7 @@ studentApplications.head = (options?: RouteQueryOptions): RouteDefinition<'head'
     })
 
             /**
- * @see routes/student.php:52
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-applications'
  */
         studentApplicationsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -553,7 +553,7 @@ studentApplications.head = (options?: RouteQueryOptions): RouteDefinition<'head'
             method: 'get',
         })
             /**
- * @see routes/student.php:52
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-applications'
  */
         studentApplicationsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -568,7 +568,7 @@ studentApplications.head = (options?: RouteQueryOptions): RouteDefinition<'head'
     
     studentApplications.form = studentApplicationsForm
 /**
- * @see routes/student.php:55
+ * @see [serialized-closure]:2
  * @route '/student-portal/certificates'
  */
 export const studentCertificate = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -582,7 +582,7 @@ studentCertificate.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/student.php:55
+ * @see [serialized-closure]:2
  * @route '/student-portal/certificates'
  */
 studentCertificate.url = (options?: RouteQueryOptions) => {
@@ -590,7 +590,7 @@ studentCertificate.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/student.php:55
+ * @see [serialized-closure]:2
  * @route '/student-portal/certificates'
  */
 studentCertificate.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -598,7 +598,7 @@ studentCertificate.get = (options?: RouteQueryOptions): RouteDefinition<'get'> =
     method: 'get',
 })
 /**
- * @see routes/student.php:55
+ * @see [serialized-closure]:2
  * @route '/student-portal/certificates'
  */
 studentCertificate.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -607,7 +607,7 @@ studentCertificate.head = (options?: RouteQueryOptions): RouteDefinition<'head'>
 })
 
     /**
- * @see routes/student.php:55
+ * @see [serialized-closure]:2
  * @route '/student-portal/certificates'
  */
     const studentCertificateForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -616,7 +616,7 @@ studentCertificate.head = (options?: RouteQueryOptions): RouteDefinition<'head'>
     })
 
             /**
- * @see routes/student.php:55
+ * @see [serialized-closure]:2
  * @route '/student-portal/certificates'
  */
         studentCertificateForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -624,7 +624,7 @@ studentCertificate.head = (options?: RouteQueryOptions): RouteDefinition<'head'>
             method: 'get',
         })
             /**
- * @see routes/student.php:55
+ * @see [serialized-closure]:2
  * @route '/student-portal/certificates'
  */
         studentCertificateForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -639,7 +639,7 @@ studentCertificate.head = (options?: RouteQueryOptions): RouteDefinition<'head'>
     
     studentCertificate.form = studentCertificateForm
 /**
- * @see routes/student.php:58
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-certificates'
  */
 export const myStudentCertificate = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -653,7 +653,7 @@ myStudentCertificate.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/student.php:58
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-certificates'
  */
 myStudentCertificate.url = (options?: RouteQueryOptions) => {
@@ -661,7 +661,7 @@ myStudentCertificate.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/student.php:58
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-certificates'
  */
 myStudentCertificate.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -669,7 +669,7 @@ myStudentCertificate.get = (options?: RouteQueryOptions): RouteDefinition<'get'>
     method: 'get',
 })
 /**
- * @see routes/student.php:58
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-certificates'
  */
 myStudentCertificate.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -678,7 +678,7 @@ myStudentCertificate.head = (options?: RouteQueryOptions): RouteDefinition<'head
 })
 
     /**
- * @see routes/student.php:58
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-certificates'
  */
     const myStudentCertificateForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -687,7 +687,7 @@ myStudentCertificate.head = (options?: RouteQueryOptions): RouteDefinition<'head
     })
 
             /**
- * @see routes/student.php:58
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-certificates'
  */
         myStudentCertificateForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -695,7 +695,7 @@ myStudentCertificate.head = (options?: RouteQueryOptions): RouteDefinition<'head
             method: 'get',
         })
             /**
- * @see routes/student.php:58
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-certificates'
  */
         myStudentCertificateForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -710,7 +710,7 @@ myStudentCertificate.head = (options?: RouteQueryOptions): RouteDefinition<'head
     
     myStudentCertificate.form = myStudentCertificateForm
 /**
- * @see routes/student.php:61
+ * @see [serialized-closure]:2
  * @route '/student-portal/fees'
  */
 export const studentFees = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -724,7 +724,7 @@ studentFees.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/student.php:61
+ * @see [serialized-closure]:2
  * @route '/student-portal/fees'
  */
 studentFees.url = (options?: RouteQueryOptions) => {
@@ -732,7 +732,7 @@ studentFees.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/student.php:61
+ * @see [serialized-closure]:2
  * @route '/student-portal/fees'
  */
 studentFees.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -740,7 +740,7 @@ studentFees.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/student.php:61
+ * @see [serialized-closure]:2
  * @route '/student-portal/fees'
  */
 studentFees.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -749,7 +749,7 @@ studentFees.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
     /**
- * @see routes/student.php:61
+ * @see [serialized-closure]:2
  * @route '/student-portal/fees'
  */
     const studentFeesForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -758,7 +758,7 @@ studentFees.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     })
 
             /**
- * @see routes/student.php:61
+ * @see [serialized-closure]:2
  * @route '/student-portal/fees'
  */
         studentFeesForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -766,7 +766,7 @@ studentFees.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
             method: 'get',
         })
             /**
- * @see routes/student.php:61
+ * @see [serialized-closure]:2
  * @route '/student-portal/fees'
  */
         studentFeesForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -781,7 +781,7 @@ studentFees.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     
     studentFees.form = studentFeesForm
 /**
- * @see routes/student.php:64
+ * @see [serialized-closure]:2
  * @route '/student-portal/fees/history'
  */
 export const studentFeesHistory = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -795,7 +795,7 @@ studentFeesHistory.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/student.php:64
+ * @see [serialized-closure]:2
  * @route '/student-portal/fees/history'
  */
 studentFeesHistory.url = (options?: RouteQueryOptions) => {
@@ -803,7 +803,7 @@ studentFeesHistory.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/student.php:64
+ * @see [serialized-closure]:2
  * @route '/student-portal/fees/history'
  */
 studentFeesHistory.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -811,7 +811,7 @@ studentFeesHistory.get = (options?: RouteQueryOptions): RouteDefinition<'get'> =
     method: 'get',
 })
 /**
- * @see routes/student.php:64
+ * @see [serialized-closure]:2
  * @route '/student-portal/fees/history'
  */
 studentFeesHistory.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -820,7 +820,7 @@ studentFeesHistory.head = (options?: RouteQueryOptions): RouteDefinition<'head'>
 })
 
     /**
- * @see routes/student.php:64
+ * @see [serialized-closure]:2
  * @route '/student-portal/fees/history'
  */
     const studentFeesHistoryForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -829,7 +829,7 @@ studentFeesHistory.head = (options?: RouteQueryOptions): RouteDefinition<'head'>
     })
 
             /**
- * @see routes/student.php:64
+ * @see [serialized-closure]:2
  * @route '/student-portal/fees/history'
  */
         studentFeesHistoryForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -837,7 +837,7 @@ studentFeesHistory.head = (options?: RouteQueryOptions): RouteDefinition<'head'>
             method: 'get',
         })
             /**
- * @see routes/student.php:64
+ * @see [serialized-closure]:2
  * @route '/student-portal/fees/history'
  */
         studentFeesHistoryForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -852,7 +852,7 @@ studentFeesHistory.head = (options?: RouteQueryOptions): RouteDefinition<'head'>
     
     studentFeesHistory.form = studentFeesHistoryForm
 /**
- * @see routes/student.php:68
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes'
  */
 export const studentMyClasses = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -866,7 +866,7 @@ studentMyClasses.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/student.php:68
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes'
  */
 studentMyClasses.url = (options?: RouteQueryOptions) => {
@@ -874,7 +874,7 @@ studentMyClasses.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/student.php:68
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes'
  */
 studentMyClasses.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -882,7 +882,7 @@ studentMyClasses.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
     method: 'get',
 })
 /**
- * @see routes/student.php:68
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes'
  */
 studentMyClasses.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -891,7 +891,7 @@ studentMyClasses.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
 })
 
     /**
- * @see routes/student.php:68
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes'
  */
     const studentMyClassesForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -900,7 +900,7 @@ studentMyClasses.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
     })
 
             /**
- * @see routes/student.php:68
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes'
  */
         studentMyClassesForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -908,7 +908,7 @@ studentMyClasses.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
             method: 'get',
         })
             /**
- * @see routes/student.php:68
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes'
  */
         studentMyClassesForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -923,7 +923,7 @@ studentMyClasses.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
     
     studentMyClasses.form = studentMyClassesForm
 /**
- * @see routes/student.php:90
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes/{id}'
  */
 export const studentMyClassDetail = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -937,7 +937,7 @@ studentMyClassDetail.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/student.php:90
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes/{id}'
  */
 studentMyClassDetail.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -964,7 +964,7 @@ studentMyClassDetail.url = (args: { id: string | number } | [id: string | number
 }
 
 /**
- * @see routes/student.php:90
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes/{id}'
  */
 studentMyClassDetail.get = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -972,7 +972,7 @@ studentMyClassDetail.get = (args: { id: string | number } | [id: string | number
     method: 'get',
 })
 /**
- * @see routes/student.php:90
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes/{id}'
  */
 studentMyClassDetail.head = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -981,7 +981,7 @@ studentMyClassDetail.head = (args: { id: string | number } | [id: string | numbe
 })
 
     /**
- * @see routes/student.php:90
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes/{id}'
  */
     const studentMyClassDetailForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -990,7 +990,7 @@ studentMyClassDetail.head = (args: { id: string | number } | [id: string | numbe
     })
 
             /**
- * @see routes/student.php:90
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes/{id}'
  */
         studentMyClassDetailForm.get = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -998,7 +998,7 @@ studentMyClassDetail.head = (args: { id: string | number } | [id: string | numbe
             method: 'get',
         })
             /**
- * @see routes/student.php:90
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes/{id}'
  */
         studentMyClassDetailForm.head = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1013,7 +1013,7 @@ studentMyClassDetail.head = (args: { id: string | number } | [id: string | numbe
     
     studentMyClassDetail.form = studentMyClassDetailForm
 /**
- * @see routes/student.php:122
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes/{id}/subjects/{allocationId}'
  */
 export const studentMyClassSubject = (args: { id: string | number, allocationId: string | number } | [id: string | number, allocationId: string | number ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1027,7 +1027,7 @@ studentMyClassSubject.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/student.php:122
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes/{id}/subjects/{allocationId}'
  */
 studentMyClassSubject.url = (args: { id: string | number, allocationId: string | number } | [id: string | number, allocationId: string | number ], options?: RouteQueryOptions) => {
@@ -1052,7 +1052,7 @@ studentMyClassSubject.url = (args: { id: string | number, allocationId: string |
 }
 
 /**
- * @see routes/student.php:122
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes/{id}/subjects/{allocationId}'
  */
 studentMyClassSubject.get = (args: { id: string | number, allocationId: string | number } | [id: string | number, allocationId: string | number ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1060,7 +1060,7 @@ studentMyClassSubject.get = (args: { id: string | number, allocationId: string |
     method: 'get',
 })
 /**
- * @see routes/student.php:122
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes/{id}/subjects/{allocationId}'
  */
 studentMyClassSubject.head = (args: { id: string | number, allocationId: string | number } | [id: string | number, allocationId: string | number ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -1069,7 +1069,7 @@ studentMyClassSubject.head = (args: { id: string | number, allocationId: string 
 })
 
     /**
- * @see routes/student.php:122
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes/{id}/subjects/{allocationId}'
  */
     const studentMyClassSubjectForm = (args: { id: string | number, allocationId: string | number } | [id: string | number, allocationId: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1078,7 +1078,7 @@ studentMyClassSubject.head = (args: { id: string | number, allocationId: string 
     })
 
             /**
- * @see routes/student.php:122
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes/{id}/subjects/{allocationId}'
  */
         studentMyClassSubjectForm.get = (args: { id: string | number, allocationId: string | number } | [id: string | number, allocationId: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1086,7 +1086,7 @@ studentMyClassSubject.head = (args: { id: string | number, allocationId: string 
             method: 'get',
         })
             /**
- * @see routes/student.php:122
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes/{id}/subjects/{allocationId}'
  */
         studentMyClassSubjectForm.head = (args: { id: string | number, allocationId: string | number } | [id: string | number, allocationId: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1101,7 +1101,7 @@ studentMyClassSubject.head = (args: { id: string | number, allocationId: string 
     
     studentMyClassSubject.form = studentMyClassSubjectForm
 /**
- * @see routes/student.php:131
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes/{id}/rooms/{roomId}'
  */
 export const studentMyClassRoom = (args: { id: string | number, roomId: string | number } | [id: string | number, roomId: string | number ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1115,7 +1115,7 @@ studentMyClassRoom.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/student.php:131
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes/{id}/rooms/{roomId}'
  */
 studentMyClassRoom.url = (args: { id: string | number, roomId: string | number } | [id: string | number, roomId: string | number ], options?: RouteQueryOptions) => {
@@ -1140,7 +1140,7 @@ studentMyClassRoom.url = (args: { id: string | number, roomId: string | number }
 }
 
 /**
- * @see routes/student.php:131
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes/{id}/rooms/{roomId}'
  */
 studentMyClassRoom.get = (args: { id: string | number, roomId: string | number } | [id: string | number, roomId: string | number ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1148,7 +1148,7 @@ studentMyClassRoom.get = (args: { id: string | number, roomId: string | number }
     method: 'get',
 })
 /**
- * @see routes/student.php:131
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes/{id}/rooms/{roomId}'
  */
 studentMyClassRoom.head = (args: { id: string | number, roomId: string | number } | [id: string | number, roomId: string | number ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -1157,7 +1157,7 @@ studentMyClassRoom.head = (args: { id: string | number, roomId: string | number 
 })
 
     /**
- * @see routes/student.php:131
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes/{id}/rooms/{roomId}'
  */
     const studentMyClassRoomForm = (args: { id: string | number, roomId: string | number } | [id: string | number, roomId: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1166,7 +1166,7 @@ studentMyClassRoom.head = (args: { id: string | number, roomId: string | number 
     })
 
             /**
- * @see routes/student.php:131
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes/{id}/rooms/{roomId}'
  */
         studentMyClassRoomForm.get = (args: { id: string | number, roomId: string | number } | [id: string | number, roomId: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1174,7 +1174,7 @@ studentMyClassRoom.head = (args: { id: string | number, roomId: string | number 
             method: 'get',
         })
             /**
- * @see routes/student.php:131
+ * @see [serialized-closure]:2
  * @route '/student-portal/my-classes/{id}/rooms/{roomId}'
  */
         studentMyClassRoomForm.head = (args: { id: string | number, roomId: string | number } | [id: string | number, roomId: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1190,7 +1190,7 @@ studentMyClassRoom.head = (args: { id: string | number, roomId: string | number 
     studentMyClassRoom.form = studentMyClassRoomForm
 /**
 * @see \App\Http\Controllers\Examination\MarksheetController::studentMarksheet
- * @see app/Http/Controllers/Examination/MarksheetController.php:54
+ * @see app/Http/Controllers/Examination/MarksheetController.php:65
  * @route '/student-portal/exams/{exam}/marksheet'
  */
 export const studentMarksheet = (args: { exam: number | { id: number } } | [exam: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1205,7 +1205,7 @@ studentMarksheet.definition = {
 
 /**
 * @see \App\Http\Controllers\Examination\MarksheetController::studentMarksheet
- * @see app/Http/Controllers/Examination/MarksheetController.php:54
+ * @see app/Http/Controllers/Examination/MarksheetController.php:65
  * @route '/student-portal/exams/{exam}/marksheet'
  */
 studentMarksheet.url = (args: { exam: number | { id: number } } | [exam: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -1238,7 +1238,7 @@ studentMarksheet.url = (args: { exam: number | { id: number } } | [exam: number 
 
 /**
 * @see \App\Http\Controllers\Examination\MarksheetController::studentMarksheet
- * @see app/Http/Controllers/Examination/MarksheetController.php:54
+ * @see app/Http/Controllers/Examination/MarksheetController.php:65
  * @route '/student-portal/exams/{exam}/marksheet'
  */
 studentMarksheet.get = (args: { exam: number | { id: number } } | [exam: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -1247,7 +1247,7 @@ studentMarksheet.get = (args: { exam: number | { id: number } } | [exam: number 
 })
 /**
 * @see \App\Http\Controllers\Examination\MarksheetController::studentMarksheet
- * @see app/Http/Controllers/Examination/MarksheetController.php:54
+ * @see app/Http/Controllers/Examination/MarksheetController.php:65
  * @route '/student-portal/exams/{exam}/marksheet'
  */
 studentMarksheet.head = (args: { exam: number | { id: number } } | [exam: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -1257,7 +1257,7 @@ studentMarksheet.head = (args: { exam: number | { id: number } } | [exam: number
 
     /**
 * @see \App\Http\Controllers\Examination\MarksheetController::studentMarksheet
- * @see app/Http/Controllers/Examination/MarksheetController.php:54
+ * @see app/Http/Controllers/Examination/MarksheetController.php:65
  * @route '/student-portal/exams/{exam}/marksheet'
  */
     const studentMarksheetForm = (args: { exam: number | { id: number } } | [exam: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1267,7 +1267,7 @@ studentMarksheet.head = (args: { exam: number | { id: number } } | [exam: number
 
             /**
 * @see \App\Http\Controllers\Examination\MarksheetController::studentMarksheet
- * @see app/Http/Controllers/Examination/MarksheetController.php:54
+ * @see app/Http/Controllers/Examination/MarksheetController.php:65
  * @route '/student-portal/exams/{exam}/marksheet'
  */
         studentMarksheetForm.get = (args: { exam: number | { id: number } } | [exam: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1276,7 +1276,7 @@ studentMarksheet.head = (args: { exam: number | { id: number } } | [exam: number
         })
             /**
 * @see \App\Http\Controllers\Examination\MarksheetController::studentMarksheet
- * @see app/Http/Controllers/Examination/MarksheetController.php:54
+ * @see app/Http/Controllers/Examination/MarksheetController.php:65
  * @route '/student-portal/exams/{exam}/marksheet'
  */
         studentMarksheetForm.head = (args: { exam: number | { id: number } } | [exam: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

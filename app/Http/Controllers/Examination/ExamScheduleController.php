@@ -9,6 +9,7 @@ use App\Models\ExamMark;
 use App\Models\LmsClass;
 use App\Models\Subject;
 use App\Models\ClassSubjectAllocation;
+use App\Services\AcademicScopeService;
 use App\Support\InstitutionContext;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -16,11 +17,21 @@ use Illuminate\Support\Facades\DB;
 
 class ExamScheduleController extends Controller
 {
+    private function authorizeAbility(Request $request, array $abilities): void
+    {
+        $user = $request->user();
+        if (!$user || (!$user->isSuperAdmin() && !$user->hasAnyAbility($abilities))) {
+            abort(403, 'You do not have permission to access exam schedules.');
+        }
+    }
+
     /**
      * Display a listing of the resource.
      */
     public function index(Request $request)
     {
+        $this->authorizeAbility($request, ['view_exams', 'view_all_exams', 'manage_exam_schedules', 'manage_all_exams']);
+
         $institutionId = InstitutionContext::getActiveInstitutionId();
         
         $exams = Exam::where('institution_id', $institutionId)->get();
@@ -47,6 +58,18 @@ class ExamScheduleController extends Controller
 
         $schedules = $query->get();
 
+        $user = $request->user();
+        if (!$user->isSuperAdmin() && !$user->hasAnyAbility(['view_all_exams', 'manage_all_exams', 'manage_exam_schedules'])) {
+            $schedules = $schedules->filter(function ($sched) use ($user) {
+                $cls = $sched->lmsClass;
+                if (!$cls) {
+                    return false;
+                }
+                return AcademicScopeService::isUserClassTeacher($user, $cls)
+                    || AcademicScopeService::isUserSubjectInstructor($user, $cls, (int) $sched->subject_id);
+            })->values();
+        }
+
         return Inertia::render('examination/schedules/index', [
             'schedules' => $schedules,
             'exams' => $exams,
@@ -60,6 +83,7 @@ class ExamScheduleController extends Controller
      */
     public function create(Request $request)
     {
+        $this->authorizeAbility($request, ['manage_exam_schedules', 'manage_all_exams']);
         $institutionId = InstitutionContext::getActiveInstitutionId();
         
         $exams = Exam::where('institution_id', $institutionId)->get();
@@ -111,6 +135,7 @@ class ExamScheduleController extends Controller
      */
     public function store(Request $request)
     {
+        $this->authorizeAbility($request, ['manage_exam_schedules', 'manage_all_exams']);
         $validated = $request->validate([
             'exam_id' => 'required|exists:exams,id',
             'schedules' => 'required|array',
@@ -155,8 +180,9 @@ class ExamScheduleController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(ExamSchedule $schedule)
+    public function edit(Request $request, ExamSchedule $schedule)
     {
+        $this->authorizeAbility($request, ['manage_exam_schedules', 'manage_all_exams']);
         $schedule->load(['exam', 'lmsClass', 'subject']);
         
         return Inertia::render('examination/schedules/edit', [
@@ -170,6 +196,7 @@ class ExamScheduleController extends Controller
      */
     public function update(Request $request, ExamSchedule $schedule)
     {
+        $this->authorizeAbility($request, ['manage_exam_schedules', 'manage_all_exams']);
         $validated = $request->validate([
             'exam_date' => 'required|date',
             'start_time' => 'nullable|date_format:H:i',
@@ -188,8 +215,9 @@ class ExamScheduleController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(ExamSchedule $schedule)
+    public function destroy(Request $request, ExamSchedule $schedule)
     {
+        $this->authorizeAbility($request, ['manage_exam_schedules', 'manage_all_exams']);
         // Prevent deletion if marks exist
         $marksCount = ExamMark::where('exam_schedule_id', $schedule->id)->count();
         if ($marksCount > 0) {

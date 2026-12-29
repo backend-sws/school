@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Examination\ExamResultController::bulkPrint
- * @see app/Http/Controllers/Examination/ExamResultController.php:86
+ * @see app/Http/Controllers/Examination/ExamResultController.php:103
  * @route '/examination/exams/{exam}/marksheets/bulk-print'
  */
 export const bulkPrint = (args: { exam: number | { id: number } } | [exam: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ bulkPrint.definition = {
 
 /**
 * @see \App\Http\Controllers\Examination\ExamResultController::bulkPrint
- * @see app/Http/Controllers/Examination/ExamResultController.php:86
+ * @see app/Http/Controllers/Examination/ExamResultController.php:103
  * @route '/examination/exams/{exam}/marksheets/bulk-print'
  */
 bulkPrint.url = (args: { exam: number | { id: number } } | [exam: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ bulkPrint.url = (args: { exam: number | { id: number } } | [exam: number | { id:
 
 /**
 * @see \App\Http\Controllers\Examination\ExamResultController::bulkPrint
- * @see app/Http/Controllers/Examination/ExamResultController.php:86
+ * @see app/Http/Controllers/Examination/ExamResultController.php:103
  * @route '/examination/exams/{exam}/marksheets/bulk-print'
  */
 bulkPrint.post = (args: { exam: number | { id: number } } | [exam: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -59,7 +59,7 @@ bulkPrint.post = (args: { exam: number | { id: number } } | [exam: number | { id
 
     /**
 * @see \App\Http\Controllers\Examination\ExamResultController::bulkPrint
- * @see app/Http/Controllers/Examination/ExamResultController.php:86
+ * @see app/Http/Controllers/Examination/ExamResultController.php:103
  * @route '/examination/exams/{exam}/marksheets/bulk-print'
  */
     const bulkPrintForm = (args: { exam: number | { id: number } } | [exam: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -69,7 +69,7 @@ bulkPrint.post = (args: { exam: number | { id: number } } | [exam: number | { id
 
             /**
 * @see \App\Http\Controllers\Examination\ExamResultController::bulkPrint
- * @see app/Http/Controllers/Examination/ExamResultController.php:86
+ * @see app/Http/Controllers/Examination/ExamResultController.php:103
  * @route '/examination/exams/{exam}/marksheets/bulk-print'
  */
         bulkPrintForm.post = (args: { exam: number | { id: number } } | [exam: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

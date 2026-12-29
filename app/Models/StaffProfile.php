@@ -6,6 +6,7 @@ use App\Traits\BelongsToDefaultInstitution;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class StaffProfile extends Model
 {
@@ -19,9 +20,14 @@ class StaffProfile extends Model
         'category',
         'employee_id',
         'aadhaar_no',
+        'pan_no',
         'designation',
         'gender',
         'dob',
+        'blood_group',
+        'father_spouse_name',
+        'marital_status',
+        'alternate_mobile',
         'joining_date',
         'leaving_date',
         'leaving_reason',
@@ -29,6 +35,18 @@ class StaffProfile extends Model
         'professional_qualification',
         'appointment_type',
         'trained_status',
+        'experience_years',
+        'previous_organization',
+        'emergency_contact_name',
+        'emergency_contact_relation',
+        'emergency_contact_phone',
+        'address',
+        'city',
+        'state',
+        'pincode',
+        'bank_name',
+        'bank_account_no',
+        'bank_ifsc',
         'bio',
         'photo_url',
         'status',
@@ -43,6 +61,7 @@ class StaffProfile extends Model
             'status' => 'integer',
             'category' => 'integer',
             'trained_status' => 'boolean',
+            'experience_years' => 'float',
         ];
     }
 
@@ -56,6 +75,12 @@ class StaffProfile extends Model
     public function institution(): BelongsTo
     {
         return $this->belongsTo(Institution::class);
+    }
+
+    /** Uploaded staff documents */
+    public function documents(): HasMany
+    {
+        return $this->hasMany(StaffDocument::class, 'staff_profile_id');
     }
 
     // ─── Status Helpers ─────────────────────────────────────────────────

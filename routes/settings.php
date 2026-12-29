@@ -106,8 +106,11 @@ Route::middleware('auth')->group(function () {
             Route::get('settings/staff-directory/create', function () {
                 return Inertia::render('settings/staff-directory/create');
             })->name('settings.staff-directory.create');
+            Route::get('settings/staff-directory/{id}', function ($id) {
+                return Inertia::render('settings/staff-directory/show', ['id' => (int) $id]);
+            })->whereNumber('id')->name('settings.staff-directory.show');
             Route::get('settings/staff-directory/{id}/edit', function ($id) {
                 return Inertia::render('settings/staff-directory/create', ['id' => (int) $id]);
-            })->name('settings.staff-directory.edit');
+            })->whereNumber('id')->name('settings.staff-directory.edit');
         });
 });

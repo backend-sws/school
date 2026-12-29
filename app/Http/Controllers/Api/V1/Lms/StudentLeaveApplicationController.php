@@ -7,6 +7,8 @@ use App\Models\AttendanceRecord;
 use App\Models\LmsClass;
 use App\Models\StudentLeaveApplication;
 use App\Models\User;
+use App\Services\AcademicScopeService;
+use App\Support\EffectiveStudentContext;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use Illuminate\Http\JsonResponse;
@@ -20,10 +22,12 @@ class StudentLeaveApplicationController extends BaseController
     public function index(Request $request, LmsClass $lms_class, User $student_user): JsonResponse
     {
         $user = $request->user();
-        $isOwn = $user->id === $student_user->id;
-        $canStaffView = $user->hasAbility('view_lms_classes')
-            || $user->hasAbility('manage_lms_enrollments')
-            || LmsClass::userCanGradeInClass($user, $lms_class->id);
+        $effectiveUser = EffectiveStudentContext::getEffectiveUser($user);
+        $isOwn = (int) $user->id === (int) $student_user->id
+            || ($effectiveUser && (int) $effectiveUser->id === (int) $student_user->id);
+        $canStaffView = $user->isSuperAdmin()
+            || $user->hasAnyAbility(['view_all_lms_classes', 'manage_all_lms_classes', 'manage_lms_enrollments'])
+            || AcademicScopeService::isUserAssignedToClass($user, $lms_class);
 
         if (!$isOwn && !$canStaffView) {
             return $this->forbidden('You do not have permission to view leave applications.');
@@ -45,13 +49,15 @@ class StudentLeaveApplicationController extends BaseController
     public function store(Request $request, LmsClass $lms_class, User $student_user): JsonResponse
     {
         $currentUser = $request->user();
+        $effectiveUser = EffectiveStudentContext::getEffectiveUser($currentUser);
+        $isOwn = (int) $currentUser->id === (int) $student_user->id
+            || ($effectiveUser && (int) $effectiveUser->id === (int) $student_user->id);
 
-        // Check permission (admin, teacher of class, or update_lms_classes)
-        $canManage = $currentUser->hasAbility('update_lms_classes')
-            || $currentUser->hasAbility('create_lms_classes')
-            || $currentUser->hasAbility('mark_attendance')
-            || LmsClass::userCanGradeInClass($currentUser, $lms_class->id)
-            || $currentUser->id === $student_user->id;
+        // Check permission (admin, assigned teacher of class, or own student/parent)
+        $canManage = $isOwn
+            || $currentUser->isSuperAdmin()
+            || $currentUser->hasAnyAbility(['manage_all_lms_classes', 'manage_all_attendance', 'manage_lms_enrollments'])
+            || AcademicScopeService::isUserAssignedToClass($currentUser, $lms_class);
 
         if (!$canManage) {
             return $this->forbidden('You do not have permission to upload student leave applications.');
@@ -108,10 +114,9 @@ class StudentLeaveApplicationController extends BaseController
 
         $institutionId = (int) ($lms_class->institution_id ?? config('ems.default_institution_id', 1));
         $sessionId = (int) ($lms_class->session_id ?? $student_user->studentProfile?->session_id);
-        $isStaff = $currentUser->hasAbility('update_lms_classes')
-            || $currentUser->hasAbility('create_lms_classes')
-            || $currentUser->hasAbility('mark_attendance')
-            || LmsClass::userCanGradeInClass($currentUser, $lms_class->id);
+        $isStaff = $currentUser->isSuperAdmin()
+            || $currentUser->hasAnyAbility(['manage_all_lms_classes', 'manage_all_attendance', 'manage_lms_enrollments'])
+            || AcademicScopeService::isUserAssignedToClass($currentUser, $lms_class);
 
         $status = $isStaff ? ($validated['status'] ?? 'approved') : 'pending';
         $autoMark = $isStaff ? filter_var($validated['auto_marked_attendance'] ?? ($documentCategory === 'leave'), FILTER_VALIDATE_BOOLEAN) : false;
@@ -197,7 +202,12 @@ class StudentLeaveApplicationController extends BaseController
     public function updateStatus(Request $request, StudentLeaveApplication $leave): JsonResponse
     {
         $currentUser = $request->user();
-        if (!$currentUser->hasAbility('mark_attendance') && !$currentUser->hasAbility('update_lms_classes')) {
+        $leaveClass = $leave->lmsClass ?? LmsClass::find($leave->lms_class_id);
+        $canApprove = $currentUser->isSuperAdmin()
+            || $currentUser->hasAnyAbility(['manage_all_attendance', 'manage_all_lms_classes', 'manage_lms_enrollments'])
+            || ($leaveClass && AcademicScopeService::isUserClassTeacher($currentUser, $leaveClass));
+
+        if (!$canApprove) {
             return $this->forbidden('You do not have permission to approve/reject student leaves.');
         }
 
@@ -250,7 +260,12 @@ class StudentLeaveApplicationController extends BaseController
     public function destroy(Request $request, StudentLeaveApplication $leave): JsonResponse
     {
         $currentUser = $request->user();
-        if (!$currentUser->hasAbility('delete_lms_classes') && !$currentUser->hasAbility('update_lms_classes')) {
+        $leaveClass = $leave->lmsClass ?? LmsClass::find($leave->lms_class_id);
+        $canDelete = $currentUser->isSuperAdmin()
+            || $currentUser->hasAnyAbility(['manage_all_attendance', 'manage_all_lms_classes', 'manage_lms_enrollments'])
+            || ($leaveClass && AcademicScopeService::isUserClassTeacher($currentUser, $leaveClass));
+
+        if (!$canDelete) {
             return $this->forbidden('You do not have permission to delete leave applications.');
         }
 

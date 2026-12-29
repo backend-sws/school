@@ -148,11 +148,6 @@ Route::prefix(env('API_VERSION', 'v1'))->name('api.')->group(function () {
         Route::post('r2/upload-url', [\App\Http\Controllers\Api\V1\R2\R2Controller::class, 'uploadUrl']);
         Route::post('r2/upload', [\App\Http\Controllers\Api\V1\R2\R2Controller::class, 'upload']);
 
-        // Student 360 and Lifetime History direct aliases
-        Route::get('students/{student_user}/global-360', [\App\Http\Controllers\Api\V1\Lms\ClassStudentRosterController::class, 'globalStudent360']);
-        Route::get('students/{student_user}/lifetime-history', [\App\Http\Controllers\Api\V1\Lms\ClassStudentRosterController::class, 'lifetimeHistory']);
-
-
         // ─── Redressal Cell (Support Tickets) ─────────────────────
         // Accessible by any user with redressal_cell permissions (Admins & Students)
         Route::middleware(config('route_permissions.middleware.redressal_cell'))->group(function () {
@@ -225,24 +220,33 @@ Route::prefix(env('API_VERSION', 'v1'))->name('api.')->group(function () {
                 Route::get('{importLogId}/status', [\App\Http\Controllers\Api\V1\Organization\BulkImportController::class, 'status']);
             });
 
-            // ─── Academic Setup ────────────────────────────────────────
+            // ─── Academic Setup (Create / Edit / Delete / Toggle) ──────
             Route::middleware(config('route_permissions.middleware.academic_setup'))->group(function () {
                 Route::patch('departments/{id}/toggle-status', [\App\Http\Controllers\Api\V1\Organization\DepartmentController::class, 'toggleStatus']);
-                Route::apiResource('departments', \App\Http\Controllers\Api\V1\Organization\DepartmentController::class);
-                Route::get('sessions/current', [\App\Http\Controllers\Api\V1\Organization\SessionController::class, 'current']);
+                Route::apiResource('departments', \App\Http\Controllers\Api\V1\Organization\DepartmentController::class)->except(['index', 'show']);
                 Route::get('sessions/suggested-years', [\App\Http\Controllers\Api\V1\Organization\SessionController::class, 'suggestedYears']);
                 Route::patch('sessions/{id}/toggle-status', [\App\Http\Controllers\Api\V1\Organization\SessionController::class, 'toggleStatus']);
-                Route::apiResource('sessions', \App\Http\Controllers\Api\V1\Organization\SessionController::class);
+                Route::apiResource('sessions', \App\Http\Controllers\Api\V1\Organization\SessionController::class)->except(['index', 'show']);
                 Route::patch('main-streams/{id}/toggle-status', [\App\Http\Controllers\Api\V1\Organization\MainStreamController::class, 'toggleStatus']);
-                Route::apiResource('main-streams', \App\Http\Controllers\Api\V1\Organization\MainStreamController::class);
+                Route::apiResource('main-streams', \App\Http\Controllers\Api\V1\Organization\MainStreamController::class)->except(['index', 'show']);
                 Route::patch('streams/{id}/toggle-status', [\App\Http\Controllers\Api\V1\Organization\StreamController::class, 'toggleStatus']);
-                Route::apiResource('streams', \App\Http\Controllers\Api\V1\Organization\StreamController::class);
+                Route::apiResource('streams', \App\Http\Controllers\Api\V1\Organization\StreamController::class)->except(['index', 'show']);
                 Route::patch('subjects/{id}/toggle-status', [\App\Http\Controllers\Api\V1\Organization\SubjectController::class, 'toggleStatus']);
-                Route::apiResource('subjects', \App\Http\Controllers\Api\V1\Organization\SubjectController::class);
-                Route::apiResource('subject-categories', \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::class);
+                Route::apiResource('subjects', \App\Http\Controllers\Api\V1\Organization\SubjectController::class)->except(['index', 'show']);
+                Route::apiResource('subject-categories', \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::class)->except(['index', 'show']);
                 Route::apiResource('subject-category-mappings', \App\Http\Controllers\Api\V1\Organization\SubjectCategoryMappingController::class);
-                Route::apiResource('subject-groups', \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::class);
+                Route::apiResource('subject-groups', \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::class)->except(['index', 'show']);
             });
+
+            // Read-only Academic Reference endpoints (shared by Teachers/LMS/Attendance/Exams/Fee Hub)
+            Route::get('sessions/current', [\App\Http\Controllers\Api\V1\Organization\SessionController::class, 'current']);
+            Route::apiResource('sessions', \App\Http\Controllers\Api\V1\Organization\SessionController::class)->only(['index', 'show']);
+            Route::apiResource('departments', \App\Http\Controllers\Api\V1\Organization\DepartmentController::class)->only(['index', 'show']);
+            Route::apiResource('main-streams', \App\Http\Controllers\Api\V1\Organization\MainStreamController::class)->only(['index', 'show']);
+            Route::apiResource('streams', \App\Http\Controllers\Api\V1\Organization\StreamController::class)->only(['index', 'show']);
+            Route::apiResource('subjects', \App\Http\Controllers\Api\V1\Organization\SubjectController::class)->only(['index', 'show']);
+            Route::apiResource('subject-categories', \App\Http\Controllers\Api\V1\Organization\SubjectCategoryController::class)->only(['index', 'show']);
+            Route::apiResource('subject-groups', \App\Http\Controllers\Api\V1\Organization\SubjectGroupController::class)->only(['index', 'show']);
 
             // ─── Office Registry (Students & Staff) ───────────────────
             Route::middleware(config('route_permissions.middleware.office_registry'))->group(function () {
@@ -326,8 +330,9 @@ Route::prefix(env('API_VERSION', 'v1'))->name('api.')->group(function () {
                 });
             });
 
-            // Fee receipt download (authorized for staff or payment owner)
+            // Fee receipt download (authorized for staff or payment owner / family)
             Route::get('fees/ledger/download-receipt/{payment}', [\App\Http\Controllers\Api\V1\Fees\StudentLedgerController::class, 'downloadReceipt']);
+            Route::get('fees/ledger/family/receipt/{payment}', [\App\Http\Controllers\Api\V1\Fees\StudentLedgerController::class, 'downloadFamilyReceipt']);
 
             // ─── Accounts Room ─────────────────────────────────────────
             Route::middleware(config('route_permissions.middleware.accounts_room'))->group(function () {
@@ -340,6 +345,9 @@ Route::prefix(env('API_VERSION', 'v1'))->name('api.')->group(function () {
 
                 // Monthly Ledger & Student Ledger Matrix
                 Route::get('fees/ledger/monthly', [\App\Http\Controllers\Api\V1\Fees\MonthlyLedgerController::class, 'index']);
+                Route::get('fees/ledger/families', [\App\Http\Controllers\Api\V1\Fees\StudentLedgerController::class, 'searchFamilies']);
+                Route::get('fees/ledger/family/{studentId}', [\App\Http\Controllers\Api\V1\Fees\StudentLedgerController::class, 'getFamilyLedger']);
+                Route::post('fees/ledger/family/collect', [\App\Http\Controllers\Api\V1\Fees\StudentLedgerController::class, 'collectFamily']);
                 Route::get('fees/ledger/student/{studentId}/export', [\App\Http\Controllers\Api\V1\Fees\StudentLedgerController::class, 'exportExcel']);
                 Route::get('fees/ledger/student/{studentId}', [\App\Http\Controllers\Api\V1\Fees\StudentLedgerController::class, 'getMatrix']);
                 Route::post('fees/ledger/collect', [\App\Http\Controllers\Api\V1\Fees\StudentLedgerController::class, 'collect']);
@@ -632,8 +640,8 @@ Route::prefix(env('API_VERSION', 'v1'))->name('api.')->group(function () {
 
         }); // end admin middleware group
 
-        // ─── LMS (admin + student portal: view_lms_classes or view_my_lms_classes + enrollment) ───
-        Route::middleware(config('route_permissions.middleware.lms'))->prefix('lms')->group(function () {
+        // ─── LMS (admin/staff LMS + student/parent read-only portal access, enforced per controller) ───
+        Route::middleware(config('route_permissions.middleware.lms_api'))->prefix('lms')->group(function () {
             Route::apiResource('courses', \App\Http\Controllers\Api\V1\Lms\LmsCourseController::class)->parameters(['courses' => 'lms_course']);
             Route::get('streams', [\App\Http\Controllers\Api\V1\Lms\LmsClassController::class, 'lmsStreams']);
             Route::post('classes/find-or-create-for-stream', [\App\Http\Controllers\Api\V1\Lms\LmsClassController::class, 'findOrCreateForStream']);
@@ -736,11 +744,13 @@ Route::prefix(env('API_VERSION', 'v1'))->name('api.')->group(function () {
 
         // ─── Communications & Alerts ─────────────────────────────
         Route::prefix('communications')->group(function () {
-            // SMS
-            Route::get('sms-logs', [\App\Http\Controllers\Api\V1\Communications\CommunicationsController::class, 'smsLogs']);
-            Route::post('sms/send', [\App\Http\Controllers\Api\V1\Communications\CommunicationsController::class, 'sendSms']);
-            Route::get('sms/stats', [\App\Http\Controllers\Api\V1\Communications\CommunicationsController::class, 'smsStats']);
-            // WhatsApp
+            // SMS & Alerts (admin/staff only — permission enforced by middleware + controller)
+            Route::middleware(config('route_permissions.middleware.admin'))->group(function () {
+                Route::get('sms-logs', [\App\Http\Controllers\Api\V1\Communications\CommunicationsController::class, 'smsLogs']);
+                Route::post('sms/send', [\App\Http\Controllers\Api\V1\Communications\CommunicationsController::class, 'sendSms']);
+                Route::get('sms/stats', [\App\Http\Controllers\Api\V1\Communications\CommunicationsController::class, 'smsStats']);
+            });
+            // Account Linking & Guardian Active Student (all authenticated portal users)
             Route::get('same-email-accounts', [\App\Http\Controllers\Api\V1\Guardian\GuardianController::class, 'sameEmailAccounts']);
             Route::post('link-account', [\App\Http\Controllers\Api\V1\Guardian\GuardianController::class, 'linkAccount']);
             Route::post('verify-link-account', [\App\Http\Controllers\Api\V1\Guardian\GuardianController::class, 'verifyLinkAccount']);
@@ -755,7 +765,7 @@ Route::prefix(env('API_VERSION', 'v1'))->name('api.')->group(function () {
             Route::post('logout', [\App\Http\Controllers\Api\V1\Auth\StudentAuthController::class, 'logout']);
         });
 
-        Route::prefix('student')->group(function () {
+        Route::middleware(config('route_permissions.middleware.portal'))->prefix('student')->group(function () {
             // Route::get('/dashboard-stats', [\App\Http\Controllers\Api\V1\StudentDashboard\StudentDashboardController::class, 'dashboardStats']);
             Route::get('profile', [\App\Http\Controllers\Api\V1\StudentDashboard\StudentProfileController::class, 'getProfile']);
 
@@ -779,6 +789,9 @@ Route::prefix(env('API_VERSION', 'v1'))->name('api.')->group(function () {
             Route::get('transactions', [\App\Http\Controllers\Api\V1\StudentDashboard\StudentTransactionController::class, 'index']);
             Route::get('financial-ledger', [\App\Http\Controllers\Api\V1\StudentDashboard\StudentFinancialLedgerController::class, 'index']);
             Route::get('financial-ledger/receipt/{payment}', [\App\Http\Controllers\Api\V1\StudentDashboard\StudentFinancialLedgerController::class, 'downloadReceipt']);
+            Route::get('family-ledger', [\App\Http\Controllers\Api\V1\StudentDashboard\StudentFinancialLedgerController::class, 'familyLedger']);
+            Route::post('family-ledger/create-order', [\App\Http\Controllers\Api\V1\StudentDashboard\StudentFinancialLedgerController::class, 'createFamilyOrder']);
+            Route::post('family-ledger/verify-payment', [\App\Http\Controllers\Api\V1\StudentDashboard\StudentFinancialLedgerController::class, 'verifyFamilyPayment']);
 
             //Notices
             Route::get('notices', [\App\Http\Controllers\Api\V1\StudentDashboard\StudentNoticeController::class, 'index']);

@@ -32,9 +32,11 @@ interface ClassItem {
 interface StudentItem {
   id: number;
   user_id: number;
+  student_id?: string;
   name: string;
   father_name: string;
   mother_name: string;
+  dob?: string;
   roll_no: string;
   reg_no: string;
   admission_no: string;

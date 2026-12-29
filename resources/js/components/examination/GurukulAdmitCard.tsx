@@ -28,9 +28,11 @@ export interface GurukulAdmitCardProps {
     admit_card_instructions?: string | null;
   };
   student?: {
+    student_id?: string;
     name?: string;
     father_name?: string;
     mother_name?: string;
+    dob?: string;
     roll_no?: string;
     reg_no?: string;
     admission_no?: string;
@@ -93,11 +95,12 @@ export function GurukulAdmitCard({
 
   const studentName = stud.name || "—";
   const fatherName = stud.father_name || "—";
-  const motherName = stud.mother_name && stud.mother_name !== "—" ? stud.mother_name : "";
+  const motherName = stud.mother_name || "—";
+  const dob = stud.dob || "—";
+  const studentId = stud.student_id || stud.admission_no || stud.reg_no || "—";
   const className = stud.class_name || "—";
   const sectionName = stud.section || "—";
   const rollNo = stud.roll_no || "—";
-  const regAdmNo = stud.reg_no || stud.admission_no || "—";
 
   // Parse instructions from settings or fallback to defaults
   const customLines = (inst.admit_card_instructions || "")
@@ -220,6 +223,21 @@ export function GurukulAdmitCard({
 
               <div className="grid grid-cols-12">
                 <div className="col-span-3 bg-slate-100 font-bold px-2.5 py-1.5 border-r border-slate-300 uppercase text-[10.5px] text-slate-700">
+                  Student ID
+                </div>
+                <div className="col-span-4 px-2.5 py-1.5 font-bold border-r border-slate-300 uppercase text-[11px]">
+                  {studentId}
+                </div>
+                <div className="col-span-2 bg-slate-100 font-bold px-2 py-1.5 border-r border-slate-300 uppercase text-[10.5px] text-slate-700">
+                  DOB
+                </div>
+                <div className="col-span-3 px-2.5 py-1.5 font-bold uppercase text-[11px]">
+                  {dob}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-12">
+                <div className="col-span-3 bg-slate-100 font-bold px-2.5 py-1.5 border-r border-slate-300 uppercase text-[10.5px] text-slate-700">
                   Class &amp; Sec
                 </div>
                 <div className="col-span-4 px-2.5 py-1.5 font-bold border-r border-slate-300 uppercase text-[11px]">
@@ -235,15 +253,6 @@ export function GurukulAdmitCard({
 
               <div className="grid grid-cols-12">
                 <div className="col-span-3 bg-slate-100 font-bold px-2.5 py-1.5 border-r border-slate-300 uppercase text-[10.5px] text-slate-700">
-                  Reg / Adm No.
-                </div>
-                <div className="col-span-9 px-2.5 py-1.5 font-bold uppercase text-[11px]">
-                  {regAdmNo}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-12">
-                <div className="col-span-3 bg-slate-100 font-bold px-2.5 py-1.5 border-r border-slate-300 uppercase text-[10.5px] text-slate-700">
                   Father&apos;s Name
                 </div>
                 <div className="col-span-9 px-2.5 py-1.5 font-bold uppercase text-[11px]">
@@ -251,16 +260,14 @@ export function GurukulAdmitCard({
                 </div>
               </div>
 
-              {motherName && (
-                <div className="grid grid-cols-12">
-                  <div className="col-span-3 bg-slate-100 font-bold px-2.5 py-1.5 border-r border-slate-300 uppercase text-[10.5px] text-slate-700">
-                    Mother&apos;s Name
-                  </div>
-                  <div className="col-span-9 px-2.5 py-1.5 font-bold uppercase text-[11px]">
-                    {motherName}
-                  </div>
+              <div className="grid grid-cols-12">
+                <div className="col-span-3 bg-slate-100 font-bold px-2.5 py-1.5 border-r border-slate-300 uppercase text-[10.5px] text-slate-700">
+                  Mother&apos;s Name
                 </div>
-              )}
+                <div className="col-span-9 px-2.5 py-1.5 font-bold uppercase text-[11px]">
+                  {motherName}
+                </div>
+              </div>
             </div>
 
             {/* Passport Photo Box */}

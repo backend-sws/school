@@ -198,7 +198,6 @@ return [
     ['key' => 'delete_faculty', 'name' => 'Delete Faculty', 'module' => 'office_registry', 'scope_types' => $ALL],
     ['key' => 'view_staff_links', 'name' => 'View Staff Links', 'module' => 'office_registry', 'scope_types' => $ALL],
     ['key' => 'update_staff_links', 'name' => 'Update Staff Links', 'module' => 'office_registry', 'scope_types' => $ALL],
-    ['key' => 'view_notices', 'name' => 'View Notices', 'module' => 'info_pr_hub', 'scope_types' => $ALL],
 
     // ── Information & PR Hub ──────────────────────────────────────
     ['key' => 'view_notices', 'name' => 'View Notices', 'module' => 'info_pr_hub', 'scope_types' => $ALL],
@@ -273,7 +272,6 @@ return [
     ['key' => 'field_subject_name',           'name' => 'Subject – Name Field',        'module' => 'academic_setup', 'scope_types' => $ALL],
     ['key' => 'field_subject_code',           'name' => 'Subject – Code Field',        'module' => 'academic_setup', 'scope_types' => $ALL],
     ['key' => 'field_subject_stream_id',      'name' => 'Subject – Stream Field',      'module' => 'academic_setup', 'scope_types' => $ALL],
-    ['key' => 'field_subject_is_practical',   'name' => 'Subject – Is Practical Field', 'module' => 'academic_setup', 'scope_types' => $ALL],
     ['key' => 'field_subject_is_practical',   'name' => 'Subject – Is Practical Field', 'module' => 'academic_setup', 'scope_types' => $ALL],
     ['key' => 'view_subject_categories', 'name' => 'View Subject Categories', 'module' => 'academic_setup', 'scope_types' => $ALL],
     ['key' => 'create_subject_categories', 'name' => 'Create Subject Categories', 'module' => 'academic_setup', 'scope_types' => $ALL],
@@ -426,8 +424,10 @@ return [
     ['key' => 'view_library_reports', 'name' => 'View Library Reports (overdue, etc.)', 'module' => 'library', 'scope_types' => $ALL],
 
     // ── Attendance ──────────────────────────────────────────────────────────
-    ['key' => 'view_attendance', 'name' => 'View Attendance Records and Reports', 'module' => 'attendance', 'scope_types' => $ALL],
-    ['key' => 'mark_attendance', 'name' => 'Mark Daily Attendance for a Class', 'module' => 'attendance', 'scope_types' => $ALL],
+    ['key' => 'view_attendance', 'name' => 'View Assigned Classes Attendance & Reports', 'module' => 'attendance', 'scope_types' => $ALL],
+    ['key' => 'view_all_attendance', 'name' => 'View All Classes Attendance (Institution-Wide)', 'module' => 'attendance', 'scope_types' => $ALL],
+    ['key' => 'mark_attendance', 'name' => 'Mark Daily Attendance for Assigned Classes', 'module' => 'attendance', 'scope_types' => $ALL],
+    ['key' => 'manage_all_attendance', 'name' => 'Manage All Classes Attendance (Institution-Wide)', 'module' => 'attendance', 'scope_types' => $ALL],
     ['key' => 'update_attendance', 'name' => 'Edit or Correct Past Attendance', 'module' => 'attendance', 'scope_types' => $ALL],
     ['key' => 'delete_attendance', 'name' => 'Delete Attendance Records', 'module' => 'attendance', 'scope_types' => $ALL],
     ['key' => 'view_attendance_reports', 'name' => 'View Attendance Reports and Summaries', 'module' => 'attendance', 'scope_types' => $ALL],
@@ -439,9 +439,11 @@ return [
     ['key' => 'delete_lms_courses', 'name' => 'Delete LMS Courses', 'module' => 'lms', 'scope_types' => $ALL],
     ['key' => 'view_lms_allocations', 'name' => 'View Class–Subject Allocations', 'module' => 'lms', 'scope_types' => $ALL],
     ['key' => 'manage_lms_allocations', 'name' => 'Manage Allocations', 'module' => 'lms', 'scope_types' => $ALL],
-    ['key' => 'view_lms_classes', 'name' => 'View LMS Classes', 'module' => 'lms', 'scope_types' => $ALL],
+    ['key' => 'view_lms_classes', 'name' => 'View Assigned LMS Classes', 'module' => 'lms', 'scope_types' => $ALL],
+    ['key' => 'view_all_lms_classes', 'name' => 'View All LMS Classes (Institution-Wide)', 'module' => 'lms', 'scope_types' => $ALL],
     ['key' => 'create_lms_classes', 'name' => 'Create LMS Classes', 'module' => 'lms', 'scope_types' => $ALL],
-    ['key' => 'update_lms_classes', 'name' => 'Update LMS Classes', 'module' => 'lms', 'scope_types' => $ALL],
+    ['key' => 'update_lms_classes', 'name' => 'Update Assigned LMS Classes', 'module' => 'lms', 'scope_types' => $ALL],
+    ['key' => 'manage_all_lms_classes', 'name' => 'Manage All LMS Classes (Institution-Wide)', 'module' => 'lms', 'scope_types' => $ALL],
     ['key' => 'delete_lms_classes', 'name' => 'Delete LMS Classes', 'module' => 'lms', 'scope_types' => $ALL],
     ['key' => 'manage_lms_enrollments', 'name' => 'Manage Class Enrollments', 'module' => 'lms', 'scope_types' => $ALL],
     ['key' => 'assign_lms_subject_teachers', 'name' => 'Assign Subject Teachers', 'module' => 'lms', 'scope_types' => $ALL],
@@ -488,13 +490,17 @@ return [
 
 
     // ── Examination ────────────────────────────────────────────
-    ['key' => 'view_exams', 'name' => 'View Exams', 'module' => 'examination', 'scope_types' => $ALL],
+    ['key' => 'view_exams', 'name' => 'View Exams (Assigned Classes)', 'module' => 'examination', 'scope_types' => $ALL],
+    ['key' => 'view_all_exams', 'name' => 'View All Exams & Schedules (Institution-Wide)', 'module' => 'examination', 'scope_types' => $ALL],
     ['key' => 'create_exams', 'name' => 'Create Exams', 'module' => 'examination', 'scope_types' => $ALL],
     ['key' => 'update_exams', 'name' => 'Update Exams', 'module' => 'examination', 'scope_types' => $ALL],
     ['key' => 'delete_exams', 'name' => 'Delete Exams', 'module' => 'examination', 'scope_types' => $ALL],
+    ['key' => 'manage_all_exams', 'name' => 'Manage All Exams & Results (Institution-Wide)', 'module' => 'examination', 'scope_types' => $ALL],
     ['key' => 'manage_exam_schedules', 'name' => 'Manage Exam Schedules', 'module' => 'examination', 'scope_types' => $ALL],
-    ['key' => 'enter_marks', 'name' => 'Enter Exam Marks', 'module' => 'examination', 'scope_types' => $ALL],
-    ['key' => 'view_marks', 'name' => 'View Exam Marks', 'module' => 'examination', 'scope_types' => $ALL],
+    ['key' => 'enter_marks', 'name' => 'Enter Exam Marks (Assigned Classes/Subjects)', 'module' => 'examination', 'scope_types' => $ALL],
+    ['key' => 'enter_all_marks', 'name' => 'Enter Exam Marks (All Classes Institution-Wide)', 'module' => 'examination', 'scope_types' => $ALL],
+    ['key' => 'view_marks', 'name' => 'View Exam Marks (Assigned Classes)', 'module' => 'examination', 'scope_types' => $ALL],
+    ['key' => 'view_all_marks', 'name' => 'View Exam Marks & Broadsheets (All Classes)', 'module' => 'examination', 'scope_types' => $ALL],
     ['key' => 'publish_results', 'name' => 'Publish Exam Results', 'module' => 'examination', 'scope_types' => $ALL],
     ['key' => 'manage_grading_scales', 'name' => 'Manage Grading Scales', 'module' => 'examination', 'scope_types' => $ALL],
     ['key' => 'view_marksheets', 'name' => 'View Marksheets', 'module' => 'examination', 'scope_types' => $ALL],

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::index
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:13
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:19
  * @route '/api/v1/doubts'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::index
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:13
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:19
  * @route '/api/v1/doubts'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::index
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:13
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:19
  * @route '/api/v1/doubts'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::index
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:13
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:19
  * @route '/api/v1/doubts'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::index
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:13
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:19
  * @route '/api/v1/doubts'
  */
     const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -54,7 +54,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::index
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:13
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:19
  * @route '/api/v1/doubts'
  */
         indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -63,7 +63,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::index
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:13
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:19
  * @route '/api/v1/doubts'
  */
         indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -79,7 +79,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::store
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:41
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:47
  * @route '/api/v1/doubts'
  */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -94,7 +94,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::store
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:41
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:47
  * @route '/api/v1/doubts'
  */
 store.url = (options?: RouteQueryOptions) => {
@@ -103,7 +103,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::store
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:41
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:47
  * @route '/api/v1/doubts'
  */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -113,7 +113,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::store
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:41
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:47
  * @route '/api/v1/doubts'
  */
     const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -123,7 +123,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::store
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:41
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:47
  * @route '/api/v1/doubts'
  */
         storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -134,7 +134,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::show
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:60
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:66
  * @route '/api/v1/doubts/{id}'
  */
 export const show = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -149,7 +149,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::show
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:60
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:66
  * @route '/api/v1/doubts/{id}'
  */
 show.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -177,7 +177,7 @@ show.url = (args: { id: string | number } | [id: string | number ] | string | nu
 
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::show
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:60
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:66
  * @route '/api/v1/doubts/{id}'
  */
 show.get = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -186,7 +186,7 @@ show.get = (args: { id: string | number } | [id: string | number ] | string | nu
 })
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::show
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:60
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:66
  * @route '/api/v1/doubts/{id}'
  */
 show.head = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -196,7 +196,7 @@ show.head = (args: { id: string | number } | [id: string | number ] | string | n
 
     /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::show
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:60
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:66
  * @route '/api/v1/doubts/{id}'
  */
     const showForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -206,7 +206,7 @@ show.head = (args: { id: string | number } | [id: string | number ] | string | n
 
             /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::show
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:60
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:66
  * @route '/api/v1/doubts/{id}'
  */
         showForm.get = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -215,7 +215,7 @@ show.head = (args: { id: string | number } | [id: string | number ] | string | n
         })
             /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::show
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:60
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:66
  * @route '/api/v1/doubts/{id}'
  */
         showForm.head = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -231,7 +231,7 @@ show.head = (args: { id: string | number } | [id: string | number ] | string | n
     show.form = showForm
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::update
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:69
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:75
  * @route '/api/v1/doubts/{id}'
  */
 export const update = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -246,7 +246,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::update
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:69
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:75
  * @route '/api/v1/doubts/{id}'
  */
 update.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -274,7 +274,7 @@ update.url = (args: { id: string | number } | [id: string | number ] | string | 
 
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::update
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:69
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:75
  * @route '/api/v1/doubts/{id}'
  */
 update.put = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -284,7 +284,7 @@ update.put = (args: { id: string | number } | [id: string | number ] | string | 
 
     /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::update
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:69
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:75
  * @route '/api/v1/doubts/{id}'
  */
     const updateForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -299,7 +299,7 @@ update.put = (args: { id: string | number } | [id: string | number ] | string | 
 
             /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::update
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:69
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:75
  * @route '/api/v1/doubts/{id}'
  */
         updateForm.put = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -315,7 +315,7 @@ update.put = (args: { id: string | number } | [id: string | number ] | string | 
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::destroy
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:85
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:96
  * @route '/api/v1/doubts/{id}'
  */
 export const destroy = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -330,7 +330,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::destroy
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:85
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:96
  * @route '/api/v1/doubts/{id}'
  */
 destroy.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -358,7 +358,7 @@ destroy.url = (args: { id: string | number } | [id: string | number ] | string |
 
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::destroy
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:85
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:96
  * @route '/api/v1/doubts/{id}'
  */
 destroy.delete = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -368,7 +368,7 @@ destroy.delete = (args: { id: string | number } | [id: string | number ] | strin
 
     /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::destroy
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:85
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:96
  * @route '/api/v1/doubts/{id}'
  */
     const destroyForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -383,7 +383,7 @@ destroy.delete = (args: { id: string | number } | [id: string | number ] | strin
 
             /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::destroy
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:85
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:96
  * @route '/api/v1/doubts/{id}'
  */
         destroyForm.delete = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -399,7 +399,7 @@ destroy.delete = (args: { id: string | number } | [id: string | number ] | strin
     destroy.form = destroyForm
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::storeReply
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:98
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:114
  * @route '/api/v1/doubts/{id}/replies'
  */
 export const storeReply = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -414,7 +414,7 @@ storeReply.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::storeReply
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:98
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:114
  * @route '/api/v1/doubts/{id}/replies'
  */
 storeReply.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -442,7 +442,7 @@ storeReply.url = (args: { id: string | number } | [id: string | number ] | strin
 
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::storeReply
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:98
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:114
  * @route '/api/v1/doubts/{id}/replies'
  */
 storeReply.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -452,7 +452,7 @@ storeReply.post = (args: { id: string | number } | [id: string | number ] | stri
 
     /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::storeReply
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:98
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:114
  * @route '/api/v1/doubts/{id}/replies'
  */
     const storeReplyForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -462,7 +462,7 @@ storeReply.post = (args: { id: string | number } | [id: string | number ] | stri
 
             /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::storeReply
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:98
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:114
  * @route '/api/v1/doubts/{id}/replies'
  */
         storeReplyForm.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -473,7 +473,7 @@ storeReply.post = (args: { id: string | number } | [id: string | number ] | stri
     storeReply.form = storeReplyForm
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::acceptReply
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:122
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:138
  * @route '/api/v1/doubts/{id}/replies/{replyId}/accept'
  */
 export const acceptReply = (args: { id: string | number, replyId: string | number } | [id: string | number, replyId: string | number ], options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -488,7 +488,7 @@ acceptReply.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::acceptReply
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:122
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:138
  * @route '/api/v1/doubts/{id}/replies/{replyId}/accept'
  */
 acceptReply.url = (args: { id: string | number, replyId: string | number } | [id: string | number, replyId: string | number ], options?: RouteQueryOptions) => {
@@ -514,7 +514,7 @@ acceptReply.url = (args: { id: string | number, replyId: string | number } | [id
 
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::acceptReply
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:122
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:138
  * @route '/api/v1/doubts/{id}/replies/{replyId}/accept'
  */
 acceptReply.patch = (args: { id: string | number, replyId: string | number } | [id: string | number, replyId: string | number ], options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -524,7 +524,7 @@ acceptReply.patch = (args: { id: string | number, replyId: string | number } | [
 
     /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::acceptReply
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:122
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:138
  * @route '/api/v1/doubts/{id}/replies/{replyId}/accept'
  */
     const acceptReplyForm = (args: { id: string | number, replyId: string | number } | [id: string | number, replyId: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -539,7 +539,7 @@ acceptReply.patch = (args: { id: string | number, replyId: string | number } | [
 
             /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::acceptReply
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:122
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:138
  * @route '/api/v1/doubts/{id}/replies/{replyId}/accept'
  */
         acceptReplyForm.patch = (args: { id: string | number, replyId: string | number } | [id: string | number, replyId: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -555,7 +555,7 @@ acceptReply.patch = (args: { id: string | number, replyId: string | number } | [
     acceptReply.form = acceptReplyForm
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::resolveThread
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:133
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:154
  * @route '/api/v1/doubts/{id}/resolve'
  */
 export const resolveThread = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -570,7 +570,7 @@ resolveThread.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::resolveThread
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:133
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:154
  * @route '/api/v1/doubts/{id}/resolve'
  */
 resolveThread.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -598,7 +598,7 @@ resolveThread.url = (args: { id: string | number } | [id: string | number ] | st
 
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::resolveThread
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:133
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:154
  * @route '/api/v1/doubts/{id}/resolve'
  */
 resolveThread.patch = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -608,7 +608,7 @@ resolveThread.patch = (args: { id: string | number } | [id: string | number ] | 
 
     /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::resolveThread
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:133
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:154
  * @route '/api/v1/doubts/{id}/resolve'
  */
     const resolveThreadForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -623,7 +623,7 @@ resolveThread.patch = (args: { id: string | number } | [id: string | number ] | 
 
             /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::resolveThread
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:133
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:154
  * @route '/api/v1/doubts/{id}/resolve'
  */
         resolveThreadForm.patch = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -639,7 +639,7 @@ resolveThread.patch = (args: { id: string | number } | [id: string | number ] | 
     resolveThread.form = resolveThreadForm
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::upvoteThread
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:143
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:169
  * @route '/api/v1/doubts/{id}/upvote'
  */
 export const upvoteThread = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -654,7 +654,7 @@ upvoteThread.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::upvoteThread
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:143
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:169
  * @route '/api/v1/doubts/{id}/upvote'
  */
 upvoteThread.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -682,7 +682,7 @@ upvoteThread.url = (args: { id: string | number } | [id: string | number ] | str
 
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::upvoteThread
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:143
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:169
  * @route '/api/v1/doubts/{id}/upvote'
  */
 upvoteThread.patch = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -692,7 +692,7 @@ upvoteThread.patch = (args: { id: string | number } | [id: string | number ] | s
 
     /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::upvoteThread
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:143
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:169
  * @route '/api/v1/doubts/{id}/upvote'
  */
     const upvoteThreadForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -707,7 +707,7 @@ upvoteThread.patch = (args: { id: string | number } | [id: string | number ] | s
 
             /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::upvoteThread
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:143
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:169
  * @route '/api/v1/doubts/{id}/upvote'
  */
         upvoteThreadForm.patch = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -723,7 +723,7 @@ upvoteThread.patch = (args: { id: string | number } | [id: string | number ] | s
     upvoteThread.form = upvoteThreadForm
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::upvoteReply
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:153
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:179
  * @route '/api/v1/doubts/{id}/replies/{replyId}/upvote'
  */
 export const upvoteReply = (args: { id: string | number, replyId: string | number } | [id: string | number, replyId: string | number ], options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -738,7 +738,7 @@ upvoteReply.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::upvoteReply
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:153
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:179
  * @route '/api/v1/doubts/{id}/replies/{replyId}/upvote'
  */
 upvoteReply.url = (args: { id: string | number, replyId: string | number } | [id: string | number, replyId: string | number ], options?: RouteQueryOptions) => {
@@ -764,7 +764,7 @@ upvoteReply.url = (args: { id: string | number, replyId: string | number } | [id
 
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::upvoteReply
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:153
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:179
  * @route '/api/v1/doubts/{id}/replies/{replyId}/upvote'
  */
 upvoteReply.patch = (args: { id: string | number, replyId: string | number } | [id: string | number, replyId: string | number ], options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -774,7 +774,7 @@ upvoteReply.patch = (args: { id: string | number, replyId: string | number } | [
 
     /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::upvoteReply
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:153
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:179
  * @route '/api/v1/doubts/{id}/replies/{replyId}/upvote'
  */
     const upvoteReplyForm = (args: { id: string | number, replyId: string | number } | [id: string | number, replyId: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -789,7 +789,7 @@ upvoteReply.patch = (args: { id: string | number, replyId: string | number } | [
 
             /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::upvoteReply
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:153
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:179
  * @route '/api/v1/doubts/{id}/replies/{replyId}/upvote'
  */
         upvoteReplyForm.patch = (args: { id: string | number, replyId: string | number } | [id: string | number, replyId: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -805,7 +805,7 @@ upvoteReply.patch = (args: { id: string | number, replyId: string | number } | [
     upvoteReply.form = upvoteReplyForm
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::togglePin
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:164
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:190
  * @route '/api/v1/doubts/{id}/pin'
  */
 export const togglePin = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -820,7 +820,7 @@ togglePin.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::togglePin
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:164
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:190
  * @route '/api/v1/doubts/{id}/pin'
  */
 togglePin.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -848,7 +848,7 @@ togglePin.url = (args: { id: string | number } | [id: string | number ] | string
 
 /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::togglePin
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:164
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:190
  * @route '/api/v1/doubts/{id}/pin'
  */
 togglePin.patch = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -858,7 +858,7 @@ togglePin.patch = (args: { id: string | number } | [id: string | number ] | stri
 
     /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::togglePin
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:164
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:190
  * @route '/api/v1/doubts/{id}/pin'
  */
     const togglePinForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -873,7 +873,7 @@ togglePin.patch = (args: { id: string | number } | [id: string | number ] | stri
 
             /**
 * @see \App\Http\Controllers\Api\V1\DoubtForum\DoubtForumController::togglePin
- * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:164
+ * @see app/Http/Controllers/Api/V1/DoubtForum/DoubtForumController.php:190
  * @route '/api/v1/doubts/{id}/pin'
  */
         togglePinForm.patch = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

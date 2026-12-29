@@ -10,6 +10,7 @@ use App\Notifications\ClassUpdatedNotification;
 use App\Traits\DispatchesRealtimeNotifications;
 use App\Models\Stream;
 use App\Models\Subject;
+use App\Services\AcademicScopeService;
 use App\Support\EffectiveStudentContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -33,6 +34,8 @@ class LmsClassController extends BaseController
                 'classTeacher:id,name,email',
             ])
             ->withCount('enrollments');
+
+        AcademicScopeService::scopeClassesForUser($query, $request->user(), ['view_all_lms_classes', 'manage_all_lms_classes']);
 
         if ($request->filled('search')) {
             $search = '%' . strtolower($request->search) . '%';
@@ -306,6 +309,16 @@ class LmsClassController extends BaseController
             $q->where('stream_id', $streamId);
         }
 
+        $user = $request->user();
+        $canViewAllSubjects = $user->isSuperAdmin()
+            || $user->hasAnyAbility(['view_all_lms_classes', 'manage_all_lms_classes'])
+            || $user->hasAnyAbility(['view_my_lms_classes', 'student_portal_classes'])
+            || AcademicScopeService::isUserClassTeacher($user, $lms_class);
+
+        if (!$canViewAllSubjects) {
+            $q->where('instructor_id', $user->id);
+        }
+
         $allocations = $q->with(['subject:id,name,code', 'instructor:id,name,email'])
             ->orderBy('subject_id')
             ->get()
@@ -328,7 +341,13 @@ class LmsClassController extends BaseController
             return $this->forbidden('You do not have permission to view LMS classes.');
         }
 
-        $sessionFilter = function ($q) use ($request) {
+        $user = $request->user();
+        $canViewAll = $user->isSuperAdmin() || $user->hasAnyAbility(['view_all_lms_classes', 'manage_all_lms_classes']);
+
+        $sessionFilter = function ($q) use ($request, $user, $canViewAll) {
+            if (!$canViewAll) {
+                AcademicScopeService::scopeClassesForUser($q, $user, ['view_all_lms_classes', 'manage_all_lms_classes']);
+            }
             if ($request->filled('session_id') && $request->session_id !== 'all') {
                 return $q->where('session_id', (int) $request->session_id);
             } elseif (!$request->filled('session_id')) {
@@ -347,6 +366,10 @@ class LmsClassController extends BaseController
             ->withCount(['lmsClasses' => $sessionFilter])
             ->with('department:id,name,code')
             ->orderBy('name');
+
+        if (!$canViewAll) {
+            $query->whereHas('lmsClasses', $sessionFilter);
+        }
 
         if ($request->filled('search')) {
             $search = '%' . strtolower($request->search) . '%';
@@ -369,11 +392,15 @@ class LmsClassController extends BaseController
      */
     public function findOrCreateForStream(Request $request): JsonResponse
     {
+        $user = $request->user();
+        if (!$user->isSuperAdmin() && !$user->hasAnyAbility(['create_lms_classes', 'manage_all_lms_classes', 'update_fee_regulations'])) {
+            return $this->forbidden('You do not have permission to resolve or create classes.');
+        }
+
         $request->validate(['stream_id' => 'required|exists:streams,id']);
 
         $streamId = (int) $request->stream_id;
-        $user = $request->user();
-        $institutionId = $user->institution_id;
+        $institutionId = \App\Support\InstitutionContext::getActiveInstitutionId($user) ?? $user->institution_id;
 
         // Try to find an existing LMS class for this stream
         $lmsClass = LmsClass::where('stream_id', $streamId)

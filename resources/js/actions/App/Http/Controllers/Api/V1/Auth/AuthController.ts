@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::login
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:188
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:265
  * @route '/api/v1/auth/login'
  */
 export const login = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ login.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::login
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:188
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:265
  * @route '/api/v1/auth/login'
  */
 login.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ login.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::login
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:188
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:265
  * @route '/api/v1/auth/login'
  */
 login.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ login.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::login
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:188
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:265
  * @route '/api/v1/auth/login'
  */
     const loginForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -45,7 +45,7 @@ login.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::login
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:188
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:265
  * @route '/api/v1/auth/login'
  */
         loginForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -56,7 +56,7 @@ login.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     login.form = loginForm
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::register
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:241
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:314
  * @route '/api/v1/auth/register'
  */
 export const register = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -71,7 +71,7 @@ register.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::register
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:241
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:314
  * @route '/api/v1/auth/register'
  */
 register.url = (options?: RouteQueryOptions) => {
@@ -80,7 +80,7 @@ register.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::register
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:241
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:314
  * @route '/api/v1/auth/register'
  */
 register.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -90,7 +90,7 @@ register.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::register
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:241
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:314
  * @route '/api/v1/auth/register'
  */
     const registerForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -100,7 +100,7 @@ register.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::register
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:241
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:314
  * @route '/api/v1/auth/register'
  */
         registerForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -111,7 +111,7 @@ register.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     register.form = registerForm
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::requestOtpLogin
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:74
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:90
  * @route '/api/v1/auth/request-otp-login'
  */
 export const requestOtpLogin = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -126,7 +126,7 @@ requestOtpLogin.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::requestOtpLogin
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:74
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:90
  * @route '/api/v1/auth/request-otp-login'
  */
 requestOtpLogin.url = (options?: RouteQueryOptions) => {
@@ -135,7 +135,7 @@ requestOtpLogin.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::requestOtpLogin
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:74
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:90
  * @route '/api/v1/auth/request-otp-login'
  */
 requestOtpLogin.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -145,7 +145,7 @@ requestOtpLogin.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =>
 
     /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::requestOtpLogin
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:74
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:90
  * @route '/api/v1/auth/request-otp-login'
  */
     const requestOtpLoginForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -155,7 +155,7 @@ requestOtpLogin.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =>
 
             /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::requestOtpLogin
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:74
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:90
  * @route '/api/v1/auth/request-otp-login'
  */
         requestOtpLoginForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -166,7 +166,7 @@ requestOtpLogin.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =>
     requestOtpLogin.form = requestOtpLoginForm
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::verifyOtpLogin
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:0
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:202
  * @route '/api/v1/auth/verify-otp-login'
  */
 export const verifyOtpLogin = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -181,7 +181,7 @@ verifyOtpLogin.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::verifyOtpLogin
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:0
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:202
  * @route '/api/v1/auth/verify-otp-login'
  */
 verifyOtpLogin.url = (options?: RouteQueryOptions) => {
@@ -190,7 +190,7 @@ verifyOtpLogin.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::verifyOtpLogin
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:0
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:202
  * @route '/api/v1/auth/verify-otp-login'
  */
 verifyOtpLogin.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -200,7 +200,7 @@ verifyOtpLogin.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => 
 
     /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::verifyOtpLogin
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:0
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:202
  * @route '/api/v1/auth/verify-otp-login'
  */
     const verifyOtpLoginForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -210,7 +210,7 @@ verifyOtpLogin.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => 
 
             /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::verifyOtpLogin
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:0
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:202
  * @route '/api/v1/auth/verify-otp-login'
  */
         verifyOtpLoginForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -221,7 +221,7 @@ verifyOtpLogin.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => 
     verifyOtpLogin.form = verifyOtpLoginForm
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::verifyOtp
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:303
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:370
  * @route '/api/v1/auth/verify-otp'
  */
 export const verifyOtp = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -236,7 +236,7 @@ verifyOtp.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::verifyOtp
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:303
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:370
  * @route '/api/v1/auth/verify-otp'
  */
 verifyOtp.url = (options?: RouteQueryOptions) => {
@@ -245,7 +245,7 @@ verifyOtp.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::verifyOtp
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:303
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:370
  * @route '/api/v1/auth/verify-otp'
  */
 verifyOtp.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -255,7 +255,7 @@ verifyOtp.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::verifyOtp
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:303
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:370
  * @route '/api/v1/auth/verify-otp'
  */
     const verifyOtpForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -265,7 +265,7 @@ verifyOtp.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::verifyOtp
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:303
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:370
  * @route '/api/v1/auth/verify-otp'
  */
         verifyOtpForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -276,7 +276,7 @@ verifyOtp.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     verifyOtp.form = verifyOtpForm
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::verifyOtpAndSetPassword
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:113
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:129
  * @route '/api/v1/auth/verify-otp-and-set-password'
  */
 export const verifyOtpAndSetPassword = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -291,7 +291,7 @@ verifyOtpAndSetPassword.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::verifyOtpAndSetPassword
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:113
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:129
  * @route '/api/v1/auth/verify-otp-and-set-password'
  */
 verifyOtpAndSetPassword.url = (options?: RouteQueryOptions) => {
@@ -300,7 +300,7 @@ verifyOtpAndSetPassword.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::verifyOtpAndSetPassword
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:113
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:129
  * @route '/api/v1/auth/verify-otp-and-set-password'
  */
 verifyOtpAndSetPassword.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -310,7 +310,7 @@ verifyOtpAndSetPassword.post = (options?: RouteQueryOptions): RouteDefinition<'p
 
     /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::verifyOtpAndSetPassword
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:113
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:129
  * @route '/api/v1/auth/verify-otp-and-set-password'
  */
     const verifyOtpAndSetPasswordForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -320,7 +320,7 @@ verifyOtpAndSetPassword.post = (options?: RouteQueryOptions): RouteDefinition<'p
 
             /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::verifyOtpAndSetPassword
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:113
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:129
  * @route '/api/v1/auth/verify-otp-and-set-password'
  */
         verifyOtpAndSetPasswordForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -331,7 +331,7 @@ verifyOtpAndSetPassword.post = (options?: RouteQueryOptions): RouteDefinition<'p
     verifyOtpAndSetPassword.form = verifyOtpAndSetPasswordForm
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::setPasswordWithToken
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:387
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:444
  * @route '/api/v1/auth/set-password-with-token'
  */
 export const setPasswordWithToken = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -346,7 +346,7 @@ setPasswordWithToken.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::setPasswordWithToken
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:387
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:444
  * @route '/api/v1/auth/set-password-with-token'
  */
 setPasswordWithToken.url = (options?: RouteQueryOptions) => {
@@ -355,7 +355,7 @@ setPasswordWithToken.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::setPasswordWithToken
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:387
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:444
  * @route '/api/v1/auth/set-password-with-token'
  */
 setPasswordWithToken.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -365,7 +365,7 @@ setPasswordWithToken.post = (options?: RouteQueryOptions): RouteDefinition<'post
 
     /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::setPasswordWithToken
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:387
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:444
  * @route '/api/v1/auth/set-password-with-token'
  */
     const setPasswordWithTokenForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -375,7 +375,7 @@ setPasswordWithToken.post = (options?: RouteQueryOptions): RouteDefinition<'post
 
             /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::setPasswordWithToken
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:387
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:444
  * @route '/api/v1/auth/set-password-with-token'
  */
         setPasswordWithTokenForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -386,7 +386,7 @@ setPasswordWithToken.post = (options?: RouteQueryOptions): RouteDefinition<'post
     setPasswordWithToken.form = setPasswordWithTokenForm
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::logout
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:277
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:344
  * @route '/api/v1/auth/logout'
  */
 export const logout = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -401,7 +401,7 @@ logout.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::logout
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:277
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:344
  * @route '/api/v1/auth/logout'
  */
 logout.url = (options?: RouteQueryOptions) => {
@@ -410,7 +410,7 @@ logout.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::logout
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:277
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:344
  * @route '/api/v1/auth/logout'
  */
 logout.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -420,7 +420,7 @@ logout.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::logout
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:277
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:344
  * @route '/api/v1/auth/logout'
  */
     const logoutForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -430,7 +430,7 @@ logout.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::logout
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:277
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:344
  * @route '/api/v1/auth/logout'
  */
         logoutForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -441,7 +441,7 @@ logout.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     logout.form = logoutForm
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::me
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:349
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:416
  * @route '/api/v1/auth/me'
  */
 export const me = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -456,7 +456,7 @@ me.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::me
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:349
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:416
  * @route '/api/v1/auth/me'
  */
 me.url = (options?: RouteQueryOptions) => {
@@ -465,7 +465,7 @@ me.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::me
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:349
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:416
  * @route '/api/v1/auth/me'
  */
 me.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -474,7 +474,7 @@ me.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::me
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:349
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:416
  * @route '/api/v1/auth/me'
  */
 me.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -484,7 +484,7 @@ me.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::me
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:349
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:416
  * @route '/api/v1/auth/me'
  */
     const meForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -494,7 +494,7 @@ me.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::me
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:349
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:416
  * @route '/api/v1/auth/me'
  */
         meForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -503,7 +503,7 @@ me.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Auth\AuthController::me
- * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:349
+ * @see app/Http/Controllers/Api/V1/Auth/AuthController.php:416
  * @route '/api/v1/auth/me'
  */
         meForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

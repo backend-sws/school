@@ -6,8 +6,10 @@ use App\Http\Controllers\Api\V1\Organization\InstitutionProfileController;
 use App\Models\Setting;
 use Illuminate\Http\Request;
 use App\Services\AuthService;
+use App\Services\SmsService;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Api\V1\BaseController;
+use App\Support\InstitutionContext;
 use Illuminate\Support\Facades\{DB, Hash, Auth, Validator};
 use App\Models\{User, Role, StudentProfile, AdmissionVerificationData};
 use App\Support\EffectiveStudentContext;
@@ -22,6 +24,19 @@ class StudentAuthController extends BaseController
     public function __construct(AuthService $authService)
     {
         $this->authService = $authService;
+    }
+
+    /**
+     * Resolve student/parent candidate accounts by email or normalized mobile number.
+     */
+    private function findStudentCandidates(string $loginId)
+    {
+        if (filter_var($loginId, FILTER_VALIDATE_EMAIL)) {
+            return User::where('email', $loginId)->get();
+        }
+
+        $variants = SmsService::getMobileVariants($loginId);
+        return User::whereIn('mobile', $variants)->get();
     }
 
     /**
@@ -169,8 +184,12 @@ class StudentAuthController extends BaseController
 
             // 4. Manual Login for Cookie Auth (Sanctum/Fortify style)
             Auth::login($user);
+            InstitutionContext::refreshDefaultAfterLogin($user);
 
-            return $this->successWithMap($user, 'passthrough', "Registration successful. You are now logged in.");
+            return $this->success(
+                array_merge($user->toAuthUserArray($excel->institution_id), $user->toAuthPayload($excel->institution_id)),
+                "Registration successful. You are now logged in."
+            );
         });
     }
 
@@ -259,12 +278,14 @@ class StudentAuthController extends BaseController
     {
         // Validate request
         $request->validate([
-            'login_id' => 'required|string',
+            'login_id' => 'required_without:email|string',
+            'email' => 'required_without:login_id|string',
             'password' => 'required|string',
         ]);
 
+        $loginId = $request->input('login_id') ?: $request->input('email');
         // Same email can have multiple users (parent + students); prefer student/candidate for student-portal login.
-        $candidates = User::where('email', $request->login_id)->orWhere('mobile', $request->login_id)->get();
+        $candidates = $this->findStudentCandidates($loginId);
         $user = $candidates->filter(fn ($u) => Hash::check($request->password, $u->password))
             ->first(fn ($u) => $u->hasRole('student') || $u->hasRole('candidate'))
             ?? $candidates->filter(fn ($u) => Hash::check($request->password, $u->password))->first();
@@ -283,8 +304,12 @@ class StudentAuthController extends BaseController
         $user->update(['last_login' => now()]);
         // Manual Login for Cookie Auth (Sanctum/Fortify style)
         Auth::login($user);
+        InstitutionContext::refreshDefaultAfterLogin($user);
 
-        return $this->successWithMap($user, 'passthrough', "Login successful.");
+        return $this->success(
+            array_merge($user->toAuthUserArray(), $user->toAuthPayload()),
+            "Login successful."
+        );
     }
 
     /**
@@ -308,7 +333,7 @@ class StudentAuthController extends BaseController
             'login_id' => 'required|string',
         ]);
 
-        $candidates = User::where('email', $request->login_id)->orWhere('mobile', $request->login_id)->get();
+        $candidates = $this->findStudentCandidates($request->login_id);
         // Priority to students over parents
         $user = $candidates->first(fn ($u) => $u->hasRole('student') || $u->hasRole('candidate')) ?? $candidates->first();
 
@@ -348,10 +373,17 @@ class StudentAuthController extends BaseController
             'otp' => 'required|string',
         ]);
 
-        $candidates = User::where('email', $request->login_id)->orWhere('mobile', $request->login_id)->get();
+        $candidates = $this->findStudentCandidates($request->login_id);
         $user = $candidates->first(fn ($u) => $u->hasRole('student') || $u->hasRole('candidate')) ?? $candidates->first();
 
-        if (!$user || !$this->authService->verify($user->mobile, $request->otp)) {
+        if (!$user) {
+            return $this->error("Invalid OTP or User.", 422);
+        }
+
+        $isValid = ($user->mobile && $this->authService->verifyOtp($user->mobile, $request->otp))
+            || ($user->email && $this->authService->verifyOtp($user->email, $request->otp));
+
+        if (!$isValid) {
             return $this->error("Invalid OTP or User.", 422);
         }
 
@@ -359,10 +391,17 @@ class StudentAuthController extends BaseController
             return $this->error("Your account is inactive. Please contact admin.", 403);
         }
 
+        if ($user->mobile) $this->authService->clearOtp($user->mobile);
+        if ($user->email) $this->authService->clearOtp($user->email);
+
         $user->update(['last_login' => now()]);
         Auth::login($user);
+        InstitutionContext::refreshDefaultAfterLogin($user);
 
-        return $this->successWithMap($user, 'passthrough', "Login successful.");
+        return $this->success(
+            array_merge($user->toAuthUserArray(), $user->toAuthPayload()),
+            "Login successful."
+        );
     }
 
     /**
