@@ -11,34 +11,47 @@ class RoleMappingSeeder extends Seeder
 {
     /**
      * Run the database seeds.
-     * Syncs roles with their intended workflows and direct permissions.
+     * Automatically ensures Roles, Permissions, and Workflows are seeded first so a single
+     * `php artisan db:seed --class=RoleMappingSeeder --force` safely updates all defaults on production.
      */
     public function run(): void
     {
+        // Ensure roles, permissions, and workflows exist and are up to date before mapping
+        $this->call([
+            RoleSeeder::class,
+            PermissionSeeder::class,
+            WorkflowSeeder::class,
+        ]);
+
         $mapping = require __DIR__ . '/data/role_mapping.php';
 
         foreach ($mapping as $roleKey => $data) {
-            $role = Role::withoutGlobalScope('institution_scope')->where('key', $roleKey)->first();
+            $roles = Role::withoutGlobalScope('institution_scope')->where('key', $roleKey)->get();
 
-            if (!$role) {
-                $this->command->warn("Role not found: {$roleKey}");
+            if ($roles->isEmpty()) {
+                $this->command?->warn("Role not found: {$roleKey}");
                 continue;
             }
 
-            // Sync Workflows
-            if (isset($data['workflows'])) {
-                $workflowIds = Workflow::whereIn('key', $data['workflows'])->pluck('id')->toArray();
-                $role->workflows()->sync($workflowIds);
-            }
+            $workflowIds = isset($data['workflows'])
+                ? Workflow::whereIn('key', $data['workflows'])->pluck('id')->toArray()
+                : null;
 
-            // Sync Direct Permissions
+            $permissionIds = null;
             if (array_key_exists('permissions', $data)) {
                 if ($data['permissions'] === null) {
-                    // Super admin case: all permissions (using pluck on model to be safer with relationships)
                     $permissionIds = Permission::pluck('id')->toArray();
-                    $role->permissions()->sync($permissionIds);
                 } else {
                     $permissionIds = Permission::whereIn('key', $data['permissions'])->pluck('id')->toArray();
+                }
+            }
+
+            foreach ($roles as $role) {
+                if ($workflowIds !== null) {
+                    $role->workflows()->sync($workflowIds);
+                }
+
+                if ($permissionIds !== null) {
                     $role->permissions()->sync($permissionIds);
                 }
             }

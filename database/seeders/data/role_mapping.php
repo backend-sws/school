@@ -51,6 +51,7 @@ return [
             'admission_cell',
             'office_registry',
             'accounts_room',
+            'expense_tracker',
             'academic_setup',
             'service_branch',
             'system_console',
