@@ -56,5 +56,8 @@ class RoleMappingSeeder extends Seeder
                 }
             }
         }
+
+        // Also ensure fee ledger / ad-hoc / receipt permissions are attached to custom/suffixed roles
+        $this->call(FeePermissionsSeeder::class);
     }
 }
