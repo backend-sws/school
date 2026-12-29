@@ -14,6 +14,8 @@ use App\Models\StudentLeaveApplication;
 use App\Models\StudentProfile;
 use App\Models\StudentTransition;
 use App\Models\User;
+use App\Services\AcademicScopeService;
+use App\Support\EffectiveStudentContext;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use Illuminate\Http\JsonResponse;
@@ -29,9 +31,9 @@ class ClassStudentRosterController extends BaseController
     public function studentsSummary(Request $request, LmsClass $lms_class): JsonResponse
     {
         $user = $request->user();
-        $canViewRoster = $user->hasAbility('view_lms_classes')
-            || $user->hasAbility('manage_lms_enrollments')
-            || LmsClass::userCanGradeInClass($user, $lms_class->id);
+        $canViewRoster = $user->isSuperAdmin()
+            || $user->hasAnyAbility(['view_all_lms_classes', 'manage_all_lms_classes', 'manage_lms_enrollments'])
+            || AcademicScopeService::isUserAssignedToClass($user, $lms_class);
 
         if (!$canViewRoster) {
             return $this->forbidden('You do not have permission to view this classroom roster.');
@@ -237,10 +239,12 @@ class ClassStudentRosterController extends BaseController
     public function student360(Request $request, LmsClass $lms_class, User $student_user): JsonResponse
     {
         $user = $request->user();
-        $isOwn = $user->id === $student_user->id;
-        $canStaffView = $user->hasAbility('view_lms_classes')
-            || $user->hasAbility('manage_lms_enrollments')
-            || LmsClass::userCanGradeInClass($user, $lms_class->id);
+        $effectiveUser = EffectiveStudentContext::getEffectiveUser($user);
+        $isOwn = (int) $user->id === (int) $student_user->id
+            || ($effectiveUser && (int) $effectiveUser->id === (int) $student_user->id);
+        $canStaffView = $user->isSuperAdmin()
+            || $user->hasAnyAbility(['view_all_lms_classes', 'manage_all_lms_classes', 'manage_lms_enrollments'])
+            || AcademicScopeService::isUserAssignedToClass($user, $lms_class);
 
         if (!$isOwn && !$canStaffView) {
             return $this->forbidden('You do not have permission to view this student profile.');
@@ -255,6 +259,15 @@ class ClassStudentRosterController extends BaseController
      */
     public function globalStudent360(Request $request, User $student_user): JsonResponse
     {
+        $user = $request->user();
+        $effectiveUser = EffectiveStudentContext::getEffectiveUser($user);
+        $isOwn = (int) $user->id === (int) $student_user->id
+            || ($effectiveUser && (int) $effectiveUser->id === (int) $student_user->id);
+
+        if (!$isOwn && !AcademicScopeService::canUserAccessStudent($user, $student_user->id)) {
+            return $this->forbidden('You do not have permission to view this student profile.');
+        }
+
         $requestedClassId = $request->query('class_id');
         $lmsClass = null;
 
@@ -294,6 +307,15 @@ class ClassStudentRosterController extends BaseController
      */
     public function lifetimeHistory(Request $request, User $student_user): JsonResponse
     {
+        $user = $request->user();
+        $effectiveUser = EffectiveStudentContext::getEffectiveUser($user);
+        $isOwn = (int) $user->id === (int) $student_user->id
+            || ($effectiveUser && (int) $effectiveUser->id === (int) $student_user->id);
+
+        if (!$isOwn && !AcademicScopeService::canUserAccessStudent($user, $student_user->id)) {
+            return $this->forbidden('You do not have permission to view this student history.');
+        }
+
         $history = $this->buildLifetimeAcademicJourney($student_user);
         return $this->success($history);
     }

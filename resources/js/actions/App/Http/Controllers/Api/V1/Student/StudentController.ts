@@ -267,7 +267,7 @@ getStudents.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     getStudents.form = getStudentsForm
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::exportMethod
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:974
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:975
  * @route '/api/v1/students/export'
  */
 export const exportMethod = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -282,7 +282,7 @@ exportMethod.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::exportMethod
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:974
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:975
  * @route '/api/v1/students/export'
  */
 exportMethod.url = (options?: RouteQueryOptions) => {
@@ -291,7 +291,7 @@ exportMethod.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::exportMethod
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:974
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:975
  * @route '/api/v1/students/export'
  */
 exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -300,7 +300,7 @@ exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::exportMethod
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:974
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:975
  * @route '/api/v1/students/export'
  */
 exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -310,7 +310,7 @@ exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::exportMethod
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:974
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:975
  * @route '/api/v1/students/export'
  */
     const exportMethodForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -320,7 +320,7 @@ exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::exportMethod
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:974
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:975
  * @route '/api/v1/students/export'
  */
         exportMethodForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -329,7 +329,7 @@ exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::exportMethod
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:974
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:975
  * @route '/api/v1/students/export'
  */
         exportMethodForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -345,7 +345,7 @@ exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     exportMethod.form = exportMethodForm
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::bulkFeeDuesPdf
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:992
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:993
  * @route '/api/v1/students/bulk-fee-dues-pdf'
  */
 export const bulkFeeDuesPdf = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -360,7 +360,7 @@ bulkFeeDuesPdf.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::bulkFeeDuesPdf
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:992
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:993
  * @route '/api/v1/students/bulk-fee-dues-pdf'
  */
 bulkFeeDuesPdf.url = (options?: RouteQueryOptions) => {
@@ -369,7 +369,7 @@ bulkFeeDuesPdf.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::bulkFeeDuesPdf
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:992
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:993
  * @route '/api/v1/students/bulk-fee-dues-pdf'
  */
 bulkFeeDuesPdf.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -378,7 +378,7 @@ bulkFeeDuesPdf.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::bulkFeeDuesPdf
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:992
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:993
  * @route '/api/v1/students/bulk-fee-dues-pdf'
  */
 bulkFeeDuesPdf.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -388,7 +388,7 @@ bulkFeeDuesPdf.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
 
     /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::bulkFeeDuesPdf
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:992
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:993
  * @route '/api/v1/students/bulk-fee-dues-pdf'
  */
     const bulkFeeDuesPdfForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -398,7 +398,7 @@ bulkFeeDuesPdf.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
 
             /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::bulkFeeDuesPdf
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:992
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:993
  * @route '/api/v1/students/bulk-fee-dues-pdf'
  */
         bulkFeeDuesPdfForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -407,7 +407,7 @@ bulkFeeDuesPdf.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::bulkFeeDuesPdf
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:992
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:993
  * @route '/api/v1/students/bulk-fee-dues-pdf'
  */
         bulkFeeDuesPdfForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

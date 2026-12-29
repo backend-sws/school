@@ -1,5 +1,6 @@
 import { FORM_TYPE } from "@/constants/shared/form";
 import { GENDER_OPTIONS, CATEGORY_OPTIONS } from "./common";
+import { RELIGION_OPTIONS, NATIONALITY_OPTIONS } from "@/constants/shared/options";
 import type { FormFieldConfig } from "@/types/formTypes";
 
 export const STUDENT_ADMISSION_FORM_INITIAL_DATA = {
@@ -170,20 +171,20 @@ export const STUDENT_ADMISSION_FORM_FIELDS: FormFieldConfig[] = [
   {
     name: "nationality",
     label: "Nationality",
-    type: FORM_TYPE.TEXT,
-    placeholder: "e.g. Indian",
+    type: FORM_TYPE.DROPDOWN,
+    placeholder: "Select nationality",
     tooltip: "Nationality of the applicant.",
-    maxLength: 50,
+    options: NATIONALITY_OPTIONS,
     permission: "field_admission_nationality",
   },
   {
     name: "religion",
     label: "Religion",
-    type: FORM_TYPE.TEXT,
-    placeholder: "e.g. As per records",
+    type: FORM_TYPE.DROPDOWN,
+    placeholder: "Select religion",
     tooltip: "Religion of the applicant as in official records.",
     required: true,
-    maxLength: 50,
+    options: RELIGION_OPTIONS,
     permission: "field_admission_religion",
   },
   {

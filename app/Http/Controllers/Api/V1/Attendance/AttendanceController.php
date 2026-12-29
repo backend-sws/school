@@ -14,6 +14,7 @@ use App\Traits\DispatchesRealtimeNotifications;
 use App\Models\LmsClass;
 use App\Models\LmsClassEnrollment;
 use App\Models\Setting;
+use App\Services\AcademicScopeService;
 use App\Support\InstitutionContext;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
@@ -46,18 +47,7 @@ class AttendanceController extends BaseController
             ->with(['stream:id,name,code', 'session:id,name,start_year,end_year'])
             ->withCount(['enrollments' => fn($q) => $q->where('role', 'student')->where('status', 'active')]);
 
-        if (!$user->hasAbility('view_attendance') && !$user->hasAbility('mark_attendance')) {
-            $query->where(function ($q) use ($user) {
-                $q->where('class_teacher_id', $user->id)
-                    ->orWhereExists(function ($sub) use ($user) {
-                        $sub->selectRaw(1)
-                            ->from('class_subject_allocations as csa')
-                            ->whereColumn('csa.stream_id', 'lms_classes.stream_id')
-                            ->whereColumn('csa.session_id', 'lms_classes.session_id')
-                            ->where('csa.instructor_id', $user->id);
-                    });
-            });
-        }
+        AcademicScopeService::scopeClassesForUser($query, $user, ['view_all_attendance', 'manage_all_attendance']);
 
         if ($request->filled('session_id')) {
             $query->where('session_id', (int) $request->session_id);
@@ -96,8 +86,13 @@ class AttendanceController extends BaseController
             ->where('institution_id', $class->institution_id)
             ->with(['subject:id,name,code', 'instructor:id,name,email']);
 
-        if (!$request->user()->hasAbility('view_attendance') && !$request->user()->hasAbility('mark_attendance')) {
-            $query->where('instructor_id', $request->user()->id);
+        $user = $request->user();
+        $canSeeAllSubjects = $user->isSuperAdmin()
+            || $user->hasAnyAbility(['view_all_attendance', 'manage_all_attendance'])
+            || AcademicScopeService::isUserClassTeacher($user, $class);
+
+        if (!$canSeeAllSubjects) {
+            $query->where('instructor_id', $user->id);
         }
 
         $allocations = $query->orderBy('subject_id')->get();
@@ -849,6 +844,17 @@ class AttendanceController extends BaseController
             ->when(isset($validated['level']) && $validated['level'] === 'class', fn($q) => $q->classLevel())
             ->when(isset($validated['level']) && $validated['level'] === 'subject', fn($q) => $q->subjectLevel());
 
+        if (!$user->isSuperAdmin() && !$user->hasAnyAbility(['view_all_attendance', 'manage_all_attendance'])) {
+            $assignedClassIds = AcademicScopeService::getAssignedClassIds($user, $institutionId);
+            if (!empty($validated['lms_class_id'])) {
+                if (!in_array((int) $validated['lms_class_id'], $assignedClassIds, true)) {
+                    abort(403, 'You do not have access to attendance reports for this class.');
+                }
+            } else {
+                $query->whereIn('lms_class_id', empty($assignedClassIds) ? [-1] : $assignedClassIds);
+            }
+        }
+
         if (!empty($validated['lms_class_id'])) {
             $query->where('lms_class_id', (int) $validated['lms_class_id']);
         }
@@ -913,33 +919,21 @@ class AttendanceController extends BaseController
 
     private function canUserAccessClassForAttendance($user, LmsClass $class): bool
     {
-        if (
-            $user->hasAbility('view_attendance') || $user->hasAbility('mark_attendance')
-            || $user->hasAbility('update_attendance') || $user->hasAbility('delete_attendance') || $user->hasAbility('view_attendance_reports')
-        ) {
+        if ($user->isSuperAdmin() || $user->hasAnyAbility(['view_all_attendance', 'manage_all_attendance'])) {
             return true;
         }
-        if ($class->class_teacher_id === $user->id) {
-            return true;
-        }
-        return ClassSubjectAllocation::query()
-            ->where('stream_id', $class->stream_id)
-            ->where('session_id', $class->session_id)
-            ->where('instructor_id', $user->id)
-            ->exists();
+
+        return AcademicScopeService::isUserAssignedToClass($user, $class);
     }
 
     private function authorizeClassOrAllocation($user, LmsClass $class, ?int $classSubjectAllocationId, string $action): void
     {
-        if (
-            $user->hasAbility('view_attendance') || $user->hasAbility('mark_attendance')
-            || $user->hasAbility('update_attendance') || $user->hasAbility('delete_attendance') || $user->hasAbility('view_attendance_reports')
-        ) {
+        if ($user->isSuperAdmin() || $user->hasAnyAbility(['view_all_attendance', 'manage_all_attendance'])) {
             return;
         }
         if ($classSubjectAllocationId === null) {
-            if ($class->class_teacher_id !== $user->id) {
-                abort(403, 'You can only ' . $action . ' attendance for your assigned class.');
+            if (!AcademicScopeService::isUserClassTeacher($user, $class)) {
+                abort(403, 'You can only ' . $action . ' daily attendance for your assigned class.');
             }
             return;
         }
@@ -947,8 +941,8 @@ class AttendanceController extends BaseController
         if (!$allocation || $allocation->stream_id != $class->stream_id || $allocation->session_id != $class->session_id) {
             abort(403, 'Invalid allocation for this class.');
         }
-        if ($allocation->instructor_id !== $user->id) {
-            abort(403, 'You can only ' . $action . ' attendance for your subject.');
+        if (!AcademicScopeService::isUserClassTeacher($user, $class) && (int) $allocation->instructor_id !== (int) $user->id) {
+            abort(403, 'You can only ' . $action . ' attendance for your assigned subject.');
         }
     }
 }

@@ -189,12 +189,21 @@ class User extends Authenticatable
         return $this->isEffectivelyVerified();
     }
 
-    public function hasRole($role): bool
+    public function hasRole($role, ?int $institutionId = null): bool
     {
-        if (is_array($role)) {
-            return $this->roles()->whereIn('key', $role)->exists();
-        }
-        return $this->roles()->where('key', $role)->exists();
+        $roles = is_array($role) ? $role : [$role];
+        $contextId = $institutionId ?? InstitutionContext::getActiveInstitutionId($this);
+
+        return $this->roles()
+            ->whereIn('roles.key', $roles)
+            ->when($contextId, function ($q) use ($contextId) {
+                $q->where(function ($sub) use ($contextId) {
+                    $sub->where('user_roles.institution_id', $contextId)
+                        ->orWhereNull('user_roles.institution_id')
+                        ->orWhere('roles.key', 'super_admin');
+                });
+            })
+            ->exists();
     }
 
     /**
@@ -358,6 +367,11 @@ class User extends Authenticatable
      * @var array<string, array<string>>
      */
     protected array $cachedPermissionKeys = [];
+
+    public function clearPermissionCache(): void
+    {
+        $this->cachedPermissionKeys = [];
+    }
 
     /**
      * Resolve and return the user's effective permission keys for a specific institution context.

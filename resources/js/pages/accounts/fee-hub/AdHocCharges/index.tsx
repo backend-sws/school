@@ -55,7 +55,7 @@ export default function AdHocCharges({ auth }: any) {
 
   // Target Mode: 'all' (All Classes / Entire School) or 'class' (Specific Class)
   const [targetScope, setTargetScope] = useState<"all" | "class">("all");
-  const { filterOptions: sessionOptions, rawSessions } = useCollegeSessions();
+  const { filterOptions: sessionOptions, rawSessions, currentSessionId } = useCollegeSessions();
   const [selectedSessionId, setSelectedSessionId] = useState<string>("all");
   const [classId, setClassId] = useState<string>("");
   const [studentSearch, setStudentSearch] = useState("");
@@ -63,11 +63,73 @@ export default function AdHocCharges({ auth }: any) {
 
   const [chargeName, setChargeName] = useState("");
   const [chargeAmount, setChargeAmount] = useState("");
-  const [selectedMonth, setSelectedMonth] = useState((new Date().getMonth() + 1).toString().padStart(2, '0'));
+  const currentMonthKey = `${new Date().getFullYear()}-${(new Date().getMonth() + 1).toString().padStart(2, '0')}`;
+  const [selectedMonths, setSelectedMonths] = useState<string[]>([currentMonthKey]);
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear().toString());
   const [remarks, setRemarks] = useState("");
   
   const [selectedStudents, setSelectedStudents] = useState<Set<number>>(new Set());
+
+  const activeSession = useMemo(
+    () => rawSessions.find((s: any) => String(s.id) === selectedSessionId),
+    [rawSessions, selectedSessionId]
+  );
+
+  // Default to current session once sessions load
+  const hasInitializedSession = useRef(false);
+  useEffect(() => {
+    if (!hasInitializedSession.current && currentSessionId) {
+      hasInitializedSession.current = true;
+      setSelectedSessionId(currentSessionId);
+    }
+  }, [currentSessionId]);
+
+  // Build selectable YYYY-MM month options based on selected session (Apr-Mar) or selectedYear (Jan-Dec)
+  const availableMonthOptions = useMemo(() => {
+    if (activeSession) {
+      let startYear = Number(activeSession.start_year);
+      let endYear = Number(activeSession.end_year);
+      if ((!startYear || !endYear) && typeof activeSession.name === "string") {
+        const match = activeSession.name.match(/(\d{4})\s*[-–]\s*(\d{4})/);
+        if (match) {
+          startYear = Number(match[1]);
+          endYear = Number(match[2]);
+        }
+      }
+      if (startYear && endYear && endYear >= startYear) {
+        const list: { value: string; label: string; shortLabel: string }[] = [];
+        // Standard Indian academic session: April (04) of startYear to March (03) of endYear
+        for (let m = 4; m <= 12; m++) {
+          const mm = String(m).padStart(2, "0");
+          const mLabel = MONTHS.find((x) => x.value === mm)?.label.slice(0, 3) || mm;
+          list.push({ value: `${startYear}-${mm}`, label: `${mLabel} ${startYear}`, shortLabel: `${mLabel} '${String(startYear).slice(-2)}` });
+        }
+        for (let m = 1; m <= 3; m++) {
+          const mm = String(m).padStart(2, "0");
+          const mLabel = MONTHS.find((x) => x.value === mm)?.label.slice(0, 3) || mm;
+          list.push({ value: `${endYear}-${mm}`, label: `${mLabel} ${endYear}`, shortLabel: `${mLabel} '${String(endYear).slice(-2)}` });
+        }
+        return list;
+      }
+    }
+    return MONTHS.map((m) => ({
+      value: `${selectedYear}-${m.value}`,
+      label: `${m.label.slice(0, 3)} ${selectedYear}`,
+      shortLabel: m.label.slice(0, 3),
+    }));
+  }, [activeSession, selectedYear]);
+
+  // Keep selectedMonths scoped to availableMonthOptions when session/year changes
+  useEffect(() => {
+    const validSet = new Set(availableMonthOptions.map((m) => m.value));
+    setSelectedMonths((prev) => prev.filter((m) => validSet.has(m)));
+  }, [availableMonthOptions]);
+
+  const toggleMonthSelection = (monthVal: string) => {
+    setSelectedMonths((prev) =>
+      prev.includes(monthVal) ? prev.filter((m) => m !== monthVal) : [...prev, monthVal]
+    );
+  };
 
   const classAsyncConfig = useMemo(() => ({
     queryFn: async (params: any) => {
@@ -75,14 +137,24 @@ export default function AdHocCharges({ auth }: any) {
         ...params,
         institution_id: institutionId,
         session_id: selectedSessionId && selectedSessionId !== "all" ? selectedSessionId : "all",
+        status: 1,
         per_page: 500,
       });
       const raw = res.data?.data || res.data || [];
-      const data = (Array.isArray(raw) ? raw : []).map((c: any) => ({
+      const mapped = (Array.isArray(raw) ? raw : []).map((c: any) => ({
         ...c,
         displayName: selectedSessionId === "all" && c.session?.name ? `${c.name} (${c.session.name})` : c.name,
       }));
-      return { data }; 
+      // Deduplicate classes with the exact same displayName (preferring the one with enrollments)
+      const dedupMap = new Map<string, any>();
+      for (const item of mapped) {
+        const key = (item.displayName || "").trim().toLowerCase();
+        const existing = dedupMap.get(key);
+        if (!existing || (item.enrollments_count || 0) > (existing.enrollments_count || 0)) {
+          dedupMap.set(key, item);
+        }
+      }
+      return { data: Array.from(dedupMap.values()) }; 
     },
     extraParams: {
       session_id: selectedSessionId,
@@ -222,14 +294,23 @@ export default function AdHocCharges({ auth }: any) {
         ...params,
         institution_id: institutionId,
         session_id: logsSessionId && logsSessionId !== "all" ? logsSessionId : "all",
+        status: 1,
         per_page: 500,
       });
       const raw = res.data?.data || res.data || [];
-      const data = (Array.isArray(raw) ? raw : []).map((c: any) => ({
+      const mapped = (Array.isArray(raw) ? raw : []).map((c: any) => ({
         ...c,
         displayName: logsSessionId === "all" && c.session?.name ? `${c.name} (${c.session.name})` : c.name,
       }));
-      return { data }; 
+      const dedupMap = new Map<string, any>();
+      for (const item of mapped) {
+        const key = (item.displayName || "").trim().toLowerCase();
+        const existing = dedupMap.get(key);
+        if (!existing || (item.enrollments_count || 0) > (existing.enrollments_count || 0)) {
+          dedupMap.set(key, item);
+        }
+      }
+      return { data: Array.from(dedupMap.values()) }; 
     },
     extraParams: {
       session_id: logsSessionId,
@@ -349,13 +430,15 @@ export default function AdHocCharges({ auth }: any) {
 
   const submitMutation = useMutation({
     mutationFn: async () => {
+      const sortedMonths = [...selectedMonths].sort();
       const payload = {
         institution_id: institutionId,
         target_type: targetScope,
         user_ids: Array.from(selectedStudents),
         name: chargeName,
         amount: Number(chargeAmount),
-        for_month: `${selectedYear}-${selectedMonth}`,
+        for_month: sortedMonths[0],
+        months: sortedMonths,
         remarks,
       };
       const { data } = await axios.post("/api/v1/fees/ad-hoc-charges", payload);
@@ -385,6 +468,10 @@ export default function AdHocCharges({ auth }: any) {
     e.preventDefault();
     if (selectedStudents.size === 0) {
       toast.error("Please select at least one student.");
+      return;
+    }
+    if (selectedMonths.length === 0) {
+      toast.error("Please select at least one month.");
       return;
     }
     submitMutation.mutate();
@@ -481,28 +568,62 @@ export default function AdHocCharges({ auth }: any) {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label className={PREMIUM_LABEL_CLASSES}>For Month</Label>
-                      <div className="grid grid-cols-2 gap-2">
-                        <Select value={selectedMonth} onValueChange={setSelectedMonth} required>
-                          <SelectTrigger className={PREMIUM_INPUT_CLASSES}>
-                            <SelectValue placeholder="Month" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {MONTHS.map(m => (
-                              <SelectItem key={m.value} value={m.value}>{m.label}</SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                        <Select value={selectedYear} onValueChange={setSelectedYear} required>
-                          <SelectTrigger className={PREMIUM_INPUT_CLASSES}>
+                      <div className="flex items-center justify-between gap-2">
+                        <Label className={PREMIUM_LABEL_CLASSES}>
+                          For Months ({selectedMonths.length})
+                        </Label>
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedMonths(availableMonthOptions.map((m) => m.value))}
+                            className="text-[10px] font-bold text-primary hover:underline cursor-pointer"
+                          >
+                            All
+                          </button>
+                          <span className="text-muted-foreground text-[10px]">•</span>
+                          <button
+                            type="button"
+                            onClick={() => setSelectedMonths([])}
+                            className="text-[10px] font-semibold text-muted-foreground hover:text-foreground hover:underline cursor-pointer"
+                          >
+                            Clear
+                          </button>
+                        </div>
+                      </div>
+
+                      {!activeSession && (
+                        <Select value={selectedYear} onValueChange={setSelectedYear}>
+                          <SelectTrigger className={cn(PREMIUM_INPUT_CLASSES, "h-8 text-xs")}>
                             <SelectValue placeholder="Year" />
                           </SelectTrigger>
                           <SelectContent>
-                            {YEARS.map(y => (
+                            {YEARS.map((y) => (
                               <SelectItem key={y} value={y}>{y}</SelectItem>
                             ))}
                           </SelectContent>
                         </Select>
+                      )}
+
+                      <div className="grid grid-cols-3 gap-1.5">
+                        {availableMonthOptions.map((m) => {
+                          const isSelected = selectedMonths.includes(m.value);
+                          return (
+                            <button
+                              key={m.value}
+                              type="button"
+                              onClick={() => toggleMonthSelection(m.value)}
+                              className={cn(
+                                "px-2 py-1.5 rounded-lg text-[11px] font-semibold border transition-all text-center cursor-pointer",
+                                isSelected
+                                  ? "bg-primary text-primary-foreground border-primary shadow-sm"
+                                  : "bg-background hover:bg-muted/60 text-foreground border-border/70"
+                              )}
+                              title={m.label}
+                            >
+                              {m.shortLabel}
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
                     <div className="space-y-2">
@@ -518,14 +639,12 @@ export default function AdHocCharges({ auth }: any) {
                     <Button 
                       type="submit" 
                       className="w-full h-11 font-black text-xs uppercase tracking-widest rounded-xl shadow-lg shadow-primary/20" 
-                      disabled={submitMutation.isPending || selectedStudents.size === 0}
+                      disabled={submitMutation.isPending || selectedStudents.size === 0 || selectedMonths.length === 0}
                     >
                       {submitMutation.isPending ? (
                         "Assigning..."
-                      ) : targetScope === "all" ? (
-                        `Assign to All ${selectedStudents.size} Students`
                       ) : (
-                        `Assign to ${selectedStudents.size} Students`
+                        `Assign to ${selectedStudents.size} Student${selectedStudents.size === 1 ? "" : "s"}${selectedMonths.length > 1 ? ` (${selectedMonths.length} Mo)` : ""}`
                       )}
                     </Button>
                   </form>

@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { TableCell, TableRow, Table, TableHeader, TableHead, TableBody } from "@/components/ui/table";
 import { BookOpen, Plus, Eye, Pencil } from "lucide-react";
 import { format } from "date-fns";
+import { useAuth } from "@/hooks/use-can";
 
 interface ExamIndexProps {
   exams: (Record<string, unknown> & {
@@ -18,6 +19,11 @@ interface ExamIndexProps {
 }
 
 export default function ExamIndex({ exams }: ExamIndexProps) {
+  const { can } = useAuth();
+  const canCreateExam = can("create_exams") || can("manage_all_exams");
+  const canUpdateExam = can("update_exams") || can("manage_all_exams");
+  const canManageScales = can("manage_grading_scales") || can("manage_all_exams");
+
   return (
     <>
       <Head title="Exams" />
@@ -28,17 +34,23 @@ export default function ExamIndex({ exams }: ExamIndexProps) {
           title="EXAMS"
           subtitle="Manage examinations"
         />
-        <div className="flex justify-end gap-2">
-          <Link href="/examination/grading-scales">
-            <Button variant="outline">Grading Scales</Button>
-          </Link>
-          <Link href="/examination/exams/create">
-            <Button>
-              <Plus className="size-4 mr-2" />
-              Add Exam
-            </Button>
-          </Link>
-        </div>
+        {(canManageScales || canCreateExam) && (
+          <div className="flex justify-end gap-2">
+            {canManageScales && (
+              <Link href="/examination/grading-scales">
+                <Button variant="outline">Grading Scales</Button>
+              </Link>
+            )}
+            {canCreateExam && (
+              <Link href="/examination/exams/create">
+                <Button>
+                  <Plus className="size-4 mr-2" />
+                  Add Exam
+                </Button>
+              </Link>
+            )}
+          </div>
+        )}
         <Card>
           <CardHeader>
             <h3 className="text-lg font-medium">All Exams</h3>
@@ -73,9 +85,11 @@ export default function ExamIndex({ exams }: ExamIndexProps) {
                           <Link href={`/examination/exams/${exam.id}`}>
                             <Button size="icon-sm" variant="ghost"><Eye className="size-4" /></Button>
                           </Link>
-                          <Link href={`/examination/exams/${exam.id}/edit`}>
-                            <Button size="icon-sm" variant="ghost"><Pencil className="size-4" /></Button>
-                          </Link>
+                          {canUpdateExam && (
+                            <Link href={`/examination/exams/${exam.id}/edit`}>
+                              <Button size="icon-sm" variant="ghost"><Pencil className="size-4" /></Button>
+                            </Link>
+                          )}
                         </div>
                       </TableCell>
                     </TableRow>

@@ -11,7 +11,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
-    CreditCard, AlertCircle, Mail, Bell, Link2, Download, CheckCircle2, Check, Receipt, Send, Loader2, CalendarRange, RotateCcw, AlertTriangle, User, Calendar, Pencil, Zap, Layers, Plus, CheckSquare, ChevronLeft, ChevronRight, MoveHorizontal, Wallet, BusFront, Building2, GraduationCap
+    CreditCard, AlertCircle, Mail, Bell, Link2, Download, CheckCircle2, Check, Receipt, Send, Loader2, CalendarRange, RotateCcw, AlertTriangle, User, Calendar, Pencil, Zap, Layers, Plus, CheckSquare, ChevronLeft, ChevronRight, MoveHorizontal, Wallet, BusFront, Building2, GraduationCap, Users
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -237,9 +237,11 @@ interface StudentLedgerDetailProps {
     onBack?: () => void;
     onLoaded?: (name: string) => void;
     isStudentPortal?: boolean;
+    onOpenFamilyLedger?: (studentId: number) => void;
+    onSelectSibling?: (studentId: number) => void;
 }
 
-export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStudentPortal }: StudentLedgerDetailProps) {
+export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStudentPortal, onOpenFamilyLedger, onSelectSibling }: StudentLedgerDetailProps) {
     const { can } = useAuth();
     const canEditFeeLedger = can('edit_fee_ledger') || can('collect_fees');
     const canRevertFeeOverrides = can('revert_fee_overrides') || can('collect_fees') || can('edit_fee_ledger');
@@ -315,7 +317,13 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
     // ─── Data Fetching ───────────────────────────────────────────────────────
     const { data: ledgerRes, isLoading, isError } = useQuery({
         queryKey: ["student-ledger-matrix", studentId, selectedSession, isStudentPortal],
-        queryFn: () => api.get(isStudentPortal ? `/student/financial-ledger` : `/fees/ledger/student/${studentId}`, { params: { session_id: selectedSession === "current" ? null : selectedSession } }),
+        queryFn: () =>
+            api.get(isStudentPortal ? `/student/financial-ledger` : `/fees/ledger/student/${studentId}`, {
+                params: {
+                    session_id: selectedSession === "current" ? null : selectedSession,
+                    ...(isStudentPortal && studentId ? { student_id: studentId } : {}),
+                },
+            }),
     });
 
     // ─── Monthly Override Mutations ──────────────────────────────────────────
@@ -564,6 +572,8 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
     const oneTimeCharges = data?.one_time_charges || [];
     const availableSessions = data?.available_sessions || [];
     const revertedHistory = data?.reverted_history || [];
+    const familyMembers: any[] = data?.family_members || [];
+    const familyParent: any = data?.family_parent || null;
     const contextCards = getContextCards(labels);
 
     const allParticulars = (() => {
@@ -728,6 +738,76 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
         print: () => window.print(),
     };
 
+    const [portalPayingMonth, setPortalPayingMonth] = useState<string | null>(null);
+
+    const handlePortalMonthPay = async (row: any) => {
+        if (!student?.id || !row?.month_key) return;
+        setPortalPayingMonth(row.month_key);
+        try {
+            const orderRes = await api.post("/student/family-ledger/create-order", {
+                items: [{ user_id: student.id, months: [row.month_key] }],
+            });
+            const orderData = orderRes?.data?.data || orderRes?.data;
+            if (!orderData?.order_id) {
+                toast.error("Unable to initialize online payment.");
+                setPortalPayingMonth(null);
+                return;
+            }
+
+            const openRazorpay = () => {
+                const rzp = new (window as any).Razorpay({
+                    key: orderData.razorpay_key,
+                    amount: orderData.amount,
+                    currency: orderData.currency || "INR",
+                    name: "School Fee Portal",
+                    description: `${student.name} - ${row.month_name}`,
+                    order_id: orderData.order_id,
+                    prefill: {
+                        name: orderData.parent?.name || student.name || "",
+                        email: orderData.parent?.email || student.email || "",
+                        contact: orderData.parent?.mobile || student.mobile || "",
+                    },
+                    theme: { color: "#2563eb" },
+                    modal: { ondismiss: () => setPortalPayingMonth(null) },
+                    handler: async (response: any) => {
+                        try {
+                            const verifyRes = await api.post("/student/family-ledger/verify-payment", {
+                                razorpay_order_id: response.razorpay_order_id || orderData.order_id,
+                                razorpay_payment_id: response.razorpay_payment_id,
+                                razorpay_signature: response.razorpay_signature,
+                            });
+                            toast.success(verifyRes?.data?.message || "Payment successful! Receipt generated.");
+                            queryClient.invalidateQueries({ queryKey: ["student-ledger-matrix"] });
+                            queryClient.invalidateQueries({ queryKey: ["family-fee-ledger"] });
+                        } catch (err: any) {
+                            toast.error(err?.response?.data?.message || "Payment verification failed.");
+                        } finally {
+                            setPortalPayingMonth(null);
+                        }
+                    },
+                });
+                rzp.open();
+            };
+
+            if ((window as any).Razorpay) {
+                openRazorpay();
+            } else {
+                const script = document.createElement("script");
+                script.src = "https://checkout.razorpay.com/v1/checkout.js";
+                script.async = true;
+                script.onload = openRazorpay;
+                script.onerror = () => {
+                    toast.error("Failed to load Razorpay checkout.");
+                    setPortalPayingMonth(null);
+                };
+                document.body.appendChild(script);
+            }
+        } catch (err: any) {
+            toast.info(err?.response?.data?.message || "Online payment is not available right now. Please pay at school counter.");
+            setPortalPayingMonth(null);
+        }
+    };
+
     const rowActionHandlers: RowActionHandlers = {
         resendReceipt: (paymentId, via) => resendReceiptMutation.mutate({ paymentId, via }),
         downloadReceipt: (paymentId: number) => {
@@ -848,6 +928,61 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
                         </div>
                     </CardContent>
                 </Card>
+
+                {/* ─── Sibling / Family Switcher Banner ───────────────────── */}
+                {!isStudentPortal && familyMembers.length > 1 && student?.id && (
+                    <Card className="max-w-[1400px] mx-auto w-full border-primary/25 bg-primary/[0.03] rounded-2xl shadow-sm">
+                        <CardContent className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div className="flex flex-wrap items-center gap-2.5">
+                                <div className="size-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                                    <Users className="size-4" />
+                                </div>
+                                <div className="mr-2">
+                                    <p className="text-xs font-extrabold text-foreground">
+                                        {familyMembers.length} Siblings in Same Family
+                                        {familyParent?.name ? ` (${familyParent.name})` : ""}
+                                    </p>
+                                    <p className="text-[11px] text-muted-foreground">
+                                        Switch child quickly or pay all siblings together
+                                    </p>
+                                </div>
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                    {familyMembers.map((sib: any) => {
+                                        const isCurrent = Number(sib.id) === Number(student.id);
+                                        return (
+                                            <Button
+                                                key={sib.id}
+                                                type="button"
+                                                size="sm"
+                                                variant={isCurrent ? "default" : "outline"}
+                                                className="h-7 rounded-lg text-xs font-semibold px-2.5"
+                                                onClick={() => {
+                                                    if (isCurrent) return;
+                                                    if (onSelectSibling) onSelectSibling(sib.id);
+                                                    else window.location.href = `/accounts/fee-hub/students?student=${sib.id}`;
+                                                }}
+                                            >
+                                                {sib.name}
+                                            </Button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                            <Button
+                                type="button"
+                                size="sm"
+                                className="rounded-xl font-bold gap-1.5 shrink-0"
+                                onClick={() => {
+                                    if (onOpenFamilyLedger) onOpenFamilyLedger(student.id);
+                                    else window.location.href = `/accounts/fee-hub/students?family=${student.id}`;
+                                }}
+                            >
+                                <Users className="size-3.5" />
+                                Combined Family Ledger
+                            </Button>
+                        </CardContent>
+                    </Card>
+                )}
 
                 {/* ─── Context Cards ───────────────────────────────────────── */}
                 <div className="max-w-[1400px] mx-auto w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1612,10 +1747,11 @@ export default function StudentLedgerDetail({ studentId, onBack, onLoaded, isStu
                                                                             isStudentPortal ? (
                                                                                 <Button
                                                                                     size="sm" variant="secondary"
-                                                                                    onClick={() => alert("Payment Gateway Integration Pending")}
+                                                                                    onClick={() => handlePortalMonthPay(row)}
+                                                                                    disabled={portalPayingMonth === row.month_key}
                                                                                     className="h-7 px-3 rounded-lg bg-primary text-white hover:bg-primary/90 flex items-center justify-center gap-1.5 transition-all text-[10px] font-bold uppercase tracking-wider disabled:opacity-30 disabled:grayscale"
                                                                                 >
-                                                                                    <CreditCard className="size-3" /> Pay Now
+                                                                                    {portalPayingMonth === row.month_key ? <Loader2 className="size-3 animate-spin" /> : <CreditCard className="size-3" />} Pay Now
                                                                                 </Button>
                                                                             ) : (
                                                                             <div className="flex items-center justify-center gap-1.5">

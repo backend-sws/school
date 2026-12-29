@@ -87,19 +87,18 @@ return [
         ],
     ],
 
-    // ── Teacher ─────────────────────────────────────────────────────
+    // ── Teacher (Class/Subject-Scoped Academics, Read-only Notices) ─
     'teacher' => [
         'permissions' => [],
         'workflows' => [
             'account',
-            'attendance',
-            'lms',
-            'timetable',
-            'examination',
+            'teacher_attendance',
+            'teacher_lms',
+            'teacher_timetable',
+            'teacher_examination',
             'question_bank',
-            'info_pr_hub',
+            'staff_notices',
             'library',
-            'redressal_cell',
         ],
     ],
 
@@ -111,7 +110,7 @@ return [
             'accounts_room',
             'expense_tracker',
             'admin_desk',
-            'info_pr_hub',
+            'staff_notices',
         ],
     ],
 
@@ -121,7 +120,7 @@ return [
         'workflows' => [
             'account',
             'library',
-            'info_pr_hub',
+            'staff_notices',
         ],
     ],
 
@@ -131,7 +130,7 @@ return [
         'workflows' => [
             'account',
             'inventory',
-            'info_pr_hub',
+            'staff_notices',
         ],
     ],
 
@@ -153,14 +152,13 @@ return [
         ],
     ],
 
-    // ── Staff (General) ─────────────────────────────────────────────
+    // ── Staff (General – Scoped Attendance + Read-Only Notices) ─────
     'staff' => [
         'permissions' => [],
         'workflows' => [
             'account',
-            'attendance',
-            'info_pr_hub',
-            'redressal_cell',
+            'teacher_attendance',
+            'staff_notices',
         ],
     ],
 

@@ -1319,13 +1319,19 @@ export default function ApplyPage() {
 
                         <div className="space-y-1.5">
                           <Label htmlFor="religion" className="text-xs font-semibold">Religion</Label>
-                          <Input
-                            id="religion"
-                            placeholder="e.g. Hindu, Muslim, Christian"
+                          <Select
                             value={form.religion}
-                            onChange={(e) => handleChange("religion", e.target.value)}
-                            className="h-11 rounded-xl"
-                          />
+                            onValueChange={(val) => handleChange("religion", val)}
+                          >
+                            <SelectTrigger className="h-11 rounded-xl">
+                              <SelectValue placeholder="Select religion" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {(options?.religions || ["Hindu", "Islam", "Christian", "Sikh", "Buddhist", "Jain", "Parsi", "Jewish", "Other"]).map((rel) => (
+                                <SelectItem key={rel} value={rel}>{rel}</SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
                         </div>
 
                         <div className="space-y-1.5">
@@ -1341,12 +1347,19 @@ export default function ApplyPage() {
 
                         <div className="space-y-1.5">
                           <Label htmlFor="nationality" className="text-xs font-semibold">Nationality</Label>
-                          <Input
-                            id="nationality"
+                          <Select
                             value={form.nationality}
-                            onChange={(e) => handleChange("nationality", e.target.value)}
-                            className="h-11 rounded-xl"
-                          />
+                            onValueChange={(val) => handleChange("nationality", val)}
+                          >
+                            <SelectTrigger className="h-11 rounded-xl">
+                              <SelectValue placeholder="Select nationality" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {["Indian", "NRI"].map((nat) => (
+                                <SelectItem key={nat} value={nat}>{nat}</SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
                         </div>
                       </div>
                     </CardContent>

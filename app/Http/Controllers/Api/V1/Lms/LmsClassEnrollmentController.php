@@ -17,9 +17,9 @@ class LmsClassEnrollmentController extends BaseController
     public function index(Request $request, LmsClass $lms_class): JsonResponse
     {
         $user = $request->user();
-        $canView = $user->hasAbility('view_lms_classes')
-            || $user->hasAbility('manage_lms_enrollments')
-            || (LmsClass::userCanAccessForRead($user, $lms_class->id));
+        $canView = $user->isSuperAdmin()
+            || $user->hasAnyAbility(['view_all_lms_classes', 'manage_all_lms_classes', 'manage_lms_enrollments'])
+            || LmsClass::userCanAccessForRead($user, $lms_class->id);
 
         if (!$canView) {
             return $this->forbidden('You do not have permission to view enrollments.');

@@ -10,8 +10,17 @@ use Inertia\Inertia;
 
 class GradingScaleController extends Controller
 {
-    public function index()
+    private function authorizeScaleManagement(Request $request): void
     {
+        $user = $request->user();
+        if (!$user || (!$user->isSuperAdmin() && !$user->hasAnyAbility(['manage_grading_scales', 'manage_all_exams']))) {
+            abort(403, 'You do not have permission to manage grading scales.');
+        }
+    }
+
+    public function index(Request $request)
+    {
+        $this->authorizeScaleManagement($request);
         $scales = ExamGradingScale::with('rules')
             ->where('institution_id', \App\Support\InstitutionContext::getActiveInstitutionId())
             ->get();
@@ -19,13 +28,15 @@ class GradingScaleController extends Controller
         return Inertia::render('examination/grading-scales/index', ['scales' => $scales]);
     }
 
-    public function create()
+    public function create(Request $request)
     {
+        $this->authorizeScaleManagement($request);
         return Inertia::render('examination/grading-scales/create');
     }
 
     public function store(Request $request)
     {
+        $this->authorizeScaleManagement($request);
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',

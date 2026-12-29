@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Examination\MarksEntryController::show
- * @see app/Http/Controllers/Examination/MarksEntryController.php:18
+ * @see app/Http/Controllers/Examination/MarksEntryController.php:49
  * @route '/examination/schedules/{schedule}/marks'
  */
 export const show = (args: { schedule: number | { id: number } } | [schedule: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\Examination\MarksEntryController::show
- * @see app/Http/Controllers/Examination/MarksEntryController.php:18
+ * @see app/Http/Controllers/Examination/MarksEntryController.php:49
  * @route '/examination/schedules/{schedule}/marks'
  */
 show.url = (args: { schedule: number | { id: number } } | [schedule: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ show.url = (args: { schedule: number | { id: number } } | [schedule: number | { 
 
 /**
 * @see \App\Http\Controllers\Examination\MarksEntryController::show
- * @see app/Http/Controllers/Examination/MarksEntryController.php:18
+ * @see app/Http/Controllers/Examination/MarksEntryController.php:49
  * @route '/examination/schedules/{schedule}/marks'
  */
 show.get = (args: { schedule: number | { id: number } } | [schedule: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -58,7 +58,7 @@ show.get = (args: { schedule: number | { id: number } } | [schedule: number | { 
 })
 /**
 * @see \App\Http\Controllers\Examination\MarksEntryController::show
- * @see app/Http/Controllers/Examination/MarksEntryController.php:18
+ * @see app/Http/Controllers/Examination/MarksEntryController.php:49
  * @route '/examination/schedules/{schedule}/marks'
  */
 show.head = (args: { schedule: number | { id: number } } | [schedule: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -68,7 +68,7 @@ show.head = (args: { schedule: number | { id: number } } | [schedule: number | {
 
     /**
 * @see \App\Http\Controllers\Examination\MarksEntryController::show
- * @see app/Http/Controllers/Examination/MarksEntryController.php:18
+ * @see app/Http/Controllers/Examination/MarksEntryController.php:49
  * @route '/examination/schedules/{schedule}/marks'
  */
     const showForm = (args: { schedule: number | { id: number } } | [schedule: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -78,7 +78,7 @@ show.head = (args: { schedule: number | { id: number } } | [schedule: number | {
 
             /**
 * @see \App\Http\Controllers\Examination\MarksEntryController::show
- * @see app/Http/Controllers/Examination/MarksEntryController.php:18
+ * @see app/Http/Controllers/Examination/MarksEntryController.php:49
  * @route '/examination/schedules/{schedule}/marks'
  */
         showForm.get = (args: { schedule: number | { id: number } } | [schedule: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -87,7 +87,7 @@ show.head = (args: { schedule: number | { id: number } } | [schedule: number | {
         })
             /**
 * @see \App\Http\Controllers\Examination\MarksEntryController::show
- * @see app/Http/Controllers/Examination/MarksEntryController.php:18
+ * @see app/Http/Controllers/Examination/MarksEntryController.php:49
  * @route '/examination/schedules/{schedule}/marks'
  */
         showForm.head = (args: { schedule: number | { id: number } } | [schedule: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -103,7 +103,7 @@ show.head = (args: { schedule: number | { id: number } } | [schedule: number | {
     show.form = showForm
 /**
 * @see \App\Http\Controllers\Examination\MarksEntryController::save
- * @see app/Http/Controllers/Examination/MarksEntryController.php:61
+ * @see app/Http/Controllers/Examination/MarksEntryController.php:93
  * @route '/examination/schedules/{schedule}/marks'
  */
 export const save = (args: { schedule: number | { id: number } } | [schedule: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -118,7 +118,7 @@ save.definition = {
 
 /**
 * @see \App\Http\Controllers\Examination\MarksEntryController::save
- * @see app/Http/Controllers/Examination/MarksEntryController.php:61
+ * @see app/Http/Controllers/Examination/MarksEntryController.php:93
  * @route '/examination/schedules/{schedule}/marks'
  */
 save.url = (args: { schedule: number | { id: number } } | [schedule: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -151,7 +151,7 @@ save.url = (args: { schedule: number | { id: number } } | [schedule: number | { 
 
 /**
 * @see \App\Http\Controllers\Examination\MarksEntryController::save
- * @see app/Http/Controllers/Examination/MarksEntryController.php:61
+ * @see app/Http/Controllers/Examination/MarksEntryController.php:93
  * @route '/examination/schedules/{schedule}/marks'
  */
 save.post = (args: { schedule: number | { id: number } } | [schedule: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -161,7 +161,7 @@ save.post = (args: { schedule: number | { id: number } } | [schedule: number | {
 
     /**
 * @see \App\Http\Controllers\Examination\MarksEntryController::save
- * @see app/Http/Controllers/Examination/MarksEntryController.php:61
+ * @see app/Http/Controllers/Examination/MarksEntryController.php:93
  * @route '/examination/schedules/{schedule}/marks'
  */
     const saveForm = (args: { schedule: number | { id: number } } | [schedule: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -171,7 +171,7 @@ save.post = (args: { schedule: number | { id: number } } | [schedule: number | {
 
             /**
 * @see \App\Http\Controllers\Examination\MarksEntryController::save
- * @see app/Http/Controllers/Examination/MarksEntryController.php:61
+ * @see app/Http/Controllers/Examination/MarksEntryController.php:93
  * @route '/examination/schedules/{schedule}/marks'
  */
         saveForm.post = (args: { schedule: number | { id: number } } | [schedule: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

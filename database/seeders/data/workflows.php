@@ -390,20 +390,38 @@ return [
     // ── Examination ───────────────────────────────────────────
     [
         'key' => 'examination',
-        'name' => 'Examination & Grading',
-        'description' => 'Exams, exam schedules, grading scales, and marksheets.',
+        'name' => 'Examination & Grading (Full Admin)',
+        'description' => 'Exams, exam schedules, grading scales, all-class marks, and marksheets.',
         'subscription_module' => 'academics',
         'scope_types' => $ALL_TYPES,
         'permissions' => [
             'view_exams',
+            'view_all_exams',
             'create_exams',
             'update_exams',
             'delete_exams',
+            'manage_all_exams',
             'manage_exam_schedules',
             'enter_marks',
+            'enter_all_marks',
             'view_marks',
+            'view_all_marks',
             'publish_results',
             'manage_grading_scales',
+            'view_marksheets',
+        ],
+    ],
+
+    [
+        'key' => 'teacher_examination',
+        'name' => 'Examination – Assigned Classes & Marks Entry',
+        'description' => 'View exams and enter/view marks strictly for assigned classes & subjects.',
+        'subscription_module' => 'academics',
+        'scope_types' => $ALL_TYPES,
+        'permissions' => [
+            'view_exams',
+            'enter_marks',
+            'view_marks',
             'view_marksheets',
         ],
     ],
@@ -517,15 +535,31 @@ return [
     // ── Attendance ─────────────────────────────────────────────
     [
         'key' => 'attendance',
-        'name' => 'Attendance – Mark & Reports',
-        'description' => 'Mark daily attendance, edit records, and view reports.',
+        'name' => 'Attendance – Mark & Reports (Full Admin)',
+        'description' => 'Mark, edit, delete attendance and view reports across all classes.',
+        'subscription_module' => 'academics',
+        'scope_types' => $ALL_TYPES,
+        'permissions' => [
+            'view_attendance',
+            'view_all_attendance',
+            'mark_attendance',
+            'manage_all_attendance',
+            'update_attendance',
+            'delete_attendance',
+            'view_attendance_reports',
+        ],
+    ],
+
+    [
+        'key' => 'teacher_attendance',
+        'name' => 'Attendance – Assigned Classes Only',
+        'description' => 'View and mark attendance strictly for assigned classes & subjects.',
         'subscription_module' => 'academics',
         'scope_types' => $ALL_TYPES,
         'permissions' => [
             'view_attendance',
             'mark_attendance',
             'update_attendance',
-            'delete_attendance',
             'view_attendance_reports',
         ],
     ],
@@ -533,8 +567,8 @@ return [
     // ── LMS ─────────────────────────────────────────────────────
     [
         'key' => 'lms',
-        'name' => 'LMS – Courses & Classrooms',
-        'description' => 'Courses, class–subject allocations, classes, and enrollments.',
+        'name' => 'LMS – Courses & Classrooms (Full Admin)',
+        'description' => 'Full control over courses, class–subject allocations, classes, and enrollments.',
         'subscription_module' => 'lms',
         'scope_types' => $ALL_TYPES,
         'permissions' => [
@@ -545,18 +579,45 @@ return [
             'view_lms_allocations',
             'manage_lms_allocations',
             'view_lms_classes',
+            'view_all_lms_classes',
             'create_lms_classes',
             'update_lms_classes',
+            'manage_all_lms_classes',
             'delete_lms_classes',
             'manage_lms_enrollments',
             'assign_lms_subject_teachers',
         ],
     ],
 
+    [
+        'key' => 'teacher_lms',
+        'name' => 'LMS – Assigned Classes & Teaching',
+        'description' => 'Access classrooms, subjects, assignments, and tests only for assigned classes.',
+        'subscription_module' => 'lms',
+        'scope_types' => $ALL_TYPES,
+        'permissions' => [
+            'view_lms_courses',
+            'view_lms_allocations',
+            'view_lms_classes',
+        ],
+    ],
+
+    // ── Staff Notices (Read-Only) ───────────────────────────────
+    [
+        'key' => 'staff_notices',
+        'name' => 'Notices – View Only (Staff)',
+        'description' => 'Read-only access to school notices without website/CMS edit rights.',
+        'subscription_module' => 'core',
+        'scope_types' => $ALL_TYPES,
+        'permissions' => [
+            'view_notices',
+        ],
+    ],
+
     // ── Timetable & Scheduling ──────────────────────────────────
     [
         'key' => 'timetable',
-        'name' => 'Timetable & Scheduling',
+        'name' => 'Timetable & Scheduling (Full Admin)',
         'description' => 'Academic schedules, rooms, and teacher substitutions.',
         'subscription_module' => 'academics',
         'scope_types' => $ALL_TYPES,
@@ -572,6 +633,19 @@ return [
             'delete_rooms',
             'view_substitutions',
             'create_substitutions',
+        ],
+    ],
+
+    [
+        'key' => 'teacher_timetable',
+        'name' => 'Timetable – View Only (Teacher)',
+        'description' => 'View published timetables, rooms, and substitution schedules.',
+        'subscription_module' => 'academics',
+        'scope_types' => $ALL_TYPES,
+        'permissions' => [
+            'view_timetables',
+            'view_rooms',
+            'view_substitutions',
         ],
     ],
 

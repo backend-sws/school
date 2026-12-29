@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { TableCell, TableRow, Table, TableHeader, TableHead, TableBody } from "@/components/ui/table";
 import { BookOpen, Calendar, Edit, Plus, Pencil, Trash, Megaphone, EyeOff } from "lucide-react";
 import { toast } from "sonner";
+import { useAuth } from "@/hooks/use-can";
 
 interface ExamShowProps {
   exam: Record<string, unknown> & {
@@ -24,7 +25,13 @@ interface ExamShowProps {
 }
 
 export default function ExamShow({ exam }: ExamShowProps) {
+  const { can } = useAuth();
   const isPublished = Boolean(exam.is_published);
+  const canManageSchedules = can("manage_exam_schedules") || can("manage_all_exams");
+  const canViewResults = can("view_marks") || can("view_marksheets") || can("view_all_marks") || can("publish_results") || can("manage_all_exams");
+  const canPublish = can("publish_results") || can("manage_all_exams");
+  const canUpdateExam = can("update_exams") || can("manage_all_exams");
+  const canEnterMarks = can("enter_marks") || can("enter_all_marks") || can("view_marks") || can("view_all_marks") || can("manage_all_exams");
 
   const handleTogglePublish = () => {
     router.patch(`/examination/exams/${exam.id}/publish`, {}, {
@@ -48,39 +55,47 @@ export default function ExamShow({ exam }: ExamShowProps) {
           subtitle="Exam details and schedules. After entering marks for all subjects, open View Results — results are computed automatically."
         />
         <div className="flex justify-end gap-2">
-          <Link href={`/examination/schedules/create?exam_id=${exam.id}`}>
-            <Button variant="default">
-              <Plus className="size-4 mr-2" />
-              Add Schedule
+          {canManageSchedules && (
+            <Link href={`/examination/schedules/create?exam_id=${exam.id}`}>
+              <Button variant="default">
+                <Plus className="size-4 mr-2" />
+                Add Schedule
+              </Button>
+            </Link>
+          )}
+          {canViewResults && (
+            <Link href={`/examination/exams/${exam.id}/results`}>
+              <Button variant="outline">
+                View Results
+              </Button>
+            </Link>
+          )}
+          {canPublish && (
+            <Button
+              variant={isPublished ? "secondary" : "default"}
+              onClick={handleTogglePublish}
+            >
+              {isPublished ? (
+                <>
+                  <EyeOff className="size-4 mr-2" />
+                  Unpublish Results
+                </>
+              ) : (
+                <>
+                  <Megaphone className="size-4 mr-2" />
+                  Publish Results
+                </>
+              )}
             </Button>
-          </Link>
-          <Link href={`/examination/exams/${exam.id}/results`}>
-            <Button variant="outline">
-              View Results
-            </Button>
-          </Link>
-          <Button
-            variant={isPublished ? "secondary" : "default"}
-            onClick={handleTogglePublish}
-          >
-            {isPublished ? (
-              <>
-                <EyeOff className="size-4 mr-2" />
-                Unpublish Results
-              </>
-            ) : (
-              <>
-                <Megaphone className="size-4 mr-2" />
-                Publish Results
-              </>
-            )}
-          </Button>
-          <Link href={`/examination/exams/${exam.id}/edit`}>
-            <Button variant="outline">
-              <Edit className="size-4 mr-2" />
-              Edit Exam
-            </Button>
-          </Link>
+          )}
+          {canUpdateExam && (
+            <Link href={`/examination/exams/${exam.id}/edit`}>
+              <Button variant="outline">
+                <Edit className="size-4 mr-2" />
+                Edit Exam
+              </Button>
+            </Link>
+          )}
         </div>
 
         {!isPublished && (
@@ -129,23 +144,29 @@ export default function ExamShow({ exam }: ExamShowProps) {
                       <TableCell>{schedule.full_marks} / {schedule.pass_marks}</TableCell>
                       <TableCell className="text-right">
                         <div className="flex justify-end gap-2 items-center">
-                          <Link href={`/examination/schedules/${schedule.id}/marks`}>
-                            <Button size="sm" variant="outline">Enter Marks</Button>
-                          </Link>
-                          <Link href={`/examination/schedules/${schedule.id}/edit`}>
-                            <Button size="icon-sm" variant="ghost">
-                              <Pencil className="size-4" />
-                            </Button>
-                          </Link>
-                          <Link 
-                            href={`/examination/schedules/${schedule.id}`} 
-                            method="delete" 
-                            as="button"
-                          >
-                            <Button size="icon-sm" variant="ghost" className="text-destructive">
-                              <Trash className="size-4" />
-                            </Button>
-                          </Link>
+                          {canEnterMarks && (
+                            <Link href={`/examination/schedules/${schedule.id}/marks`}>
+                              <Button size="sm" variant="outline">Enter Marks</Button>
+                            </Link>
+                          )}
+                          {canManageSchedules && (
+                            <>
+                              <Link href={`/examination/schedules/${schedule.id}/edit`}>
+                                <Button size="icon-sm" variant="ghost">
+                                  <Pencil className="size-4" />
+                                </Button>
+                              </Link>
+                              <Link 
+                                href={`/examination/schedules/${schedule.id}`} 
+                                method="delete" 
+                                as="button"
+                              >
+                                <Button size="icon-sm" variant="ghost" className="text-destructive">
+                                  <Trash className="size-4" />
+                                </Button>
+                              </Link>
+                            </>
+                          )}
                         </div>
                       </TableCell>
                     </TableRow>

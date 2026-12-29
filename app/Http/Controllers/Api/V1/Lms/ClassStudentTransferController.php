@@ -11,6 +11,7 @@ use App\Models\Session;
 use App\Models\StudentProfile;
 use App\Models\StudentTransition;
 use App\Models\Subject;
+use App\Services\AcademicScopeService;
 use App\Support\InstitutionContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -29,10 +30,9 @@ class ClassStudentTransferController extends BaseController
     public function options(Request $request, LmsClass $lms_class): JsonResponse
     {
         $user = $request->user();
-        $canAccess = $user->hasAbility('manage_lms_enrollments')
-            || $user->hasAbility('edit_lms_classes')
-            || $user->hasAbility('view_lms_classes')
-            || LmsClass::userCanGradeInClass($user, $lms_class->id);
+        $canAccess = $user->isSuperAdmin()
+            || $user->hasAnyAbility(['manage_lms_enrollments', 'manage_all_lms_classes', 'view_all_lms_classes'])
+            || AcademicScopeService::isUserClassTeacher($user, $lms_class);
 
         if (!$canAccess) {
             return $this->forbidden('You do not have permission to view this classroom transfer options.');
@@ -116,10 +116,9 @@ class ClassStudentTransferController extends BaseController
     public function transfer(Request $request, LmsClass $lms_class): JsonResponse
     {
         $user = $request->user();
-        $canTransfer = $user->hasAbility('manage_lms_enrollments')
-            || $user->hasAbility('edit_lms_classes')
-            || $user->hasAbility('create_lms_classes')
-            || LmsClass::userCanGradeInClass($user, $lms_class->id);
+        $canTransfer = $user->isSuperAdmin()
+            || $user->hasAnyAbility(['manage_lms_enrollments', 'manage_all_lms_classes'])
+            || AcademicScopeService::isUserClassTeacher($user, $lms_class);
 
         if (!$canTransfer) {
             return $this->forbidden('You do not have permission to transfer students.');

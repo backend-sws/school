@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Api\V1\Communications\CommunicationsController::smsLogs
- * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:48
+ * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:75
  * @route '/api/v1/communications/sms-logs'
  */
 export const smsLogs = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ smsLogs.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Communications\CommunicationsController::smsLogs
- * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:48
+ * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:75
  * @route '/api/v1/communications/sms-logs'
  */
 smsLogs.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ smsLogs.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Communications\CommunicationsController::smsLogs
- * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:48
+ * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:75
  * @route '/api/v1/communications/sms-logs'
  */
 smsLogs.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ smsLogs.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Communications\CommunicationsController::smsLogs
- * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:48
+ * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:75
  * @route '/api/v1/communications/sms-logs'
  */
 smsLogs.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ smsLogs.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Communications\CommunicationsController::smsLogs
- * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:48
+ * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:75
  * @route '/api/v1/communications/sms-logs'
  */
     const smsLogsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -54,7 +54,7 @@ smsLogs.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Communications\CommunicationsController::smsLogs
- * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:48
+ * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:75
  * @route '/api/v1/communications/sms-logs'
  */
         smsLogsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -63,7 +63,7 @@ smsLogs.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Communications\CommunicationsController::smsLogs
- * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:48
+ * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:75
  * @route '/api/v1/communications/sms-logs'
  */
         smsLogsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -79,7 +79,7 @@ smsLogs.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     smsLogs.form = smsLogsForm
 /**
 * @see \App\Http\Controllers\Api\V1\Communications\CommunicationsController::sendSms
- * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:68
+ * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:98
  * @route '/api/v1/communications/sms/send'
  */
 export const sendSms = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -94,7 +94,7 @@ sendSms.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Communications\CommunicationsController::sendSms
- * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:68
+ * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:98
  * @route '/api/v1/communications/sms/send'
  */
 sendSms.url = (options?: RouteQueryOptions) => {
@@ -103,7 +103,7 @@ sendSms.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Communications\CommunicationsController::sendSms
- * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:68
+ * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:98
  * @route '/api/v1/communications/sms/send'
  */
 sendSms.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -113,7 +113,7 @@ sendSms.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Communications\CommunicationsController::sendSms
- * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:68
+ * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:98
  * @route '/api/v1/communications/sms/send'
  */
     const sendSmsForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -123,7 +123,7 @@ sendSms.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Communications\CommunicationsController::sendSms
- * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:68
+ * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:98
  * @route '/api/v1/communications/sms/send'
  */
         sendSmsForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -134,7 +134,7 @@ sendSms.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     sendSms.form = sendSmsForm
 /**
 * @see \App\Http\Controllers\Api\V1\Communications\CommunicationsController::smsStats
- * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:101
+ * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:134
  * @route '/api/v1/communications/sms/stats'
  */
 export const smsStats = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -149,7 +149,7 @@ smsStats.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Communications\CommunicationsController::smsStats
- * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:101
+ * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:134
  * @route '/api/v1/communications/sms/stats'
  */
 smsStats.url = (options?: RouteQueryOptions) => {
@@ -158,7 +158,7 @@ smsStats.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Communications\CommunicationsController::smsStats
- * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:101
+ * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:134
  * @route '/api/v1/communications/sms/stats'
  */
 smsStats.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -167,7 +167,7 @@ smsStats.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Communications\CommunicationsController::smsStats
- * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:101
+ * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:134
  * @route '/api/v1/communications/sms/stats'
  */
 smsStats.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -177,7 +177,7 @@ smsStats.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Communications\CommunicationsController::smsStats
- * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:101
+ * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:134
  * @route '/api/v1/communications/sms/stats'
  */
     const smsStatsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -187,7 +187,7 @@ smsStats.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Communications\CommunicationsController::smsStats
- * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:101
+ * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:134
  * @route '/api/v1/communications/sms/stats'
  */
         smsStatsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -196,7 +196,7 @@ smsStats.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Communications\CommunicationsController::smsStats
- * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:101
+ * @see app/Http/Controllers/Api/V1/Communications/CommunicationsController.php:134
  * @route '/api/v1/communications/sms/stats'
  */
         smsStatsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
