@@ -1,83 +1,5 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
-* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::index
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:14
- * @route '/api/v1/main-streams'
- */
-export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: index.url(options),
-    method: 'get',
-})
-
-index.definition = {
-    methods: ["get","head"],
-    url: '/api/v1/main-streams',
-} satisfies RouteDefinition<["get","head"]>
-
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::index
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:14
- * @route '/api/v1/main-streams'
- */
-index.url = (options?: RouteQueryOptions) => {
-    return index.definition.url + queryParams(options)
-}
-
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::index
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:14
- * @route '/api/v1/main-streams'
- */
-index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: index.url(options),
-    method: 'get',
-})
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::index
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:14
- * @route '/api/v1/main-streams'
- */
-index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: index.url(options),
-    method: 'head',
-})
-
-    /**
-* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::index
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:14
- * @route '/api/v1/main-streams'
- */
-    const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-        action: index.url(options),
-        method: 'get',
-    })
-
-            /**
-* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::index
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:14
- * @route '/api/v1/main-streams'
- */
-        indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-            action: index.url(options),
-            method: 'get',
-        })
-            /**
-* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::index
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:14
- * @route '/api/v1/main-streams'
- */
-        indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-            action: index.url({
-                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
-                            _method: 'HEAD',
-                            ...(options?.query ?? options?.mergeQuery ?? {}),
-                        }
-                    }),
-            method: 'get',
-        })
-    
-    index.form = indexForm
-/**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::store
  * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:32
  * @route '/api/v1/main-streams'
@@ -132,108 +54,6 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
         })
     
     store.form = storeForm
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::show
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:54
- * @route '/api/v1/main-streams/{main_stream}'
- */
-export const show = (args: { main_stream: number | { id: number } } | [main_stream: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: show.url(args, options),
-    method: 'get',
-})
-
-show.definition = {
-    methods: ["get","head"],
-    url: '/api/v1/main-streams/{main_stream}',
-} satisfies RouteDefinition<["get","head"]>
-
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::show
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:54
- * @route '/api/v1/main-streams/{main_stream}'
- */
-show.url = (args: { main_stream: number | { id: number } } | [main_stream: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
-    if (typeof args === 'string' || typeof args === 'number') {
-        args = { main_stream: args }
-    }
-
-            if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
-            args = { main_stream: args.id }
-        }
-    
-    if (Array.isArray(args)) {
-        args = {
-                    main_stream: args[0],
-                }
-    }
-
-    args = applyUrlDefaults(args)
-
-    const parsedArgs = {
-                        main_stream: typeof args.main_stream === 'object'
-                ? args.main_stream.id
-                : args.main_stream,
-                }
-
-    return show.definition.url
-            .replace('{main_stream}', parsedArgs.main_stream.toString())
-            .replace(/\/+$/, '') + queryParams(options)
-}
-
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::show
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:54
- * @route '/api/v1/main-streams/{main_stream}'
- */
-show.get = (args: { main_stream: number | { id: number } } | [main_stream: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: show.url(args, options),
-    method: 'get',
-})
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::show
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:54
- * @route '/api/v1/main-streams/{main_stream}'
- */
-show.head = (args: { main_stream: number | { id: number } } | [main_stream: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: show.url(args, options),
-    method: 'head',
-})
-
-    /**
-* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::show
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:54
- * @route '/api/v1/main-streams/{main_stream}'
- */
-    const showForm = (args: { main_stream: number | { id: number } } | [main_stream: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-        action: show.url(args, options),
-        method: 'get',
-    })
-
-            /**
-* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::show
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:54
- * @route '/api/v1/main-streams/{main_stream}'
- */
-        showForm.get = (args: { main_stream: number | { id: number } } | [main_stream: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-            action: show.url(args, options),
-            method: 'get',
-        })
-            /**
-* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::show
- * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:54
- * @route '/api/v1/main-streams/{main_stream}'
- */
-        showForm.head = (args: { main_stream: number | { id: number } } | [main_stream: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-            action: show.url(args, {
-                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
-                            _method: 'HEAD',
-                            ...(options?.query ?? options?.mergeQuery ?? {}),
-                        }
-                    }),
-            method: 'get',
-        })
-    
-    show.form = showForm
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::update
  * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:59
@@ -435,12 +255,192 @@ destroy.delete = (args: { main_stream: number | { id: number } } | [main_stream:
         })
     
     destroy.form = destroyForm
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::index
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:14
+ * @route '/api/v1/main-streams'
+ */
+export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: index.url(options),
+    method: 'get',
+})
+
+index.definition = {
+    methods: ["get","head"],
+    url: '/api/v1/main-streams',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::index
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:14
+ * @route '/api/v1/main-streams'
+ */
+index.url = (options?: RouteQueryOptions) => {
+    return index.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::index
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:14
+ * @route '/api/v1/main-streams'
+ */
+index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: index.url(options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::index
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:14
+ * @route '/api/v1/main-streams'
+ */
+index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: index.url(options),
+    method: 'head',
+})
+
+    /**
+* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::index
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:14
+ * @route '/api/v1/main-streams'
+ */
+    const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: index.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::index
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:14
+ * @route '/api/v1/main-streams'
+ */
+        indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: index.url(options),
+            method: 'get',
+        })
+            /**
+* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::index
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:14
+ * @route '/api/v1/main-streams'
+ */
+        indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: index.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    index.form = indexForm
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::show
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:54
+ * @route '/api/v1/main-streams/{main_stream}'
+ */
+export const show = (args: { main_stream: number | { id: number } } | [main_stream: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: show.url(args, options),
+    method: 'get',
+})
+
+show.definition = {
+    methods: ["get","head"],
+    url: '/api/v1/main-streams/{main_stream}',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::show
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:54
+ * @route '/api/v1/main-streams/{main_stream}'
+ */
+show.url = (args: { main_stream: number | { id: number } } | [main_stream: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { main_stream: args }
+    }
+
+            if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+            args = { main_stream: args.id }
+        }
+    
+    if (Array.isArray(args)) {
+        args = {
+                    main_stream: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        main_stream: typeof args.main_stream === 'object'
+                ? args.main_stream.id
+                : args.main_stream,
+                }
+
+    return show.definition.url
+            .replace('{main_stream}', parsedArgs.main_stream.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::show
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:54
+ * @route '/api/v1/main-streams/{main_stream}'
+ */
+show.get = (args: { main_stream: number | { id: number } } | [main_stream: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: show.url(args, options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::show
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:54
+ * @route '/api/v1/main-streams/{main_stream}'
+ */
+show.head = (args: { main_stream: number | { id: number } } | [main_stream: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: show.url(args, options),
+    method: 'head',
+})
+
+    /**
+* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::show
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:54
+ * @route '/api/v1/main-streams/{main_stream}'
+ */
+    const showForm = (args: { main_stream: number | { id: number } } | [main_stream: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: show.url(args, options),
+        method: 'get',
+    })
+
+            /**
+* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::show
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:54
+ * @route '/api/v1/main-streams/{main_stream}'
+ */
+        showForm.get = (args: { main_stream: number | { id: number } } | [main_stream: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: show.url(args, options),
+            method: 'get',
+        })
+            /**
+* @see \App\Http\Controllers\Api\V1\Organization\MainStreamController::show
+ * @see app/Http/Controllers/Api/V1/Organization/MainStreamController.php:54
+ * @route '/api/v1/main-streams/{main_stream}'
+ */
+        showForm.head = (args: { main_stream: number | { id: number } } | [main_stream: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: show.url(args, {
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    show.form = showForm
 const mainStreams = {
-    index: Object.assign(index, index),
-store: Object.assign(store, store),
-show: Object.assign(show, show),
+    store: Object.assign(store, store),
 update: Object.assign(update, update),
 destroy: Object.assign(destroy, destroy),
+index: Object.assign(index, index),
+show: Object.assign(show, show),
 }
 
 export default mainStreams

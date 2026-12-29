@@ -78,84 +78,6 @@ publicIndex.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     
     publicIndex.form = publicIndexForm
 /**
-* @see \App\Http\Controllers\Api\V1\Organization\SessionController::current
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:90
- * @route '/api/v1/sessions/current'
- */
-export const current = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: current.url(options),
-    method: 'get',
-})
-
-current.definition = {
-    methods: ["get","head"],
-    url: '/api/v1/sessions/current',
-} satisfies RouteDefinition<["get","head"]>
-
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\SessionController::current
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:90
- * @route '/api/v1/sessions/current'
- */
-current.url = (options?: RouteQueryOptions) => {
-    return current.definition.url + queryParams(options)
-}
-
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\SessionController::current
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:90
- * @route '/api/v1/sessions/current'
- */
-current.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: current.url(options),
-    method: 'get',
-})
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\SessionController::current
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:90
- * @route '/api/v1/sessions/current'
- */
-current.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: current.url(options),
-    method: 'head',
-})
-
-    /**
-* @see \App\Http\Controllers\Api\V1\Organization\SessionController::current
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:90
- * @route '/api/v1/sessions/current'
- */
-    const currentForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-        action: current.url(options),
-        method: 'get',
-    })
-
-            /**
-* @see \App\Http\Controllers\Api\V1\Organization\SessionController::current
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:90
- * @route '/api/v1/sessions/current'
- */
-        currentForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-            action: current.url(options),
-            method: 'get',
-        })
-            /**
-* @see \App\Http\Controllers\Api\V1\Organization\SessionController::current
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:90
- * @route '/api/v1/sessions/current'
- */
-        currentForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-            action: current.url({
-                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
-                            _method: 'HEAD',
-                            ...(options?.query ?? options?.mergeQuery ?? {}),
-                        }
-                    }),
-            method: 'get',
-        })
-    
-    current.form = currentForm
-/**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::suggestedYears
  * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:109
  * @route '/api/v1/sessions/suggested-years'
@@ -318,84 +240,6 @@ toggleStatus.patch = (args: { id: string | number } | [id: string | number ] | s
     
     toggleStatus.form = toggleStatusForm
 /**
-* @see \App\Http\Controllers\Api\V1\Organization\SessionController::index
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:47
- * @route '/api/v1/sessions'
- */
-export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: index.url(options),
-    method: 'get',
-})
-
-index.definition = {
-    methods: ["get","head"],
-    url: '/api/v1/sessions',
-} satisfies RouteDefinition<["get","head"]>
-
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\SessionController::index
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:47
- * @route '/api/v1/sessions'
- */
-index.url = (options?: RouteQueryOptions) => {
-    return index.definition.url + queryParams(options)
-}
-
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\SessionController::index
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:47
- * @route '/api/v1/sessions'
- */
-index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: index.url(options),
-    method: 'get',
-})
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\SessionController::index
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:47
- * @route '/api/v1/sessions'
- */
-index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: index.url(options),
-    method: 'head',
-})
-
-    /**
-* @see \App\Http\Controllers\Api\V1\Organization\SessionController::index
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:47
- * @route '/api/v1/sessions'
- */
-    const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-        action: index.url(options),
-        method: 'get',
-    })
-
-            /**
-* @see \App\Http\Controllers\Api\V1\Organization\SessionController::index
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:47
- * @route '/api/v1/sessions'
- */
-        indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-            action: index.url(options),
-            method: 'get',
-        })
-            /**
-* @see \App\Http\Controllers\Api\V1\Organization\SessionController::index
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:47
- * @route '/api/v1/sessions'
- */
-        indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-            action: index.url({
-                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
-                            _method: 'HEAD',
-                            ...(options?.query ?? options?.mergeQuery ?? {}),
-                        }
-                    }),
-            method: 'get',
-        })
-    
-    index.form = indexForm
-/**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::store
  * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:142
  * @route '/api/v1/sessions'
@@ -450,108 +294,6 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
         })
     
     store.form = storeForm
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\SessionController::show
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:198
- * @route '/api/v1/sessions/{session}'
- */
-export const show = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: show.url(args, options),
-    method: 'get',
-})
-
-show.definition = {
-    methods: ["get","head"],
-    url: '/api/v1/sessions/{session}',
-} satisfies RouteDefinition<["get","head"]>
-
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\SessionController::show
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:198
- * @route '/api/v1/sessions/{session}'
- */
-show.url = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
-    if (typeof args === 'string' || typeof args === 'number') {
-        args = { session: args }
-    }
-
-            if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
-            args = { session: args.id }
-        }
-    
-    if (Array.isArray(args)) {
-        args = {
-                    session: args[0],
-                }
-    }
-
-    args = applyUrlDefaults(args)
-
-    const parsedArgs = {
-                        session: typeof args.session === 'object'
-                ? args.session.id
-                : args.session,
-                }
-
-    return show.definition.url
-            .replace('{session}', parsedArgs.session.toString())
-            .replace(/\/+$/, '') + queryParams(options)
-}
-
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\SessionController::show
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:198
- * @route '/api/v1/sessions/{session}'
- */
-show.get = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: show.url(args, options),
-    method: 'get',
-})
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\SessionController::show
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:198
- * @route '/api/v1/sessions/{session}'
- */
-show.head = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: show.url(args, options),
-    method: 'head',
-})
-
-    /**
-* @see \App\Http\Controllers\Api\V1\Organization\SessionController::show
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:198
- * @route '/api/v1/sessions/{session}'
- */
-    const showForm = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-        action: show.url(args, options),
-        method: 'get',
-    })
-
-            /**
-* @see \App\Http\Controllers\Api\V1\Organization\SessionController::show
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:198
- * @route '/api/v1/sessions/{session}'
- */
-        showForm.get = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-            action: show.url(args, options),
-            method: 'get',
-        })
-            /**
-* @see \App\Http\Controllers\Api\V1\Organization\SessionController::show
- * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:198
- * @route '/api/v1/sessions/{session}'
- */
-        showForm.head = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-            action: show.url(args, {
-                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
-                            _method: 'HEAD',
-                            ...(options?.query ?? options?.mergeQuery ?? {}),
-                        }
-                    }),
-            method: 'get',
-        })
-    
-    show.form = showForm
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\SessionController::update
  * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:221
@@ -753,6 +495,264 @@ destroy.delete = (args: { session: number | { id: number } } | [session: number 
         })
     
     destroy.form = destroyForm
-const SessionController = { publicIndex, current, suggestedYears, toggleStatus, index, store, show, update, destroy }
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\SessionController::current
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:90
+ * @route '/api/v1/sessions/current'
+ */
+export const current = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: current.url(options),
+    method: 'get',
+})
+
+current.definition = {
+    methods: ["get","head"],
+    url: '/api/v1/sessions/current',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\SessionController::current
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:90
+ * @route '/api/v1/sessions/current'
+ */
+current.url = (options?: RouteQueryOptions) => {
+    return current.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\SessionController::current
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:90
+ * @route '/api/v1/sessions/current'
+ */
+current.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: current.url(options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\SessionController::current
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:90
+ * @route '/api/v1/sessions/current'
+ */
+current.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: current.url(options),
+    method: 'head',
+})
+
+    /**
+* @see \App\Http\Controllers\Api\V1\Organization\SessionController::current
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:90
+ * @route '/api/v1/sessions/current'
+ */
+    const currentForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: current.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \App\Http\Controllers\Api\V1\Organization\SessionController::current
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:90
+ * @route '/api/v1/sessions/current'
+ */
+        currentForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: current.url(options),
+            method: 'get',
+        })
+            /**
+* @see \App\Http\Controllers\Api\V1\Organization\SessionController::current
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:90
+ * @route '/api/v1/sessions/current'
+ */
+        currentForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: current.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    current.form = currentForm
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\SessionController::index
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:47
+ * @route '/api/v1/sessions'
+ */
+export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: index.url(options),
+    method: 'get',
+})
+
+index.definition = {
+    methods: ["get","head"],
+    url: '/api/v1/sessions',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\SessionController::index
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:47
+ * @route '/api/v1/sessions'
+ */
+index.url = (options?: RouteQueryOptions) => {
+    return index.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\SessionController::index
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:47
+ * @route '/api/v1/sessions'
+ */
+index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: index.url(options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\SessionController::index
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:47
+ * @route '/api/v1/sessions'
+ */
+index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: index.url(options),
+    method: 'head',
+})
+
+    /**
+* @see \App\Http\Controllers\Api\V1\Organization\SessionController::index
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:47
+ * @route '/api/v1/sessions'
+ */
+    const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: index.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \App\Http\Controllers\Api\V1\Organization\SessionController::index
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:47
+ * @route '/api/v1/sessions'
+ */
+        indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: index.url(options),
+            method: 'get',
+        })
+            /**
+* @see \App\Http\Controllers\Api\V1\Organization\SessionController::index
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:47
+ * @route '/api/v1/sessions'
+ */
+        indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: index.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    index.form = indexForm
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\SessionController::show
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:198
+ * @route '/api/v1/sessions/{session}'
+ */
+export const show = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: show.url(args, options),
+    method: 'get',
+})
+
+show.definition = {
+    methods: ["get","head"],
+    url: '/api/v1/sessions/{session}',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\SessionController::show
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:198
+ * @route '/api/v1/sessions/{session}'
+ */
+show.url = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { session: args }
+    }
+
+            if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+            args = { session: args.id }
+        }
+    
+    if (Array.isArray(args)) {
+        args = {
+                    session: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        session: typeof args.session === 'object'
+                ? args.session.id
+                : args.session,
+                }
+
+    return show.definition.url
+            .replace('{session}', parsedArgs.session.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\SessionController::show
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:198
+ * @route '/api/v1/sessions/{session}'
+ */
+show.get = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: show.url(args, options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\SessionController::show
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:198
+ * @route '/api/v1/sessions/{session}'
+ */
+show.head = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: show.url(args, options),
+    method: 'head',
+})
+
+    /**
+* @see \App\Http\Controllers\Api\V1\Organization\SessionController::show
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:198
+ * @route '/api/v1/sessions/{session}'
+ */
+    const showForm = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: show.url(args, options),
+        method: 'get',
+    })
+
+            /**
+* @see \App\Http\Controllers\Api\V1\Organization\SessionController::show
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:198
+ * @route '/api/v1/sessions/{session}'
+ */
+        showForm.get = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: show.url(args, options),
+            method: 'get',
+        })
+            /**
+* @see \App\Http\Controllers\Api\V1\Organization\SessionController::show
+ * @see app/Http/Controllers/Api/V1/Organization/SessionController.php:198
+ * @route '/api/v1/sessions/{session}'
+ */
+        showForm.head = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: show.url(args, {
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    show.form = showForm
+const SessionController = { publicIndex, suggestedYears, toggleStatus, store, update, destroy, current, index, show }
 
 export default SessionController

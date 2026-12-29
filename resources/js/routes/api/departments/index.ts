@@ -1,83 +1,5 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
-* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::index
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:34
- * @route '/api/v1/departments'
- */
-export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: index.url(options),
-    method: 'get',
-})
-
-index.definition = {
-    methods: ["get","head"],
-    url: '/api/v1/departments',
-} satisfies RouteDefinition<["get","head"]>
-
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::index
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:34
- * @route '/api/v1/departments'
- */
-index.url = (options?: RouteQueryOptions) => {
-    return index.definition.url + queryParams(options)
-}
-
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::index
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:34
- * @route '/api/v1/departments'
- */
-index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: index.url(options),
-    method: 'get',
-})
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::index
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:34
- * @route '/api/v1/departments'
- */
-index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: index.url(options),
-    method: 'head',
-})
-
-    /**
-* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::index
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:34
- * @route '/api/v1/departments'
- */
-    const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-        action: index.url(options),
-        method: 'get',
-    })
-
-            /**
-* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::index
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:34
- * @route '/api/v1/departments'
- */
-        indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-            action: index.url(options),
-            method: 'get',
-        })
-            /**
-* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::index
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:34
- * @route '/api/v1/departments'
- */
-        indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-            action: index.url({
-                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
-                            _method: 'HEAD',
-                            ...(options?.query ?? options?.mergeQuery ?? {}),
-                        }
-                    }),
-            method: 'get',
-        })
-    
-    index.form = indexForm
-/**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::store
  * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:66
  * @route '/api/v1/departments'
@@ -132,108 +54,6 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
         })
     
     store.form = storeForm
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::show
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:98
- * @route '/api/v1/departments/{department}'
- */
-export const show = (args: { department: number | { id: number } } | [department: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: show.url(args, options),
-    method: 'get',
-})
-
-show.definition = {
-    methods: ["get","head"],
-    url: '/api/v1/departments/{department}',
-} satisfies RouteDefinition<["get","head"]>
-
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::show
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:98
- * @route '/api/v1/departments/{department}'
- */
-show.url = (args: { department: number | { id: number } } | [department: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
-    if (typeof args === 'string' || typeof args === 'number') {
-        args = { department: args }
-    }
-
-            if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
-            args = { department: args.id }
-        }
-    
-    if (Array.isArray(args)) {
-        args = {
-                    department: args[0],
-                }
-    }
-
-    args = applyUrlDefaults(args)
-
-    const parsedArgs = {
-                        department: typeof args.department === 'object'
-                ? args.department.id
-                : args.department,
-                }
-
-    return show.definition.url
-            .replace('{department}', parsedArgs.department.toString())
-            .replace(/\/+$/, '') + queryParams(options)
-}
-
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::show
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:98
- * @route '/api/v1/departments/{department}'
- */
-show.get = (args: { department: number | { id: number } } | [department: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: show.url(args, options),
-    method: 'get',
-})
-/**
-* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::show
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:98
- * @route '/api/v1/departments/{department}'
- */
-show.head = (args: { department: number | { id: number } } | [department: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: show.url(args, options),
-    method: 'head',
-})
-
-    /**
-* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::show
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:98
- * @route '/api/v1/departments/{department}'
- */
-    const showForm = (args: { department: number | { id: number } } | [department: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-        action: show.url(args, options),
-        method: 'get',
-    })
-
-            /**
-* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::show
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:98
- * @route '/api/v1/departments/{department}'
- */
-        showForm.get = (args: { department: number | { id: number } } | [department: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-            action: show.url(args, options),
-            method: 'get',
-        })
-            /**
-* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::show
- * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:98
- * @route '/api/v1/departments/{department}'
- */
-        showForm.head = (args: { department: number | { id: number } } | [department: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-            action: show.url(args, {
-                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
-                            _method: 'HEAD',
-                            ...(options?.query ?? options?.mergeQuery ?? {}),
-                        }
-                    }),
-            method: 'get',
-        })
-    
-    show.form = showForm
 /**
 * @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::update
  * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:114
@@ -435,12 +255,192 @@ destroy.delete = (args: { department: number | { id: number } } | [department: n
         })
     
     destroy.form = destroyForm
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::index
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:34
+ * @route '/api/v1/departments'
+ */
+export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: index.url(options),
+    method: 'get',
+})
+
+index.definition = {
+    methods: ["get","head"],
+    url: '/api/v1/departments',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::index
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:34
+ * @route '/api/v1/departments'
+ */
+index.url = (options?: RouteQueryOptions) => {
+    return index.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::index
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:34
+ * @route '/api/v1/departments'
+ */
+index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: index.url(options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::index
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:34
+ * @route '/api/v1/departments'
+ */
+index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: index.url(options),
+    method: 'head',
+})
+
+    /**
+* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::index
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:34
+ * @route '/api/v1/departments'
+ */
+    const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: index.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::index
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:34
+ * @route '/api/v1/departments'
+ */
+        indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: index.url(options),
+            method: 'get',
+        })
+            /**
+* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::index
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:34
+ * @route '/api/v1/departments'
+ */
+        indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: index.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    index.form = indexForm
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::show
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:98
+ * @route '/api/v1/departments/{department}'
+ */
+export const show = (args: { department: number | { id: number } } | [department: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: show.url(args, options),
+    method: 'get',
+})
+
+show.definition = {
+    methods: ["get","head"],
+    url: '/api/v1/departments/{department}',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::show
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:98
+ * @route '/api/v1/departments/{department}'
+ */
+show.url = (args: { department: number | { id: number } } | [department: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { department: args }
+    }
+
+            if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+            args = { department: args.id }
+        }
+    
+    if (Array.isArray(args)) {
+        args = {
+                    department: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        department: typeof args.department === 'object'
+                ? args.department.id
+                : args.department,
+                }
+
+    return show.definition.url
+            .replace('{department}', parsedArgs.department.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::show
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:98
+ * @route '/api/v1/departments/{department}'
+ */
+show.get = (args: { department: number | { id: number } } | [department: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: show.url(args, options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::show
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:98
+ * @route '/api/v1/departments/{department}'
+ */
+show.head = (args: { department: number | { id: number } } | [department: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: show.url(args, options),
+    method: 'head',
+})
+
+    /**
+* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::show
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:98
+ * @route '/api/v1/departments/{department}'
+ */
+    const showForm = (args: { department: number | { id: number } } | [department: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: show.url(args, options),
+        method: 'get',
+    })
+
+            /**
+* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::show
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:98
+ * @route '/api/v1/departments/{department}'
+ */
+        showForm.get = (args: { department: number | { id: number } } | [department: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: show.url(args, options),
+            method: 'get',
+        })
+            /**
+* @see \App\Http\Controllers\Api\V1\Organization\DepartmentController::show
+ * @see app/Http/Controllers/Api/V1/Organization/DepartmentController.php:98
+ * @route '/api/v1/departments/{department}'
+ */
+        showForm.head = (args: { department: number | { id: number } } | [department: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: show.url(args, {
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    show.form = showForm
 const departments = {
-    index: Object.assign(index, index),
-store: Object.assign(store, store),
-show: Object.assign(show, show),
+    store: Object.assign(store, store),
 update: Object.assign(update, update),
 destroy: Object.assign(destroy, destroy),
+index: Object.assign(index, index),
+show: Object.assign(show, show),
 }
 
 export default departments
