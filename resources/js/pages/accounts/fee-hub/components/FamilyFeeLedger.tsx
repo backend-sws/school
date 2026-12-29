@@ -44,6 +44,8 @@ import {
     CheckSquare,
     XCircle,
     IndianRupee,
+    ChevronDown,
+    ChevronUp,
 } from "lucide-react";
 
 declare global {
@@ -67,6 +69,15 @@ const getTodayDateString = () => {
     return `${yyyy}-${mm}-${dd}`;
 };
 
+const formatShortDate = (isoDate?: string | null) => {
+    if (!isoDate) return "";
+    const parts = String(isoDate).split("-");
+    if (parts.length !== 3) return isoDate;
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const mIdx = Number(parts[1]) - 1;
+    return `${parts[2]} ${months[mIdx] || parts[1]}`;
+};
+
 export default function FamilyFeeLedger({
     anchorStudentId,
     isStudentPortal = false,
@@ -77,6 +88,7 @@ export default function FamilyFeeLedger({
 
     // Map<studentId, Set<month_key>>
     const [selectedMap, setSelectedMap] = useState<Record<number, string[]>>({});
+    const [collapsedChildren, setCollapsedChildren] = useState<Record<number, boolean>>({});
     const [collectModalOpen, setCollectModalOpen] = useState(false);
     const [includeLateFee, setIncludeLateFee] = useState(true);
     const [isGatewayProcessing, setIsGatewayProcessing] = useState(false);
@@ -486,7 +498,7 @@ export default function FamilyFeeLedger({
 
     return (
         <TooltipProvider>
-            <div className="space-y-6 pb-28">
+            <div className="space-y-5 pb-4">
                 {/* ─── Last Receipt Success Banner ─────────────────────────── */}
                 {lastReceipt && (
                     <Card className="border-emerald-300 bg-emerald-50/70 dark:bg-emerald-950/20 rounded-2xl">
@@ -646,6 +658,8 @@ export default function FamilyFeeLedger({
                     <div className="space-y-4">
                         {children.map((child: any, idx: number) => {
                             const childPending: any[] = child.pending_months || [];
+                            const childPaid: any[] = child.paid_months || [];
+                            const overdueCount = childPending.filter((m: any) => m.is_overdue).length;
                             const childSelectedKeys = selectedMap[child.id] || [];
                             const allChildSelected =
                                 childPending.length > 0 && childPending.every((m) => childSelectedKeys.includes(m.month_key));
@@ -654,12 +668,14 @@ export default function FamilyFeeLedger({
                                 .filter((m) => childSelectedKeys.includes(m.month_key))
                                 .reduce((sum, m) => sum + Number(m.amount || 0) + (includeLateFee ? Number(m.late_fee || 0) : 0), 0);
 
+                            const isCollapsed = !!collapsedChildren[child.id];
+
                             return (
-                                <Card key={child.id} className="rounded-2xl border shadow-sm overflow-hidden">
-                                    <CardHeader className="pb-3 bg-muted/20 border-b">
-                                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                            <div className="flex items-center gap-3.5">
-                                                <div className="size-11 rounded-xl bg-primary/10 text-primary font-black flex items-center justify-center overflow-hidden shrink-0">
+                                <Card key={child.id} className="rounded-2xl border border-border/80 bg-card shadow-sm overflow-hidden">
+                                    <CardHeader className="py-3.5 px-4 sm:px-5 bg-muted/30 border-b">
+                                        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                                            <div className="flex items-center gap-3 min-w-0">
+                                                <div className="size-10 rounded-xl bg-primary/10 text-primary font-black text-sm flex items-center justify-center overflow-hidden shrink-0 border border-primary/15">
                                                     {child.photo_url ? (
                                                         <img
                                                             src={R2Api.imageSrc(child.photo_url)}
@@ -670,14 +686,24 @@ export default function FamilyFeeLedger({
                                                         child.name?.charAt(0)
                                                     )}
                                                 </div>
-                                                <div>
-                                                    <div className="flex flex-wrap items-center gap-2">
-                                                        <Badge variant="outline" className="text-[10px] font-bold">
+                                                <div className="min-w-0">
+                                                    <div className="flex flex-wrap items-center gap-1.5">
+                                                        <span className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-background border text-[10px] font-bold text-muted-foreground">
                                                             Child {idx + 1}
-                                                        </Badge>
-                                                        <CardTitle className="text-base font-extrabold">{child.name}</CardTitle>
+                                                        </span>
+                                                        <CardTitle className="text-base font-extrabold truncate">{child.name}</CardTitle>
+                                                        {overdueCount > 0 && (
+                                                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800/60">
+                                                                {overdueCount} Overdue
+                                                            </span>
+                                                        )}
+                                                        {childPaid.length > 0 && (
+                                                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60">
+                                                                {childPaid.length} Paid
+                                                            </span>
+                                                        )}
                                                     </div>
-                                                    <CardDescription className="text-xs mt-0.5">
+                                                    <CardDescription className="text-xs mt-0.5 truncate">
                                                         {[
                                                             [child.class_name, child.section].filter(Boolean).join(" - "),
                                                             child.student_id ? `ID: ${child.student_id}` : null,
@@ -690,10 +716,15 @@ export default function FamilyFeeLedger({
                                                 </div>
                                             </div>
 
-                                            <div className="flex flex-wrap items-center gap-2 sm:justify-end">
-                                                <div className="text-right mr-2">
-                                                    <p className="text-[10px] font-bold uppercase text-muted-foreground">Child Pending</p>
-                                                    <p className={cn("text-base font-black tabular-nums", child.total_pending > 0 ? "text-rose-600" : "text-emerald-600")}>
+                                            <div className="flex flex-wrap items-center gap-2 lg:justify-end">
+                                                {childSelectedKeys.length > 0 && (
+                                                    <div className="px-2.5 py-1 rounded-lg bg-primary/10 border border-primary/20 text-primary text-xs font-bold tabular-nums">
+                                                        {childSelectedKeys.length} selected • {formatCurrency(childSelectedAmount)}
+                                                    </div>
+                                                )}
+                                                <div className="text-right px-2 border-r border-border/60 pr-3">
+                                                    <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Pending</p>
+                                                    <p className={cn("text-sm sm:text-base font-black tabular-nums", child.total_pending > 0 ? "text-rose-600" : "text-emerald-600")}>
                                                         {formatCurrency(child.total_pending)}
                                                     </p>
                                                 </div>
@@ -703,7 +734,7 @@ export default function FamilyFeeLedger({
                                                         variant={allChildSelected ? "default" : "outline"}
                                                         size="sm"
                                                         onClick={() => toggleChildAll(child)}
-                                                        className="rounded-xl text-xs font-semibold h-8"
+                                                        className="rounded-lg text-xs font-semibold h-8 px-2.5"
                                                     >
                                                         {allChildSelected ? "Deselect All" : `Select All (${childPending.length})`}
                                                     </Button>
@@ -711,33 +742,43 @@ export default function FamilyFeeLedger({
                                                 {onOpenStudentLedger && (
                                                     <Button
                                                         type="button"
-                                                        variant="ghost"
+                                                        variant="outline"
                                                         size="sm"
                                                         onClick={() => onOpenStudentLedger(child.id)}
-                                                        className="rounded-xl text-xs font-semibold h-8 gap-1 text-primary"
+                                                        className="rounded-lg text-xs font-semibold h-8 px-2.5 gap-1"
                                                     >
                                                         Full Matrix
-                                                        <ArrowUpRight className="size-3.5" />
+                                                        <ArrowUpRight className="size-3.5 text-primary" />
                                                     </Button>
                                                 )}
+                                                <Button
+                                                    type="button"
+                                                    variant="ghost"
+                                                    size="icon"
+                                                    onClick={() => setCollapsedChildren((p) => ({ ...p, [child.id]: !p[child.id] }))}
+                                                    className="size-8 rounded-lg text-muted-foreground"
+                                                    aria-label={isCollapsed ? "Expand child ledger" : "Collapse child ledger"}
+                                                >
+                                                    {isCollapsed ? <ChevronDown className="size-4" /> : <ChevronUp className="size-4" />}
+                                                </Button>
                                             </div>
                                         </div>
                                     </CardHeader>
 
-                                    <CardContent className="p-4">
-                                        {childPending.length === 0 ? (
-                                            <div className="flex items-center justify-between py-2 px-3 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
-                                                <span className="inline-flex items-center gap-2">
-                                                    <CheckCircle2 className="size-4" />
-                                                    All fees for {child.name} are cleared!
-                                                </span>
-                                                {child.paid_months?.length > 0 && (
-                                                    <span>{child.paid_months.length} period(s) paid</span>
-                                                )}
-                                            </div>
-                                        ) : (
-                                            <div className="space-y-3">
-                                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5">
+                                    {!isCollapsed && (
+                                        <CardContent className="p-4 space-y-3">
+                                            {childPending.length === 0 ? (
+                                                <div className="flex items-center justify-between py-2.5 px-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-800/40 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
+                                                    <span className="inline-flex items-center gap-2">
+                                                        <CheckCircle2 className="size-4" />
+                                                        All fees for {child.name} are cleared!
+                                                    </span>
+                                                    {childPaid.length > 0 && (
+                                                        <span>{childPaid.length} period(s) paid</span>
+                                                    )}
+                                                </div>
+                                            ) : (
+                                                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-2">
                                                     {childPending.map((m: any) => {
                                                         const isChecked = childSelectedKeys.includes(m.month_key);
                                                         const displayAmt =
@@ -748,79 +789,94 @@ export default function FamilyFeeLedger({
                                                                 key={m.month_key}
                                                                 onClick={() => toggleMonth(child.id, m.month_key)}
                                                                 className={cn(
-                                                                    "p-3 rounded-xl border transition-all cursor-pointer select-none flex items-start gap-2.5",
+                                                                    "group p-2.5 rounded-xl border transition-all cursor-pointer select-none flex flex-col justify-between gap-1.5",
                                                                     isChecked
-                                                                        ? "border-primary bg-primary/5 ring-1 ring-primary/30"
-                                                                        : "border-border bg-background hover:bg-muted/40"
+                                                                        ? "border-primary bg-primary/[0.05] shadow-xs"
+                                                                        : "border-border/80 bg-background hover:border-primary/40 hover:bg-muted/30"
                                                                 )}
                                                             >
-                                                                <Checkbox
-                                                                    checked={isChecked}
-                                                                    onCheckedChange={() => toggleMonth(child.id, m.month_key)}
-                                                                    onClick={(e) => e.stopPropagation()}
-                                                                    className="mt-0.5"
-                                                                />
-                                                                <div className="min-w-0 flex-1 space-y-1">
-                                                                    <div className="flex items-center justify-between gap-1">
-                                                                        <span className="font-bold text-xs truncate">{m.month_name}</span>
-                                                                        {m.is_overdue && (
-                                                                            <Badge variant="destructive" className="text-[9px] px-1.5 py-0 h-4">
-                                                                                Overdue
-                                                                            </Badge>
-                                                                        )}
+                                                                <div className="flex items-center justify-between gap-1.5">
+                                                                    <div className="flex items-center gap-1.5 min-w-0">
+                                                                        <Checkbox
+                                                                            checked={isChecked}
+                                                                            onCheckedChange={() => toggleMonth(child.id, m.month_key)}
+                                                                            onClick={(e) => e.stopPropagation()}
+                                                                            className="size-3.5 rounded-[4px]"
+                                                                        />
+                                                                        <span className="font-bold text-xs truncate text-foreground">
+                                                                            {m.month_name}
+                                                                        </span>
                                                                     </div>
-                                                                    <div className="flex items-baseline justify-between gap-1">
-                                                                        <Tooltip>
-                                                                            <TooltipTrigger asChild>
-                                                                                <span className="text-sm font-black tabular-nums text-foreground">
-                                                                                    {formatCurrency(displayAmt)}
-                                                                                </span>
-                                                                            </TooltipTrigger>
-                                                                            <TooltipContent side="top" className="text-xs space-y-1 p-2.5">
-                                                                                <p className="font-bold border-b pb-1">{m.month_name} Breakdown</p>
-                                                                                {m.previous_dues !== 0 && (
-                                                                                    <div className="flex justify-between gap-4">
-                                                                                        <span>Prior Arrears / Credit:</span>
-                                                                                        <span className="font-semibold">{formatCurrency(m.previous_dues)}</span>
-                                                                                    </div>
-                                                                                )}
-                                                                                <div className="flex justify-between gap-4">
-                                                                                    <span>Period Fee:</span>
-                                                                                    <span className="font-semibold">{formatCurrency(m.own_fee)}</span>
-                                                                                </div>
-                                                                                {m.late_fee > 0 && (
-                                                                                    <div className="flex justify-between gap-4 text-rose-500">
-                                                                                        <span>Late Fee:</span>
-                                                                                        <span className="font-semibold">{formatCurrency(m.late_fee)}</span>
-                                                                                    </div>
-                                                                                )}
-                                                                            </TooltipContent>
-                                                                        </Tooltip>
-                                                                        {m.due_date && (
-                                                                            <span className="text-[10px] text-muted-foreground">
-                                                                                Due {m.due_date}
-                                                                            </span>
-                                                                        )}
-                                                                    </div>
-                                                                    {m.late_fee > 0 && includeLateFee && (
-                                                                        <p className="text-[10px] font-semibold text-rose-600">
-                                                                            Incl. {formatCurrency(m.late_fee)} late fee
-                                                                        </p>
+                                                                    {m.is_overdue && (
+                                                                        <span className="shrink-0 px-1.5 py-0.5 rounded text-[9px] font-bold bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800/60">
+                                                                            Overdue
+                                                                        </span>
                                                                     )}
                                                                 </div>
+
+                                                                <div className="flex items-baseline justify-between gap-1 pl-5">
+                                                                    <Tooltip>
+                                                                        <TooltipTrigger asChild>
+                                                                            <span className="text-sm font-black tabular-nums text-foreground">
+                                                                                {formatCurrency(displayAmt)}
+                                                                            </span>
+                                                                        </TooltipTrigger>
+                                                                        <TooltipContent side="top" className="text-xs space-y-1 p-2.5">
+                                                                            <p className="font-bold border-b pb-1">{m.month_name} Breakdown</p>
+                                                                            {m.previous_dues !== 0 && (
+                                                                                <div className="flex justify-between gap-4">
+                                                                                    <span>Prior Arrears / Credit:</span>
+                                                                                    <span className="font-semibold">{formatCurrency(m.previous_dues)}</span>
+                                                                                </div>
+                                                                            )}
+                                                                            <div className="flex justify-between gap-4">
+                                                                                <span>Period Fee:</span>
+                                                                                <span className="font-semibold">{formatCurrency(m.own_fee)}</span>
+                                                                            </div>
+                                                                            {m.late_fee > 0 && (
+                                                                                <div className="flex justify-between gap-4 text-rose-500">
+                                                                                    <span>Late Fee:</span>
+                                                                                    <span className="font-semibold">{formatCurrency(m.late_fee)}</span>
+                                                                                </div>
+                                                                            )}
+                                                                        </TooltipContent>
+                                                                    </Tooltip>
+                                                                    {m.due_date && (
+                                                                        <span className="text-[10px] text-muted-foreground tabular-nums truncate">
+                                                                            {formatShortDate(m.due_date)}
+                                                                        </span>
+                                                                    )}
+                                                                </div>
+
+                                                                {m.late_fee > 0 && includeLateFee && (
+                                                                    <p className="pl-5 text-[10px] font-medium text-rose-600 dark:text-rose-400">
+                                                                        +{formatCurrency(m.late_fee)} late fee
+                                                                    </p>
+                                                                )}
                                                             </div>
                                                         );
                                                     })}
                                                 </div>
+                                            )}
 
-                                                {childSelectedKeys.length > 0 && (
-                                                    <div className="flex items-center justify-end text-xs font-bold text-primary pt-1">
-                                                        Selected for {child.name}: {childSelectedKeys.length} period(s) = {formatCurrency(childSelectedAmount)}
-                                                    </div>
-                                                )}
-                                            </div>
-                                        )}
-                                    </CardContent>
+                                            {childPaid.length > 0 && childPending.length > 0 && (
+                                                <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-border/50 text-[11px] text-muted-foreground">
+                                                    <span className="font-semibold text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1 mr-1">
+                                                        <CheckCircle2 className="size-3" />
+                                                        Already Paid ({childPaid.length}):
+                                                    </span>
+                                                    {childPaid.map((pm: any) => (
+                                                        <span
+                                                            key={pm.month_key}
+                                                            className="px-2 py-0.5 rounded-md bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-800/40 text-emerald-700 dark:text-emerald-300 font-medium"
+                                                        >
+                                                            {pm.month_name}
+                                                        </span>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </CardContent>
+                                    )}
                                 </Card>
                             );
                         })}
@@ -874,9 +930,9 @@ export default function FamilyFeeLedger({
 
                 {/* ─── Sticky Bottom Checkout Bar ──────────────────────────── */}
                 {selectionSummary.selectedMonthsCount > 0 && (
-                    <div className="fixed bottom-4 left-4 right-4 z-40 max-w-5xl mx-auto">
-                        <Card className="border-primary/40 bg-background/95 backdrop-blur shadow-2xl rounded-2xl">
-                            <CardContent className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="sticky bottom-3 z-30">
+                        <Card className="border-primary/40 bg-background/95 backdrop-blur-md shadow-xl rounded-2xl">
+                            <CardContent className="px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div className="flex items-center gap-3">
                                     <div className="size-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shrink-0">
                                         <Sparkles className="size-5" />

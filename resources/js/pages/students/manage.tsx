@@ -235,6 +235,17 @@ const ManageStudent = () => {
             icon={metadata?.icon ?? Users}
           >
             <div className="flex flex-wrap items-center gap-2">
+              <PermissionGate can="view_fee_particulars">
+                <Link href="/accounts/fee-hub/students">
+                  <Button
+                    variant="outline"
+                    className="rounded-xl h-11 border-primary/30 bg-primary/5 shadow-sm hover:bg-primary/10 text-primary font-bold text-xs uppercase tracking-wider flex items-center gap-2"
+                  >
+                    <Users className="size-4" />
+                    <span>Family & Fee Ledgers</span>
+                  </Button>
+                </Link>
+              </PermissionGate>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button

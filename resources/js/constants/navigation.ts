@@ -81,6 +81,7 @@ export const unifiedSidebarConfig: SidebarConfig = {
                 { title: "Online Applications", href: "/admission/online-applications", icon: Globe, permission: "view_applications", feature: "admissions" },
                 { title: "Applications", href: "/admission/applications", icon: FileSignatureIcon, permission: "view_applications", feature: "admissions" },
                 { title: "Students", href: "/students/manage", icon: Users, permission: "view_students", feature: "core" },
+                { title: "Family & Fee Ledgers", href: "/accounts/fee-hub/students", icon: IndianRupee, permission: "view_fee_particulars", feature: "fee_management" },
                 { title: "My Applications", href: "/student-portal/my-applications", icon: File, permission: "student_portal_applications", feature: "admissions" },
                 // --- Temporarily hidden ---
                 // { title: "Promotions", href: "/admission/promotions", icon: ArrowUpCircle, permission: "view_promotions", feature: "admissions" },
