@@ -139,10 +139,11 @@ export default function AttendanceMark() {
     if (!searchQuery) return records;
     const q = searchQuery.toLowerCase();
     return records.filter(r =>
-      r.user_name.toLowerCase().includes(q) ||
+      (r.user_name || "").toLowerCase().includes(q) ||
       (r.student_id && r.student_id.toLowerCase().includes(q)) ||
       (r.reg_no && r.reg_no.toLowerCase().includes(q)) ||
-      (r.roll_no && r.roll_no.toLowerCase().includes(q))
+      (r.roll_no && r.roll_no.toLowerCase().includes(q)) ||
+      String(r.user_id).includes(q)
     );
   }, [records, searchQuery]);
 
@@ -575,16 +576,18 @@ export default function AttendanceMark() {
                           <Each
                             of={filteredRecords}
                             keyExtractor={(r) => r.user_id.toString()}
-                            render={(r) => (
+                            render={(r) => {
+                              const displayName = (r.user_name || "").trim() || (r.student_id ? `Student ${r.student_id}` : `Student #${r.user_id}`);
+                              return (
                               <tr key={r.user_id} className="hover:bg-muted/30 transition-colors">
                                 <td className="px-6 py-3.5">
                                   <div className="flex items-center gap-3.5">
                                     <div className="size-10 rounded-2xl bg-primary/10 text-primary flex items-center justify-center font-black text-sm shrink-0">
-                                      {r.user_name.charAt(0)}
+                                      {displayName.charAt(0).toUpperCase()}
                                     </div>
                                     <div>
                                       <p className="font-bold text-foreground text-sm leading-tight">
-                                        {r.user_name}
+                                        {displayName}
                                       </p>
                                       <p className="text-[11px] font-mono text-muted-foreground">
                                         {[
@@ -603,7 +606,8 @@ export default function AttendanceMark() {
                                   />
                                 </td>
                               </tr>
-                            )}
+                              );
+                            }}
                           />
                         </tbody>
                       </table>

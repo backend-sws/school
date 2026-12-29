@@ -437,6 +437,11 @@ class StudentController extends BaseController
      */
     public function destroy(StudentProfile $student): JsonResponse
     {
+        if ($student->user_id) {
+            \App\Models\LmsClassEnrollment::where('user_id', $student->user_id)
+                ->where('role', 'student')
+                ->delete();
+        }
         $student->delete();
         return $this->success(null, 'Student profile deleted');
     }

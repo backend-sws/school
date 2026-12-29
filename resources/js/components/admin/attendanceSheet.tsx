@@ -136,9 +136,9 @@ export function AttendanceSheet({ open, onClose, initialClassId, initialAllocati
         if (dailyRecords.length > 0) return dailyRecords;
 
         const defaultStat = meta?.is_holiday || meta?.is_sunday ? "holiday" : "present";
-        return (enrollments || []).filter((e: any) => e.role === "student").map((e: any) => ({
+        return (enrollments || []).filter((e: any) => e.role === "student" && e.user).map((e: any) => ({
             user_id: e.user_id,
-            user_name: e.user?.name ?? `User #${e.user_id}`,
+            user_name: (e.user?.name || "").trim() || `Student #${e.user_id}`,
             roll_no: e.user?.studentProfile?.roll_no || `ID: ${e.user_id}`,
             status: defaultStat,
             date,
@@ -177,8 +177,9 @@ export function AttendanceSheet({ open, onClose, initialClassId, initialAllocati
         if (!searchQuery) return records;
         const q = searchQuery.toLowerCase();
         return records.filter((r: any) =>
-            r.user_name.toLowerCase().includes(q) ||
-            (r.roll_no && r.roll_no.toLowerCase().includes(q))
+            (r.user_name || "").toLowerCase().includes(q) ||
+            (r.roll_no && String(r.roll_no).toLowerCase().includes(q)) ||
+            String(r.user_id).includes(q)
         );
     }, [records, searchQuery]);
 
@@ -435,17 +436,19 @@ export function AttendanceSheet({ open, onClose, initialClassId, initialAllocati
                                                 <Each
                                                     of={filteredRecords}
                                                     keyExtractor={(r) => r.user_id.toString()}
-                                                    render={(r) => (
+                                                    render={(r) => {
+                                                        const displayName = (r.user_name || "").trim() || `Student #${r.user_id}`;
+                                                        return (
                                                         <div key={r.user_id} className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-3 transition-colors hover:bg-accent/30">
                                                             <div className="flex items-center gap-3">
                                                                 <div className="relative shrink-0">
                                                                     <div className="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-sm">
-                                                                        {r.user_name.charAt(0)}
+                                                                        {displayName.charAt(0).toUpperCase()}
                                                                     </div>
                                                                 </div>
                                                                 <div className="min-w-0">
                                                                     <p className="text-sm font-bold text-foreground truncate">
-                                                                        {r.user_name}
+                                                                        {displayName}
                                                                     </p>
                                                                     <p className="text-[10px] font-mono text-muted-foreground">
                                                                         {r.roll_no || `ID: ${r.user_id}`}
@@ -460,7 +463,8 @@ export function AttendanceSheet({ open, onClose, initialClassId, initialAllocati
                                                                 />
                                                             </div>
                                                         </div>
-                                                    )}
+                                                        );
+                                                    }}
                                                 />
                                             </div>
 

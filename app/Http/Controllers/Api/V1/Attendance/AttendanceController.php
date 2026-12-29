@@ -194,6 +194,7 @@ class AttendanceController extends BaseController
             ->where('lms_class_id', $lmsClassId)
             ->where('role', 'student')
             ->where('status', 'active')
+            ->whereHas('user')
             ->with(['user:id,name,email,reg_no,student_id', 'user.studentProfile:id,user_id,roll_no,reg_no,student_id'])
             ->get();
 
@@ -207,26 +208,36 @@ class AttendanceController extends BaseController
 
         $defaultStatus = ($holiday || $isSunday) ? 'holiday' : 'present';
 
-        $records = $students->map(function ($enrollment) use ($existing, $date, $defaultStatus) {
-            $rec = $existing->get($enrollment->user_id);
-            $profile = $enrollment->user?->studentProfile;
-            $studentId = $profile?->student_id ?? $enrollment->user?->student_id;
-            $regNo = $profile?->reg_no ?? $enrollment->user?->reg_no;
-            $rollNo = $profile?->roll_no;
+        $records = $students->filter(fn($enrollment) => $enrollment->user !== null)
+            ->map(function ($enrollment) use ($existing, $date, $defaultStatus) {
+                $user = $enrollment->user;
+                $rec = $existing->get($enrollment->user_id);
+                $profile = $user->studentProfile;
+                $studentId = $profile?->student_id ?? $user->student_id;
+                $regNo = $profile?->reg_no ?? $user->reg_no;
+                $rollNo = $profile?->roll_no;
+                $displayName = trim((string) ($user->name ?? ''));
+                if ($displayName === '') {
+                    $displayName = trim((string) ($studentId ?: $regNo ?: $user->email ?: "Student #{$user->id}"));
+                }
 
-            return [
-                'id' => $rec?->id,
-                'user_id' => $enrollment->user_id,
-                'user_name' => $enrollment->user?->name ?? '',
-                'student_id' => $studentId,
-                'reg_no' => $regNo,
-                'roll_no' => $rollNo,
-                'status' => $rec ? $rec->status : $defaultStatus,
-                'has_record' => (bool) $rec,
-                'remarks' => $rec?->remarks,
-                'date' => $date,
-            ];
-        });
+                return [
+                    'id' => $rec?->id,
+                    'user_id' => $enrollment->user_id,
+                    'user_name' => $displayName,
+                    'student_id' => $studentId,
+                    'reg_no' => $regNo,
+                    'roll_no' => $rollNo,
+                    'status' => $rec ? $rec->status : $defaultStatus,
+                    'has_record' => (bool) $rec,
+                    'remarks' => $rec?->remarks,
+                    'date' => $date,
+                ];
+            })
+            ->sortBy([
+                fn($a, $b) => $this->compareStudentRows($a['roll_no'] ?? null, $a['user_name'], $b['roll_no'] ?? null, $b['user_name']),
+            ])
+            ->values();
 
         $summary = [
             'present' => $records->where('status', 'present')->count(),
@@ -652,6 +663,7 @@ class AttendanceController extends BaseController
             ->where('lms_class_id', $class->id)
             ->where('role', 'student')
             ->where('status', 'active')
+            ->whereHas('user')
             ->with(['user:id,name,email,reg_no,student_id', 'user.studentProfile:id,user_id,roll_no,reg_no,student_id'])
             ->get();
 
@@ -683,14 +695,20 @@ class AttendanceController extends BaseController
             $profile = $user->studentProfile;
             $studentId = $profile?->student_id ?? $user->student_id;
             $regNo = $profile?->reg_no ?? $user->reg_no;
-            $rollNo = $profile?->roll_no ?: ($profile?->reg_no ?: ($studentId ? "ID: {$studentId}" : "ID: {$user->id}"));
+            $rawRoll = $profile?->roll_no;
+            $rollNo = $rawRoll ?: ($profile?->reg_no ?: ($studentId ? "ID: {$studentId}" : "ID: {$user->id}"));
+            $displayName = trim((string) ($user->name ?? ''));
+            if ($displayName === '') {
+                $displayName = trim((string) ($studentId ?: $regNo ?: $user->email ?: "Student #{$user->id}"));
+            }
 
             $row = [
                 'user_id'     => $user->id,
                 'student_id'  => $studentId,
                 'reg_no'      => $regNo,
                 'roll_no'     => $rollNo,
-                'name'        => $user->name,
+                'name'        => $displayName,
+                '_raw_roll'   => $rawRoll,
                 'summary'     => [
                     'present'      => 0,
                     'absent'       => 0,
@@ -724,6 +742,12 @@ class AttendanceController extends BaseController
             $matrix[] = $row;
         }
 
+        usort($matrix, fn($a, $b) => $this->compareStudentRows($a['_raw_roll'] ?? null, $a['name'], $b['_raw_roll'] ?? null, $b['name']));
+        $matrix = array_map(function ($row) {
+            unset($row['_raw_roll']);
+            return $row;
+        }, $matrix);
+
         return [
             'class_id'       => $class->id,
             'class_name'     => $class->name,
@@ -736,6 +760,30 @@ class AttendanceController extends BaseController
             'working_days'   => max(0, $daysInMonth - $sundayCount - $holidayCount),
             'total_students' => count($matrix),
         ];
+    }
+
+    /**
+     * Order students with a roll number first (natural numeric order), followed by unrolled students alphabetically.
+     */
+    private function compareStudentRows(?string $rollA, string $nameA, ?string $rollB, string $nameB): int
+    {
+        $hasRollA = trim((string) $rollA) !== '';
+        $hasRollB = trim((string) $rollB) !== '';
+
+        if ($hasRollA && !$hasRollB) {
+            return -1;
+        }
+        if (!$hasRollA && $hasRollB) {
+            return 1;
+        }
+        if ($hasRollA && $hasRollB) {
+            $cmp = strnatcasecmp(trim((string) $rollA), trim((string) $rollB));
+            if ($cmp !== 0) {
+                return $cmp;
+            }
+        }
+
+        return strnatcasecmp($nameA, $nameB);
     }
 
     /**

@@ -26,14 +26,17 @@ class LmsClassEnrollmentController extends BaseController
         }
 
         $enrollments = $lms_class->enrollments()
+            ->whereHas('user')
             ->with(['user:id,name,email'])
             ->orderBy('role')
             ->orderBy('user_id')
             ->get()
+            ->filter(fn(LmsClassEnrollment $e) => $e->user !== null)
+            ->values()
             ->map(fn(LmsClassEnrollment $e) => [
                 'id' => $e->id,
                 'user_id' => $e->user_id,
-                'user' => $e->user ? ['id' => $e->user->id, 'name' => $e->user->name, 'email' => $e->user->email] : null,
+                'user' => ['id' => $e->user->id, 'name' => $e->user->name, 'email' => $e->user->email],
                 'role' => $e->role,
                 'status' => $e->status,
                 'enrolled_at' => $e->enrolled_at?->toIso8601String(),
