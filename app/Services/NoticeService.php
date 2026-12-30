@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\DB;
 class NoticeService
 {
 
-    public function getNotices($request)
+    public function getNotices($request, ?array $allowedStreamIds = null)
     {
         // dd($request->all());
         $perPage = $request->query('per_page', 10);
@@ -26,6 +26,17 @@ class NoticeService
 
         // Eager load relationships
         $query = Notice::with(['targets.stream.mainStream', 'targets.session']);
+
+        if ($allowedStreamIds !== null) {
+            $query->where(function ($q) use ($allowedStreamIds) {
+                $q->where('target_type', 'all');
+                if (!empty($allowedStreamIds)) {
+                    $q->orWhereHas('targets', function ($tq) use ($allowedStreamIds) {
+                        $tq->whereIn('stream_id', $allowedStreamIds);
+                    });
+                }
+            });
+        }
 
         if ($targetType && $targetType !== 'all') {
             $query->where('target_type', $targetType);
@@ -63,6 +74,7 @@ class NoticeService
             return [
                 'id' => $notice->id,
                 'title' => $notice->title,
+                'target_type' => $notice->target_type,
                 'status' => $notice->is_published ? 'Published' : 'Draft',
                 'published_on' => $notice->published_at ? \Carbon\Carbon::parse($notice->published_at)->format('d M Y') : 'Not Published',
                 'notice_for' => $noticeFor,

@@ -187,7 +187,7 @@ export default function AttendanceReportsDaily() {
       <div className="max-w-7xl mx-auto space-y-6 font-display">
 
         {/* ─── Filters & Actions Bar ─── */}
-        <Card className="rounded-3xl border border-sidebar-border/60 bg-card p-6 shadow-sm">
+        <Card className="print:hidden rounded-3xl border border-sidebar-border/60 bg-card p-6 shadow-sm">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 flex-1">
               <div className="space-y-1.5">
@@ -290,9 +290,20 @@ export default function AttendanceReportsDaily() {
         {/* ─── When a Class IS Selected ─── */}
         {classId && (
           <div className="space-y-6">
+            {/* Print-Only Header */}
+            <div className="hidden print:block border-b border-border pb-3 mb-4">
+              <h2 className="text-lg font-bold">
+                Daily Attendance Register — {selectedClass ? selectedClass.name : "Classroom"}
+              </h2>
+              <p className="text-xs text-muted-foreground">
+                Date: {date}
+                {summary ? ` • Present: ${summary.present} | Absent: ${summary.absent} | Late: ${summary.late} | Leave: ${summary.leave} | Total: ${summary.total}` : ""}
+              </p>
+            </div>
+
             {/* Quick Metrics Cards */}
             {summary && summary.total > 0 && (
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+              <div className="print:hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                 <Card variant="metrics" className="p-4 border-sidebar-border/50 shadow-sm">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Rate</p>
                   <p className="text-2xl font-black text-foreground">
@@ -343,7 +354,7 @@ export default function AttendanceReportsDaily() {
                     </div>
 
                     {/* Table Filters (Search + Status Pills) */}
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="print:hidden flex flex-wrap items-center gap-2">
                       <div className="relative w-48">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
                         <Input
@@ -406,7 +417,7 @@ export default function AttendanceReportsDaily() {
 
             {/* No records for this class on this date */}
             {!isLoading && rawRecords.length === 0 && (
-              <Card className="rounded-3xl border border-dashed border-sidebar-border p-12 text-center bg-card">
+              <Card className="print:hidden rounded-3xl border border-dashed border-sidebar-border p-12 text-center bg-card">
                 <div className="max-w-md mx-auto space-y-4">
                   <div className="size-16 rounded-3xl bg-primary/10 flex items-center justify-center text-primary mx-auto">
                     <CalendarCheck className="size-8" />
@@ -433,7 +444,7 @@ export default function AttendanceReportsDaily() {
 
         {/* ─── When No Class is Selected Yet (Interactive Selection Hub) ─── */}
         {!classId && (
-          <div className="space-y-6">
+          <div className="print:hidden space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-sidebar-border/50 pb-3 px-1">
               <div>
                 <h3 className="text-base font-black tracking-tight">Select a Classroom to View Daily Register</h3>

@@ -2,11 +2,16 @@
 
 namespace App\Http\Controllers\Api\V1\Notices;
 
+use App\Models\LmsClass;
 use App\Models\Notice;
+use App\Models\Stream;
 use App\Notifications\PublicNoticeNotification;
+use App\Services\AcademicScopeService;
 use App\Services\NoticeService;
+use App\Support\InstitutionContext;
 use App\Traits\DispatchesRealtimeNotifications;
 use App\Http\Controllers\Api\V1\BaseController;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
@@ -60,8 +65,44 @@ class NoticeController extends BaseController
      */
     public function index(Request $request)
     {
+        $user = $request->user();
+        if (!$user || (!$user->isSuperAdmin() && !$user->hasAnyAbility(['view_notices', 'create_notices', 'update_notices', 'delete_notices']))) {
+            return $this->forbidden('You do not have permission to view notices.');
+        }
+
+        $allowedStreamIds = $this->isGlobalNoticeManager($user)
+            ? null
+            : $this->getAssignedStreamIds($user);
+
         // Service handles the transformation to keep response consistent
-        return $this->paginatedWithMap($this->noticeService->getNotices($request), 'passthrough', 'Notices fetched successfully');
+        return $this->paginatedWithMap($this->noticeService->getNotices($request, $allowedStreamIds), 'passthrough', 'Notices fetched successfully');
+    }
+
+    /**
+     * List streams/classes this user is permitted to target in notices.
+     */
+    public function targetStreams(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        if (!$user || (!$user->isSuperAdmin() && !$user->hasAnyAbility(['view_notices', 'create_notices', 'update_notices']))) {
+            return $this->forbidden('You do not have permission to access notice target classes.');
+        }
+
+        $institutionId = InstitutionContext::getActiveInstitutionId($user);
+        $query = Stream::query()
+            ->when($institutionId, fn($q) => $q->where('institution_id', $institutionId))
+            ->where('status', 1)
+            ->orderBy('name');
+
+        if (!$this->isGlobalNoticeManager($user)) {
+            $allowedStreamIds = $this->getAssignedStreamIds($user);
+            if (empty($allowedStreamIds)) {
+                return $this->success([], 'No assigned classes found.');
+            }
+            $query->whereIn('id', $allowedStreamIds);
+        }
+
+        return $this->success($query->get(['id', 'name', 'code', 'institution_id']));
     }
 
     /**
@@ -125,6 +166,11 @@ class NoticeController extends BaseController
      */
     public function store(Request $request)
     {
+        $user = $request->user();
+        if (!$user || (!$user->isSuperAdmin() && !$user->hasAbility('create_notices'))) {
+            return $this->forbidden('You do not have permission to create notices.');
+        }
+
         $request->merge([
             'scheduled_at' => $request->filled('scheduled_at') ? $request->scheduled_at : null,
             'expired_at' => $request->filled('expired_at') ? $request->expired_at : null,
@@ -148,8 +194,13 @@ class NoticeController extends BaseController
             return $this->validationError($validator->errors());
         }
 
+        $validated = $validator->validated();
+        if ($denied = $this->authorizeNoticeScope($user, $validated['target_type'], $validated['combos'] ?? [])) {
+            return $denied;
+        }
+
         // Pass validated data to service
-        $notice = $this->noticeService->createNotice($validator->validated());
+        $notice = $this->noticeService->createNotice($validated);
         if ($notice->is_published) {
             $users = $this->noticeService->getNotifiableUsersForNotice($notice);
             if ($users->isNotEmpty()) {
@@ -159,18 +210,24 @@ class NoticeController extends BaseController
         return $this->success($notice, 'Notice created successfully', 201);
     }
 
-    /**
-     * @OA\Get(
-     * path="/notices/{id}/edit",
-     * summary="Get notice data for editing",
-     * tags={"Notices"},
-     * @OA\Parameter(name="id", in="path", required=true, @OA\Schema(type="integer")),
-     * @OA\Response(response=200, description="Notice data with combo IDs")
-     * )
-     */
-    public function edit($id)
+    public function edit(Request $request, $id)
     {
+        $user = $request->user();
+        if (!$user || (!$user->isSuperAdmin() && !$user->hasAnyAbility(['view_notices', 'update_notices']))) {
+            return $this->forbidden('You do not have permission to view this notice.');
+        }
+
         $data = $this->noticeService->getNoticeById($id);
+        $notice = $data['notice'];
+
+        if (!$this->isGlobalNoticeManager($user)) {
+            $allowedStreamIds = $this->getAssignedStreamIds($user);
+            $noticeStreamIds = $notice->targets->pluck('stream_id')->filter()->map(fn($s) => (int) $s)->all();
+            if ($notice->target_type !== 'all' && empty(array_intersect($noticeStreamIds, $allowedStreamIds))) {
+                return $this->forbidden('You do not have access to this notice.');
+            }
+        }
+
         return $this->success($data, 'Notice data fetched successfully');
     }
 
@@ -238,6 +295,11 @@ class NoticeController extends BaseController
      */
     public function update(Request $request, string $id)
     {
+        $user = $request->user();
+        if (!$user || (!$user->isSuperAdmin() && !$user->hasAbility('update_notices'))) {
+            return $this->forbidden('You do not have permission to update notices.');
+        }
+
         $request->merge([
             'scheduled_at' => $request->filled('scheduled_at') ? $request->scheduled_at : null,
             'expired_at' => $request->filled('expired_at') ? $request->expired_at : null,
@@ -260,8 +322,18 @@ class NoticeController extends BaseController
             return $this->validationError($validator->errors());
         }
 
+        $existingNotice = Notice::with('targets')->findOrFail($id);
+        if ($denied = $this->authorizeExistingNoticeModification($user, $existingNotice)) {
+            return $denied;
+        }
+
+        $validated = $validator->validated();
+        if ($denied = $this->authorizeNoticeScope($user, $validated['target_type'], $validated['combos'] ?? [])) {
+            return $denied;
+        }
+
         try {
-            $notice = $this->noticeService->updateNotice($id, $validator->validated());
+            $notice = $this->noticeService->updateNotice($id, $validated);
             if ($notice->is_published) {
                 $users = $this->noticeService->getNotifiableUsersForNotice($notice);
                 if ($users->isNotEmpty()) {
@@ -303,10 +375,24 @@ class NoticeController extends BaseController
      * @OA\Response(response=404, description="Notice not found")
      * )
      */
-    public function destroy(string $id)
+    public function destroy(Request $request, string $id)
     {
-        $this->noticeService->deleteNotice($id);
-        return $this->success(null, 'Notice deleted successfully');
+        $user = $request->user();
+        if (!$user || (!$user->isSuperAdmin() && !$user->hasAbility('delete_notices'))) {
+            return $this->forbidden('You do not have permission to delete notices.');
+        }
+
+        $existingNotice = Notice::with('targets')->findOrFail($id);
+        if ($denied = $this->authorizeExistingNoticeModification($user, $existingNotice)) {
+            return $denied;
+        }
+
+        try {
+            $this->noticeService->deleteNotice($id);
+            return $this->success(null, 'Notice deleted successfully');
+        } catch (\Exception $e) {
+            return $this->error($e->getMessage(), 403);
+        }
     }
 
 
@@ -339,6 +425,16 @@ class NoticeController extends BaseController
 
     public function toggleStatus(Request $request, string $id)
     {
+        $user = $request->user();
+        if (!$user || (!$user->isSuperAdmin() && !$user->hasAbility('update_notices'))) {
+            return $this->forbidden('You do not have permission to publish or unpublish notices.');
+        }
+
+        $existingNotice = Notice::with('targets')->findOrFail($id);
+        if ($denied = $this->authorizeExistingNoticeModification($user, $existingNotice)) {
+            return $denied;
+        }
+
         $notice = $this->noticeService->toggleIsPublished($id);
         if ($notice->is_published) {
             $users = $this->noticeService->getNotifiableUsersForNotice($notice);
@@ -347,5 +443,85 @@ class NoticeController extends BaseController
             }
         }
         return $this->success($notice, 'Notice status toggled successfully');
+    }
+
+    private function isGlobalNoticeManager($user): bool
+    {
+        return $user->isSuperAdmin() || $user->hasAnyAbility([
+            'view_all_notices',
+            'view_all_lms_classes',
+            'manage_all_lms_classes',
+            'view_website',
+            'update_website',
+            'view_students',
+        ]);
+    }
+
+    /**
+     * Return unique stream IDs for all LMS classes assigned to this user.
+     *
+     * @return array<int>
+     */
+    private function getAssignedStreamIds($user): array
+    {
+        $institutionId = InstitutionContext::getActiveInstitutionId($user);
+        $assignedClassIds = AcademicScopeService::getAssignedClassIds($user, $institutionId);
+        if (empty($assignedClassIds)) {
+            return [];
+        }
+
+        return LmsClass::query()
+            ->whereIn('id', $assignedClassIds)
+            ->whereNotNull('stream_id')
+            ->pluck('stream_id')
+            ->map(fn($id) => (int) $id)
+            ->unique()
+            ->values()
+            ->all();
+    }
+
+    private function authorizeNoticeScope($user, string $targetType, array $combos): ?JsonResponse
+    {
+        if ($this->isGlobalNoticeManager($user)) {
+            return null;
+        }
+
+        if ($targetType !== 'selective') {
+            return $this->forbidden('You can only create notices for classes assigned to you.');
+        }
+
+        $allowedStreamIds = $this->getAssignedStreamIds($user);
+        if (empty($allowedStreamIds)) {
+            return $this->forbidden('No classes are assigned to your account.');
+        }
+
+        foreach ($combos as $combo) {
+            $streamId = (int) ($combo['stream_id'] ?? 0);
+            if (!in_array($streamId, $allowedStreamIds, true)) {
+                return $this->forbidden('You can only target classes assigned to you.');
+            }
+        }
+
+        return null;
+    }
+
+    private function authorizeExistingNoticeModification($user, Notice $notice): ?JsonResponse
+    {
+        if ($this->isGlobalNoticeManager($user)) {
+            return null;
+        }
+
+        if ($notice->target_type === 'all') {
+            return $this->forbidden('Only administrators can modify institution-wide notices.');
+        }
+
+        $allowedStreamIds = $this->getAssignedStreamIds($user);
+        $noticeStreamIds = $notice->targets->pluck('stream_id')->filter()->map(fn($id) => (int) $id)->all();
+
+        if (empty($noticeStreamIds) || !empty(array_diff($noticeStreamIds, $allowedStreamIds))) {
+            return $this->forbidden('You can only modify notices targeting classes assigned to you.');
+        }
+
+        return null;
     }
 }

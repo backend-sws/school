@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::index
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:61
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:66
  * @route '/api/v1/notices'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::index
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:61
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:66
  * @route '/api/v1/notices'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::index
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:61
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:66
  * @route '/api/v1/notices'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::index
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:61
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:66
  * @route '/api/v1/notices'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::index
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:61
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:66
  * @route '/api/v1/notices'
  */
     const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -54,7 +54,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::index
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:61
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:66
  * @route '/api/v1/notices'
  */
         indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -63,7 +63,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::index
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:61
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:66
  * @route '/api/v1/notices'
  */
         indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -79,7 +79,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::store
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:126
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:167
  * @route '/api/v1/notices'
  */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -94,7 +94,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::store
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:126
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:167
  * @route '/api/v1/notices'
  */
 store.url = (options?: RouteQueryOptions) => {
@@ -103,7 +103,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::store
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:126
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:167
  * @route '/api/v1/notices'
  */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -113,7 +113,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::store
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:126
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:167
  * @route '/api/v1/notices'
  */
     const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -123,7 +123,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::store
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:126
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:167
  * @route '/api/v1/notices'
  */
         storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -231,7 +231,7 @@ show.head = (args: { notice: string | number } | [notice: string | number ] | st
     show.form = showForm
 /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::update
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:239
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:296
  * @route '/api/v1/notices/{notice}'
  */
 export const update = (args: { notice: string | number } | [notice: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -246,7 +246,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::update
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:239
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:296
  * @route '/api/v1/notices/{notice}'
  */
 update.url = (args: { notice: string | number } | [notice: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -274,7 +274,7 @@ update.url = (args: { notice: string | number } | [notice: string | number ] | s
 
 /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::update
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:239
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:296
  * @route '/api/v1/notices/{notice}'
  */
 update.put = (args: { notice: string | number } | [notice: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -283,7 +283,7 @@ update.put = (args: { notice: string | number } | [notice: string | number ] | s
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::update
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:239
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:296
  * @route '/api/v1/notices/{notice}'
  */
 update.patch = (args: { notice: string | number } | [notice: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -293,7 +293,7 @@ update.patch = (args: { notice: string | number } | [notice: string | number ] |
 
     /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::update
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:239
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:296
  * @route '/api/v1/notices/{notice}'
  */
     const updateForm = (args: { notice: string | number } | [notice: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -308,7 +308,7 @@ update.patch = (args: { notice: string | number } | [notice: string | number ] |
 
             /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::update
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:239
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:296
  * @route '/api/v1/notices/{notice}'
  */
         updateForm.put = (args: { notice: string | number } | [notice: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -322,7 +322,7 @@ update.patch = (args: { notice: string | number } | [notice: string | number ] |
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::update
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:239
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:296
  * @route '/api/v1/notices/{notice}'
  */
         updateForm.patch = (args: { notice: string | number } | [notice: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -338,7 +338,7 @@ update.patch = (args: { notice: string | number } | [notice: string | number ] |
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::destroy
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:306
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:378
  * @route '/api/v1/notices/{notice}'
  */
 export const destroy = (args: { notice: string | number } | [notice: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -353,7 +353,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::destroy
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:306
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:378
  * @route '/api/v1/notices/{notice}'
  */
 destroy.url = (args: { notice: string | number } | [notice: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -381,7 +381,7 @@ destroy.url = (args: { notice: string | number } | [notice: string | number ] | 
 
 /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::destroy
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:306
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:378
  * @route '/api/v1/notices/{notice}'
  */
 destroy.delete = (args: { notice: string | number } | [notice: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -391,7 +391,7 @@ destroy.delete = (args: { notice: string | number } | [notice: string | number ]
 
     /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::destroy
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:306
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:378
  * @route '/api/v1/notices/{notice}'
  */
     const destroyForm = (args: { notice: string | number } | [notice: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -406,7 +406,7 @@ destroy.delete = (args: { notice: string | number } | [notice: string | number ]
 
             /**
 * @see \App\Http\Controllers\Api\V1\Notices\NoticeController::destroy
- * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:306
+ * @see app/Http/Controllers/Api/V1/Notices/NoticeController.php:378
  * @route '/api/v1/notices/{notice}'
  */
         destroyForm.delete = (args: { notice: string | number } | [notice: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

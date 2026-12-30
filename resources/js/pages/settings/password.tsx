@@ -1,7 +1,6 @@
 
-import { type BreadcrumbItem } from '@/types';
-import { Transition } from '@headlessui/react';
-import { Head, useForm as useInertiaForm } from '@inertiajs/react';
+import { Head, router } from '@inertiajs/react';
+import { useState } from 'react';
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import HeadingSmall from '@/components/heading-small';
@@ -14,32 +13,43 @@ import ControlledFormComponent from '@/components/shared/ControlledFormComponent
 import SettingsFooter from '@/components/shared/SettingsFooter';
 import SettingsSection from '@/components/shared/SettingsSection';
 import Each from '@/components/Each';
+import { update as updateUserPassword } from '@/routes/user-password';
 import { toast } from 'sonner';
 
 export default function Password({ mustResetPassword }: { mustResetPassword?: boolean }) {
-    const { control, handleSubmit, reset, formState: { isDirty } } = useForm<ChangePasswordFormValues>({
+    const [processing, setProcessing] = useState(false);
+    const [recentlySuccessful, setRecentlySuccessful] = useState(false);
+
+    const { control, handleSubmit, reset, setError, formState: { isDirty } } = useForm<ChangePasswordFormValues>({
         resolver: zodResolver(changePasswordSchema),
         mode: "onChange",
     });
 
     useRegisterGuide(PASSWORD_GUIDE);
 
-    const inertiaForm = useInertiaForm({
-        current_password: '',
-        password: '',
-        password_confirmation: '',
-    });
-
     const onSubmit = (data: ChangePasswordFormValues) => {
-        inertiaForm.setData(data);
-        inertiaForm.put(route('password.update'), {
+        router.put(updateUserPassword.url(), data, {
             preserveScroll: true,
+            onStart: () => {
+                setProcessing(true);
+                setRecentlySuccessful(false);
+            },
+            onFinish: () => {
+                setProcessing(false);
+            },
             onSuccess: () => {
                 toast.success('Password updated successfully');
+                setRecentlySuccessful(true);
                 reset();
             },
-            onError: () => {
-                toast.error('Failed to update password');
+            onError: (errors: Record<string, string>) => {
+                const firstErr = Object.values(errors || {})[0];
+                Object.entries(errors || {}).forEach(([field, msg]) => {
+                    if (field === 'current_password' || field === 'password' || field === 'password_confirmation') {
+                        setError(field, { type: 'server', message: msg });
+                    }
+                });
+                toast.error(firstErr || 'Failed to update password');
             },
         });
     };
@@ -93,8 +103,8 @@ export default function Password({ mustResetPassword }: { mustResetPassword?: bo
 
                         <SettingsFooter
                             isDirty={isDirty}
-                            isPending={inertiaForm.processing}
-                            isSuccess={inertiaForm.recentlySuccessful}
+                            isPending={processing}
+                            isSuccess={recentlySuccessful}
                             onDiscard={() => reset()}
                             submitLabel="Commit Password"
                             successMessage="Password updated"

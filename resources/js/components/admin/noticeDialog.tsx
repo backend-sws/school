@@ -12,8 +12,8 @@ import {
 import ControlledFormComponent from "../shared/ControlledFormComponent";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useCollegeStreams } from "@/hooks/useCollegeStreams";
 import { useCollegeSessions } from "@/hooks/useCollegeSessions";
+import { useAuth } from "@/hooks/use-can";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import NoticeApi from "@/lib/api/noticeApi";
 import { NoticeQueryKeys } from "@/lib/querykey/notice";
@@ -26,6 +26,16 @@ interface NoticeDialogProps {
 }
 
 export function NoticeDialog({ open, onClose, notice }: NoticeDialogProps) {
+  const { canAny } = useAuth();
+  const isGlobalNoticeManager = canAny([
+    "view_all_notices",
+    "view_all_lms_classes",
+    "manage_all_lms_classes",
+    "view_website",
+    "update_website",
+    "view_students",
+  ]);
+
   const {
     handleSubmit,
     control,
@@ -59,7 +69,7 @@ export function NoticeDialog({ open, onClose, notice }: NoticeDialogProps) {
       reset({
         title: noticeData?.title || "",
         description: noticeData?.description || "",
-        target_type: noticeData?.target_type || "all",
+        target_type: noticeData?.target_type || (isGlobalNoticeManager ? "all" : "selective"),
         is_published: noticeData?.is_published ?? true,
         scheduled_at: noticeData?.scheduled_at || "",
         combos: combosData?.map((c: any) => ({
@@ -69,19 +79,24 @@ export function NoticeDialog({ open, onClose, notice }: NoticeDialogProps) {
         })) || [],
       });
     } else {
-      reset(NOTICE_FORM_INITIAL_DATA);
+      reset({
+        ...NOTICE_FORM_INITIAL_DATA,
+        target_type: isGlobalNoticeManager ? "all" : "selective",
+      });
     }
-  }, [noticeDetail, notice, reset, isEditMode]);
+  }, [noticeDetail, notice, reset, isEditMode, isGlobalNoticeManager]);
 
   const isPublishLater = watch("is_published") === false;
   const istargetTypeSelective = watch("target_type") == "selective";
 
-  const { data: streamsResponse, isLoading: streamLoading } = useCollegeStreams({
-    params: { all: true },
+  const { data: targetStreamsResponse } = useQuery({
+    queryKey: ["notice-target-streams"],
+    queryFn: () => NoticeApi.getTargetStreams(),
+    enabled: open,
   });
-  const { data: sessionResponse, isLoading: sessionLoading } =
+  const { data: sessionResponse } =
     useCollegeSessions({ params: { all: true } });
-  const streams = streamsResponse?.data || [];
+  const streams = (targetStreamsResponse as any)?.data?.data || (targetStreamsResponse as any)?.data || [];
   const sessions = sessionResponse?.data || [];
 
   // Memoize combo options for stream-session combinations (stores objects directly)
@@ -113,10 +128,21 @@ export function NoticeDialog({ open, onClose, notice }: NoticeDialogProps) {
   const formLayout = useMemo(() => {
     // Split the main layout to insert conditional fields in between
     const titleAndDesc = (NOTICE_DIALOG_FORM_LAYOUT as any[]).slice(0, 2);
-    const targetType = (NOTICE_DIALOG_FORM_LAYOUT as any[]).slice(2, 3);
+    const targetTypeField = (NOTICE_DIALOG_FORM_LAYOUT as any[])[2];
+    const resolvedTargetType = isGlobalNoticeManager
+      ? [targetTypeField]
+      : [
+          {
+            ...targetTypeField,
+            options: [
+              { key: "selective", text: "My Assigned Classes", value: "selective" },
+            ],
+            tooltip: "Teachers can post notices only to classes assigned to them.",
+          },
+        ];
     const publishOptions = (NOTICE_DIALOG_FORM_LAYOUT as any[]).slice(3, 4);
 
-    let layout: any[] = [...titleAndDesc, ...targetType];
+    let layout: any[] = [...titleAndDesc, ...resolvedTargetType];
 
     if (istargetTypeSelective) {
       layout = [...layout, ...NOTICE_CONDITIONAL_FORM_LAYOUT_SELECTIVE];

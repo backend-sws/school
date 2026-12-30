@@ -18,7 +18,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useSearchFilter from "@/hooks/useSearchfilter";
 import NoticeApi from "@/lib/api/noticeApi";
 import { useCollegeSessions } from "@/hooks/useCollegeSessions";
-import { useCollegeStreams } from "@/hooks/useCollegeStreams";
+import { useAuth } from "@/hooks/use-can";
 import { getStudentListDisplayConfig } from "@/constants/scopeTypeDisplay";
 import Each from "@/components/Each";
 import { NoticeQueryKeys } from "@/lib/querykey/notice";
@@ -60,6 +60,18 @@ const NoticeManagement = () => {
   useRegisterGuide(NOTICES_GUIDE);
 
   const { props } = usePage();
+  const { can, canAny } = useAuth();
+  const canCreateNotices = can("create_notices");
+  const canUpdateNotices = can("update_notices");
+  const canDeleteNotices = can("delete_notices");
+  const isGlobalNoticeManager = canAny([
+    "view_all_notices",
+    "view_all_lms_classes",
+    "manage_all_lms_classes",
+    "view_website",
+    "update_website",
+    "view_students",
+  ]);
   const scopeType = (props as { institution?: { type?: string } }).institution?.type ?? null;
   const listConfig = getStudentListDisplayConfig(scopeType);
   const queryClient = useQueryClient();
@@ -106,13 +118,14 @@ const NoticeManagement = () => {
     queryFn: () => NoticeApi.getNotices(cleanFilterParams(filter)),
   });
 
-  const { data: streamsResponse } = useCollegeStreams({
-    params: { all: true },
+  const { data: targetStreamsResponse } = useQuery({
+    queryKey: ["notice-target-streams"],
+    queryFn: () => NoticeApi.getTargetStreams(),
   });
   const { data: sessionResponse } = useCollegeSessions({
     params: { all: true },
   });
-  const streams = streamsResponse?.data || [];
+  const streams = (targetStreamsResponse as any)?.data?.data || (targetStreamsResponse as any)?.data || [];
   const sessions = sessionResponse?.data || [];
 
   // Build options from API data
@@ -196,12 +209,14 @@ const NoticeManagement = () => {
                 guidance={NOTICE_GUIDELINES}
                 tip={NOTICE_TIP}
               />
-              <div className="flex justify-end">
-                <Button id="new-notice-btn" onClick={() => handleOpen()} className="w-full sm:w-auto">
-                  <Plus className="size-4" />
-                  <span>Draft Official Notice</span>
-                </Button>
-              </div>
+              {canCreateNotices && (
+                <div className="flex justify-end">
+                  <Button id="new-notice-btn" onClick={() => handleOpen()} className="w-full sm:w-auto">
+                    <Plus className="size-4" />
+                    <span>Draft Official Notice</span>
+                  </Button>
+                </div>
+              )}
 
               <Card>
                 <CardHeader className="pb-4">
@@ -299,51 +314,55 @@ const NoticeManagement = () => {
                                     <Eye className="size-4" />
                                   </Button>
                                 </TooltipTrigger>
-                                <TooltipContent>View / Edit</TooltipContent>
+                                <TooltipContent>View Notice</TooltipContent>
                               </Tooltip>
 
-                              <Tooltip>
-                                <TooltipTrigger asChild>
-                                  <Button
-                                    size="icon-sm"
-                                    variant="ghost"
-                                    onClick={() => handleEdit(val)}
-                                    disabled={
-                                      val?.status?.toLowerCase() !== "draft"
-                                    }
-                                    className="text-muted-foreground hover:text-foreground disabled:opacity-40"
-                                  >
-                                    <Pencil className="size-4" />
-                                  </Button>
-                                </TooltipTrigger>
-                                <TooltipContent>
-                                  {val?.status?.toLowerCase() !== "draft"
-                                    ? "Cannot edit published"
-                                    : "Edit Notice"}
-                                </TooltipContent>
-                              </Tooltip>
+                              {canUpdateNotices && (isGlobalNoticeManager || val?.target_type !== "all") && (
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    <Button
+                                      size="icon-sm"
+                                      variant="ghost"
+                                      onClick={() => handleEdit(val)}
+                                      disabled={
+                                        val?.status?.toLowerCase() !== "draft"
+                                      }
+                                      className="text-muted-foreground hover:text-foreground disabled:opacity-40"
+                                    >
+                                      <Pencil className="size-4" />
+                                    </Button>
+                                  </TooltipTrigger>
+                                  <TooltipContent>
+                                    {val?.status?.toLowerCase() !== "draft"
+                                      ? "Cannot edit published"
+                                      : "Edit Notice"}
+                                  </TooltipContent>
+                                </Tooltip>
+                              )}
 
-                              <Tooltip>
-                                <TooltipTrigger asChild>
-                                  <Button
-                                    size="icon-sm"
-                                    variant="ghost"
-                                    onClick={() => handleDelete(val)}
-                                    disabled={
-                                      deleteNoticeMutation.isPending ||
-                                      val?.status?.toLowerCase() !== "draft"
-                                    }
-                                    className="text-destructive hover:text-destructive hover:bg-destructive/10 disabled:opacity-40"
-                                  >
-                                    <Trash2 className="size-4" />
-                                  </Button>
-                                </TooltipTrigger>
-                                <TooltipContent>
-                                  {val?.status?.toLowerCase() !== "draft"
-                                    ? "Cannot delete published"
-                                    : "Delete Notice"}
-                                </TooltipContent>
-                              </Tooltip>
+                              {canDeleteNotices && (isGlobalNoticeManager || val?.target_type !== "all") && (
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    <Button
+                                      size="icon-sm"
+                                      variant="ghost"
+                                      onClick={() => handleDelete(val)}
+                                      disabled={
+                                        deleteNoticeMutation.isPending ||
+                                        val?.status?.toLowerCase() !== "draft"
+                                      }
+                                      className="text-destructive hover:text-destructive hover:bg-destructive/10 disabled:opacity-40"
+                                    >
+                                      <Trash2 className="size-4" />
+                                    </Button>
+                                  </TooltipTrigger>
+                                  <TooltipContent>
+                                    {val?.status?.toLowerCase() !== "draft"
+                                      ? "Cannot delete published"
+                                      : "Delete Notice"}
+                                  </TooltipContent>
+                                </Tooltip>
+                              )}
                             </div>
                           </TableCell>
                         </TableRow>

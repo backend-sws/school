@@ -312,14 +312,19 @@ body:has(.editor-lockdown) {
 /* ── Print Utilities ───── */
 
 @media print {
+    @page {
+        margin: 10mm;
+    }
+
     /* Hide non-essential UI elements */
     .no-print,
+    .print\:hidden,
     header,
     footer,
     nav,
     aside,
-    [role="button"],
-    button,
+    [role="button"]:not(.print-keep),
+    button:not(.print-keep),
     .breadcrumb,
     .sidebar,
     .mobile-nav,
@@ -328,24 +333,45 @@ body:has(.editor-lockdown) {
         display: none !important;
     }
 
-    /* Reset background and layout for printing */
-    body {
-        background: white !important;
-        color: black !important;
-        margin: 0 !important;
-        padding: 0 !important;
-    }
-
-    /* Expand main content to full width */
+    /* Unlock nested viewport/scroll containers so multi-page prints render all rows */
+    html,
+    body,
+    #app,
+    #theme-root,
+    #theme-root > div,
+    [data-slot="sidebar-wrapper"],
+    [data-slot="sidebar-inset"],
     main,
     .main-content,
     .container,
-    .max-w-\[1400px\] {
+    .max-w-\[1400px\],
+    .overflow-hidden,
+    .overflow-y-auto,
+    .overflow-x-auto {
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
         width: 100% !important;
         max-width: 100% !important;
+        overflow: visible !important;
+        position: static !important;
+        display: block !important;
         margin: 0 !important;
         padding: 0 !important;
         border: none !important;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    /* Avoid sticky positioning overlapping printed rows across page breaks */
+    th.sticky,
+    td.sticky,
+    thead.sticky {
+        position: static !important;
+        box-shadow: none !important;
     }
 
     /* Standardize table appearance for print */
@@ -354,8 +380,17 @@ body:has(.editor-lockdown) {
         width: 100% !important;
     }
 
+    thead {
+        display: table-header-group;
+    }
+
+    tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
     th, td {
-        border: 1px solid #eee !important;
+        border: 1px solid #ddd !important;
         color: black !important;
     }
 
@@ -363,11 +398,6 @@ body:has(.editor-lockdown) {
     * {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
-    }
-
-    /* Hide horizontal scrolls */
-    .overflow-x-auto {
-        overflow: visible !important;
     }
 
     /* Custom branding for client-side print */
@@ -382,7 +412,7 @@ body:has(.editor-lockdown) {
     }
 
     /* Remove shadows/rings */
-    .shadow-sm, .shadow-md, .shadow-lg, .ring-1, .ring-2 {
+    .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .ring-1, .ring-2 {
         box-shadow: none !important;
         ring: none !important;
     }

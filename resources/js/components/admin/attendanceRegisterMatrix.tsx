@@ -17,7 +17,8 @@ import {
     AlertCircle,
     CalendarDays,
     MousePointerClick,
-    Menu
+    Menu,
+    Printer
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -295,8 +296,18 @@ export function AttendanceRegisterMatrix({
 
     return (
         <div className="space-y-5">
+            {/* Print Header */}
+            <div className="hidden print:block border-b border-border pb-3 mb-3">
+                <h2 className="text-lg font-bold">
+                    Monthly Attendance Register — {ledger?.class_name || className || "Classroom"}
+                </h2>
+                <p className="text-xs text-muted-foreground">
+                    Month: {monthLabel} • Subject: {ledger?.subject_name || "General (Class Level)"} • Working Days: {ledger?.working_days ?? 0} • Students: {filteredMatrix.length}
+                </p>
+            </div>
+
             {/* Top Toolbar: Month Picker, Controls & Actions */}
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 md:p-5 rounded-3xl bg-card border border-border shadow-sm">
+            <div className="print:hidden flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 md:p-5 rounded-3xl bg-card border border-border shadow-sm">
                 <div className="flex flex-wrap items-center gap-3">
                     {/* Month Navigator */}
                     <div className="flex items-center gap-1 p-1 bg-muted/50 rounded-2xl border border-border/60">
@@ -379,6 +390,20 @@ export function AttendanceRegisterMatrix({
                             type="button"
                             variant="outline"
                             size="sm"
+                            onClick={() => window.print()}
+                            disabled={isLoading || !ledger || filteredMatrix.length === 0}
+                            className="h-9 rounded-xl gap-1.5 text-xs font-bold border-border shadow-xs hover:bg-muted"
+                        >
+                            <Printer className="size-3.5" />
+                            Print
+                        </Button>
+                    </PermissionGate>
+
+                    <PermissionGate can="view_attendance">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
                             onClick={handleExport}
                             disabled={exporting || isLoading || !ledger}
                             className="h-9 rounded-xl gap-1.5 text-xs font-bold border-border shadow-xs hover:bg-muted"
@@ -449,7 +474,7 @@ export function AttendanceRegisterMatrix({
                         </p>
                     </div>
                 ) : (
-                    <div className="overflow-x-auto max-h-[70vh] relative">
+                    <div className="overflow-x-auto max-h-[70vh] print:overflow-visible print:max-h-none relative">
                         <table className="w-full text-xs text-left border-collapse select-none">
                             {/* Table Header */}
                             <thead className="sticky top-0 z-20 bg-muted/90 backdrop-blur-md border-b border-border text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
@@ -580,7 +605,7 @@ export function AttendanceRegisterMatrix({
                                                                     e.stopPropagation();
                                                                     handleCellClick(row.user_id, dateStr, dayData?.status);
                                                                 }}
-                                                                className="w-full h-8 mx-auto rounded-lg flex items-center justify-center transition-transform active:scale-90 hover:scale-105 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/50"
+                                                                className="print-keep w-full h-8 mx-auto rounded-lg flex items-center justify-center transition-transform active:scale-90 hover:scale-105 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/50"
                                                                 title={`Click to mark attendance for ${row.name} on ${dateStr}`}
                                                             >
                                                                 {renderCellStatus(dayData?.status, isHoliday, isSunday)}

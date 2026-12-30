@@ -265,6 +265,7 @@ Route::prefix(env('API_VERSION', 'v1'))->name('api.')->group(function () {
                 Route::apiResource('students', \App\Http\Controllers\Api\V1\Student\StudentController::class);
             });            // ─── Information & PR Hub ──────────────────────────────────
             Route::middleware(config('route_permissions.middleware.info_pr_hub'))->group(function () {
+                Route::get('notices/target-streams', [\App\Http\Controllers\Api\V1\Notices\NoticeController::class, 'targetStreams']);
                 Route::get('notices/{id}/edit', [\App\Http\Controllers\Api\V1\Notices\NoticeController::class, 'edit']);
                 Route::patch('notices/{id}/toggle-status', [\App\Http\Controllers\Api\V1\Notices\NoticeController::class, 'toggleStatus']);
                 Route::apiResource('notices', \App\Http\Controllers\Api\V1\Notices\NoticeController::class);

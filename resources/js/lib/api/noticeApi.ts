@@ -8,6 +8,9 @@ const NoticeApi = {
       params
     });
   },
+  getTargetStreams: () => {
+    return api.get(`${API_URL}/target-streams`);
+  },
   createNotice: (data: Record<string, any>) => {
     return api.post(`${API_URL}`, data);
   },
