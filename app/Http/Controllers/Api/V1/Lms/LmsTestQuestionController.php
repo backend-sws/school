@@ -13,13 +13,14 @@ class LmsTestQuestionController extends BaseController
 {
     public function index(Request $request, int $lms_class_id, int $test_id): JsonResponse
     {
-        if (!LmsClass::userCanAccessForRead($request->user(), $lms_class_id)) {
-            return $this->forbidden('You do not have permission to view questions.');
-        }
-
         $test = LmsTest::where('lms_class_id', $lms_class_id)->find($test_id);
         if (!$test) {
             return $this->error('Test not found.', 404);
+        }
+
+        $allocationId = $test->class_subject_allocation_id ? (int) $test->class_subject_allocation_id : null;
+        if (!LmsClass::userCanEditContentInAllocation($request->user(), $lms_class_id, $allocationId)) {
+            return $this->forbidden('You do not have permission to view the answer key and question bank for this test.');
         }
 
         $questions = $test->questions();

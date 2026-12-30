@@ -115,6 +115,26 @@ export const LMS_TEST_FORM_LAYOUT = [
     placeholder: "e.g. 1",
     tooltip: "How many times a student can take this test. Default 1.",
   },
+  {
+    name: "available_from",
+    label: "Available From",
+    type: FORM_TYPE.DATETIME,
+    placeholder: "Optional start date/time",
+    tooltip: "Optional. Students cannot start this test before this date/time.",
+  },
+  {
+    name: "available_until",
+    label: "Available Until",
+    type: FORM_TYPE.DATETIME,
+    placeholder: "Optional closing date/time",
+    tooltip: "Optional. Students cannot start this test after this date/time.",
+  },
+  {
+    name: "shuffle_questions",
+    label: "Shuffle Questions",
+    type: FORM_TYPE.CHECKBOX,
+    tooltip: "Randomize question order for each student attempt.",
+  },
 ];
 
 // ─── Live Session ───────────────────────────────────────────────────────────

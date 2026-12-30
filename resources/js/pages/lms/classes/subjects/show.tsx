@@ -38,7 +38,9 @@ import { LMS_SUBJECT_DETAIL_TABS } from "@/constants/page/admin/lms";
 import { PermissionGate } from "@/components/PermissionGate";
 import { useCan } from "@/hooks/use-can";
 import { LmsAssignmentDialog } from "@/components/admin/lmsAssignmentDialog";
-import { LmsTestDialog } from "@/components/admin/lmsTestDialog";
+import { LmsTestDialog, type LmsTestEditData } from "@/components/admin/lmsTestDialog";
+import { LmsTestAttemptsDialog } from "@/components/admin/LmsTestAttemptsDialog";
+import { LmsStudentTestResultDialog } from "@/components/student/LmsStudentTestResultDialog";
 import { LmsLiveSessionDialog } from "@/components/admin/lmsLiveSessionDialog";
 import { LmsSubjectInstructorDialog } from "@/components/admin/lmsSubjectInstructorDialog";
 import { LmsAnnouncementDialog } from "@/components/admin/lmsAnnouncementDialog";
@@ -129,7 +131,27 @@ type AssignmentRow = {
   my_submission?: SubmissionSummary | null;
   submissions_count?: number;
 };
-type TestRow = { id: number; title: string; duration_minutes?: number | null; max_attempts?: number; questions_count?: number; available_from?: string | null };
+type TestRow = {
+  id: number;
+  title: string;
+  description?: string | null;
+  duration_minutes?: number | null;
+  max_attempts?: number;
+  available_from?: string | null;
+  available_until?: string | null;
+  shuffle_questions?: boolean;
+  questions_count?: number;
+  total_points?: number;
+  submissions_count?: number;
+  my_attempts_count?: number;
+  my_best_score?: number | null;
+  my_latest_attempt?: {
+    id: number;
+    status: "in_progress" | "submitted" | "graded";
+    score?: number | null;
+    feedback?: string | null;
+  } | null;
+};
 type LiveSessionRow = { id: number; title: string; scheduled_at?: string | null; meeting_url?: string | null };
 type RecordingRow = { id: number; title: string; video_url?: string | null; file_path?: string | null; file_url?: string | null; published_at?: string | null };
 type AnnouncementRow = { id: number; title: string; body?: string | null; published_at?: string | null };
@@ -142,13 +164,17 @@ const LmsSubjectShow = () => {
   const classId = (props as unknown as { id?: number }).id as number;
   const allocationId = (props as unknown as { allocationId?: number }).allocationId as number;
   const currentUserId = props.auth?.user?.id;
+  const effectiveUserId = props.auth?.effective_user?.id ?? currentUserId;
+  const isParentViewingChild = Boolean(effectiveUserId && currentUserId && Number(effectiveUserId) !== Number(currentUserId));
 
   // ─── Content Engine ──────────────────────────────────
   const contentMap = useInstitutionContent();
   const CONTENT = useMemo(() => getLmsSubjectDetailContent(contentMap), [contentMap]);
 
   const assignmentDialog = useDisclosure<boolean>();
-  const testDialog = useDisclosure<boolean>();
+  const testDialog = useDisclosure<LmsTestEditData | null>();
+  const testAttemptsDisclosure = useDisclosure<TestRow>();
+  const studentTestResultDisclosure = useDisclosure<TestRow>();
   const liveSessionDialog = useDisclosure<boolean>();
   const announcementPostDialog = useDisclosure<boolean>();
   const materialDialog = useDisclosure<boolean>();
@@ -369,7 +395,19 @@ const LmsSubjectShow = () => {
       {classId && (
         <PermissionGate canAny={canManageSubject ? [] : [LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
           <LmsAssignmentDialog open={assignmentDialog.isOpen} onClose={() => assignmentDialog.onClose()} classId={classId} allocationId={allocationId} />
-          <LmsTestDialog open={testDialog.isOpen} onClose={() => testDialog.onClose()} classId={classId} allocationId={allocationId} />
+          <LmsTestDialog
+            open={testDialog.isOpen}
+            onClose={() => testDialog.onClose()}
+            classId={classId}
+            allocationId={allocationId}
+            initialData={testDialog.data ?? null}
+          />
+          <LmsTestAttemptsDialog
+            open={testAttemptsDisclosure.isOpen}
+            onClose={() => testAttemptsDisclosure.onClose()}
+            classId={classId}
+            test={testAttemptsDisclosure.data ?? null}
+          />
           <LmsLiveSessionDialog open={liveSessionDialog.isOpen} onClose={() => liveSessionDialog.onClose()} classId={classId} allocationId={allocationId} />
           <LmsSubjectInstructorDialog open={assigningInstructor} onClose={() => setAssigningInstructor(false)} allocationId={allocationId} classId={classId} currentInstructorId={currentAllocation?.instructor?.id} />
           <LmsAnnouncementDialog open={announcementPostDialog.isOpen} onClose={() => announcementPostDialog.onClose()} classId={classId} allocationId={allocationId} />
@@ -414,6 +452,12 @@ const LmsSubjectShow = () => {
           testId={testTakingDisclosure.data.testId}
         />
       )}
+      <LmsStudentTestResultDialog
+        open={studentTestResultDisclosure.isOpen}
+        onClose={() => studentTestResultDisclosure.onClose()}
+        classId={classId}
+        test={studentTestResultDisclosure.data ?? null}
+      />
       <PageContainer maxWidth="2xl" className="space-y-8">
         {isLoading && (
           <div className="h-64 rounded-3xl bg-muted/40 animate-pulse border border-border/40 -mx-4 sm:mx-0 rounded-none sm:rounded-3xl" />
@@ -840,7 +884,7 @@ const LmsSubjectShow = () => {
                     <DashedCard
                       label={CONTENT.createTestLabel}
                       description={CONTENT.createTestDesc}
-                      onClick={() => testDialog.onOpen(true)}
+                      onClick={() => testDialog.onOpen(null)}
                       className="min-h-[7.5rem] rounded-2xl [&>div]:rounded-2xl"
                     />
                   </PermissionGate>
@@ -874,6 +918,9 @@ const LmsSubjectShow = () => {
                                     </Button>
                                   </DropdownMenuTrigger>
                                   <DropdownMenuContent align="end" className="rounded-xl">
+                                    <DropdownMenuItem className="gap-2" onClick={() => testDialog.onOpen(t)}>
+                                      <Pencil className="size-3.5" />Edit
+                                    </DropdownMenuItem>
                                     <DropdownMenuItem className="text-destructive gap-2" onClick={() => setDeleteTarget({ type: "test", id: t.id, title: t.title })}>
                                       <Trash2 className="size-3.5" />Delete
                                     </DropdownMenuItem>
@@ -883,10 +930,30 @@ const LmsSubjectShow = () => {
                             </div>
                           </div>
                           <h4 className="text-base font-bold tracking-tight line-clamp-2">{t.title}</h4>
-                          <div className="flex items-center gap-4 text-muted-foreground/70">
+                          <div className="flex flex-wrap items-center gap-3 text-muted-foreground/70">
                             <span className="text-[10px] font-black uppercase tracking-widest">Questions: {t.questions_count ?? 0}</span>
                             <span className="text-[10px] font-black uppercase tracking-widest">Attempts: {t.max_attempts ?? 0}</span>
                           </div>
+                          {t.my_latest_attempt && (
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              <Badge
+                                className={cn(
+                                  "rounded-full text-[10px] font-black uppercase tracking-wider px-2 py-0.5 border",
+                                  t.my_latest_attempt.status === "graded"
+                                    ? "bg-emerald-500/10 text-emerald-700 border-emerald-500/20"
+                                    : t.my_latest_attempt.status === "submitted"
+                                      ? "bg-amber-500/10 text-amber-700 border-amber-500/20"
+                                      : "bg-blue-500/10 text-blue-700 border-blue-500/20"
+                                )}
+                              >
+                                {t.my_latest_attempt.status === "graded"
+                                  ? `Score: ${t.my_latest_attempt.score ?? 0}${t.total_points ? `/${t.total_points}` : ""} pts`
+                                  : t.my_latest_attempt.status === "submitted"
+                                    ? `Submitted (${t.my_latest_attempt.score ?? 0}${t.total_points ? `/${t.total_points}` : ""})`
+                                    : "In Progress"}
+                              </Badge>
+                            </div>
+                          )}
                           <div className="pt-2 mt-auto space-y-1">
                             <PermissionGate canAny={canManageSubject ? [] : [LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
                               <Button
@@ -898,17 +965,47 @@ const LmsSubjectShow = () => {
                                 {CONTENT.manageQuestionsBtn}
                                 <ArrowRight className="size-4 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
                               </Button>
-                            </PermissionGate>
-                            <PermissionGate can="view_my_lms_classes">
                               <Button
                                 variant="ghost"
                                 size="sm"
-                                className="w-full justify-between rounded-xl hover:bg-indigo-500/5 hover:text-indigo-600 font-bold text-xs uppercase tracking-widest transition-all"
-                                onClick={() => testTakingDisclosure.onOpen({ testId: t.id })}
+                                className="w-full justify-between rounded-xl hover:bg-primary/5 hover:text-primary font-bold text-xs uppercase tracking-widest transition-all"
+                                onClick={() => testAttemptsDisclosure.onOpen(t)}
                               >
-                                <Play className="size-3.5 mr-1.5" />Start Test
+                                <span>
+                                  View Results
+                                  {t.submissions_count != null && (
+                                    <span className="ml-1 text-[10px] text-muted-foreground">({t.submissions_count})</span>
+                                  )}
+                                </span>
                                 <ArrowRight className="size-4 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
                               </Button>
+                            </PermissionGate>
+                            <PermissionGate canAny={["view_my_lms_classes", "student_portal_classes"]}>
+                              {!isParentViewingChild && (t.my_attempts_count ?? 0) < (t.max_attempts ?? 1) && (
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  className="w-full justify-between rounded-xl hover:bg-indigo-500/5 hover:text-indigo-600 font-bold text-xs uppercase tracking-widest transition-all"
+                                  onClick={() => testTakingDisclosure.onOpen({ testId: t.id })}
+                                >
+                                  <span className="flex items-center">
+                                    <Play className="size-3.5 mr-1.5" />
+                                    {t.my_latest_attempt?.status === "in_progress" ? "Resume Test" : "Start Test"}
+                                  </span>
+                                  <ArrowRight className="size-4 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
+                                </Button>
+                              )}
+                              {(t.my_attempts_count ?? 0) > 0 && (
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  className="w-full justify-between rounded-xl bg-primary/5 text-primary hover:bg-primary/10 font-bold text-xs uppercase tracking-widest transition-all"
+                                  onClick={() => studentTestResultDisclosure.onOpen(t)}
+                                >
+                                  <span>View My Result</span>
+                                  <ArrowRight className="size-4 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
+                                </Button>
+                              )}
                             </PermissionGate>
                           </div>
                         </div>

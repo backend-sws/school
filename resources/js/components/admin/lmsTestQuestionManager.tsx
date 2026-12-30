@@ -395,7 +395,7 @@ export function LmsTestQuestionManager({ open, onClose, classId, testId, testTit
     const totalPoints = useMemo(() => questions.reduce((sum: number, q: any) => sum + (Number(q.points) || 0), 0), [questions]);
 
     // --- Form Setup ---
-    const { handleSubmit, control, reset, watch, formState: { isDirty } } = useForm<LmsTestQuestionFormValues>({
+    const { handleSubmit, control, reset, watch, setValue, formState: { isDirty } } = useForm<LmsTestQuestionFormValues>({
         resolver: zodResolver(LmsTestQuestionSchema) as any,
         defaultValues: {
             question_text: "",
@@ -408,9 +408,18 @@ export function LmsTestQuestionManager({ open, onClose, classId, testId, testTit
         mode: "onChange",
     });
 
-    const { fields, append, remove } = useFieldArray({ control, name: "options" });
+    const { fields, append, remove, replace } = useFieldArray({ control, name: "options" });
     const questionType = watch("type");
     const optionsWatch = watch("options") as { key: string; text: string }[];
+
+    const handleRemoveOption = (index: number) => {
+        const current = (optionsWatch || []).filter((_, i) => i !== index).map((opt, idx) => ({
+            key: String.fromCharCode(65 + idx),
+            text: opt.text || "",
+        }));
+        replace(current);
+        setValue("correct_answer", "", { shouldDirty: true });
+    };
 
     // Sync form with selection
     useEffect(() => {
@@ -588,7 +597,7 @@ export function LmsTestQuestionManager({ open, onClose, classId, testId, testTit
                     questionType={questionType}
                     fields={fields}
                     appendOption={append}
-                    removeOption={remove}
+                    removeOption={handleRemoveOption}
                     options={optionsWatch || []}
                 />
             ) : (

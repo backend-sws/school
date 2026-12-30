@@ -5616,6 +5616,124 @@
                 ]
             }
         },
+        "/lms/classes/{lms_class_id}/tests/{test_id}/attempts/all": {
+            "get": {
+                "tags": [
+                    "LMS Test Attempts"
+                ],
+                "summary": "Get all student attempts and answers for a test (Teacher / Admin)",
+                "description": "Teacher / Admin endpoint: list all student attempts & answer breakdown for an assessment.",
+                "operationId": "1b6dcc846612f66e80c493fc3f51179a",
+                "parameters": [
+                    {
+                        "name": "lms_class_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "test_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "All student attempts with answer key & grading metadata"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ]
+            }
+        },
+        "/lms/classes/{lms_class_id}/tests/{test_id}/attempts/{id}/grade": {
+            "patch": {
+                "tags": [
+                    "LMS Test Attempts"
+                ],
+                "summary": "Grade a student test attempt (manual marks & feedback)",
+                "description": "Teacher / Admin grades an assessment attempt (per-question scores & overall feedback).",
+                "operationId": "f5d8d83c0c98240457cb1106e77df01f",
+                "parameters": [
+                    {
+                        "name": "lms_class_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "test_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "question_scores": {
+                                        "type": "object",
+                                        "example": {
+                                            "1": 2,
+                                            "2": 4.5
+                                        }
+                                    },
+                                    "score": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 6.5
+                                    },
+                                    "feedback": {
+                                        "type": "string",
+                                        "example": "Good conceptual clarity on Q2"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Attempt graded successfully"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ]
+            }
+        },
         "/notices": {
             "get": {
                 "tags": [
@@ -12211,6 +12329,10 @@
         {
             "name": "Staff Self Attendance",
             "description": "Staff & Teacher GPS Geofenced Check-In / Check-Out with Live Selfie"
+        },
+        {
+            "name": "LMS Test Attempts",
+            "description": "Online Assessment Taking, Student Review & Teacher Grading"
         },
         {
             "name": "Subject Categories",

@@ -699,9 +699,11 @@ Route::prefix(env('API_VERSION', 'v1'))->name('api.')->group(function () {
             Route::delete('classes/{lms_class_id}/tests/{test_id}/questions/{id}', [\App\Http\Controllers\Api\V1\Lms\LmsTestQuestionController::class, 'destroy']);
 
             // Test Attempts
+            Route::get('classes/{lms_class_id}/tests/{test_id}/attempts/all', [\App\Http\Controllers\Api\V1\Lms\LmsTestAttemptController::class, 'allAttempts']);
             Route::get('classes/{lms_class_id}/tests/{test_id}/attempts', [\App\Http\Controllers\Api\V1\Lms\LmsTestAttemptController::class, 'myAttempts']);
             Route::post('classes/{lms_class_id}/tests/{test_id}/attempts', [\App\Http\Controllers\Api\V1\Lms\LmsTestAttemptController::class, 'start']);
             Route::patch('classes/{lms_class_id}/tests/{test_id}/attempts/{id}/submit', [\App\Http\Controllers\Api\V1\Lms\LmsTestAttemptController::class, 'submit']);
+            Route::patch('classes/{lms_class_id}/tests/{test_id}/attempts/{id}/grade', [\App\Http\Controllers\Api\V1\Lms\LmsTestAttemptController::class, 'grade']);
 
             Route::get('classes/{lms_class_id}/live-sessions', [\App\Http\Controllers\Api\V1\Lms\LmsLiveSessionController::class, 'index']);
             Route::post('classes/{lms_class_id}/live-sessions', [\App\Http\Controllers\Api\V1\Lms\LmsLiveSessionController::class, 'store']);
