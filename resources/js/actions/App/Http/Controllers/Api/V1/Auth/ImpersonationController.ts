@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::users
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:50
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:64
  * @route '/api/v1/impersonation/users'
  */
 export const users = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ users.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::users
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:50
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:64
  * @route '/api/v1/impersonation/users'
  */
 users.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ users.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::users
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:50
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:64
  * @route '/api/v1/impersonation/users'
  */
 users.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ users.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::users
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:50
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:64
  * @route '/api/v1/impersonation/users'
  */
 users.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ users.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::users
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:50
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:64
  * @route '/api/v1/impersonation/users'
  */
     const usersForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -54,7 +54,7 @@ users.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::users
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:50
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:64
  * @route '/api/v1/impersonation/users'
  */
         usersForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -63,7 +63,7 @@ users.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::users
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:50
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:64
  * @route '/api/v1/impersonation/users'
  */
         usersForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -79,7 +79,7 @@ users.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     users.form = usersForm
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::leave
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:211
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:243
  * @route '/api/v1/impersonation/leave'
  */
 const leaved3a9e80384afadfe3308698f8a2ae9a8 = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -94,7 +94,7 @@ leaved3a9e80384afadfe3308698f8a2ae9a8.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::leave
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:211
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:243
  * @route '/api/v1/impersonation/leave'
  */
 leaved3a9e80384afadfe3308698f8a2ae9a8.url = (options?: RouteQueryOptions) => {
@@ -103,7 +103,7 @@ leaved3a9e80384afadfe3308698f8a2ae9a8.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::leave
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:211
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:243
  * @route '/api/v1/impersonation/leave'
  */
 leaved3a9e80384afadfe3308698f8a2ae9a8.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -113,7 +113,7 @@ leaved3a9e80384afadfe3308698f8a2ae9a8.post = (options?: RouteQueryOptions): Rout
 
     /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::leave
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:211
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:243
  * @route '/api/v1/impersonation/leave'
  */
     const leaved3a9e80384afadfe3308698f8a2ae9a8Form = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -123,7 +123,7 @@ leaved3a9e80384afadfe3308698f8a2ae9a8.post = (options?: RouteQueryOptions): Rout
 
             /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::leave
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:211
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:243
  * @route '/api/v1/impersonation/leave'
  */
         leaved3a9e80384afadfe3308698f8a2ae9a8Form.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -134,7 +134,7 @@ leaved3a9e80384afadfe3308698f8a2ae9a8.post = (options?: RouteQueryOptions): Rout
     leaved3a9e80384afadfe3308698f8a2ae9a8.form = leaved3a9e80384afadfe3308698f8a2ae9a8Form
     /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::leave
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:211
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:243
  * @route '/impersonate/leave'
  */
 const leavef023561beaa14eb3ca239e8d5ea5d3c5 = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -149,7 +149,7 @@ leavef023561beaa14eb3ca239e8d5ea5d3c5.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::leave
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:211
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:243
  * @route '/impersonate/leave'
  */
 leavef023561beaa14eb3ca239e8d5ea5d3c5.url = (options?: RouteQueryOptions) => {
@@ -158,7 +158,7 @@ leavef023561beaa14eb3ca239e8d5ea5d3c5.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::leave
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:211
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:243
  * @route '/impersonate/leave'
  */
 leavef023561beaa14eb3ca239e8d5ea5d3c5.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -168,7 +168,7 @@ leavef023561beaa14eb3ca239e8d5ea5d3c5.post = (options?: RouteQueryOptions): Rout
 
     /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::leave
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:211
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:243
  * @route '/impersonate/leave'
  */
     const leavef023561beaa14eb3ca239e8d5ea5d3c5Form = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -178,7 +178,7 @@ leavef023561beaa14eb3ca239e8d5ea5d3c5.post = (options?: RouteQueryOptions): Rout
 
             /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::leave
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:211
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:243
  * @route '/impersonate/leave'
  */
         leavef023561beaa14eb3ca239e8d5ea5d3c5Form.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -200,7 +200,7 @@ export const leave = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::start
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:125
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:149
  * @route '/api/v1/impersonation/{user}'
  */
 const start7ad6eeeaaeca8b70c95dd67c8649fd4b = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -215,7 +215,7 @@ start7ad6eeeaaeca8b70c95dd67c8649fd4b.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::start
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:125
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:149
  * @route '/api/v1/impersonation/{user}'
  */
 start7ad6eeeaaeca8b70c95dd67c8649fd4b.url = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -248,7 +248,7 @@ start7ad6eeeaaeca8b70c95dd67c8649fd4b.url = (args: { user: number | { id: number
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::start
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:125
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:149
  * @route '/api/v1/impersonation/{user}'
  */
 start7ad6eeeaaeca8b70c95dd67c8649fd4b.post = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -258,7 +258,7 @@ start7ad6eeeaaeca8b70c95dd67c8649fd4b.post = (args: { user: number | { id: numbe
 
     /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::start
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:125
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:149
  * @route '/api/v1/impersonation/{user}'
  */
     const start7ad6eeeaaeca8b70c95dd67c8649fd4bForm = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -268,7 +268,7 @@ start7ad6eeeaaeca8b70c95dd67c8649fd4b.post = (args: { user: number | { id: numbe
 
             /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::start
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:125
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:149
  * @route '/api/v1/impersonation/{user}'
  */
         start7ad6eeeaaeca8b70c95dd67c8649fd4bForm.post = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -279,7 +279,7 @@ start7ad6eeeaaeca8b70c95dd67c8649fd4b.post = (args: { user: number | { id: numbe
     start7ad6eeeaaeca8b70c95dd67c8649fd4b.form = start7ad6eeeaaeca8b70c95dd67c8649fd4bForm
     /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::start
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:125
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:149
  * @route '/impersonate/{user}'
  */
 const start886605928e53c6d19f929a1b64bcb75a = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -294,7 +294,7 @@ start886605928e53c6d19f929a1b64bcb75a.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::start
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:125
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:149
  * @route '/impersonate/{user}'
  */
 start886605928e53c6d19f929a1b64bcb75a.url = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -327,7 +327,7 @@ start886605928e53c6d19f929a1b64bcb75a.url = (args: { user: number | { id: number
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::start
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:125
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:149
  * @route '/impersonate/{user}'
  */
 start886605928e53c6d19f929a1b64bcb75a.post = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -337,7 +337,7 @@ start886605928e53c6d19f929a1b64bcb75a.post = (args: { user: number | { id: numbe
 
     /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::start
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:125
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:149
  * @route '/impersonate/{user}'
  */
     const start886605928e53c6d19f929a1b64bcb75aForm = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -347,7 +347,7 @@ start886605928e53c6d19f929a1b64bcb75a.post = (args: { user: number | { id: numbe
 
             /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::start
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:125
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:149
  * @route '/impersonate/{user}'
  */
         start886605928e53c6d19f929a1b64bcb75aForm.post = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

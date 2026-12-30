@@ -17,9 +17,9 @@ import {
   RotateCcw,
 } from "lucide-react";
 import api from "@/lib/api/api";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Dialog,
   DialogContent,
@@ -116,7 +116,6 @@ export function StaffSelfAttendanceWidget({ compact = false }: { compact?: boole
   const [gpsError, setGpsError] = useState<string | null>(null);
   const [locating, setLocating] = useState(false);
 
-  // Camera modal state
   const [modalMode, setModalMode] = useState<"check-in" | "check-out" | null>(null);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [cameraReady, setCameraReady] = useState(false);
@@ -355,12 +354,10 @@ export function StaffSelfAttendanceWidget({ compact = false }: { compact?: boole
 
   if (isLoading) {
     return (
-      <Card>
-        <CardContent className="flex items-center gap-3 p-5">
-          <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
-          <span className="text-sm text-muted-foreground">Loading your attendance status...</span>
-        </CardContent>
-      </Card>
+      <div className="rounded-2xl border border-border bg-card p-5 space-y-3">
+        <Skeleton className="h-5 w-48" />
+        <Skeleton className="h-14 w-full rounded-xl" />
+      </div>
     );
   }
 
@@ -385,85 +382,93 @@ export function StaffSelfAttendanceWidget({ compact = false }: { compact?: boole
 
   return (
     <>
-      <Card className="border-border/80">
-        <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3 pb-3">
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <CardTitle className="text-base font-semibold">My Daily Check-In / Check-Out</CardTitle>
-              {todayRecord?.status && (
-                <Badge
-                  variant="outline"
-                  className={cn(
-                    "capitalize text-[11px]",
-                    todayRecord.status === "present" && "bg-emerald-500/10 text-emerald-700 border-emerald-500/25",
-                    todayRecord.status === "half_day" && "bg-amber-500/10 text-amber-700 border-amber-500/25",
-                    todayRecord.status === "on_leave" && "bg-blue-500/10 text-blue-700 border-blue-500/25",
-                    todayRecord.status === "absent" && "bg-rose-500/10 text-rose-700 border-rose-500/25"
-                  )}
-                >
-                  {todayRecord.status.replace("_", " ")}
-                </Badge>
-              )}
+      <div className="rounded-2xl border border-border bg-card overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-border bg-muted/30">
+          <div className="flex items-center gap-2.5">
+            <div className="p-1.5 rounded-lg bg-primary/10 text-primary">
+              <MapPin size={15} />
             </div>
-            <CardDescription>
-              {data.staff.employee_id} • {data.staff.designation}
-              {data.meta.is_holiday ? ` • Holiday: ${data.meta.holiday_name}` : ""}
-            </CardDescription>
+            <div>
+              <div className="flex items-center gap-2">
+                <h3 className="text-sm font-semibold text-foreground">Self Check-In &amp; Check-Out</h3>
+                {todayRecord?.status && (
+                  <Badge
+                    variant="outline"
+                    className={cn(
+                      "capitalize text-[10px] font-bold px-2 py-0",
+                      todayRecord.status === "present" && "bg-emerald-500/10 text-emerald-700 border-emerald-500/20",
+                      todayRecord.status === "half_day" && "bg-amber-500/10 text-amber-700 border-amber-500/20",
+                      todayRecord.status === "on_leave" && "bg-blue-500/10 text-blue-700 border-blue-500/20",
+                      todayRecord.status === "absent" && "bg-rose-500/10 text-rose-700 border-rose-500/20"
+                    )}
+                  >
+                    {todayRecord.status.replace("_", " ")}
+                  </Badge>
+                )}
+              </div>
+              <p className="text-xs text-muted-foreground">
+                {data.staff.employee_id} • {data.staff.designation}
+                {data.meta.is_holiday ? ` • Holiday: ${data.meta.holiday_name}` : ""}
+              </p>
+            </div>
           </div>
 
           {compact && (
-            <Button variant="ghost" size="sm" asChild>
+            <Button variant="ghost" size="sm" asChild className="h-8 text-xs font-semibold text-primary">
               <Link href="/staff/my-attendance">
-                Attendance History
-                <ArrowRight className="ml-1 h-4 w-4" />
+                Attendance Log
+                <ArrowRight className="ml-1 h-3.5 w-3.5" />
               </Link>
             </Button>
           )}
-        </CardHeader>
+        </div>
 
-        <CardContent className="space-y-4">
+        <div className="p-5 space-y-4">
           {!config?.enabled || !config?.geofence_configured ? (
-            <div className="flex items-start gap-2.5 rounded-xl border border-dashed p-3.5 text-xs text-muted-foreground">
-              <ShieldAlert className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
+            <div className="flex items-center gap-3 rounded-xl border border-border/60 bg-muted/20 px-4 py-3 text-xs text-muted-foreground">
+              <ShieldAlert className="h-4 w-4 shrink-0 text-primary" />
               <span>
                 {!config?.enabled
                   ? "Self GPS check-in is currently disabled for this institution. Ask your administrator to enable it under Settings -> Institution Profile."
-                  : "Campus GPS coordinates have not been configured yet. Ask your administrator to set the campus boundary."}
+                  : "Campus GPS coordinates are not configured yet. Ask your administrator to set the campus boundary."}
               </span>
             </div>
           ) : (
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-border/70 bg-muted/20 p-3.5">
-              <div className="space-y-1">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-border/60 bg-muted/20 p-4">
+              <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <MapPin className="h-3.5 w-3.5 text-primary shrink-0" />
                   {locating ? (
-                    <span className="text-muted-foreground">Detecting high-accuracy GPS position...</span>
+                    <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                      <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" />
+                      Detecting high-accuracy GPS position...
+                    </span>
                   ) : gpsError ? (
                     <span className="text-destructive font-medium">{gpsError}</span>
                   ) : distanceMeters !== null ? (
                     <span
                       className={cn(
-                        "font-medium",
-                        insideBoundary ? "text-emerald-700" : "text-rose-600"
+                        "inline-flex items-center gap-1.5 font-semibold",
+                        insideBoundary ? "text-emerald-700 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"
                       )}
                     >
+                      <Navigation className="h-3.5 w-3.5" />
                       {insideBoundary
-                        ? `Inside Campus Boundary (${distanceMeters}m from center • allowed ${config.geofence_radius_meters}m)`
-                        : `Outside Campus Boundary (${distanceMeters}m away • allowed ${config.geofence_radius_meters}m)`}
+                        ? `Inside Campus Boundary (${distanceMeters}m / ${config.geofence_radius_meters}m allowed)`
+                        : `Outside Campus Boundary (${distanceMeters}m away • ${config.geofence_radius_meters}m allowed)`}
                     </span>
                   ) : (
                     <span className="text-muted-foreground">Tap Refresh GPS to verify location</span>
                   )}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-                  <span className="inline-flex items-center gap-1">
-                    <LogIn className="h-3 w-3 text-emerald-600" />
-                    In: {todayRecord?.check_in_time || "Not marked"}
+                <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
+                  <span className="inline-flex items-center gap-1.5">
+                    <LogIn className="h-3.5 w-3.5 text-primary" />
+                    In: <strong className="text-foreground">{todayRecord?.check_in_time || "Not marked"}</strong>
                   </span>
-                  <span className="inline-flex items-center gap-1">
-                    <LogOut className="h-3 w-3 text-blue-600" />
-                    Out: {todayRecord?.check_out_time || "Pending"}
+                  <span className="inline-flex items-center gap-1.5">
+                    <LogOut className="h-3.5 w-3.5 text-muted-foreground" />
+                    Out: <strong className="text-foreground">{todayRecord?.check_out_time || "Pending"}</strong>
                   </span>
                 </div>
               </div>
@@ -475,6 +480,7 @@ export function StaffSelfAttendanceWidget({ compact = false }: { compact?: boole
                   size="sm"
                   onClick={() => requestGpsFix()}
                   disabled={locating}
+                  className="rounded-xl"
                 >
                   {locating ? (
                     <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
@@ -490,7 +496,7 @@ export function StaffSelfAttendanceWidget({ compact = false }: { compact?: boole
                     size="sm"
                     onClick={() => handleOpenAction("check-in")}
                     disabled={locating}
-                    className="bg-emerald-600 hover:bg-emerald-700 text-white"
+                    className="rounded-xl"
                   >
                     <Camera className="mr-1.5 h-3.5 w-3.5" />
                     Check In
@@ -500,10 +506,11 @@ export function StaffSelfAttendanceWidget({ compact = false }: { compact?: boole
                 {canCheckOut && (
                   <Button
                     type="button"
+                    variant="secondary"
                     size="sm"
                     onClick={() => handleOpenAction("check-out")}
                     disabled={locating}
-                    className="bg-blue-600 hover:bg-blue-700 text-white"
+                    className="rounded-xl"
                   >
                     <Camera className="mr-1.5 h-3.5 w-3.5" />
                     Check Out
@@ -511,40 +518,40 @@ export function StaffSelfAttendanceWidget({ compact = false }: { compact?: boole
                 )}
 
                 {todayRecord?.check_in_at && todayRecord?.check_out_at && (
-                  <Badge className="bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">
+                  <Badge className="bg-primary/10 text-primary border border-primary/20 hover:bg-primary/15">
                     <CheckCircle2 className="mr-1 h-3.5 w-3.5" />
-                    Day Completed
+                    Completed Today
                   </Badge>
                 )}
               </div>
             </div>
           )}
 
-          {/* Month summary pills */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
-            <div className="rounded-lg border border-border/60 py-2 px-3">
-              <div className="text-base font-bold text-emerald-600">{data.month_summary.present}</div>
-              <div className="text-muted-foreground">Present (Month)</div>
+          {/* Monthly counts aligned with app's micro-stat grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="rounded-xl border border-border/60 bg-background px-3.5 py-2.5 flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Present</span>
+              <span className="text-lg font-black text-emerald-600">{data.month_summary.present}</span>
             </div>
-            <div className="rounded-lg border border-border/60 py-2 px-3">
-              <div className="text-base font-bold text-amber-600">{data.month_summary.half_day}</div>
-              <div className="text-muted-foreground">Half Day</div>
+            <div className="rounded-xl border border-border/60 bg-background px-3.5 py-2.5 flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Half Day</span>
+              <span className="text-lg font-black text-amber-600">{data.month_summary.half_day}</span>
             </div>
-            <div className="rounded-lg border border-border/60 py-2 px-3">
-              <div className="text-base font-bold text-rose-600">{data.month_summary.absent}</div>
-              <div className="text-muted-foreground">Absent</div>
+            <div className="rounded-xl border border-border/60 bg-background px-3.5 py-2.5 flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Absent</span>
+              <span className="text-lg font-black text-rose-600">{data.month_summary.absent}</span>
             </div>
-            <div className="rounded-lg border border-border/60 py-2 px-3">
-              <div className="text-base font-bold text-blue-600">{data.month_summary.on_leave}</div>
-              <div className="text-muted-foreground">On Leave</div>
+            <div className="rounded-xl border border-border/60 bg-background px-3.5 py-2.5 flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">On Leave</span>
+              <span className="text-lg font-black text-primary">{data.month_summary.on_leave}</span>
             </div>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
       {/* Live Camera Capture Dialog */}
       <Dialog open={Boolean(modalMode)} onOpenChange={(open) => !open && setModalMode(null)}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="sm:max-w-md rounded-2xl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Camera className="h-5 w-5 text-primary" />
@@ -552,13 +559,13 @@ export function StaffSelfAttendanceWidget({ compact = false }: { compact?: boole
             </DialogTitle>
             <DialogDescription>
               {distanceMeters !== null
-                ? `Verified within campus boundary (${distanceMeters}m away). Capture a live photo to submit.`
-                : "Capture a live photo using your camera to confirm your attendance."}
+                ? `Verified within campus boundary (${distanceMeters}m away). Capture a live photo to confirm.`
+                : "Capture a live photo using your camera to confirm attendance."}
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-3">
-            <div className="relative overflow-hidden rounded-xl border bg-black aspect-[4/3] flex items-center justify-center">
+            <div className="relative overflow-hidden rounded-xl border border-border bg-black aspect-[4/3] flex items-center justify-center">
               {capturedPreviewUrl ? (
                 <img
                   src={capturedPreviewUrl}
@@ -587,7 +594,7 @@ export function StaffSelfAttendanceWidget({ compact = false }: { compact?: boole
             {gpsFix && (
               <div className="flex items-center justify-between text-xs text-muted-foreground px-1">
                 <span className="inline-flex items-center gap-1">
-                  <Navigation className="h-3.5 w-3.5 text-emerald-600" />
+                  <Navigation className="h-3.5 w-3.5 text-primary" />
                   GPS Accuracy: ~{gpsFix.accuracy}m
                 </span>
                 <span className="inline-flex items-center gap-1">

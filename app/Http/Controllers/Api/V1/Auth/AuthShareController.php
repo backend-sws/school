@@ -50,6 +50,7 @@ class AuthShareController
             'parent_dashboard_permission' => 'view_my_students',
         ],
         'has_staff_profile' => false,
+        'has_lms_assignment' => false,
         'can_impersonate' => false,
         'impersonation' => ['active' => false],
         'vapid_public_key' => null,
@@ -106,12 +107,15 @@ class AuthShareController
             ->when($institutionId, fn ($q) => $q->where('institution_id', $institutionId))
             ->exists();
 
+        $hasLmsAssignment = !empty(\App\Services\AcademicScopeService::getAssignedClassIds($user, $institutionId));
+
         return [
             'user' => $user->toSafeArray(),
             'role' => $user->activeRoleKey($institutionId),
             'roles' => $user->resolveRolesWithContext()->toArray(),
             'permissions' => $user->resolveEffectivePermissionKeys($institutionId),
             'has_staff_profile' => $hasStaffProfile,
+            'has_lms_assignment' => $hasLmsAssignment,
         ];
     }
 

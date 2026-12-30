@@ -14,6 +14,9 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 
+/**
+ * @OA\Tag(name="Staff Self Attendance", description="Staff & Teacher GPS Geofenced Check-In / Check-Out with Live Selfie")
+ */
 class StaffSelfAttendanceController extends BaseController
 {
     private const SETTING_KEYS = [
@@ -27,6 +30,40 @@ class StaffSelfAttendanceController extends BaseController
     ];
 
     /**
+     * @OA\Get(
+     *     path="/staff/self-attendance/status",
+     *     summary="Get today's self check-in/out status, campus geofence config, and monthly stats",
+     *     tags={"Staff Self Attendance"},
+     *     security={{"cookieAuth":{}}},
+     *     @OA\Response(
+     *         response=200,
+     *         description="Self attendance status payload",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="data", type="object",
+     *                 @OA\Property(property="date", type="string", example="2026-12-30"),
+     *                 @OA\Property(property="staff", type="object",
+     *                     @OA\Property(property="user_id", type="integer", example=12),
+     *                     @OA\Property(property="name", type="string", example="Ravi Sharma"),
+     *                     @OA\Property(property="employee_id", type="string", example="EMP-012"),
+     *                     @OA\Property(property="designation", type="string", example="TGT Mathematics")
+     *                 ),
+     *                 @OA\Property(property="config", type="object",
+     *                     @OA\Property(property="enabled", type="boolean", example=true),
+     *                     @OA\Property(property="geofence_configured", type="boolean", example=true),
+     *                     @OA\Property(property="campus_latitude", type="number", format="float", example=25.5941),
+     *                     @OA\Property(property="campus_longitude", type="number", format="float", example=85.1376),
+     *                     @OA\Property(property="geofence_radius_meters", type="integer", example=150),
+     *                     @OA\Property(property="require_live_photo", type="boolean", example=true),
+     *                     @OA\Property(property="allow_self_checkout", type="boolean", example=true)
+     *                 ),
+     *                 @OA\Property(property="today_record", type="object", nullable=true)
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(response=403, description="Only staff accounts can access self attendance")
+     * )
+     *
      * Get today's check-in/out status, monthly stats, and campus geofence config for logged-in staff.
      */
     public function status(Request $request): JsonResponse
@@ -86,6 +123,16 @@ class StaffSelfAttendanceController extends BaseController
     }
 
     /**
+     * @OA\Get(
+     *     path="/staff/self-attendance/history",
+     *     summary="Get monthly check-in/out history for logged-in staff",
+     *     tags={"Staff Self Attendance"},
+     *     security={{"cookieAuth":{}}},
+     *     @OA\Parameter(name="month", in="query", required=false, description="YYYY-MM format", @OA\Schema(type="string", example="2026-12")),
+     *     @OA\Response(response=200, description="List of check-in/out attendance records"),
+     *     @OA\Response(response=403, description="Forbidden")
+     * )
+     *
      * Staff monthly / recent check-in & check-out history.
      */
     public function history(Request $request): JsonResponse
@@ -117,6 +164,30 @@ class StaffSelfAttendanceController extends BaseController
     }
 
     /**
+     * @OA\Post(
+     *     path="/staff/self-attendance/check-in",
+     *     summary="Submit staff Check-In inside campus GPS boundary with live selfie",
+     *     tags={"Staff Self Attendance"},
+     *     security={{"cookieAuth":{}}},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="multipart/form-data",
+     *             @OA\Schema(
+     *                 required={"latitude", "longitude"},
+     *                 @OA\Property(property="latitude", type="number", format="float", example=25.59425),
+     *                 @OA\Property(property="longitude", type="number", format="float", example=85.13765),
+     *                 @OA\Property(property="accuracy_meters", type="integer", example=14),
+     *                 @OA\Property(property="photo", type="string", format="binary", description="Live camera photo (jpg, jpeg, png, webp, max 4MB)"),
+     *                 @OA\Property(property="remarks", type="string", example="Morning assembly duty")
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(response=200, description="Checked in successfully"),
+     *     @OA\Response(response=409, description="Already checked in or marked on leave today"),
+     *     @OA\Response(response=422, description="Outside geofence boundary or missing required photo")
+     * )
+     *
      * Check-In within campus GPS boundary with live selfie capture.
      */
     public function checkIn(Request $request): JsonResponse
@@ -227,6 +298,29 @@ class StaffSelfAttendanceController extends BaseController
     }
 
     /**
+     * @OA\Post(
+     *     path="/staff/self-attendance/check-out",
+     *     summary="Submit staff Check-Out inside campus GPS boundary with live selfie",
+     *     tags={"Staff Self Attendance"},
+     *     security={{"cookieAuth":{}}},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="multipart/form-data",
+     *             @OA\Schema(
+     *                 required={"latitude", "longitude"},
+     *                 @OA\Property(property="latitude", type="number", format="float", example=25.59425),
+     *                 @OA\Property(property="longitude", type="number", format="float", example=85.13765),
+     *                 @OA\Property(property="accuracy_meters", type="integer", example=12),
+     *                 @OA\Property(property="photo", type="string", format="binary", description="Live camera photo (jpg, jpeg, png, webp, max 4MB)")
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(response=200, description="Checked out successfully"),
+     *     @OA\Response(response=409, description="Already checked out today"),
+     *     @OA\Response(response=422, description="Not checked in yet or outside geofence boundary")
+     * )
+     *
      * Check-Out within campus GPS boundary with live selfie capture.
      */
     public function checkOut(Request $request): JsonResponse

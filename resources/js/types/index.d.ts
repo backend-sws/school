@@ -23,6 +23,7 @@ export interface Auth {
   roles: Role[];
   permissions: string[];
   has_staff_profile?: boolean;
+  has_lms_assignment?: boolean;
   can_impersonate?: boolean;
   impersonation?: {
     active: boolean;

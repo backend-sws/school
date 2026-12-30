@@ -16,7 +16,8 @@ class LmsAssignmentController extends BaseController
     use DispatchesRealtimeNotifications;
     public function index(Request $request, int $lms_class_id): JsonResponse
     {
-        if (!LmsClass::userCanAccessForRead($request->user(), $lms_class_id)) {
+        $allocationId = $request->filled('allocation_id') ? (int) $request->allocation_id : null;
+        if ($allocationId ? !LmsClass::userCanAccessAllocationForRead($request->user(), $lms_class_id, $allocationId) : !LmsClass::userCanAccessForRead($request->user(), $lms_class_id)) {
             return $this->forbidden('You do not have permission to view assignments.');
         }
 

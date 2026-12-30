@@ -136,7 +136,7 @@ class LmsClass extends Model
             return false;
         }
 
-        if ($user->hasAbility('view_lms_classes') && \App\Services\AcademicScopeService::isUserAssignedToClass($user, $class)) {
+        if (\App\Services\AcademicScopeService::isUserAssignedToClass($user, $class)) {
             return true;
         }
 
@@ -159,6 +159,46 @@ class LmsClass extends Model
                             ->where('csa.instructor_id', $userId);
                     });
             })
+            ->exists();
+    }
+
+    /**
+     * Subject-allocation-aware read check for a specific subject room inside a class.
+     * Admins, active students/parents in the class, and the Class Teacher can view all subjects;
+     * Subject Teachers can only read subjects where they are the assigned instructor.
+     */
+    public static function userCanAccessAllocationForRead($user, int $lmsClassId, ?int $allocationId = null): bool
+    {
+        if ($user->isSuperAdmin() || $user->hasAnyAbility(['view_all_lms_classes', 'manage_all_lms_classes'])) {
+            return true;
+        }
+
+        if (!self::userCanAccessForRead($user, $lmsClassId)) {
+            return false;
+        }
+
+        if ($user->hasAnyAbility(['view_my_lms_classes', 'student_portal_classes'])) {
+            return true;
+        }
+
+        $class = self::find($lmsClassId);
+        if (!$class) {
+            return false;
+        }
+
+        if (\App\Services\AcademicScopeService::isUserClassTeacher($user, $class)) {
+            return true;
+        }
+
+        if (!$allocationId || !$class->stream_id || !$class->session_id) {
+            return false;
+        }
+
+        return ClassSubjectAllocation::query()
+            ->where('id', $allocationId)
+            ->where('stream_id', $class->stream_id)
+            ->where('session_id', $class->session_id)
+            ->where('instructor_id', $user->id)
             ->exists();
     }
 

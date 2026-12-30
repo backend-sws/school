@@ -33,15 +33,20 @@ export function AppSidebar() {
 
   // ─── Helpers ───────────────────────────────────────────────────────────────
 
+  /** Whether a nav item is accessible (supports LMS hub access for allotted staff/teachers). */
+  const canAccessNavItem = React.useCallback((item: SidebarNavItem): boolean => {
+    if (item.feature && !auth.hasFeature(item.feature)) return false;
+    if (!item.permission) return true;
+    if (auth.can(item.permission)) return true;
+    if (item.href === "/lms/classes" && auth.auth?.has_lms_assignment) return true;
+    return false;
+  }, [auth]);
+
   /** Find the first nav item the user has permission + feature access to. */
   const firstPermittedHref = React.useCallback((items: SidebarNavItem[]): string | undefined => {
-    const item = items.find(i => {
-      if (i.permission && !auth.can(i.permission)) return false;
-      if (i.feature && !auth.hasFeature(i.feature)) return false;
-      return true;
-    });
+    const item = items.find((i) => canAccessNavItem(i));
     return item?.href;
-  }, [auth]);
+  }, [canAccessNavItem]);
 
   // ─── State ──────────────────────────────────────────────────────────────────
   
@@ -131,11 +136,7 @@ export function AppSidebar() {
     const permittedGroups = config.groups
       .filter(group => firstPermittedHref(group.items) !== undefined)
       .map(group => {
-        const firstItem = group.items.find(i => {
-           if (i.permission && !auth.can(i.permission)) return false;
-           if (i.feature && !auth.hasFeature(i.feature)) return false;
-           return true; 
-        });
+        const firstItem = group.items.find(i => canAccessNavItem(i));
         return {
           id: group.label,
           label: group.label,
@@ -149,7 +150,7 @@ export function AppSidebar() {
       ...permittedMainItems,
       ...permittedGroups,
     ];
-  }, [config.groups, config.mainItems, auth, firstPermittedHref, isSuperAdmin]);
+  }, [config.groups, config.mainItems, auth, firstPermittedHref, canAccessNavItem, isSuperAdmin]);
 
   const permittedSettingsNav = React.useMemo(() => {
     return settingsNav
@@ -422,12 +423,14 @@ export function AppSidebar() {
 
 /** Sub-component for individual nav items to keep root cleaner */
 function NavMenuItem({ item, url }: { item: SidebarNavItem; url: string }) {
+  const { auth } = useAuth();
   const Icon = item.icon ?? LayoutGrid;
   const active = url === item.href;
   const isComingSoon = item.comingSoon;
+  const effectivePermission = item.href === "/lms/classes" && auth?.has_lms_assignment ? undefined : item.permission;
 
   return (
-    <PermissionGate can={item.permission} feature={item.feature}>
+    <PermissionGate can={effectivePermission} feature={item.feature}>
       <SidebarMenuItem>
         <SidebarMenuButton
           asChild={!isComingSoon}

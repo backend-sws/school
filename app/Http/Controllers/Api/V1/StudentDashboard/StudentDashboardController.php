@@ -85,6 +85,41 @@ class StudentDashboardController extends BaseController
         return $this->paginatedWithMap($applications, 'application_index', "Your applications retrieved successfully.");
     }
 
+    /**
+     * @OA\Get(
+     *     path="/student/academics-summary",
+     *     summary="Get student/parent academics overview (attendance rate, fee summary, pending assignments, published exams, upcoming timetable)",
+     *     tags={"Student Panel"},
+     *     security={{"cookieAuth":{}}},
+     *     @OA\Response(
+     *         response=200,
+     *         description="Academics summary payload",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="data", type="object",
+     *                 @OA\Property(property="attendance", type="object",
+     *                     @OA\Property(property="present", type="integer", example=42),
+     *                     @OA\Property(property="absent", type="integer", example=3),
+     *                     @OA\Property(property="late", type="integer", example=1),
+     *                     @OA\Property(property="leave", type="integer", example=2),
+     *                     @OA\Property(property="holiday", type="integer", example=5),
+     *                     @OA\Property(property="total_marked", type="integer", example=48),
+     *                     @OA\Property(property="percentage", type="number", format="float", example=89.6)
+     *                 ),
+     *                 @OA\Property(property="fee_summary", type="object",
+     *                     @OA\Property(property="total_pending", type="number", format="float", example=4500),
+     *                     @OA\Property(property="pending_periods", type="integer", example=2),
+     *                     @OA\Property(property="overdue_periods", type="integer", example=1)
+     *                 ),
+     *                 @OA\Property(property="pending_assignments_count", type="integer", example=3),
+     *                 @OA\Property(property="active_tests_count", type="integer", example=1),
+     *                 @OA\Property(property="published_exams", type="array", @OA\Items(type="object")),
+     *                 @OA\Property(property="upcoming_schedules", type="array", @OA\Items(type="object"))
+     *             )
+     *         )
+     *     )
+     * )
+     */
     public function academicsSummary(): JsonResponse
     {
         $user = EffectiveStudentContext::getEffectiveUser(auth()->user());

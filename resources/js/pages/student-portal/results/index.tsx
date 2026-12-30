@@ -12,10 +12,15 @@ import {
 } from "lucide-react";
 import api from "@/lib/api/api";
 import type { SharedData } from "@/types";
+import { PageContainer } from "@/components/shared/page/PageContainer";
 import { MainPageHeader } from "@/components/shared/page/MainPageHeader";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, StatCard, StatCardSkeleton } from "@/components/ui/card";
+import DataTable, { TableEmptyState, TableSkeletonLoader } from "@/components/dataTable";
+import Each from "@/components/Each";
+import { TableCell, TableRow } from "@/components/ui/table";
+import { StatCard, StatCardSkeleton } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export type StudentAcademicsSummary = {
   attendance: {
@@ -98,8 +103,9 @@ export default function StudentResultsPage() {
   const pendingAssignments = data?.pending_assignments ?? [];
 
   return (
-    <>
+    <PageContainer maxWidth="full">
       <Head title="Results & Exams" />
+
       <div className="space-y-6 pb-8">
         <MainPageHeader
           breadcrumbs={breadcrumbs}
@@ -108,7 +114,7 @@ export default function StudentResultsPage() {
           subtitle="View published exam report cards, upcoming exam dates, attendance record, and pending coursework."
         />
 
-        {/* Attendance & Coursework KPIs */}
+        {/* Metrics strip */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {isLoading ? (
             <>
@@ -138,7 +144,7 @@ export default function StudentResultsPage() {
                 variant="metrics"
                 title="Upcoming Exams"
                 value={upcomingSchedules.length}
-                description="Scheduled exam papers ahead"
+                description="Scheduled papers ahead"
                 icon={<CalendarDays />}
                 iconColor="bg-blue-500/10 text-blue-600 border-blue-500/15"
               />
@@ -154,186 +160,207 @@ export default function StudentResultsPage() {
           )}
         </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Published Exam Marksheets */}
-          <div className="lg:col-span-7 space-y-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-base font-semibold">Published Exam Results</CardTitle>
-                <CardDescription>Open official marksheets for published examinations</CardDescription>
-              </CardHeader>
-              <CardContent>
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          {/* Published Exam Marksheets & Attendance Breakdown */}
+          <div className="lg:col-span-7 space-y-5">
+            <div className="rounded-2xl border border-border bg-card overflow-hidden">
+              <div className="flex items-center gap-2.5 px-5 py-4 border-b border-border bg-muted/30">
+                <div className="p-1.5 rounded-lg bg-primary/10 text-primary">
+                  <Award size={15} />
+                </div>
+                <div>
+                  <h3 className="text-sm font-semibold text-foreground">Published Exam Marksheets</h3>
+                  <p className="text-xs text-muted-foreground">Official report cards released by your school</p>
+                </div>
+              </div>
+
+              <div className="divide-y divide-border/50">
                 {isLoading ? (
-                  <div className="space-y-3">
-                    {[1, 2].map((i) => (
-                      <div key={i} className="h-20 rounded-xl bg-muted/50 animate-pulse" />
-                    ))}
+                  <div className="p-5 space-y-3">
+                    <Skeleton className="h-16 w-full rounded-xl" />
+                    <Skeleton className="h-16 w-full rounded-xl" />
                   </div>
                 ) : publishedExams.length === 0 ? (
-                  <div className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
-                    No published exam results are available yet. Published report cards will appear here automatically.
+                  <div className="p-8 text-center text-sm text-muted-foreground">
+                    No published exam results are available yet.
                   </div>
                 ) : (
-                  <div className="space-y-3">
-                    {publishedExams.map((exam) => (
-                      <div
-                        key={exam.id}
-                        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/70 p-4"
-                      >
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <h4 className="font-semibold text-foreground">{exam.name}</h4>
-                            <Badge className="bg-emerald-500/10 text-emerald-700 border border-emerald-500/20 hover:bg-emerald-500/15">
-                              <CheckCircle2 className="mr-1 h-3 w-3" />
-                              Published
-                            </Badge>
-                          </div>
-                          <p className="mt-1 text-xs text-muted-foreground">
-                            {[exam.term_name, exam.session_name, exam.start_date].filter(Boolean).join(" • ")}
-                          </p>
-                        </div>
-
-                        <Button size="sm" asChild>
-                          <Link href={exam.marksheet_url}>
-                            View Marksheet
-                            <ExternalLink className="ml-1.5 h-3.5 w-3.5" />
-                          </Link>
-                        </Button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-
-            {/* Attendance Breakdown */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-base font-semibold">Attendance Breakdown</CardTitle>
-                <CardDescription>Overall session attendance summary</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-                  <div className="rounded-lg border border-border/60 p-3 text-center">
-                    <div className="text-lg font-bold text-emerald-600">{attendance.present}</div>
-                    <div className="text-xs text-muted-foreground">Present</div>
-                  </div>
-                  <div className="rounded-lg border border-border/60 p-3 text-center">
-                    <div className="text-lg font-bold text-rose-600">{attendance.absent}</div>
-                    <div className="text-xs text-muted-foreground">Absent</div>
-                  </div>
-                  <div className="rounded-lg border border-border/60 p-3 text-center">
-                    <div className="text-lg font-bold text-amber-600">{attendance.late}</div>
-                    <div className="text-xs text-muted-foreground">Late</div>
-                  </div>
-                  <div className="rounded-lg border border-border/60 p-3 text-center">
-                    <div className="text-lg font-bold text-blue-600">{attendance.leave}</div>
-                    <div className="text-xs text-muted-foreground">Leave</div>
-                  </div>
-                  <div className="rounded-lg border border-border/60 p-3 text-center">
-                    <div className="text-lg font-bold text-muted-foreground">{attendance.holiday}</div>
-                    <div className="text-xs text-muted-foreground">Holiday</div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Right Column: Upcoming Exam Timetable + Pending Assignments */}
-          <div className="lg:col-span-5 space-y-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-base font-semibold">Upcoming Exam Timetable</CardTitle>
-                <CardDescription>Subject-wise scheduled papers</CardDescription>
-              </CardHeader>
-              <CardContent>
-                {isLoading ? (
-                  <div className="space-y-2">
-                    {[1, 2].map((i) => (
-                      <div key={i} className="h-14 rounded-lg bg-muted/50 animate-pulse" />
-                    ))}
-                  </div>
-                ) : upcomingSchedules.length === 0 ? (
-                  <p className="py-4 text-center text-sm text-muted-foreground">
-                    No upcoming exam papers scheduled.
-                  </p>
-                ) : (
-                  <div className="space-y-3">
-                    {upcomingSchedules.map((sch) => (
-                      <div key={sch.id} className="rounded-lg border border-border/60 p-3">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-medium text-foreground">{sch.subject_name}</span>
-                          <Badge variant="outline" className="text-[11px]">
-                            {sch.exam_date}
+                  publishedExams.map((exam) => (
+                    <div
+                      key={exam.id}
+                      className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 hover:bg-muted/20 transition-colors"
+                    >
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <h4 className="font-semibold text-foreground text-sm">{exam.name}</h4>
+                          <Badge className="bg-emerald-500/10 text-emerald-700 border border-emerald-500/20 hover:bg-emerald-500/15">
+                            <CheckCircle2 className="mr-1 h-3 w-3" />
+                            Published
                           </Badge>
                         </div>
                         <p className="mt-1 text-xs text-muted-foreground">
-                          {sch.exam_name}
-                          {sch.start_time ? ` • ${sch.start_time}${sch.end_time ? ` - ${sch.end_time}` : ""}` : ""}
-                          {sch.full_marks ? ` • Max Marks: ${sch.full_marks}` : ""}
+                          {[exam.term_name, exam.session_name, exam.start_date].filter(Boolean).join(" • ")}
                         </p>
                       </div>
-                    ))}
-                  </div>
-                )}
-              </CardContent>
-            </Card>
 
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
-                <div>
-                  <CardTitle className="text-base font-semibold">Pending Assignments</CardTitle>
-                  <CardDescription>Coursework not yet submitted</CardDescription>
+                      <Button size="sm" asChild className="rounded-xl">
+                        <Link href={exam.marksheet_url}>
+                          View Marksheet
+                          <ExternalLink className="ml-1.5 h-3.5 w-3.5" />
+                        </Link>
+                      </Button>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-border bg-card overflow-hidden">
+              <div className="flex items-center gap-2.5 px-5 py-4 border-b border-border bg-muted/30">
+                <div className="p-1.5 rounded-lg bg-primary/10 text-primary">
+                  <UserCheck size={15} />
                 </div>
-                <Button variant="ghost" size="sm" asChild>
+                <div>
+                  <h3 className="text-sm font-semibold text-foreground">Session Attendance Summary</h3>
+                  <p className="text-xs text-muted-foreground">Overall class attendance breakdown</p>
+                </div>
+              </div>
+              <div className="p-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
+                <div className="rounded-xl border border-border/60 p-3 text-center">
+                  <div className="text-xl font-black text-emerald-600">{attendance.present}</div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mt-0.5">Present</div>
+                </div>
+                <div className="rounded-xl border border-border/60 p-3 text-center">
+                  <div className="text-xl font-black text-rose-600">{attendance.absent}</div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mt-0.5">Absent</div>
+                </div>
+                <div className="rounded-xl border border-border/60 p-3 text-center">
+                  <div className="text-xl font-black text-amber-600">{attendance.late}</div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mt-0.5">Late</div>
+                </div>
+                <div className="rounded-xl border border-border/60 p-3 text-center">
+                  <div className="text-xl font-black text-primary">{attendance.leave}</div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mt-0.5">Leave</div>
+                </div>
+                <div className="rounded-xl border border-border/60 p-3 text-center">
+                  <div className="text-xl font-black text-muted-foreground">{attendance.holiday}</div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mt-0.5">Holiday</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Exam Timetable DataTable & Pending Assignments */}
+          <div className="lg:col-span-5 space-y-5">
+            <div className="rounded-2xl border border-border bg-card overflow-hidden">
+              <div className="flex items-center gap-2.5 px-5 py-4 border-b border-border bg-muted/30">
+                <div className="p-1.5 rounded-lg bg-primary/10 text-primary">
+                  <CalendarDays size={15} />
+                </div>
+                <div>
+                  <h3 className="text-sm font-semibold text-foreground">Upcoming Exam Timetable</h3>
+                  <p className="text-xs text-muted-foreground">Subject-wise scheduled papers</p>
+                </div>
+              </div>
+
+              <DataTable
+                columns={[
+                  { label: "SUBJECT", key: "subject" },
+                  { label: "DATE", key: "date" },
+                  { label: "MARKS", key: "marks", align: "right" },
+                ]}
+              >
+                {isLoading ? (
+                  <TableSkeletonLoader columns={3} rows={3} />
+                ) : upcomingSchedules.length === 0 ? (
+                  <TableEmptyState
+                    colSpan={3}
+                    icon={CalendarDays}
+                    message="No upcoming exam papers scheduled"
+                  />
+                ) : (
+                  <Each
+                    of={upcomingSchedules}
+                    keyExtractor={(sch) => String(sch.id)}
+                    render={(sch) => (
+                      <TableRow key={sch.id} className="hover:bg-muted/20">
+                        <TableCell>
+                          <div className="font-medium text-sm text-foreground">{sch.subject_name}</div>
+                          <div className="text-xs text-muted-foreground">{sch.exam_name}</div>
+                        </TableCell>
+                        <TableCell className="text-xs">
+                          <div className="font-semibold text-foreground">{sch.exam_date}</div>
+                          {sch.start_time && (
+                            <div className="text-muted-foreground">
+                              {sch.start_time}{sch.end_time ? ` - ${sch.end_time}` : ""}
+                            </div>
+                          )}
+                        </TableCell>
+                        <TableCell className="text-right text-xs font-semibold">
+                          {sch.full_marks ?? "—"}
+                        </TableCell>
+                      </TableRow>
+                    )}
+                  />
+                )}
+              </DataTable>
+            </div>
+
+            <div className="rounded-2xl border border-border bg-card overflow-hidden">
+              <div className="flex items-center justify-between gap-2 px-5 py-4 border-b border-border bg-muted/30">
+                <div className="flex items-center gap-2.5">
+                  <div className="p-1.5 rounded-lg bg-primary/10 text-primary">
+                    <ClipboardList size={15} />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-semibold text-foreground">Pending Assignments</h3>
+                    <p className="text-xs text-muted-foreground">Coursework not yet submitted</p>
+                  </div>
+                </div>
+                <Button variant="ghost" size="sm" asChild className="h-8 text-xs font-semibold text-primary">
                   <Link href="/student-portal/my-classes">
-                    <BookOpen className="mr-1 h-4 w-4" />
+                    <BookOpen className="mr-1 h-3.5 w-3.5" />
                     Classes
                   </Link>
                 </Button>
-              </CardHeader>
-              <CardContent>
+              </div>
+
+              <div className="divide-y divide-border/50">
                 {isLoading ? (
-                  <div className="space-y-2">
-                    {[1, 2].map((i) => (
-                      <div key={i} className="h-14 rounded-lg bg-muted/50 animate-pulse" />
-                    ))}
+                  <div className="p-5 space-y-2">
+                    <Skeleton className="h-12 w-full rounded-lg" />
                   </div>
                 ) : pendingAssignments.length === 0 ? (
-                  <p className="py-4 text-center text-sm text-muted-foreground">
-                    All assignments submitted!
-                  </p>
+                  <p className="p-6 text-center text-sm text-muted-foreground">All assignments submitted!</p>
                 ) : (
-                  <div className="space-y-2.5">
-                    {pendingAssignments.map((assignment) => {
-                      const href = assignment.class_subject_allocation_id
-                        ? `/student-portal/my-classes/${assignment.lms_class_id}/subjects/${assignment.class_subject_allocation_id}`
-                        : `/student-portal/my-classes/${assignment.lms_class_id}`;
-                      return (
-                        <div
-                          key={assignment.id}
-                          className="flex items-center justify-between gap-3 rounded-lg border border-border/60 p-3"
-                        >
-                          <div className="min-w-0">
-                            <p className="truncate text-sm font-medium text-foreground">{assignment.title}</p>
-                            <p className="text-xs text-muted-foreground">
-                              {assignment.subject_name || assignment.class_name}
-                              {assignment.due_at ? ` • Due: ${assignment.due_at}` : ""}
-                            </p>
-                          </div>
-                          <Button variant="outline" size="sm" asChild className="shrink-0">
-                            <Link href={href}>Open</Link>
-                          </Button>
+                  pendingAssignments.map((assignment) => {
+                    const href = assignment.class_subject_allocation_id
+                      ? `/student-portal/my-classes/${assignment.lms_class_id}/subjects/${assignment.class_subject_allocation_id}`
+                      : `/student-portal/my-classes/${assignment.lms_class_id}`;
+                    return (
+                      <div
+                        key={assignment.id}
+                        className="flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-muted/20 transition-colors"
+                      >
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-medium text-foreground">{assignment.title}</p>
+                          <p className="text-xs text-muted-foreground">
+                            {assignment.subject_name || assignment.class_name}
+                            {assignment.due_at ? ` • Due: ${assignment.due_at}` : ""}
+                          </p>
                         </div>
-                      );
-                    })}
-                  </div>
+                        <Button variant="outline" size="sm" asChild className="shrink-0 h-8 rounded-lg text-xs">
+                          <Link href={href}>Open</Link>
+                        </Button>
+                      </div>
+                    );
+                  })
                 )}
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </>
+    </PageContainer>
   );
 }

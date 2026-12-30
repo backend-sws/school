@@ -13,6 +13,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 
+/**
+ * @OA\Tag(name="User Impersonation", description="Admin Login-As Staff/Student Session Switching")
+ */
 class ImpersonationController extends BaseController
 {
     public const SESSION_IMPERSONATOR_ID = 'impersonator_id';
@@ -45,6 +48,17 @@ class ImpersonationController extends BaseController
     }
 
     /**
+     * @OA\Get(
+     *     path="/impersonation/users",
+     *     summary="Search users available to impersonate within the admin's institution",
+     *     tags={"User Impersonation"},
+     *     security={{"cookieAuth":{}}},
+     *     @OA\Parameter(name="search", in="query", required=false, @OA\Schema(type="string", example="ravi")),
+     *     @OA\Parameter(name="type", in="query", required=false, @OA\Schema(type="string", enum={"all", "staff", "student", "parent"}, example="staff")),
+     *     @OA\Response(response=200, description="List of impersonatable accounts"),
+     *     @OA\Response(response=403, description="Forbidden")
+     * )
+     *
      * Search staff/teachers/students/parents available to impersonate within the caller's institution.
      */
     public function users(Request $request): JsonResponse
@@ -120,6 +134,16 @@ class ImpersonationController extends BaseController
     }
 
     /**
+     * @OA\Post(
+     *     path="/impersonation/{user}",
+     *     summary="Start impersonating target staff or student account",
+     *     tags={"User Impersonation"},
+     *     security={{"cookieAuth":{}}},
+     *     @OA\Parameter(name="user", in="path", required=true, @OA\Schema(type="integer", example=25)),
+     *     @OA\Response(response=200, description="Impersonation started"),
+     *     @OA\Response(response=403, description="Forbidden")
+     * )
+     *
      * Switch session to the target user while keeping the admin's original identity safely stored in session.
      */
     public function start(Request $request, User $user): JsonResponse|RedirectResponse
@@ -206,6 +230,14 @@ class ImpersonationController extends BaseController
     }
 
     /**
+     * @OA\Post(
+     *     path="/impersonation/leave",
+     *     summary="Exit impersonation and restore original Admin session",
+     *     tags={"User Impersonation"},
+     *     security={{"cookieAuth":{}}},
+     *     @OA\Response(response=200, description="Restored original admin session")
+     * )
+     *
      * Exit impersonation and restore the original admin/principal user session cleanly.
      */
     public function leave(Request $request): JsonResponse|RedirectResponse

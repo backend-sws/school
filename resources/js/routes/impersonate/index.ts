@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../wayfinder'
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::leave
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:211
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:243
  * @route '/impersonate/leave'
  */
 export const leave = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ leave.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::leave
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:211
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:243
  * @route '/impersonate/leave'
  */
 leave.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ leave.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::leave
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:211
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:243
  * @route '/impersonate/leave'
  */
 leave.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ leave.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::leave
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:211
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:243
  * @route '/impersonate/leave'
  */
     const leaveForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -45,7 +45,7 @@ leave.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::leave
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:211
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:243
  * @route '/impersonate/leave'
  */
         leaveForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -56,7 +56,7 @@ leave.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     leave.form = leaveForm
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::start
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:125
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:149
  * @route '/impersonate/{user}'
  */
 export const start = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -71,7 +71,7 @@ start.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::start
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:125
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:149
  * @route '/impersonate/{user}'
  */
 start.url = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -104,7 +104,7 @@ start.url = (args: { user: number | { id: number } } | [user: number | { id: num
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::start
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:125
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:149
  * @route '/impersonate/{user}'
  */
 start.post = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -114,7 +114,7 @@ start.post = (args: { user: number | { id: number } } | [user: number | { id: nu
 
     /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::start
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:125
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:149
  * @route '/impersonate/{user}'
  */
     const startForm = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -124,7 +124,7 @@ start.post = (args: { user: number | { id: number } } | [user: number | { id: nu
 
             /**
 * @see \App\Http\Controllers\Api\V1\Auth\ImpersonationController::start
- * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:125
+ * @see app/Http/Controllers/Api/V1/Auth/ImpersonationController.php:149
  * @route '/impersonate/{user}'
  */
         startForm.post = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

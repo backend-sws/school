@@ -204,7 +204,7 @@ CardFooter.displayName = "CardFooter"
 interface StatCardProps extends CardProps {
   title: string
   value: string | number
-  description?: string
+  description?: React.ReactNode
   icon?: React.ReactNode
   trend?: "up" | "down" | "neutral" | { value: number; isPositive: boolean }
   trendValue?: string

@@ -79,7 +79,7 @@ myApplications.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
     myApplications.form = myApplicationsForm
 /**
 * @see \App\Http\Controllers\Api\V1\StudentDashboard\StudentDashboardController::academicsSummary
- * @see app/Http/Controllers/Api/V1/StudentDashboard/StudentDashboardController.php:88
+ * @see app/Http/Controllers/Api/V1/StudentDashboard/StudentDashboardController.php:123
  * @route '/api/v1/student/academics-summary'
  */
 export const academicsSummary = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -94,7 +94,7 @@ academicsSummary.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\StudentDashboard\StudentDashboardController::academicsSummary
- * @see app/Http/Controllers/Api/V1/StudentDashboard/StudentDashboardController.php:88
+ * @see app/Http/Controllers/Api/V1/StudentDashboard/StudentDashboardController.php:123
  * @route '/api/v1/student/academics-summary'
  */
 academicsSummary.url = (options?: RouteQueryOptions) => {
@@ -103,7 +103,7 @@ academicsSummary.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\StudentDashboard\StudentDashboardController::academicsSummary
- * @see app/Http/Controllers/Api/V1/StudentDashboard/StudentDashboardController.php:88
+ * @see app/Http/Controllers/Api/V1/StudentDashboard/StudentDashboardController.php:123
  * @route '/api/v1/student/academics-summary'
  */
 academicsSummary.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -112,7 +112,7 @@ academicsSummary.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
 })
 /**
 * @see \App\Http\Controllers\Api\V1\StudentDashboard\StudentDashboardController::academicsSummary
- * @see app/Http/Controllers/Api/V1/StudentDashboard/StudentDashboardController.php:88
+ * @see app/Http/Controllers/Api/V1/StudentDashboard/StudentDashboardController.php:123
  * @route '/api/v1/student/academics-summary'
  */
 academicsSummary.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -122,7 +122,7 @@ academicsSummary.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
 
     /**
 * @see \App\Http\Controllers\Api\V1\StudentDashboard\StudentDashboardController::academicsSummary
- * @see app/Http/Controllers/Api/V1/StudentDashboard/StudentDashboardController.php:88
+ * @see app/Http/Controllers/Api/V1/StudentDashboard/StudentDashboardController.php:123
  * @route '/api/v1/student/academics-summary'
  */
     const academicsSummaryForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -132,7 +132,7 @@ academicsSummary.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
 
             /**
 * @see \App\Http\Controllers\Api\V1\StudentDashboard\StudentDashboardController::academicsSummary
- * @see app/Http/Controllers/Api/V1/StudentDashboard/StudentDashboardController.php:88
+ * @see app/Http/Controllers/Api/V1/StudentDashboard/StudentDashboardController.php:123
  * @route '/api/v1/student/academics-summary'
  */
         academicsSummaryForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -141,7 +141,7 @@ academicsSummary.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
         })
             /**
 * @see \App\Http\Controllers\Api\V1\StudentDashboard\StudentDashboardController::academicsSummary
- * @see app/Http/Controllers/Api/V1/StudentDashboard/StudentDashboardController.php:88
+ * @see app/Http/Controllers/Api/V1/StudentDashboard/StudentDashboardController.php:123
  * @route '/api/v1/student/academics-summary'
  */
         academicsSummaryForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

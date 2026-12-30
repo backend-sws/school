@@ -14,8 +14,21 @@ use Illuminate\Http\Request;
 use Carbon\Carbon;
 use Maatwebsite\Excel\Facades\Excel;
 
+/**
+ * @OA\Tag(name="HR Staff Attendance", description="Admin Staff Daily Attendance Register, GPS Selfie Verification & Ledger")
+ */
 class StaffAttendanceController extends BaseController
 {
+    /**
+     * @OA\Get(
+     *     path="/hr/staff-attendance",
+     *     summary="List staff attendance records for a date (including self check-in/out GPS & selfie URLs)",
+     *     tags={"HR Staff Attendance"},
+     *     security={{"cookieAuth":{}}},
+     *     @OA\Parameter(name="date", in="query", required=false, @OA\Schema(type="string", format="date", example="2026-12-30")),
+     *     @OA\Response(response=200, description="Daily staff attendance records")
+     * )
+     */
     public function index(Request $request): JsonResponse
     {
         $date = $request->get('date', Carbon::today()->toDateString());
@@ -111,6 +124,28 @@ class StaffAttendanceController extends BaseController
         ]);
     }
 
+    /**
+     * @OA\Post(
+     *     path="/hr/staff-attendance",
+     *     summary="Bulk mark staff daily attendance",
+     *     tags={"HR Staff Attendance"},
+     *     security={{"cookieAuth":{}}},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"date", "attendances"},
+     *             @OA\Property(property="date", type="string", format="date", example="2026-12-30"),
+     *             @OA\Property(property="attendances", type="array", @OA\Items(
+     *                 @OA\Property(property="user_id", type="integer", example=12),
+     *                 @OA\Property(property="status", type="string", enum={"present", "absent", "half_day", "on_leave"}, example="present"),
+     *                 @OA\Property(property="leave_type_id", type="integer", nullable=true),
+     *                 @OA\Property(property="remarks", type="string", nullable=true)
+     *             ))
+     *         )
+     *     ),
+     *     @OA\Response(response=200, description="Staff attendance saved")
+     * )
+     */
     public function mark(Request $request): JsonResponse
     {
         $validated = $request->validate([
@@ -143,6 +178,26 @@ class StaffAttendanceController extends BaseController
         return $this->success(null, 'Attendance marked successfully');
     }
 
+    /**
+     * @OA\Post(
+     *     path="/hr/staff-attendance/mark-cell",
+     *     summary="Update or clear a single staff attendance ledger cell",
+     *     tags={"HR Staff Attendance"},
+     *     security={{"cookieAuth":{}}},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"user_id", "date"},
+     *             @OA\Property(property="user_id", type="integer", example=12),
+     *             @OA\Property(property="date", type="string", format="date", example="2026-12-30"),
+     *             @OA\Property(property="status", type="string", enum={"present", "absent", "half_day", "on_leave", "clear"}, example="present"),
+     *             @OA\Property(property="leave_type_id", type="integer", nullable=true),
+     *             @OA\Property(property="remarks", type="string", nullable=true)
+     *         )
+     *     ),
+     *     @OA\Response(response=200, description="Cell updated")
+     * )
+     */
     public function markCell(Request $request): JsonResponse
     {
         $validated = $request->validate([
@@ -306,6 +361,16 @@ class StaffAttendanceController extends BaseController
         ], "Staff member '{$user->name}' re-activated successfully.");
     }
 
+    /**
+     * @OA\Get(
+     *     path="/hr/staff-attendance/ledger",
+     *     summary="Get monthly staff attendance register ledger",
+     *     tags={"HR Staff Attendance"},
+     *     security={{"cookieAuth":{}}},
+     *     @OA\Parameter(name="month", in="query", required=false, @OA\Schema(type="string", example="2026-12")),
+     *     @OA\Response(response=200, description="Monthly staff attendance matrix")
+     * )
+     */
     public function ledger(Request $request): JsonResponse
     {
         $month = $request->get('month', Carbon::today()->format('Y-m'));

@@ -2,6 +2,7 @@ import React, { useState, useMemo, useRef } from "react";
 import { isSameDay, startOfDay } from "date-fns";
 
 import { Head, Link, usePage } from "@inertiajs/react";
+import type { SharedData } from "@/types";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Each from "@/components/Each";
@@ -137,9 +138,10 @@ type MaterialRow = { id: number; title: string; file_path: string; file_url?: st
 type TabId = "announcements" | "curriculum" | "assessments" | "sessions" | "recordings" | "resources" | "students";
 
 const LmsSubjectShow = () => {
-  const { props } = usePage();
-  const classId = (props as { id?: number }).id as number;
-  const allocationId = (props as { allocationId?: number }).allocationId as number;
+  const { props } = usePage<SharedData>();
+  const classId = (props as unknown as { id?: number }).id as number;
+  const allocationId = (props as unknown as { allocationId?: number }).allocationId as number;
+  const currentUserId = props.auth?.user?.id;
 
   // ─── Content Engine ──────────────────────────────────
   const contentMap = useInstitutionContent();
@@ -164,7 +166,6 @@ const LmsSubjectShow = () => {
   const [activeTab, setActiveTab] = useState<TabId>("announcements");
   const canCreateLms = useCan(LMS_CLASSES_PERMISSIONS.create);
   const canViewLms = useCan("view_lms_classes");
-  const canSeeStudentsTab = canCreateLms || canViewLms;
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const calendarRef = useRef<HTMLDivElement>(null);
   const queryClient = useQueryClient();
@@ -196,6 +197,10 @@ const LmsSubjectShow = () => {
   const classDetail = (classData as { data?: ClassDetail })?.data as ClassDetail | undefined;
   const allocations = ((allocationsRes as { data?: AllocationItem[] })?.data ?? []) as AllocationItem[];
   const currentAllocation = allocations.find((a) => a.id === allocationId);
+  const isClassTeacher = Number((classDetail as any)?.class_teacher_id) === Number(currentUserId);
+  const isSubjectInstructor = Number(currentAllocation?.instructor?.id) === Number(currentUserId);
+  const canManageSubject = canCreateLms || canViewLms || isClassTeacher || isSubjectInstructor;
+  const canSeeStudentsTab = canManageSubject;
   const subjectName = currentAllocation?.subject?.name || "Subject Details";
 
   const allocationParams = { allocation_id: allocationId };
@@ -362,7 +367,7 @@ const LmsSubjectShow = () => {
     <>
       <Head title={classDetail?.name ? `${classDetail.name} – ${subjectName}` : "Subject"} />
       {classId && (
-        <PermissionGate canAny={[LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
+        <PermissionGate canAny={canManageSubject ? [] : [LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
           <LmsAssignmentDialog open={assignmentDialog.isOpen} onClose={() => assignmentDialog.onClose()} classId={classId} allocationId={allocationId} />
           <LmsTestDialog open={testDialog.isOpen} onClose={() => testDialog.onClose()} classId={classId} allocationId={allocationId} />
           <LmsLiveSessionDialog open={liveSessionDialog.isOpen} onClose={() => liveSessionDialog.onClose()} classId={classId} allocationId={allocationId} />
@@ -602,7 +607,7 @@ const LmsSubjectShow = () => {
             <div className="min-h-[400px]">
               <TabsContent value="announcements" className="m-0 focus-visible:ring-0">
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-                  <PermissionGate canAny={[LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
+                  <PermissionGate canAny={canManageSubject ? [] : [LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
                     <DashedCard
                       label={CONTENT.postAnnouncementLabel}
                       description={CONTENT.postAnnouncementDesc}
@@ -630,7 +635,7 @@ const LmsSubjectShow = () => {
                           <div className="flex-1 min-w-0 space-y-2">
                             <div className="flex items-start justify-between gap-2">
                               <h4 className="font-bold text-base leading-tight line-clamp-2 flex-1">{a.title}</h4>
-                              <PermissionGate canAny={[LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
+                              <PermissionGate canAny={canManageSubject ? [] : [LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
                                 <DropdownMenu>
                                   <DropdownMenuTrigger asChild>
                                     <Button variant="ghost" size="icon-sm" className="size-6 rounded-lg shrink-0 opacity-60 hover:opacity-100">
@@ -679,7 +684,7 @@ const LmsSubjectShow = () => {
                     </FilterBar>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-                    <PermissionGate canAny={[LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
+                    <PermissionGate canAny={canManageSubject ? [] : [LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
                       <DashedCard
                         label={CONTENT.addCurriculumLabel}
                         description={CONTENT.addCurriculumDesc}
@@ -709,7 +714,7 @@ const LmsSubjectShow = () => {
                                 <Badge variant="outline" className="rounded-xl border-border/60 bg-white text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5">
                                   {a.type}
                                 </Badge>
-                                <PermissionGate canAny={[LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
+                                <PermissionGate canAny={canManageSubject ? [] : [LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
                                   <DropdownMenu>
                                     <DropdownMenuTrigger asChild>
                                       <Button variant="ghost" size="icon-sm" className="size-6 rounded-lg opacity-60 hover:opacity-100">
@@ -776,7 +781,7 @@ const LmsSubjectShow = () => {
                               </div>
                             )}
                             <div className="pt-1 mt-auto space-y-1">
-                              <PermissionGate canAny={[LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
+                              <PermissionGate canAny={canManageSubject ? [] : [LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
                                 <Button
                                   variant="ghost"
                                   size="sm"
@@ -831,7 +836,7 @@ const LmsSubjectShow = () => {
 
               <TabsContent value="assessments" className="m-0 focus-visible:ring-0">
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-                  <PermissionGate canAny={[LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
+                  <PermissionGate canAny={canManageSubject ? [] : [LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
                     <DashedCard
                       label={CONTENT.createTestLabel}
                       description={CONTENT.createTestDesc}
@@ -861,7 +866,7 @@ const LmsSubjectShow = () => {
                               <Badge className="rounded-xl bg-indigo-500/10 text-indigo-700 border-none font-black uppercase tracking-widest text-[9px]">
                                 {t.duration_minutes ?? 0} min
                               </Badge>
-                              <PermissionGate canAny={[LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
+                              <PermissionGate canAny={canManageSubject ? [] : [LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
                                 <DropdownMenu>
                                   <DropdownMenuTrigger asChild>
                                     <Button variant="ghost" size="icon-sm" className="size-6 rounded-lg opacity-60 hover:opacity-100">
@@ -883,7 +888,7 @@ const LmsSubjectShow = () => {
                             <span className="text-[10px] font-black uppercase tracking-widest">Attempts: {t.max_attempts ?? 0}</span>
                           </div>
                           <div className="pt-2 mt-auto space-y-1">
-                            <PermissionGate canAny={[LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
+                            <PermissionGate canAny={canManageSubject ? [] : [LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
                               <Button
                                 variant="ghost"
                                 size="sm"
@@ -916,7 +921,7 @@ const LmsSubjectShow = () => {
               <TabsContent value="sessions" className="m-0 focus-visible:ring-0">
                 <div className="space-y-8">
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-                    <PermissionGate canAny={[LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
+                    <PermissionGate canAny={canManageSubject ? [] : [LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
                       <DashedCard
                         label={CONTENT.scheduleLiveLabel}
                         description={CONTENT.scheduleLiveDesc}
@@ -944,7 +949,7 @@ const LmsSubjectShow = () => {
                               </div>
                               <div className="flex items-center gap-1">
                                 <span className="flex h-2 w-2 rounded-full bg-red-500 animate-pulse" />
-                                <PermissionGate canAny={[LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
+                                <PermissionGate canAny={canManageSubject ? [] : [LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
                                   <DropdownMenu>
                                     <DropdownMenuTrigger asChild>
                                       <Button variant="ghost" size="icon-sm" className="size-6 rounded-lg opacity-60 hover:opacity-100">
@@ -988,7 +993,7 @@ const LmsSubjectShow = () => {
 
               <TabsContent value="recordings" className="m-0 focus-visible:ring-0">
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-                  <PermissionGate canAny={[LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
+                  <PermissionGate canAny={canManageSubject ? [] : [LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
                     <DashedCard
                       label={CONTENT.uploadRecordingLabel}
                       description={CONTENT.uploadRecordingDesc}
@@ -1022,7 +1027,7 @@ const LmsSubjectShow = () => {
                                 {r.published_at ? new Date(r.published_at).toLocaleDateString(undefined, { month: "short", year: "numeric" }) : "Recording"}
                               </p>
                             </div>
-                            <PermissionGate canAny={[LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
+                            <PermissionGate canAny={canManageSubject ? [] : [LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
                               <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
                                   <Button variant="ghost" size="icon-sm" className="size-6 rounded-lg opacity-60 hover:opacity-100 shrink-0">
@@ -1046,7 +1051,7 @@ const LmsSubjectShow = () => {
 
               <TabsContent value="resources" className="m-0 focus-visible:ring-0">
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-                  <PermissionGate canAny={[LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
+                  <PermissionGate canAny={canManageSubject ? [] : [LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
                     <DashedCard
                       label={CONTENT.uploadFileLabel}
                       description={CONTENT.uploadFileDesc}
@@ -1109,7 +1114,7 @@ const LmsSubjectShow = () => {
                               >
                                 <ExternalLink className="size-4" />
                               </a>
-                              <PermissionGate canAny={[LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
+                              <PermissionGate canAny={canManageSubject ? [] : [LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
                                 <DropdownMenu>
                                   <DropdownMenuTrigger asChild>
                                     <Button variant="ghost" size="icon-sm" className="size-8 rounded-lg opacity-60 hover:opacity-100">
@@ -1138,7 +1143,7 @@ const LmsSubjectShow = () => {
                 </div>
               </TabsContent>
 
-              <PermissionGate canAny={[LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
+              <PermissionGate canAny={canManageSubject ? [] : [LMS_CLASSES_PERMISSIONS.create, "view_lms_classes"]}>
                 <TabsContent value="students" className="m-0 focus-visible:ring-0">
                   <div className="space-y-4">
                     {students.length > 0 && (

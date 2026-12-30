@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::classes
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:33
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:46
  * @route '/api/v1/attendance/classes'
  */
 export const classes = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ classes.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::classes
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:33
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:46
  * @route '/api/v1/attendance/classes'
  */
 classes.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ classes.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::classes
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:33
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:46
  * @route '/api/v1/attendance/classes'
  */
 classes.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ classes.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::classes
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:33
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:46
  * @route '/api/v1/attendance/classes'
  */
 classes.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ classes.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::classes
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:33
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:46
  * @route '/api/v1/attendance/classes'
  */
     const classesForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -54,7 +54,7 @@ classes.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::classes
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:33
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:46
  * @route '/api/v1/attendance/classes'
  */
         classesForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -63,7 +63,7 @@ classes.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::classes
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:33
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:46
  * @route '/api/v1/attendance/classes'
  */
         classesForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -79,7 +79,7 @@ classes.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     classes.form = classesForm
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::allocationsForClass
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:76
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:98
  * @route '/api/v1/attendance/classes/{lms_class_id}/allocations'
  */
 export const allocationsForClass = (args: { lms_class_id: string | number } | [lms_class_id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -94,7 +94,7 @@ allocationsForClass.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::allocationsForClass
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:76
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:98
  * @route '/api/v1/attendance/classes/{lms_class_id}/allocations'
  */
 allocationsForClass.url = (args: { lms_class_id: string | number } | [lms_class_id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -122,7 +122,7 @@ allocationsForClass.url = (args: { lms_class_id: string | number } | [lms_class_
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::allocationsForClass
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:76
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:98
  * @route '/api/v1/attendance/classes/{lms_class_id}/allocations'
  */
 allocationsForClass.get = (args: { lms_class_id: string | number } | [lms_class_id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -131,7 +131,7 @@ allocationsForClass.get = (args: { lms_class_id: string | number } | [lms_class_
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::allocationsForClass
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:76
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:98
  * @route '/api/v1/attendance/classes/{lms_class_id}/allocations'
  */
 allocationsForClass.head = (args: { lms_class_id: string | number } | [lms_class_id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -141,7 +141,7 @@ allocationsForClass.head = (args: { lms_class_id: string | number } | [lms_class
 
     /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::allocationsForClass
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:76
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:98
  * @route '/api/v1/attendance/classes/{lms_class_id}/allocations'
  */
     const allocationsForClassForm = (args: { lms_class_id: string | number } | [lms_class_id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -151,7 +151,7 @@ allocationsForClass.head = (args: { lms_class_id: string | number } | [lms_class
 
             /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::allocationsForClass
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:76
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:98
  * @route '/api/v1/attendance/classes/{lms_class_id}/allocations'
  */
         allocationsForClassForm.get = (args: { lms_class_id: string | number } | [lms_class_id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -160,7 +160,7 @@ allocationsForClass.head = (args: { lms_class_id: string | number } | [lms_class
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::allocationsForClass
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:76
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:98
  * @route '/api/v1/attendance/classes/{lms_class_id}/allocations'
  */
         allocationsForClassForm.head = (args: { lms_class_id: string | number } | [lms_class_id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -176,7 +176,7 @@ allocationsForClass.head = (args: { lms_class_id: string | number } | [lms_class
     allocationsForClass.form = allocationsForClassForm
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::getDaily
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:119
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:154
  * @route '/api/v1/attendance/daily'
  */
 export const getDaily = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -191,7 +191,7 @@ getDaily.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::getDaily
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:119
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:154
  * @route '/api/v1/attendance/daily'
  */
 getDaily.url = (options?: RouteQueryOptions) => {
@@ -200,7 +200,7 @@ getDaily.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::getDaily
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:119
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:154
  * @route '/api/v1/attendance/daily'
  */
 getDaily.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -209,7 +209,7 @@ getDaily.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::getDaily
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:119
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:154
  * @route '/api/v1/attendance/daily'
  */
 getDaily.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -219,7 +219,7 @@ getDaily.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::getDaily
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:119
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:154
  * @route '/api/v1/attendance/daily'
  */
     const getDailyForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -229,7 +229,7 @@ getDaily.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::getDaily
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:119
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:154
  * @route '/api/v1/attendance/daily'
  */
         getDailyForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -238,7 +238,7 @@ getDaily.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::getDaily
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:119
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:154
  * @route '/api/v1/attendance/daily'
  */
         getDailyForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -254,7 +254,7 @@ getDaily.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     getDaily.form = getDailyForm
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::submitDaily
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:267
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:325
  * @route '/api/v1/attendance/daily'
  */
 export const submitDaily = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -269,7 +269,7 @@ submitDaily.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::submitDaily
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:267
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:325
  * @route '/api/v1/attendance/daily'
  */
 submitDaily.url = (options?: RouteQueryOptions) => {
@@ -278,7 +278,7 @@ submitDaily.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::submitDaily
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:267
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:325
  * @route '/api/v1/attendance/daily'
  */
 submitDaily.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -288,7 +288,7 @@ submitDaily.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::submitDaily
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:267
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:325
  * @route '/api/v1/attendance/daily'
  */
     const submitDailyForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -298,7 +298,7 @@ submitDaily.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::submitDaily
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:267
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:325
  * @route '/api/v1/attendance/daily'
  */
         submitDailyForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -309,7 +309,7 @@ submitDaily.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     submitDaily.form = submitDailyForm
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::ledger
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:453
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:546
  * @route '/api/v1/attendance/ledger'
  */
 export const ledger = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -324,7 +324,7 @@ ledger.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::ledger
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:453
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:546
  * @route '/api/v1/attendance/ledger'
  */
 ledger.url = (options?: RouteQueryOptions) => {
@@ -333,7 +333,7 @@ ledger.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::ledger
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:453
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:546
  * @route '/api/v1/attendance/ledger'
  */
 ledger.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -342,7 +342,7 @@ ledger.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::ledger
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:453
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:546
  * @route '/api/v1/attendance/ledger'
  */
 ledger.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -352,7 +352,7 @@ ledger.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::ledger
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:453
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:546
  * @route '/api/v1/attendance/ledger'
  */
     const ledgerForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -362,7 +362,7 @@ ledger.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::ledger
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:453
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:546
  * @route '/api/v1/attendance/ledger'
  */
         ledgerForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -371,7 +371,7 @@ ledger.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::ledger
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:453
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:546
  * @route '/api/v1/attendance/ledger'
  */
         ledgerForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -387,7 +387,7 @@ ledger.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     ledger.form = ledgerForm
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::exportMethod
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:490
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:583
  * @route '/api/v1/attendance/export'
  */
 export const exportMethod = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -402,7 +402,7 @@ exportMethod.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::exportMethod
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:490
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:583
  * @route '/api/v1/attendance/export'
  */
 exportMethod.url = (options?: RouteQueryOptions) => {
@@ -411,7 +411,7 @@ exportMethod.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::exportMethod
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:490
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:583
  * @route '/api/v1/attendance/export'
  */
 exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -420,7 +420,7 @@ exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::exportMethod
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:490
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:583
  * @route '/api/v1/attendance/export'
  */
 exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -430,7 +430,7 @@ exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::exportMethod
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:490
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:583
  * @route '/api/v1/attendance/export'
  */
     const exportMethodForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -440,7 +440,7 @@ exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::exportMethod
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:490
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:583
  * @route '/api/v1/attendance/export'
  */
         exportMethodForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -449,7 +449,7 @@ exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::exportMethod
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:490
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:583
  * @route '/api/v1/attendance/export'
  */
         exportMethodForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -465,7 +465,7 @@ exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     exportMethod.form = exportMethodForm
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::downloadTemplate
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:528
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:621
  * @route '/api/v1/attendance/template'
  */
 export const downloadTemplate = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -480,7 +480,7 @@ downloadTemplate.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::downloadTemplate
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:528
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:621
  * @route '/api/v1/attendance/template'
  */
 downloadTemplate.url = (options?: RouteQueryOptions) => {
@@ -489,7 +489,7 @@ downloadTemplate.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::downloadTemplate
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:528
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:621
  * @route '/api/v1/attendance/template'
  */
 downloadTemplate.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -498,7 +498,7 @@ downloadTemplate.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => 
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::downloadTemplate
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:528
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:621
  * @route '/api/v1/attendance/template'
  */
 downloadTemplate.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -508,7 +508,7 @@ downloadTemplate.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
 
     /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::downloadTemplate
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:528
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:621
  * @route '/api/v1/attendance/template'
  */
     const downloadTemplateForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -518,7 +518,7 @@ downloadTemplate.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
 
             /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::downloadTemplate
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:528
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:621
  * @route '/api/v1/attendance/template'
  */
         downloadTemplateForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -527,7 +527,7 @@ downloadTemplate.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::downloadTemplate
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:528
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:621
  * @route '/api/v1/attendance/template'
  */
         downloadTemplateForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -543,7 +543,7 @@ downloadTemplate.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =
     downloadTemplate.form = downloadTemplateForm
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::importMethod
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:562
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:655
  * @route '/api/v1/attendance/import'
  */
 export const importMethod = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -558,7 +558,7 @@ importMethod.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::importMethod
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:562
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:655
  * @route '/api/v1/attendance/import'
  */
 importMethod.url = (options?: RouteQueryOptions) => {
@@ -567,7 +567,7 @@ importMethod.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::importMethod
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:562
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:655
  * @route '/api/v1/attendance/import'
  */
 importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -577,7 +577,7 @@ importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::importMethod
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:562
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:655
  * @route '/api/v1/attendance/import'
  */
     const importMethodForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -587,7 +587,7 @@ importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::importMethod
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:562
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:655
  * @route '/api/v1/attendance/import'
  */
         importMethodForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -598,7 +598,7 @@ importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     importMethod.form = importMethodForm
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::markCell
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:355
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:435
  * @route '/api/v1/attendance/mark-cell'
  */
 export const markCell = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -613,7 +613,7 @@ markCell.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::markCell
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:355
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:435
  * @route '/api/v1/attendance/mark-cell'
  */
 markCell.url = (options?: RouteQueryOptions) => {
@@ -622,7 +622,7 @@ markCell.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::markCell
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:355
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:435
  * @route '/api/v1/attendance/mark-cell'
  */
 markCell.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -632,7 +632,7 @@ markCell.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::markCell
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:355
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:435
  * @route '/api/v1/attendance/mark-cell'
  */
     const markCellForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -642,7 +642,7 @@ markCell.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::markCell
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:355
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:435
  * @route '/api/v1/attendance/mark-cell'
  */
         markCellForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -653,7 +653,7 @@ markCell.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     markCell.form = markCellForm
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::updateRecord
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:792
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:885
  * @route '/api/v1/attendance/records/{id}'
  */
 export const updateRecord = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -668,7 +668,7 @@ updateRecord.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::updateRecord
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:792
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:885
  * @route '/api/v1/attendance/records/{id}'
  */
 updateRecord.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -696,7 +696,7 @@ updateRecord.url = (args: { id: string | number } | [id: string | number ] | str
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::updateRecord
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:792
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:885
  * @route '/api/v1/attendance/records/{id}'
  */
 updateRecord.put = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -706,7 +706,7 @@ updateRecord.put = (args: { id: string | number } | [id: string | number ] | str
 
     /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::updateRecord
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:792
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:885
  * @route '/api/v1/attendance/records/{id}'
  */
     const updateRecordForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -721,7 +721,7 @@ updateRecord.put = (args: { id: string | number } | [id: string | number ] | str
 
             /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::updateRecord
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:792
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:885
  * @route '/api/v1/attendance/records/{id}'
  */
         updateRecordForm.put = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -737,7 +737,7 @@ updateRecord.put = (args: { id: string | number } | [id: string | number ] | str
     updateRecord.form = updateRecordForm
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::destroyRecord
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:825
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:918
  * @route '/api/v1/attendance/records/{id}'
  */
 export const destroyRecord = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -752,7 +752,7 @@ destroyRecord.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::destroyRecord
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:825
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:918
  * @route '/api/v1/attendance/records/{id}'
  */
 destroyRecord.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -780,7 +780,7 @@ destroyRecord.url = (args: { id: string | number } | [id: string | number ] | st
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::destroyRecord
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:825
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:918
  * @route '/api/v1/attendance/records/{id}'
  */
 destroyRecord.delete = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -790,7 +790,7 @@ destroyRecord.delete = (args: { id: string | number } | [id: string | number ] |
 
     /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::destroyRecord
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:825
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:918
  * @route '/api/v1/attendance/records/{id}'
  */
     const destroyRecordForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -805,7 +805,7 @@ destroyRecord.delete = (args: { id: string | number } | [id: string | number ] |
 
             /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::destroyRecord
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:825
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:918
  * @route '/api/v1/attendance/records/{id}'
  */
         destroyRecordForm.delete = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -821,7 +821,7 @@ destroyRecord.delete = (args: { id: string | number } | [id: string | number ] |
     destroyRecord.form = destroyRecordForm
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::reportsDaily
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:845
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:949
  * @route '/api/v1/attendance/reports/daily'
  */
 export const reportsDaily = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -836,7 +836,7 @@ reportsDaily.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::reportsDaily
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:845
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:949
  * @route '/api/v1/attendance/reports/daily'
  */
 reportsDaily.url = (options?: RouteQueryOptions) => {
@@ -845,7 +845,7 @@ reportsDaily.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::reportsDaily
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:845
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:949
  * @route '/api/v1/attendance/reports/daily'
  */
 reportsDaily.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -854,7 +854,7 @@ reportsDaily.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::reportsDaily
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:845
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:949
  * @route '/api/v1/attendance/reports/daily'
  */
 reportsDaily.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -864,7 +864,7 @@ reportsDaily.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::reportsDaily
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:845
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:949
  * @route '/api/v1/attendance/reports/daily'
  */
     const reportsDailyForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -874,7 +874,7 @@ reportsDaily.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::reportsDaily
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:845
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:949
  * @route '/api/v1/attendance/reports/daily'
  */
         reportsDailyForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -883,7 +883,7 @@ reportsDaily.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::reportsDaily
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:845
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:949
  * @route '/api/v1/attendance/reports/daily'
  */
         reportsDailyForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -899,7 +899,7 @@ reportsDaily.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     reportsDaily.form = reportsDailyForm
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::reportsSummary
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:876
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:991
  * @route '/api/v1/attendance/reports/summary'
  */
 export const reportsSummary = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -914,7 +914,7 @@ reportsSummary.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::reportsSummary
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:876
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:991
  * @route '/api/v1/attendance/reports/summary'
  */
 reportsSummary.url = (options?: RouteQueryOptions) => {
@@ -923,7 +923,7 @@ reportsSummary.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::reportsSummary
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:876
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:991
  * @route '/api/v1/attendance/reports/summary'
  */
 reportsSummary.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -932,7 +932,7 @@ reportsSummary.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::reportsSummary
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:876
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:991
  * @route '/api/v1/attendance/reports/summary'
  */
 reportsSummary.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -942,7 +942,7 @@ reportsSummary.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
 
     /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::reportsSummary
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:876
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:991
  * @route '/api/v1/attendance/reports/summary'
  */
     const reportsSummaryForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -952,7 +952,7 @@ reportsSummary.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
 
             /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::reportsSummary
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:876
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:991
  * @route '/api/v1/attendance/reports/summary'
  */
         reportsSummaryForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -961,7 +961,7 @@ reportsSummary.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Attendance\AttendanceController::reportsSummary
- * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:876
+ * @see app/Http/Controllers/Api/V1/Attendance/AttendanceController.php:991
  * @route '/api/v1/attendance/reports/summary'
  */
         reportsSummaryForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

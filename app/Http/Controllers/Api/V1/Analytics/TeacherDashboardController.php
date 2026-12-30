@@ -16,8 +16,38 @@ use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * @OA\Tag(name="Teacher Dashboard", description="Teacher & Faculty Scoped Overview Endpoints")
+ */
 class TeacherDashboardController extends BaseController
 {
+    /**
+     * @OA\Get(
+     *     path="/teacher/dashboard",
+     *     summary="Get teacher dashboard summary (assigned classes, today attendance, pending grading, notices, upcoming exams)",
+     *     tags={"Teacher Dashboard"},
+     *     security={{"cookieAuth":{}}},
+     *     @OA\Response(
+     *         response=200,
+     *         description="Teacher dashboard payload",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="data", type="object",
+     *                 @OA\Property(property="summary", type="object",
+     *                     @OA\Property(property="total_classes", type="integer", example=4),
+     *                     @OA\Property(property="total_students", type="integer", example=140),
+     *                     @OA\Property(property="classes_marked_today", type="integer", example=2),
+     *                     @OA\Property(property="pending_grading_count", type="integer", example=7)
+     *                 ),
+     *                 @OA\Property(property="classes", type="array", @OA\Items(type="object")),
+     *                 @OA\Property(property="pending_submissions", type="array", @OA\Items(type="object")),
+     *                 @OA\Property(property="notices", type="array", @OA\Items(type="object")),
+     *                 @OA\Property(property="upcoming_exams", type="array", @OA\Items(type="object"))
+     *             )
+     *         )
+     *     )
+     * )
+     */
     public function index(Request $request): JsonResponse
     {
         $user = $request->user();

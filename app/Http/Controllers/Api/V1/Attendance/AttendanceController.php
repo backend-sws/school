@@ -22,11 +22,24 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 
+/**
+ * @OA\Tag(name="Student Attendance", description="Class & Subject Student Attendance Marking, Ledger & Reports")
+ */
 class AttendanceController extends BaseController
 {
     use DispatchesRealtimeNotifications;
 
     /**
+     * @OA\Get(
+     *     path="/attendance/classes",
+     *     summary="List classes assigned to user for attendance marking",
+     *     tags={"Student Attendance"},
+     *     security={{"cookieAuth":{}}},
+     *     @OA\Parameter(name="session_id", in="query", required=false, @OA\Schema(type="string", example="all")),
+     *     @OA\Parameter(name="all", in="query", required=false, @OA\Schema(type="boolean")),
+     *     @OA\Response(response=200, description="Classes list")
+     * )
+     *
      * List classes the user can mark/view attendance for.
      * Scoped: class teacher sees only their classes; subject teacher sees classes with their allocations; staff with permission sees all.
      */
@@ -71,6 +84,15 @@ class AttendanceController extends BaseController
     }
 
     /**
+     * @OA\Get(
+     *     path="/attendance/classes/{lms_class_id}/allocations",
+     *     summary="List subject allocations for a class",
+     *     tags={"Student Attendance"},
+     *     security={{"cookieAuth":{}}},
+     *     @OA\Parameter(name="lms_class_id", in="path", required=true, @OA\Schema(type="integer", example=1)),
+     *     @OA\Response(response=200, description="Subject allocations list")
+     * )
+     *
      * List subject allocations for a class (for subject-level marking).
      */
     public function allocationsForClass(Request $request, int $lms_class_id): JsonResponse
@@ -115,6 +137,19 @@ class AttendanceController extends BaseController
     /**
      * GET daily attendance: records for class + date (class-level or subject-level). If none, return skeleton from enrollments.
      * Permission: view_attendance (route middleware) + class/allocation access (authorizeClassOrAllocation).
+     */
+    /**
+     * @OA\Get(
+     *     path="/attendance/daily",
+     *     summary="Get daily student attendance sheet for a class/subject",
+     *     tags={"Student Attendance"},
+     *     security={{"cookieAuth":{}}},
+     *     @OA\Parameter(name="lms_class_id", in="query", required=true, @OA\Schema(type="integer", example=1)),
+     *     @OA\Parameter(name="date", in="query", required=true, @OA\Schema(type="string", format="date", example="2026-12-30")),
+     *     @OA\Parameter(name="level", in="query", required=false, @OA\Schema(type="string", enum={"class", "subject"}, example="class")),
+     *     @OA\Parameter(name="class_subject_allocation_id", in="query", required=false, @OA\Schema(type="integer")),
+     *     @OA\Response(response=200, description="Daily student roster & attendance status")
+     * )
      */
     public function getDaily(Request $request): JsonResponse
     {
@@ -262,6 +297,29 @@ class AttendanceController extends BaseController
     }
 
     /**
+     * @OA\Post(
+     *     path="/attendance/daily",
+     *     summary="Submit bulk daily student attendance",
+     *     tags={"Student Attendance"},
+     *     security={{"cookieAuth":{}}},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"lms_class_id", "date", "level", "records"},
+     *             @OA\Property(property="lms_class_id", type="integer", example=1),
+     *             @OA\Property(property="date", type="string", format="date", example="2026-12-30"),
+     *             @OA\Property(property="level", type="string", enum={"class", "subject"}, example="class"),
+     *             @OA\Property(property="class_subject_allocation_id", type="integer", nullable=true),
+     *             @OA\Property(property="records", type="array", @OA\Items(
+     *                 @OA\Property(property="user_id", type="integer", example=42),
+     *                 @OA\Property(property="status", type="string", enum={"present", "absent", "late", "leave", "holiday"}, example="present"),
+     *                 @OA\Property(property="remarks", type="string", example="")
+     *             ))
+     *         )
+     *     ),
+     *     @OA\Response(response=200, description="Attendance saved")
+     * )
+     *
      * POST daily attendance: upsert records (class-level or subject-level).
      */
     public function submitDaily(Request $request): JsonResponse
@@ -351,6 +409,28 @@ class AttendanceController extends BaseController
 
     /**
      * Single cell mark/update from Calendar Register Matrix
+     */
+    /**
+     * @OA\Post(
+     *     path="/attendance/mark-cell",
+     *     summary="Mark or clear a single student attendance cell",
+     *     tags={"Student Attendance"},
+     *     security={{"cookieAuth":{}}},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"lms_class_id", "user_id", "date"},
+     *             @OA\Property(property="lms_class_id", type="integer", example=1),
+     *             @OA\Property(property="user_id", type="integer", example=42),
+     *             @OA\Property(property="date", type="string", format="date", example="2026-12-30"),
+     *             @OA\Property(property="status", type="string", enum={"present", "absent", "late", "leave", "holiday", "clear"}, example="present"),
+     *             @OA\Property(property="level", type="string", enum={"class", "subject"}, example="class"),
+     *             @OA\Property(property="class_subject_allocation_id", type="integer", nullable=true),
+     *             @OA\Property(property="remarks", type="string", nullable=true)
+     *         )
+     *     ),
+     *     @OA\Response(response=200, description="Cell updated")
+     * )
      */
     public function markCell(Request $request): JsonResponse
     {
@@ -449,6 +529,19 @@ class AttendanceController extends BaseController
 
     /**
      * GET monthly attendance register / ledger matrix
+     */
+    /**
+     * @OA\Get(
+     *     path="/attendance/ledger",
+     *     summary="Get monthly student attendance register ledger",
+     *     tags={"Student Attendance"},
+     *     security={{"cookieAuth":{}}},
+     *     @OA\Parameter(name="lms_class_id", in="query", required=true, @OA\Schema(type="integer", example=1)),
+     *     @OA\Parameter(name="month", in="query", required=false, @OA\Schema(type="string", example="2026-12")),
+     *     @OA\Parameter(name="level", in="query", required=false, @OA\Schema(type="string", enum={"class", "subject"})),
+     *     @OA\Parameter(name="class_subject_allocation_id", in="query", required=false, @OA\Schema(type="integer")),
+     *     @OA\Response(response=200, description="Monthly attendance matrix")
+     * )
      */
     public function ledger(Request $request): JsonResponse
     {
@@ -842,6 +935,17 @@ class AttendanceController extends BaseController
     /**
      * Reports: daily register.
      */
+    /**
+     * @OA\Get(
+     *     path="/attendance/reports/daily",
+     *     summary="Daily attendance report for a class",
+     *     tags={"Student Attendance"},
+     *     security={{"cookieAuth":{}}},
+     *     @OA\Parameter(name="lms_class_id", in="query", required=true, @OA\Schema(type="integer")),
+     *     @OA\Parameter(name="date", in="query", required=true, @OA\Schema(type="string", format="date")),
+     *     @OA\Response(response=200, description="Daily report")
+     * )
+     */
     public function reportsDaily(Request $request): JsonResponse
     {
         if (!$request->user()->hasAbility('view_attendance') && !$request->user()->hasAbility('view_attendance_reports')) {
@@ -871,6 +975,17 @@ class AttendanceController extends BaseController
     }
 
     /**
+     * @OA\Get(
+     *     path="/attendance/reports/summary",
+     *     summary="Summary attendance analytics across date range",
+     *     tags={"Student Attendance"},
+     *     security={{"cookieAuth":{}}},
+     *     @OA\Parameter(name="from_date", in="query", required=true, @OA\Schema(type="string", format="date", example="2026-12-01")),
+     *     @OA\Parameter(name="to_date", in="query", required=true, @OA\Schema(type="string", format="date", example="2026-12-30")),
+     *     @OA\Parameter(name="lms_class_id", in="query", required=false, @OA\Schema(type="integer")),
+     *     @OA\Response(response=200, description="Attendance summary")
+     * )
+     *
      * Reports: summary (aggregated counts and percentage).
      */
     public function reportsSummary(Request $request): JsonResponse

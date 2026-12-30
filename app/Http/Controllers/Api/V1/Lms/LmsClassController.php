@@ -20,7 +20,9 @@ class LmsClassController extends BaseController
     use DispatchesRealtimeNotifications;
     public function index(Request $request): JsonResponse
     {
-        if (! $request->user()->hasAbility('view_lms_classes')) {
+        $user = $request->user();
+        $institutionId = \App\Support\InstitutionContext::getActiveInstitutionId($user);
+        if (! $user->hasAbility('view_lms_classes') && empty(AcademicScopeService::getAssignedClassIds($user, $institutionId))) {
             return $this->forbidden('You do not have permission to view LMS classes.');
         }
 
@@ -337,11 +339,12 @@ class LmsClassController extends BaseController
      */
     public function lmsStreams(Request $request): JsonResponse
     {
-        if (! $request->user()->hasAbility('view_lms_classes')) {
+        $user = $request->user();
+        $institutionId = \App\Support\InstitutionContext::getActiveInstitutionId($user);
+        if (! $user->hasAbility('view_lms_classes') && empty(AcademicScopeService::getAssignedClassIds($user, $institutionId))) {
             return $this->forbidden('You do not have permission to view LMS classes.');
         }
 
-        $user = $request->user();
         $canViewAll = $user->isSuperAdmin() || $user->hasAnyAbility(['view_all_lms_classes', 'manage_all_lms_classes']);
 
         $sessionFilter = function ($q) use ($request, $user, $canViewAll) {

@@ -2,6 +2,8 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\AcademicScopeService;
+use App\Support\InstitutionContext;
 use Closure;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Request;
@@ -24,7 +26,7 @@ class EnsurePermissionGroup
 
 
 
-        if (empty($required) || !$this->hasAny($request->user(), $required)) {
+        if (empty($required) || !$this->hasAny($request->user(), $required, $groupNames)) {
             throw new AuthorizationException('You do not have permission to perform this action.');
         }
 
@@ -53,11 +55,24 @@ class EnsurePermissionGroup
         return array_unique($keys);
     }
 
-    private function hasAny($user, array $required): bool
+    private function hasAny($user, array $required, array $groupNames = []): bool
     {
         $effective = $user->resolveEffectivePermissionKeys();
 
-        return !empty(array_intersect($required, $effective));
+        if (!empty(array_intersect($required, $effective))) {
+            return true;
+        }
+
+        // Backward-compatible LMS Hub fallback: staff/teachers assigned as a class teacher
+        // or subject instructor can access LMS routes scoped strictly to their allocations.
+        if (in_array('lms', $groupNames, true)) {
+            $institutionId = InstitutionContext::getActiveInstitutionId($user);
+            if (!empty(AcademicScopeService::getAssignedClassIds($user, $institutionId))) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private function unauthenticated(Request $request): Response
