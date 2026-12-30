@@ -1,9 +1,10 @@
-﻿import { Link, usePage, router } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
 import { useLayoutContext } from '@/lib/layout-resolver';
 import { useInstitution } from '@/hooks/use-institution';
 import AppLogoIcon from '@/components/app-logo-icon';
-import { login, dashboard, logout } from '@/routes';
+import { login, dashboard } from '@/routes';
+import { performLogout } from '@/lib/logout';
 import { type SharedData } from '@/types';
 import {
     ChevronDown,
@@ -175,7 +176,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
                                 <Button
                                     type="button"
                                     variant="ghost"
-                                    onClick={() => router.post(logout.url())}
+                                    onClick={() => performLogout()}
                                     className="flex w-full items-center justify-start gap-3 min-h-[48px] px-4 py-3 text-sm font-bold text-foreground hover:bg-primary/10 dark:hover:bg-muted/50 transition-colors text-left touch-manipulation h-auto"
                                 >
                                     <LogOut className="h-4 w-4 text-primary shrink-0" />

@@ -37,6 +37,9 @@ return Application::configure(basePath: dirname(__DIR__))
             // AddLinkHeadersForPreloadedAssets::class, // Disabled: LiteSpeed 500 header buffer overflow fix
         ]);
         $middleware->validateCsrfTokens(except: [
+            'logout',
+            'api/v1/auth/logout',
+            'api/v1/student-auth/logout',
             'api/v1/payments/payu/callback',
             'metrics',
             '/metrics',
@@ -132,6 +135,23 @@ return Application::configure(basePath: dirname(__DIR__))
         // Render branded Inertia error page on Inertia SPA requests for 403/404/419/429/503 (and 500 when debug is off)
         $exceptions->respond(function (\Symfony\Component\HttpFoundation\Response $response, \Throwable $exception, \Illuminate\Http\Request $request) {
             $status = $response->getStatusCode();
+
+            // Never trap users on a 419 error screen when logging out from a stale/idle tab
+            if ($status === 419 && ($request->is('logout') || $request->is('*/logout'))) {
+                try {
+                    \Illuminate\Support\Facades\Auth::guard('web')->logout();
+                    if ($request->hasSession()) {
+                        $request->session()->invalidate();
+                        $request->session()->regenerateToken();
+                    }
+                } catch (\Throwable) {
+                }
+
+                return $request->header('X-Inertia')
+                    ? \Inertia\Inertia::location('/login')
+                    : redirect('/login');
+            }
+
             $handledStatuses = app()->environment('local') && config('app.debug')
                 ? [403, 404, 419, 429, 503]
                 : [403, 404, 419, 429, 500, 503];

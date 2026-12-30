@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, usePage, router } from "@inertiajs/react";
+import { Link, usePage } from "@inertiajs/react";
 import { Button } from "@/components/ui/button";
 import {
   NAV_ITEMS,
@@ -10,7 +10,8 @@ import {
 import { useInstitution } from "@/hooks/use-institution";
 import AppLogoIcon from "@/components/app-logo-icon";
 import { ThemeSettings } from "@/components/theme-settings";
-import { login, dashboard, logout } from "@/routes";
+import { login, dashboard } from "@/routes";
+import { performLogout } from "@/lib/logout";
 import { type SharedData } from "@/types";
 import {
   ChevronDown,
@@ -163,7 +164,7 @@ export function WelcomeHeader() {
                         <Button
                           type="button"
                           variant="ghost"
-                          onClick={() => router.post(logout.url())}
+                          onClick={() => performLogout()}
                           className="flex w-full items-center justify-start gap-3 px-3 py-2.5 rounded-lg text-left hover:bg-muted/80 transition-colors focus:outline-none focus:bg-muted/80 text-foreground h-auto"
                         >
                           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-destructive/10 text-destructive">

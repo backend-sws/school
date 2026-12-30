@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Link, usePage, router } from "@inertiajs/react";
+import { Link, usePage } from "@inertiajs/react";
 import { useLayoutContext } from "@/lib/layout-resolver";
 import { useInstitution } from "@/hooks/use-institution";
 import AppLogoIcon from "@/components/app-logo-icon";
 import { ThemeSettings } from "@/components/theme-settings";
-import { login, dashboard, logout } from "@/routes";
+import { login, dashboard } from "@/routes";
+import { performLogout } from "@/lib/logout";
 import { type SharedData } from "@/types";
 import { MobileNav } from "@/components/landing/welcome/MobileNav";
 import { IconLink } from "@/components/ui/icon-link";
@@ -363,7 +364,7 @@ export function PublicHeader() {
                                                 <Button
                                                     type="button"
                                                     variant="ghost"
-                                                    onClick={() => router.post(logout.url())}
+                                                    onClick={() => performLogout()}
                                                     className="flex w-full items-center justify-start gap-3 px-3 py-2.5 rounded-md text-left hover:bg-primary/10 dark:hover:bg-muted transition-colors text-foreground h-auto"
                                                 >
                                                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/15 text-primary">

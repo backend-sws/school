@@ -187,6 +187,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('dashboard');
 
     // Notifications & Staff Self Attendance (authenticated users)
+    // Fallback for accidental GET navigation/refresh on /logout (prevents 405 Method Not Allowed)
+    Route::get('/logout', function (\Illuminate\Http\Request $request) {
+        try {
+            \Illuminate\Support\Facades\Auth::guard('web')->logout();
+            if ($request->hasSession()) {
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+            }
+        } catch (\Throwable) {
+        }
+
+        return redirect('/login');
+    })->name('logout.fallback');
+
     Route::get('/notifications', fn() => Inertia::render('notifications/index'))->name('notifications');
 
     // User Impersonation (Admin/Principal login as staff/student + instant restore)

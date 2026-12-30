@@ -6,11 +6,11 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { UserInfo } from "@/components/user-info";
 import { useMobileNavigation } from "@/hooks/use-mobile-navigation";
-import { logout } from "@/routes";
 import { edit } from "@/routes/profile";
 import { type User } from "@/types";
-import { Link, router } from "@inertiajs/react";
+import { Link } from "@inertiajs/react";
 import { LogOut, Settings } from "lucide-react";
+import { performLogout } from "@/lib/logout";
 
 interface UserMenuContentProps {
   user: User;
@@ -21,7 +21,7 @@ export function UserMenuContent({ user }: UserMenuContentProps) {
 
   const handleLogout = () => {
     cleanup();
-    router.flushAll();
+    performLogout();
   };
 
   return (
@@ -51,7 +51,6 @@ export function UserMenuContent({ user }: UserMenuContentProps) {
         onSelect={(e) => {
           e.preventDefault();
           handleLogout();
-          router.post(logout.url());
         }}
         data-test="logout-button"
       >
