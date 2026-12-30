@@ -15,10 +15,11 @@ use Illuminate\Support\Facades\DB;
 class GuardianService
 {
     /**
-     * Find or create a guardian by contact (email/mobile) and link to the given student user.
-     * Same email or same phone => reuse existing guardian (one parent, multiple students).
+     * Find or create a guardian by mobile number and link to the given student user.
+     * Matches ONLY by normalized mobile number (never by email, as schools often enter
+     * placeholder emails like name@gmail.com for students).
      *
-     * @return array{guardian: \App\Models\Guardian|null, was_existing: bool} was_existing true when contact already had a guardian (parent adding another child)
+     * @return array{guardian: \App\Models\Guardian|null, was_existing: bool} was_existing true when mobile already had a guardian (parent adding another child)
      */
     public function resolveOrCreateAndLinkToStudent(
         ?int $institutionId,
@@ -32,19 +33,22 @@ class GuardianService
             return ['guardian' => null, 'was_existing' => false];
         }
 
-        // Same email or same phone => same parent: find existing guardian within the SAME institution
-        $guardian = Guardian::query()
-            ->where('institution_id', $institutionId)
-            ->where(function ($q) use ($email, $mobile) {
-                if (! empty($email) && ! empty($mobile)) {
-                    $q->where('email', $email)->orWhere('mobile', $mobile);
-                } elseif (! empty($email)) {
-                    $q->where('email', $email);
-                } else {
-                    $q->where('mobile', $mobile);
-                }
-            })
-            ->first();
+        // Match existing guardian within the SAME institution ONLY by normalized mobile (never by email)
+        $digits = preg_replace('/\D/', '', (string) $mobile);
+        $last10 = strlen($digits) >= 10 ? substr($digits, -10) : '';
+
+        $guardian = null;
+        if ($last10 !== '') {
+            $guardian = Guardian::query()
+                ->where('institution_id', $institutionId)
+                ->whereNotNull('mobile')
+                ->where('mobile', '!=', '')
+                ->where(function ($q) use ($mobile, $last10) {
+                    $q->where('mobile', $mobile)
+                        ->orWhere('mobile', 'like', "%{$last10}");
+                })
+                ->first();
+        }
 
         $wasExisting = (bool) $guardian;
 
