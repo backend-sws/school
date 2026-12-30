@@ -111,7 +111,7 @@ getVerificationLink.post = (options?: RouteQueryOptions): RouteDefinition<'post'
     getVerificationLink.form = getVerificationLinkForm
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::candidates
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:536
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:541
  * @route '/api/v1/students/candidates'
  */
 export const candidates = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -126,7 +126,7 @@ candidates.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::candidates
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:536
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:541
  * @route '/api/v1/students/candidates'
  */
 candidates.url = (options?: RouteQueryOptions) => {
@@ -135,7 +135,7 @@ candidates.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::candidates
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:536
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:541
  * @route '/api/v1/students/candidates'
  */
 candidates.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -144,7 +144,7 @@ candidates.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::candidates
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:536
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:541
  * @route '/api/v1/students/candidates'
  */
 candidates.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -154,7 +154,7 @@ candidates.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::candidates
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:536
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:541
  * @route '/api/v1/students/candidates'
  */
     const candidatesForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -164,7 +164,7 @@ candidates.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::candidates
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:536
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:541
  * @route '/api/v1/students/candidates'
  */
         candidatesForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -173,7 +173,7 @@ candidates.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::candidates
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:536
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:541
  * @route '/api/v1/students/candidates'
  */
         candidatesForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -189,7 +189,7 @@ candidates.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     candidates.form = candidatesForm
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::getStudents
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:816
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:821
  * @route '/api/v1/students/list'
  */
 export const getStudents = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -204,7 +204,7 @@ getStudents.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::getStudents
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:816
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:821
  * @route '/api/v1/students/list'
  */
 getStudents.url = (options?: RouteQueryOptions) => {
@@ -213,7 +213,7 @@ getStudents.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::getStudents
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:816
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:821
  * @route '/api/v1/students/list'
  */
 getStudents.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -222,7 +222,7 @@ getStudents.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::getStudents
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:816
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:821
  * @route '/api/v1/students/list'
  */
 getStudents.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -232,7 +232,7 @@ getStudents.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::getStudents
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:816
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:821
  * @route '/api/v1/students/list'
  */
     const getStudentsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -242,7 +242,7 @@ getStudents.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::getStudents
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:816
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:821
  * @route '/api/v1/students/list'
  */
         getStudentsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -251,7 +251,7 @@ getStudents.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::getStudents
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:816
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:821
  * @route '/api/v1/students/list'
  */
         getStudentsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -267,7 +267,7 @@ getStudents.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     getStudents.form = getStudentsForm
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::exportMethod
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:975
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:980
  * @route '/api/v1/students/export'
  */
 export const exportMethod = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -282,7 +282,7 @@ exportMethod.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::exportMethod
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:975
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:980
  * @route '/api/v1/students/export'
  */
 exportMethod.url = (options?: RouteQueryOptions) => {
@@ -291,7 +291,7 @@ exportMethod.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::exportMethod
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:975
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:980
  * @route '/api/v1/students/export'
  */
 exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -300,7 +300,7 @@ exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::exportMethod
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:975
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:980
  * @route '/api/v1/students/export'
  */
 exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -310,7 +310,7 @@ exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::exportMethod
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:975
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:980
  * @route '/api/v1/students/export'
  */
     const exportMethodForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -320,7 +320,7 @@ exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::exportMethod
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:975
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:980
  * @route '/api/v1/students/export'
  */
         exportMethodForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -329,7 +329,7 @@ exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::exportMethod
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:975
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:980
  * @route '/api/v1/students/export'
  */
         exportMethodForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -345,7 +345,7 @@ exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     exportMethod.form = exportMethodForm
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::bulkFeeDuesPdf
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:993
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:998
  * @route '/api/v1/students/bulk-fee-dues-pdf'
  */
 export const bulkFeeDuesPdf = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -360,7 +360,7 @@ bulkFeeDuesPdf.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::bulkFeeDuesPdf
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:993
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:998
  * @route '/api/v1/students/bulk-fee-dues-pdf'
  */
 bulkFeeDuesPdf.url = (options?: RouteQueryOptions) => {
@@ -369,7 +369,7 @@ bulkFeeDuesPdf.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::bulkFeeDuesPdf
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:993
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:998
  * @route '/api/v1/students/bulk-fee-dues-pdf'
  */
 bulkFeeDuesPdf.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -378,7 +378,7 @@ bulkFeeDuesPdf.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::bulkFeeDuesPdf
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:993
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:998
  * @route '/api/v1/students/bulk-fee-dues-pdf'
  */
 bulkFeeDuesPdf.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -388,7 +388,7 @@ bulkFeeDuesPdf.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
 
     /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::bulkFeeDuesPdf
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:993
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:998
  * @route '/api/v1/students/bulk-fee-dues-pdf'
  */
     const bulkFeeDuesPdfForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -398,7 +398,7 @@ bulkFeeDuesPdf.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
 
             /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::bulkFeeDuesPdf
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:993
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:998
  * @route '/api/v1/students/bulk-fee-dues-pdf'
  */
         bulkFeeDuesPdfForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -407,7 +407,7 @@ bulkFeeDuesPdf.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::bulkFeeDuesPdf
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:993
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:998
  * @route '/api/v1/students/bulk-fee-dues-pdf'
  */
         bulkFeeDuesPdfForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -423,7 +423,7 @@ bulkFeeDuesPdf.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
     bulkFeeDuesPdf.form = bulkFeeDuesPdfForm
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::editCandidate
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:576
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:581
  * @route '/api/v1/students/candidates/{id}/edit'
  */
 export const editCandidate = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -438,7 +438,7 @@ editCandidate.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::editCandidate
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:576
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:581
  * @route '/api/v1/students/candidates/{id}/edit'
  */
 editCandidate.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -466,7 +466,7 @@ editCandidate.url = (args: { id: string | number } | [id: string | number ] | st
 
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::editCandidate
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:576
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:581
  * @route '/api/v1/students/candidates/{id}/edit'
  */
 editCandidate.get = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -475,7 +475,7 @@ editCandidate.get = (args: { id: string | number } | [id: string | number ] | st
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::editCandidate
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:576
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:581
  * @route '/api/v1/students/candidates/{id}/edit'
  */
 editCandidate.head = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -485,7 +485,7 @@ editCandidate.head = (args: { id: string | number } | [id: string | number ] | s
 
     /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::editCandidate
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:576
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:581
  * @route '/api/v1/students/candidates/{id}/edit'
  */
     const editCandidateForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -495,7 +495,7 @@ editCandidate.head = (args: { id: string | number } | [id: string | number ] | s
 
             /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::editCandidate
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:576
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:581
  * @route '/api/v1/students/candidates/{id}/edit'
  */
         editCandidateForm.get = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -504,7 +504,7 @@ editCandidate.head = (args: { id: string | number } | [id: string | number ] | s
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::editCandidate
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:576
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:581
  * @route '/api/v1/students/candidates/{id}/edit'
  */
         editCandidateForm.head = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -520,7 +520,7 @@ editCandidate.head = (args: { id: string | number } | [id: string | number ] | s
     editCandidate.form = editCandidateForm
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::updateCandidate
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:674
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:679
  * @route '/api/v1/students/candidates/{id}'
  */
 export const updateCandidate = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -535,7 +535,7 @@ updateCandidate.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::updateCandidate
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:674
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:679
  * @route '/api/v1/students/candidates/{id}'
  */
 updateCandidate.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -563,7 +563,7 @@ updateCandidate.url = (args: { id: string | number } | [id: string | number ] | 
 
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::updateCandidate
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:674
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:679
  * @route '/api/v1/students/candidates/{id}'
  */
 updateCandidate.put = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -573,7 +573,7 @@ updateCandidate.put = (args: { id: string | number } | [id: string | number ] | 
 
     /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::updateCandidate
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:674
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:679
  * @route '/api/v1/students/candidates/{id}'
  */
     const updateCandidateForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -588,7 +588,7 @@ updateCandidate.put = (args: { id: string | number } | [id: string | number ] | 
 
             /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::updateCandidate
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:674
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:679
  * @route '/api/v1/students/candidates/{id}'
  */
         updateCandidateForm.put = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -604,7 +604,7 @@ updateCandidate.put = (args: { id: string | number } | [id: string | number ] | 
     updateCandidate.form = updateCandidateForm
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::toggleCandidateStatus
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:763
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:768
  * @route '/api/v1/students/candidates/{id}/status'
  */
 export const toggleCandidateStatus = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -619,7 +619,7 @@ toggleCandidateStatus.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::toggleCandidateStatus
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:763
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:768
  * @route '/api/v1/students/candidates/{id}/status'
  */
 toggleCandidateStatus.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -647,7 +647,7 @@ toggleCandidateStatus.url = (args: { id: string | number } | [id: string | numbe
 
 /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::toggleCandidateStatus
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:763
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:768
  * @route '/api/v1/students/candidates/{id}/status'
  */
 toggleCandidateStatus.put = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -657,7 +657,7 @@ toggleCandidateStatus.put = (args: { id: string | number } | [id: string | numbe
 
     /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::toggleCandidateStatus
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:763
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:768
  * @route '/api/v1/students/candidates/{id}/status'
  */
     const toggleCandidateStatusForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -672,7 +672,7 @@ toggleCandidateStatus.put = (args: { id: string | number } | [id: string | numbe
 
             /**
 * @see \App\Http\Controllers\Api\V1\Student\StudentController::toggleCandidateStatus
- * @see app/Http/Controllers/Api/V1/Student/StudentController.php:763
+ * @see app/Http/Controllers/Api/V1/Student/StudentController.php:768
  * @route '/api/v1/students/candidates/{id}/status'
  */
         toggleCandidateStatusForm.put = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

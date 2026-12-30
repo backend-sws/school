@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsClassEnrollmentController::availableStudents
- * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:106
+ * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:109
  * @route '/api/v1/lms/classes/{lms_class}/available-students'
  */
 export const availableStudents = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ availableStudents.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsClassEnrollmentController::availableStudents
- * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:106
+ * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:109
  * @route '/api/v1/lms/classes/{lms_class}/available-students'
  */
 availableStudents.url = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ availableStudents.url = (args: { lms_class: number | { id: number } } | [lms_cla
 
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsClassEnrollmentController::availableStudents
- * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:106
+ * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:109
  * @route '/api/v1/lms/classes/{lms_class}/available-students'
  */
 availableStudents.get = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -58,7 +58,7 @@ availableStudents.get = (args: { lms_class: number | { id: number } } | [lms_cla
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsClassEnrollmentController::availableStudents
- * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:106
+ * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:109
  * @route '/api/v1/lms/classes/{lms_class}/available-students'
  */
 availableStudents.head = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -68,7 +68,7 @@ availableStudents.head = (args: { lms_class: number | { id: number } } | [lms_cl
 
     /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsClassEnrollmentController::availableStudents
- * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:106
+ * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:109
  * @route '/api/v1/lms/classes/{lms_class}/available-students'
  */
     const availableStudentsForm = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -78,7 +78,7 @@ availableStudents.head = (args: { lms_class: number | { id: number } } | [lms_cl
 
             /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsClassEnrollmentController::availableStudents
- * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:106
+ * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:109
  * @route '/api/v1/lms/classes/{lms_class}/available-students'
  */
         availableStudentsForm.get = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -87,7 +87,7 @@ availableStudents.head = (args: { lms_class: number | { id: number } } | [lms_cl
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsClassEnrollmentController::availableStudents
- * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:106
+ * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:109
  * @route '/api/v1/lms/classes/{lms_class}/available-students'
  */
         availableStudentsForm.head = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -205,7 +205,7 @@ index.head = (args: { lms_class: number | { id: number } } | [lms_class: number 
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsClassEnrollmentController::store
- * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:48
+ * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:51
  * @route '/api/v1/lms/classes/{lms_class}/enrollments'
  */
 export const store = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -220,7 +220,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsClassEnrollmentController::store
- * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:48
+ * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:51
  * @route '/api/v1/lms/classes/{lms_class}/enrollments'
  */
 store.url = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -253,7 +253,7 @@ store.url = (args: { lms_class: number | { id: number } } | [lms_class: number |
 
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsClassEnrollmentController::store
- * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:48
+ * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:51
  * @route '/api/v1/lms/classes/{lms_class}/enrollments'
  */
 store.post = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -263,7 +263,7 @@ store.post = (args: { lms_class: number | { id: number } } | [lms_class: number 
 
     /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsClassEnrollmentController::store
- * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:48
+ * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:51
  * @route '/api/v1/lms/classes/{lms_class}/enrollments'
  */
     const storeForm = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -273,7 +273,7 @@ store.post = (args: { lms_class: number | { id: number } } | [lms_class: number 
 
             /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsClassEnrollmentController::store
- * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:48
+ * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:51
  * @route '/api/v1/lms/classes/{lms_class}/enrollments'
  */
         storeForm.post = (args: { lms_class: number | { id: number } } | [lms_class: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -284,7 +284,7 @@ store.post = (args: { lms_class: number | { id: number } } | [lms_class: number 
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsClassEnrollmentController::destroy
- * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:88
+ * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:91
  * @route '/api/v1/lms/classes/{lms_class}/enrollments/{user_id}'
  */
 export const destroy = (args: { lms_class: number | { id: number }, user_id: string | number } | [lms_class: number | { id: number }, user_id: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -299,7 +299,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsClassEnrollmentController::destroy
- * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:88
+ * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:91
  * @route '/api/v1/lms/classes/{lms_class}/enrollments/{user_id}'
  */
 destroy.url = (args: { lms_class: number | { id: number }, user_id: string | number } | [lms_class: number | { id: number }, user_id: string | number ], options?: RouteQueryOptions) => {
@@ -327,7 +327,7 @@ destroy.url = (args: { lms_class: number | { id: number }, user_id: string | num
 
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsClassEnrollmentController::destroy
- * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:88
+ * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:91
  * @route '/api/v1/lms/classes/{lms_class}/enrollments/{user_id}'
  */
 destroy.delete = (args: { lms_class: number | { id: number }, user_id: string | number } | [lms_class: number | { id: number }, user_id: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -337,7 +337,7 @@ destroy.delete = (args: { lms_class: number | { id: number }, user_id: string | 
 
     /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsClassEnrollmentController::destroy
- * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:88
+ * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:91
  * @route '/api/v1/lms/classes/{lms_class}/enrollments/{user_id}'
  */
     const destroyForm = (args: { lms_class: number | { id: number }, user_id: string | number } | [lms_class: number | { id: number }, user_id: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -352,7 +352,7 @@ destroy.delete = (args: { lms_class: number | { id: number }, user_id: string | 
 
             /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsClassEnrollmentController::destroy
- * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:88
+ * @see app/Http/Controllers/Api/V1/Lms/LmsClassEnrollmentController.php:91
  * @route '/api/v1/lms/classes/{lms_class}/enrollments/{user_id}'
  */
         destroyForm.delete = (args: { lms_class: number | { id: number }, user_id: string | number } | [lms_class: number | { id: number }, user_id: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
