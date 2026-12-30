@@ -168,7 +168,7 @@ store.post = (args: { lms_class_id: string | number, test_id: string | number } 
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestQuestionController::update
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestQuestionController.php:56
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestQuestionController.php:57
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/questions/{id}'
  */
 export const update = (args: { lms_class_id: string | number, test_id: string | number, id: string | number } | [lms_class_id: string | number, test_id: string | number, id: string | number ], options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -183,7 +183,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestQuestionController::update
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestQuestionController.php:56
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestQuestionController.php:57
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/questions/{id}'
  */
 update.url = (args: { lms_class_id: string | number, test_id: string | number, id: string | number } | [lms_class_id: string | number, test_id: string | number, id: string | number ], options?: RouteQueryOptions) => {
@@ -212,7 +212,7 @@ update.url = (args: { lms_class_id: string | number, test_id: string | number, i
 
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestQuestionController::update
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestQuestionController.php:56
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestQuestionController.php:57
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/questions/{id}'
  */
 update.put = (args: { lms_class_id: string | number, test_id: string | number, id: string | number } | [lms_class_id: string | number, test_id: string | number, id: string | number ], options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -222,7 +222,7 @@ update.put = (args: { lms_class_id: string | number, test_id: string | number, i
 
     /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestQuestionController::update
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestQuestionController.php:56
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestQuestionController.php:57
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/questions/{id}'
  */
     const updateForm = (args: { lms_class_id: string | number, test_id: string | number, id: string | number } | [lms_class_id: string | number, test_id: string | number, id: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -237,7 +237,7 @@ update.put = (args: { lms_class_id: string | number, test_id: string | number, i
 
             /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestQuestionController::update
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestQuestionController.php:56
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestQuestionController.php:57
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/questions/{id}'
  */
         updateForm.put = (args: { lms_class_id: string | number, test_id: string | number, id: string | number } | [lms_class_id: string | number, test_id: string | number, id: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -253,7 +253,7 @@ update.put = (args: { lms_class_id: string | number, test_id: string | number, i
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestQuestionController::destroy
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestQuestionController.php:81
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestQuestionController.php:88
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/questions/{id}'
  */
 export const destroy = (args: { lms_class_id: string | number, test_id: string | number, id: string | number } | [lms_class_id: string | number, test_id: string | number, id: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -268,7 +268,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestQuestionController::destroy
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestQuestionController.php:81
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestQuestionController.php:88
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/questions/{id}'
  */
 destroy.url = (args: { lms_class_id: string | number, test_id: string | number, id: string | number } | [lms_class_id: string | number, test_id: string | number, id: string | number ], options?: RouteQueryOptions) => {
@@ -297,7 +297,7 @@ destroy.url = (args: { lms_class_id: string | number, test_id: string | number, 
 
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestQuestionController::destroy
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestQuestionController.php:81
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestQuestionController.php:88
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/questions/{id}'
  */
 destroy.delete = (args: { lms_class_id: string | number, test_id: string | number, id: string | number } | [lms_class_id: string | number, test_id: string | number, id: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -307,7 +307,7 @@ destroy.delete = (args: { lms_class_id: string | number, test_id: string | numbe
 
     /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestQuestionController::destroy
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestQuestionController.php:81
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestQuestionController.php:88
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/questions/{id}'
  */
     const destroyForm = (args: { lms_class_id: string | number, test_id: string | number, id: string | number } | [lms_class_id: string | number, test_id: string | number, id: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -322,7 +322,7 @@ destroy.delete = (args: { lms_class_id: string | number, test_id: string | numbe
 
             /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestQuestionController::destroy
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestQuestionController.php:81
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestQuestionController.php:88
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/questions/{id}'
  */
         destroyForm.delete = (args: { lms_class_id: string | number, test_id: string | number, id: string | number } | [lms_class_id: string | number, test_id: string | number, id: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

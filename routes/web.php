@@ -158,21 +158,52 @@ Route::middleware(['auth', 'verified'])->group(function () {
         
         $institutionId = \App\Support\InstitutionContext::getActiveInstitutionId($user);
         if (!$user->hasAbility('view_dashboard', $institutionId)) {
-            if ($user->hasAbility('view_attendance', $institutionId)) {
-                return redirect()->route('attendance.index');
-            }
-            if ($user->hasAbility('view_lms_courses', $institutionId)) {
-                return redirect()->route('lms.index');
+            $hasStaffProfile = $user->staffProfile()
+                ->withoutGlobalScope('institution_scope')
+                ->when($institutionId, fn ($q) => $q->where('institution_id', $institutionId))
+                ->exists();
+
+            if (
+                $hasStaffProfile
+                || $user->hasAnyAbility([
+                    'view_lms_classes',
+                    'view_attendance',
+                    'view_lms_courses',
+                    'view_exams',
+                    'view_marks',
+                    'view_library_books',
+                    'view_inventory_items',
+                    'view_transport_routes',
+                    'view_gate_passes',
+                ], $institutionId)
+            ) {
+                return Inertia::render('teacher/dashboard');
             }
         }
-        
+
         return Inertia::render('dashboard');
     })
         ->middleware('dashboard-redirect')
         ->name('dashboard');
 
-    // Notifications (all authenticated users)
+    // Notifications & Staff Self Attendance (authenticated users)
     Route::get('/notifications', fn() => Inertia::render('notifications/index'))->name('notifications');
+
+    // User Impersonation (Admin/Principal login as staff/student + instant restore)
+    Route::post('/impersonate/leave', [\App\Http\Controllers\Api\V1\Auth\ImpersonationController::class, 'leave'])->name('impersonate.leave');
+    Route::post('/impersonate/{user}', [\App\Http\Controllers\Api\V1\Auth\ImpersonationController::class, 'start'])->name('impersonate.start')->whereNumber('user');
+    Route::get('/staff/my-attendance', function () {
+        $user = auth()->user();
+        $institutionId = \App\Support\InstitutionContext::getActiveInstitutionId($user);
+        $hasStaffProfile = $user->staffProfile()
+            ->withoutGlobalScope('institution_scope')
+            ->when($institutionId, fn ($q) => $q->where('institution_id', $institutionId))
+            ->exists();
+        if (!$hasStaffProfile) {
+            abort(403, 'Only staff members can access self attendance.');
+        }
+        return Inertia::render('staff/my-attendance');
+    })->name('staff.my-attendance');
     Route::get('/student-portal/notices', fn() => Inertia::render('student-portal/notices/index'))->name('student-portal.notices');
 
     // Documentation Guides

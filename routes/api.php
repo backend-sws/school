@@ -197,6 +197,9 @@ Route::prefix(env('API_VERSION', 'v1'))->name('api.')->group(function () {
                 Route::apiResource('institutions', \App\Http\Controllers\Api\V1\Organization\InstitutionController::class);
             });
 
+            // ─── Teacher Dashboard (accessible to teachers / LMS & Attendance staff) ───
+            Route::get('teacher/dashboard', [\App\Http\Controllers\Api\V1\Analytics\TeacherDashboardController::class, 'index']);
+
             // ─── Admin Desk (Analytics & Audit) ────────────────────────
             Route::middleware(config('route_permissions.middleware.admin_desk'))->group(function () {
                 Route::get('dashboard-stats', [\App\Http\Controllers\Api\V1\Analytics\DashboardAnalyticsController::class, 'index']);
@@ -744,6 +747,21 @@ Route::prefix(env('API_VERSION', 'v1'))->name('api.')->group(function () {
         Route::get('settings/profile', [\App\Http\Controllers\Settings\ProfileController::class, 'show']);
         Route::patch('settings/profile', [\App\Http\Controllers\Settings\ProfileController::class, 'update']);
 
+        // User Impersonation (Admin/Principal search & session switch)
+        Route::prefix('impersonation')->group(function () {
+            Route::get('users', [\App\Http\Controllers\Api\V1\Auth\ImpersonationController::class, 'users']);
+            Route::post('leave', [\App\Http\Controllers\Api\V1\Auth\ImpersonationController::class, 'leave']);
+            Route::post('{user}', [\App\Http\Controllers\Api\V1\Auth\ImpersonationController::class, 'start'])->whereNumber('user');
+        });
+
+        // Staff & Faculty Self Check-In / Check-Out (GPS Geofence + Live Photo; verified via StaffProfile)
+        Route::prefix('staff/self-attendance')->group(function () {
+            Route::get('status', [\App\Http\Controllers\Api\V1\HR\StaffSelfAttendanceController::class, 'status']);
+            Route::get('history', [\App\Http\Controllers\Api\V1\HR\StaffSelfAttendanceController::class, 'history']);
+            Route::post('check-in', [\App\Http\Controllers\Api\V1\HR\StaffSelfAttendanceController::class, 'checkIn']);
+            Route::post('check-out', [\App\Http\Controllers\Api\V1\HR\StaffSelfAttendanceController::class, 'checkOut']);
+        });
+
         // ─── Communications & Alerts ─────────────────────────────
         Route::prefix('communications')->group(function () {
             // SMS & Alerts (admin/staff only — permission enforced by middleware + controller)
@@ -795,7 +813,8 @@ Route::prefix(env('API_VERSION', 'v1'))->name('api.')->group(function () {
             Route::post('family-ledger/create-order', [\App\Http\Controllers\Api\V1\StudentDashboard\StudentFinancialLedgerController::class, 'createFamilyOrder']);
             Route::post('family-ledger/verify-payment', [\App\Http\Controllers\Api\V1\StudentDashboard\StudentFinancialLedgerController::class, 'verifyFamilyPayment']);
 
-            //Notices
+            //Notices & Academics Summary
+            Route::get('academics-summary', [\App\Http\Controllers\Api\V1\StudentDashboard\StudentDashboardController::class, 'academicsSummary']);
             Route::get('notices', [\App\Http\Controllers\Api\V1\StudentDashboard\StudentNoticeController::class, 'index']);
             Route::get('notices/{id}', [\App\Http\Controllers\Api\V1\StudentDashboard\StudentNoticeController::class, 'show']);
 

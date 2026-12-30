@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestAttemptController::myAttempts
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:117
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:155
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/attempts'
  */
 export const myAttempts = (args: { lms_class_id: string | number, test_id: string | number } | [lms_class_id: string | number, test_id: string | number ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ myAttempts.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestAttemptController::myAttempts
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:117
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:155
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/attempts'
  */
 myAttempts.url = (args: { lms_class_id: string | number, test_id: string | number } | [lms_class_id: string | number, test_id: string | number ], options?: RouteQueryOptions) => {
@@ -42,7 +42,7 @@ myAttempts.url = (args: { lms_class_id: string | number, test_id: string | numbe
 
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestAttemptController::myAttempts
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:117
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:155
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/attempts'
  */
 myAttempts.get = (args: { lms_class_id: string | number, test_id: string | number } | [lms_class_id: string | number, test_id: string | number ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -51,7 +51,7 @@ myAttempts.get = (args: { lms_class_id: string | number, test_id: string | numbe
 })
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestAttemptController::myAttempts
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:117
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:155
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/attempts'
  */
 myAttempts.head = (args: { lms_class_id: string | number, test_id: string | number } | [lms_class_id: string | number, test_id: string | number ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -61,7 +61,7 @@ myAttempts.head = (args: { lms_class_id: string | number, test_id: string | numb
 
     /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestAttemptController::myAttempts
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:117
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:155
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/attempts'
  */
     const myAttemptsForm = (args: { lms_class_id: string | number, test_id: string | number } | [lms_class_id: string | number, test_id: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -71,7 +71,7 @@ myAttempts.head = (args: { lms_class_id: string | number, test_id: string | numb
 
             /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestAttemptController::myAttempts
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:117
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:155
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/attempts'
  */
         myAttemptsForm.get = (args: { lms_class_id: string | number, test_id: string | number } | [lms_class_id: string | number, test_id: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -80,7 +80,7 @@ myAttempts.head = (args: { lms_class_id: string | number, test_id: string | numb
         })
             /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestAttemptController::myAttempts
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:117
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:155
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/attempts'
  */
         myAttemptsForm.head = (args: { lms_class_id: string | number, test_id: string | number } | [lms_class_id: string | number, test_id: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -96,7 +96,7 @@ myAttempts.head = (args: { lms_class_id: string | number, test_id: string | numb
     myAttempts.form = myAttemptsForm
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestAttemptController::start
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:15
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:16
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/attempts'
  */
 export const start = (args: { lms_class_id: string | number, test_id: string | number } | [lms_class_id: string | number, test_id: string | number ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -111,7 +111,7 @@ start.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestAttemptController::start
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:15
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:16
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/attempts'
  */
 start.url = (args: { lms_class_id: string | number, test_id: string | number } | [lms_class_id: string | number, test_id: string | number ], options?: RouteQueryOptions) => {
@@ -137,7 +137,7 @@ start.url = (args: { lms_class_id: string | number, test_id: string | number } |
 
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestAttemptController::start
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:15
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:16
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/attempts'
  */
 start.post = (args: { lms_class_id: string | number, test_id: string | number } | [lms_class_id: string | number, test_id: string | number ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -147,7 +147,7 @@ start.post = (args: { lms_class_id: string | number, test_id: string | number } 
 
     /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestAttemptController::start
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:15
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:16
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/attempts'
  */
     const startForm = (args: { lms_class_id: string | number, test_id: string | number } | [lms_class_id: string | number, test_id: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -157,7 +157,7 @@ start.post = (args: { lms_class_id: string | number, test_id: string | number } 
 
             /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestAttemptController::start
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:15
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:16
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/attempts'
  */
         startForm.post = (args: { lms_class_id: string | number, test_id: string | number } | [lms_class_id: string | number, test_id: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -168,7 +168,7 @@ start.post = (args: { lms_class_id: string | number, test_id: string | number } 
     start.form = startForm
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestAttemptController::submit
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:76
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:105
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/attempts/{id}/submit'
  */
 export const submit = (args: { lms_class_id: string | number, test_id: string | number, id: string | number } | [lms_class_id: string | number, test_id: string | number, id: string | number ], options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -183,7 +183,7 @@ submit.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestAttemptController::submit
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:76
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:105
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/attempts/{id}/submit'
  */
 submit.url = (args: { lms_class_id: string | number, test_id: string | number, id: string | number } | [lms_class_id: string | number, test_id: string | number, id: string | number ], options?: RouteQueryOptions) => {
@@ -212,7 +212,7 @@ submit.url = (args: { lms_class_id: string | number, test_id: string | number, i
 
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestAttemptController::submit
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:76
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:105
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/attempts/{id}/submit'
  */
 submit.patch = (args: { lms_class_id: string | number, test_id: string | number, id: string | number } | [lms_class_id: string | number, test_id: string | number, id: string | number ], options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -222,7 +222,7 @@ submit.patch = (args: { lms_class_id: string | number, test_id: string | number,
 
     /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestAttemptController::submit
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:76
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:105
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/attempts/{id}/submit'
  */
     const submitForm = (args: { lms_class_id: string | number, test_id: string | number, id: string | number } | [lms_class_id: string | number, test_id: string | number, id: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -237,7 +237,7 @@ submit.patch = (args: { lms_class_id: string | number, test_id: string | number,
 
             /**
 * @see \App\Http\Controllers\Api\V1\Lms\LmsTestAttemptController::submit
- * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:76
+ * @see app/Http/Controllers/Api/V1/Lms/LmsTestAttemptController.php:105
  * @route '/api/v1/lms/classes/{lms_class_id}/tests/{test_id}/attempts/{id}/submit'
  */
         submitForm.patch = (args: { lms_class_id: string | number, test_id: string | number, id: string | number } | [lms_class_id: string | number, test_id: string | number, id: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

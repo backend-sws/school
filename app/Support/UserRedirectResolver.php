@@ -144,6 +144,10 @@ class UserRedirectResolver
 
     private static function forcePasswordReset(User $user, Request $request): ?RedirectResult
     {
+        if ($request->hasSession() && $request->session()->has('impersonator_id')) {
+            return null;
+        }
+
         if (!$user->system_generated_password) {
             return null;
         }

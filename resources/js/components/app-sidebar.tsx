@@ -9,7 +9,7 @@ import {
 import { Link, usePage, router } from "@inertiajs/react";
 import * as React from "react";
 import { motion } from "framer-motion";
-import { type LucideIcon, LayoutGrid, Settings, Shield, History } from "lucide-react";
+import { type LucideIcon, LayoutGrid, Settings, Shield, History, UserCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { type SharedData } from "@/types";
 import { useAuth } from "@/hooks/use-can";
@@ -47,7 +47,7 @@ export function AppSidebar() {
   
   // Find which group contains the active URL to set initial module
   const initialModule = React.useMemo(() => {
-    if (url === "/dashboard") return "dashboard";
+    if (url === "/dashboard" || url.startsWith("/staff/")) return "dashboard";
     if (url.startsWith("/settings") || 
         url.startsWith("/admin/roles") || 
         url.startsWith("/admin/data-import") ||
@@ -366,6 +366,25 @@ export function AppSidebar() {
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
+                  {auth.auth?.has_staff_profile && (
+                    <SidebarMenuItem>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={isActive("/staff/my-attendance")}
+                        className={cn(
+                          "h-9 px-3 rounded-lg font-medium transition-all",
+                          isActive("/staff/my-attendance")
+                            ? "bg-primary/10 text-primary"
+                            : "text-muted-foreground/80 hover:bg-sidebar-accent hover:text-foreground"
+                        )}
+                      >
+                        <Link href="/staff/my-attendance" className="flex items-center gap-3 w-full">
+                          <UserCheck className="size-4" />
+                          <span className="text-[13px] font-display">My Attendance</span>
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  )}
               </SidebarMenu>
             ) : activeModule === "settings" ? (
               <div className="flex flex-col gap-8">

@@ -5,6 +5,7 @@ import StaffPermissionController from './StaffPermissionController'
 import RoleController from './RoleController'
 import WorkflowController from './WorkflowController'
 import PermissionController from './PermissionController'
+import ImpersonationController from './ImpersonationController'
 const Auth = {
     AuthController: Object.assign(AuthController, AuthController),
 StudentAuthController: Object.assign(StudentAuthController, StudentAuthController),
@@ -13,6 +14,7 @@ StaffPermissionController: Object.assign(StaffPermissionController, StaffPermiss
 RoleController: Object.assign(RoleController, RoleController),
 WorkflowController: Object.assign(WorkflowController, WorkflowController),
 PermissionController: Object.assign(PermissionController, PermissionController),
+ImpersonationController: Object.assign(ImpersonationController, ImpersonationController),
 }
 
 export default Auth

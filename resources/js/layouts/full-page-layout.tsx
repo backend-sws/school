@@ -3,6 +3,7 @@ import { ChevronLeft } from "lucide-react";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { type LayoutKey } from "@/lib/layout-factory";
 import { HeaderActions } from "@/components/shared/header-actions";
+import { ImpersonationBanner } from "@/components/ImpersonationBanner";
 import { DashboardHeaderShell } from "@/components/shared/DashboardHeaderShell";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
@@ -58,6 +59,7 @@ export default function FullPageLayout({
   return (
     <div className="flex h-full w-full flex-col bg-background">
       <Head title={props.title || "PDS Education"} />
+      <ImpersonationBanner />
       
       {/* Premium Minimal Header */}
       <DashboardHeaderShell variant="fullpage" scrolled={scrolled}>

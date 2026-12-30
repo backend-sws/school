@@ -176,7 +176,7 @@ store.post = (args: { lms_class: number | { id: number }, student_user: number |
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\StudentLeaveApplicationController::updateStatus
- * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:202
+ * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:200
  * @route '/api/v1/lms/leaves/{leave}/status'
  */
 export const updateStatus = (args: { leave: number | { id: number } } | [leave: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -191,7 +191,7 @@ updateStatus.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\StudentLeaveApplicationController::updateStatus
- * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:202
+ * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:200
  * @route '/api/v1/lms/leaves/{leave}/status'
  */
 updateStatus.url = (args: { leave: number | { id: number } } | [leave: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -224,7 +224,7 @@ updateStatus.url = (args: { leave: number | { id: number } } | [leave: number | 
 
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\StudentLeaveApplicationController::updateStatus
- * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:202
+ * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:200
  * @route '/api/v1/lms/leaves/{leave}/status'
  */
 updateStatus.patch = (args: { leave: number | { id: number } } | [leave: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -234,7 +234,7 @@ updateStatus.patch = (args: { leave: number | { id: number } } | [leave: number 
 
     /**
 * @see \App\Http\Controllers\Api\V1\Lms\StudentLeaveApplicationController::updateStatus
- * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:202
+ * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:200
  * @route '/api/v1/lms/leaves/{leave}/status'
  */
     const updateStatusForm = (args: { leave: number | { id: number } } | [leave: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -249,7 +249,7 @@ updateStatus.patch = (args: { leave: number | { id: number } } | [leave: number 
 
             /**
 * @see \App\Http\Controllers\Api\V1\Lms\StudentLeaveApplicationController::updateStatus
- * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:202
+ * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:200
  * @route '/api/v1/lms/leaves/{leave}/status'
  */
         updateStatusForm.patch = (args: { leave: number | { id: number } } | [leave: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -265,7 +265,7 @@ updateStatus.patch = (args: { leave: number | { id: number } } | [leave: number 
     updateStatus.form = updateStatusForm
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\StudentLeaveApplicationController::destroy
- * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:260
+ * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:258
  * @route '/api/v1/lms/leaves/{leave}'
  */
 export const destroy = (args: { leave: number | { id: number } } | [leave: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -280,7 +280,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\StudentLeaveApplicationController::destroy
- * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:260
+ * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:258
  * @route '/api/v1/lms/leaves/{leave}'
  */
 destroy.url = (args: { leave: number | { id: number } } | [leave: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -313,7 +313,7 @@ destroy.url = (args: { leave: number | { id: number } } | [leave: number | { id:
 
 /**
 * @see \App\Http\Controllers\Api\V1\Lms\StudentLeaveApplicationController::destroy
- * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:260
+ * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:258
  * @route '/api/v1/lms/leaves/{leave}'
  */
 destroy.delete = (args: { leave: number | { id: number } } | [leave: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -323,7 +323,7 @@ destroy.delete = (args: { leave: number | { id: number } } | [leave: number | { 
 
     /**
 * @see \App\Http\Controllers\Api\V1\Lms\StudentLeaveApplicationController::destroy
- * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:260
+ * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:258
  * @route '/api/v1/lms/leaves/{leave}'
  */
     const destroyForm = (args: { leave: number | { id: number } } | [leave: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -338,7 +338,7 @@ destroy.delete = (args: { leave: number | { id: number } } | [leave: number | { 
 
             /**
 * @see \App\Http\Controllers\Api\V1\Lms\StudentLeaveApplicationController::destroy
- * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:260
+ * @see app/Http/Controllers/Api/V1/Lms/StudentLeaveApplicationController.php:258
  * @route '/api/v1/lms/leaves/{leave}'
  */
         destroyForm.delete = (args: { leave: number | { id: number } } | [leave: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

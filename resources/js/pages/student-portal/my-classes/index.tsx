@@ -1,4 +1,5 @@
-import { Head, Link } from "@inertiajs/react";
+import { Head, Link, usePage } from "@inertiajs/react";
+import type { SharedData } from "@/types";
 import { MainPageHeader } from "@/components/shared/page/MainPageHeader";
 import { Card, CardContent } from "@/components/ui/card";
 import { Users, BookOpen, Calendar, ArrowRight } from "lucide-react";
@@ -23,10 +24,12 @@ const STUDENT_MY_CLASSES_BREADCRUMBS = [
 ];
 
 const StudentMyClassesIndex = () => {
-useRegisterGuide(STUDENT_CLASSES_GUIDE);
+  useRegisterGuide(STUDENT_CLASSES_GUIDE);
+  const { auth } = usePage<SharedData>().props;
+  const effectiveUserId = auth?.effective_user?.id ?? auth?.user?.id;
 
   const { data, isLoading } = useQuery({
-    queryKey: ["lms-my-classes"],
+    queryKey: ["lms-my-classes", effectiveUserId],
     queryFn: () => lmsApi.classes.myClasses({ per_page: 50 }),
   });
 

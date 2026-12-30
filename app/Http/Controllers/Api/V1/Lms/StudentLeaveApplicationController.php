@@ -53,14 +53,15 @@ class StudentLeaveApplicationController extends BaseController
         $isOwn = (int) $currentUser->id === (int) $student_user->id
             || ($effectiveUser && (int) $effectiveUser->id === (int) $student_user->id);
 
-        // Check permission (admin, assigned teacher of class, or own student/parent)
-        $canManage = $isOwn
-            || $currentUser->isSuperAdmin()
+        // Check permission (admin, class teacher, or own student/parent)
+        $isStaff = $currentUser->isSuperAdmin()
             || $currentUser->hasAnyAbility(['manage_all_lms_classes', 'manage_all_attendance', 'manage_lms_enrollments'])
-            || AcademicScopeService::isUserAssignedToClass($currentUser, $lms_class);
+            || AcademicScopeService::isUserClassTeacher($currentUser, $lms_class);
+
+        $canManage = $isOwn || $isStaff;
 
         if (!$canManage) {
-            return $this->forbidden('You do not have permission to upload student leave applications.');
+            return $this->forbidden('Only a class teacher or administrator can upload class-level student leaves.');
         }
 
         $validated = $request->validate([
@@ -114,9 +115,6 @@ class StudentLeaveApplicationController extends BaseController
 
         $institutionId = (int) ($lms_class->institution_id ?? config('ems.default_institution_id', 1));
         $sessionId = (int) ($lms_class->session_id ?? $student_user->studentProfile?->session_id);
-        $isStaff = $currentUser->isSuperAdmin()
-            || $currentUser->hasAnyAbility(['manage_all_lms_classes', 'manage_all_attendance', 'manage_lms_enrollments'])
-            || AcademicScopeService::isUserAssignedToClass($currentUser, $lms_class);
 
         $status = $isStaff ? ($validated['status'] ?? 'approved') : 'pending';
         $autoMark = $isStaff ? filter_var($validated['auto_marked_attendance'] ?? ($documentCategory === 'leave'), FILTER_VALIDATE_BOOLEAN) : false;

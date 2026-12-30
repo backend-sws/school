@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from "react";
-import { Head } from "@inertiajs/react";
+import { Head, usePage } from "@inertiajs/react";
+import type { SharedData } from "@/types";
 import { useQuery } from "@tanstack/react-query";
 import { Megaphone, Search, Bell, Calendar, Eye, Loader2 } from "lucide-react";
 import api from "@/lib/api/api";
@@ -19,10 +20,12 @@ const breadcrumbs = [
 export default function StudentNoticesPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedNotice, setSelectedNotice] = useState<any>(null);
+  const { auth } = usePage<SharedData>().props;
+  const effectiveUserId = auth?.effective_user?.id ?? auth?.user?.id;
 
   // Fetch notices from the student-portal notices API
   const { data: response, isLoading } = useQuery({
-    queryKey: ["student-notices-list"],
+    queryKey: ["student-notices-list", effectiveUserId],
     queryFn: async () => {
       const res = await api.get("/student/notices");
       return res.data?.data ?? res.data ?? [];

@@ -454,8 +454,9 @@ return [
     */
     'landing_pages' => [
         'view_dashboard'   => 'dashboard', // admin / principal
-        'view_attendance'  => 'attendance.index', // staff (attendance)
-        'view_lms_courses' => 'lms.index', // staff (lms)
+        'view_attendance'  => 'dashboard', // teacher / staff dashboard
+        'view_lms_classes' => 'dashboard', // teacher / staff dashboard
+        'view_lms_courses' => 'dashboard', // staff (lms) -> teacher dashboard
         'view_my_students' => 'dashboard', // parent
         'portal'           => 'dashboard', // student / candidate
     ],

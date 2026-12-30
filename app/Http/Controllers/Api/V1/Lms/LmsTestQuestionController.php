@@ -29,13 +29,14 @@ class LmsTestQuestionController extends BaseController
 
     public function store(Request $request, int $lms_class_id, int $test_id): JsonResponse
     {
-        if (!LmsClass::userCanEditContentInClass($request->user(), $lms_class_id)) {
-            return $this->forbidden('You do not have permission to add questions.');
-        }
-
         $test = LmsTest::where('lms_class_id', $lms_class_id)->find($test_id);
         if (!$test) {
             return $this->error('Test not found.', 404);
+        }
+
+        $allocationId = $test->class_subject_allocation_id ? (int) $test->class_subject_allocation_id : null;
+        if (!LmsClass::userCanEditContentInAllocation($request->user(), $lms_class_id, $allocationId)) {
+            return $this->forbidden('You do not have permission to add questions for this subject.');
         }
 
         $validated = $request->validate([
@@ -55,8 +56,14 @@ class LmsTestQuestionController extends BaseController
 
     public function update(Request $request, int $lms_class_id, int $test_id, int $id): JsonResponse
     {
-        if (!LmsClass::userCanEditContentInClass($request->user(), $lms_class_id)) {
-            return $this->forbidden('You do not have permission to update questions.');
+        $test = LmsTest::where('lms_class_id', $lms_class_id)->find($test_id);
+        if (!$test) {
+            return $this->error('Test not found.', 404);
+        }
+
+        $allocationId = $test->class_subject_allocation_id ? (int) $test->class_subject_allocation_id : null;
+        if (!LmsClass::userCanEditContentInAllocation($request->user(), $lms_class_id, $allocationId)) {
+            return $this->forbidden('You do not have permission to update questions for this subject.');
         }
 
         $question = LmsTestQuestion::where('lms_test_id', $test_id)->find($id);
@@ -80,8 +87,14 @@ class LmsTestQuestionController extends BaseController
 
     public function destroy(Request $request, int $lms_class_id, int $test_id, int $id): JsonResponse
     {
-        if (!LmsClass::userCanEditContentInClass($request->user(), $lms_class_id)) {
-            return $this->forbidden('You do not have permission to delete questions.');
+        $test = LmsTest::where('lms_class_id', $lms_class_id)->find($test_id);
+        if (!$test) {
+            return $this->error('Test not found.', 404);
+        }
+
+        $allocationId = $test->class_subject_allocation_id ? (int) $test->class_subject_allocation_id : null;
+        if (!LmsClass::userCanEditContentInAllocation($request->user(), $lms_class_id, $allocationId)) {
+            return $this->forbidden('You do not have permission to delete questions for this subject.');
         }
 
         $question = LmsTestQuestion::where('lms_test_id', $test_id)->find($id);

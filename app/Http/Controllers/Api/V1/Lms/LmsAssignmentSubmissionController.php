@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\BaseController;
 use App\Models\LmsAssignment;
 use App\Models\LmsAssignmentSubmission;
 use App\Models\LmsClass;
+use App\Support\EffectiveStudentContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -22,10 +23,12 @@ class LmsAssignmentSubmissionController extends BaseController
             return $this->error('Assignment not found.', 404);
         }
 
-        $canGrade = LmsClass::userCanGradeInClass($request->user(), $lms_class_id);
+        $allocationId = $assignment->class_subject_allocation_id ? (int) $assignment->class_subject_allocation_id : null;
+        $canGrade = LmsClass::userCanEditContentInAllocation($request->user(), $lms_class_id, $allocationId);
         $query = $assignment->submissions()->with('user:id,name,email');
         if (! $canGrade) {
-            $query->where('user_id', $request->user()->id);
+            $effectiveUser = EffectiveStudentContext::getEffectiveUser($request->user());
+            $query->where('user_id', $effectiveUser ? $effectiveUser->id : $request->user()->id);
         }
 
         $submissions = $query->orderBy('submitted_at', 'desc')->get();
@@ -37,6 +40,11 @@ class LmsAssignmentSubmissionController extends BaseController
     {
         if (! LmsClass::userCanAccessForRead($request->user(), $lms_class_id)) {
             return $this->forbidden('You do not have permission to submit to this class.');
+        }
+
+        $effectiveUser = EffectiveStudentContext::getEffectiveUser($request->user());
+        if ($effectiveUser && (int) $effectiveUser->id !== (int) $request->user()->id) {
+            return $this->forbidden('Parents cannot submit assignments on behalf of a student.');
         }
 
         $assignment = LmsAssignment::where('lms_class_id', $lms_class_id)->find($assignment_id);
@@ -95,8 +103,14 @@ class LmsAssignmentSubmissionController extends BaseController
 
     public function update(Request $request, int $lms_class_id, int $assignment_id, int $submission_id): JsonResponse
     {
-        if (! LmsClass::userCanGradeInClass($request->user(), $lms_class_id)) {
-            return $this->forbidden('You do not have permission to grade submissions.');
+        $assignment = LmsAssignment::where('lms_class_id', $lms_class_id)->find($assignment_id);
+        if (! $assignment) {
+            return $this->error('Assignment not found.', 404);
+        }
+
+        $allocationId = $assignment->class_subject_allocation_id ? (int) $assignment->class_subject_allocation_id : null;
+        if (! LmsClass::userCanEditContentInAllocation($request->user(), $lms_class_id, $allocationId)) {
+            return $this->forbidden('You do not have permission to grade submissions for this subject.');
         }
 
         $submission = LmsAssignmentSubmission::where('lms_assignment_id', $assignment_id)

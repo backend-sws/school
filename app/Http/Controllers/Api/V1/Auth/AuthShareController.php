@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers\Api\V1\Auth;
 
+use App\Http\Controllers\Api\V1\Auth\ImpersonationController;
 use App\Models\User;
 use App\Support\EffectiveStudentContext;
+use App\Support\InstitutionContext;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Session;
 
 /**
  * Builds the auth payload shared to the frontend via Inertia.
@@ -26,8 +29,9 @@ class AuthShareController
         'core',       // user, role, roles, permissions
         'context',    // current_institution_id, current_organization_id/name
         'portal',     // portal_config, vapid_public_key
-        'effective',  // effective_user (parent → student switching)
-        'multiUser',  // has_multiple_users_same_email
+        'effective',      // effective_user (parent → student switching)
+        'multiUser',      // has_multiple_users_same_email
+        'impersonation',  // admin impersonation state & capability
     ];
 
     /**
@@ -45,6 +49,9 @@ class AuthShareController
             'portal_menu_permission' => 'portal',
             'parent_dashboard_permission' => 'view_my_students',
         ],
+        'has_staff_profile' => false,
+        'can_impersonate' => false,
+        'impersonation' => ['active' => false],
         'vapid_public_key' => null,
     ];
 
@@ -94,11 +101,17 @@ class AuthShareController
     {
         $institutionId = $user->activeInstitutionId();
 
+        $hasStaffProfile = $user->staffProfile()
+            ->withoutGlobalScope('institution_scope')
+            ->when($institutionId, fn ($q) => $q->where('institution_id', $institutionId))
+            ->exists();
+
         return [
             'user' => $user->toSafeArray(),
             'role' => $user->activeRoleKey($institutionId),
             'roles' => $user->resolveRolesWithContext()->toArray(),
             'permissions' => $user->resolveEffectivePermissionKeys($institutionId),
+            'has_staff_profile' => $hasStaffProfile,
         ];
     }
 
@@ -156,6 +169,35 @@ class AuthShareController
         return [
             'has_multiple_users_same_email' => $user->email
                 && User::where('email', $user->email)->count() > 1,
+        ];
+    }
+
+    /**
+     * Impersonation mode state and permission hint.
+     */
+    private static function buildImpersonation(User $user, ?Request $request): array
+    {
+        $impersonatorId = Session::get(ImpersonationController::SESSION_IMPERSONATOR_ID);
+        $institutionId = InstitutionContext::getActiveInstitutionId($user);
+
+        if ($impersonatorId) {
+            return [
+                'can_impersonate' => false,
+                'impersonation' => [
+                    'active' => true,
+                    'impersonator_id' => (int) $impersonatorId,
+                    'impersonator_name' => Session::get(ImpersonationController::SESSION_IMPERSONATOR_NAME),
+                    'impersonator_email' => Session::get(ImpersonationController::SESSION_IMPERSONATOR_EMAIL),
+                    'started_at' => Session::get(ImpersonationController::SESSION_IMPERSONATED_AT),
+                    'impersonated_user_name' => $user->name,
+                    'impersonated_role' => $user->activeRoleKey($institutionId),
+                ],
+            ];
+        }
+
+        return [
+            'can_impersonate' => ImpersonationController::userCanImpersonate($user, $institutionId),
+            'impersonation' => ['active' => false],
         ];
     }
 }

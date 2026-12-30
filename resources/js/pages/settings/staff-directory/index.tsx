@@ -25,7 +25,9 @@ import { useDepartments } from "@/hooks/useDepartments";
 import { useCollegeSubject } from "@/hooks/useSubjects";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Eye, Mail, Pencil, Plus, Trash2 } from "lucide-react";
+import { Eye, LogIn, Mail, Pencil, Plus, Trash2 } from "lucide-react";
+import { useAuth } from "@/hooks/use-can";
+import { startImpersonation } from "@/lib/impersonate";
 import { Link } from "@inertiajs/react";
 import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import { TooltipWrapper } from "@/components/shared/TooltipWrapper";
@@ -57,6 +59,7 @@ const CATEGORY_LABELS: Record<number, string> = {
 
 const StaffDirectoryIndex = () => {
   useRegisterGuide(STAFF_DIRECTORY_GUIDE);
+  const { auth } = useAuth();
   const queryClient = useQueryClient();
   const [deleteTarget, setDeleteTarget] = useState<{ id: number; name: string } | null>(null);
 
@@ -287,6 +290,18 @@ const StaffDirectoryIndex = () => {
                                 </Button>
                               </TooltipWrapper>
                             </PermissionGate>
+                            {auth?.can_impersonate && ((row as any).status === 1 || (row as any).is_active) && (
+                              <TooltipWrapper content="Login As Staff">
+                                <Button
+                                  size="icon-sm"
+                                  variant="ghost"
+                                  className="text-muted-foreground hover:text-emerald-600"
+                                  onClick={() => startImpersonation(Number(row.id), String((row as any).name ?? "Staff"))}
+                                >
+                                  <LogIn className="size-4" />
+                                </Button>
+                              </TooltipWrapper>
+                            )}
                             <PermissionGate can="update_users">
                               {(row as any).status === 2 && (
                                 <TooltipWrapper content="Resend Invitation">

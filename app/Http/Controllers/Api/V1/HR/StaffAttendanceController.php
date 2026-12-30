@@ -84,6 +84,15 @@ class StaffAttendanceController extends BaseController
                 'status' => $attendance ? $attendance->status : 'present', // Default to present
                 'leave_type_id' => $attendance ? $attendance->leave_type_id : null,
                 'remarks' => $attendance ? $attendance->remarks : null,
+                'source' => $attendance ? ($attendance->source ?? 'manual') : 'manual',
+                'check_in_at' => $attendance?->check_in_at?->toIso8601String(),
+                'check_in_time' => $attendance?->check_in_at?->format('h:i A'),
+                'check_in_distance_meters' => $attendance?->check_in_distance_meters,
+                'check_in_photo_url' => $attendance?->check_in_photo_url,
+                'check_out_at' => $attendance?->check_out_at?->toIso8601String(),
+                'check_out_time' => $attendance?->check_out_at?->format('h:i A'),
+                'check_out_distance_meters' => $attendance?->check_out_distance_meters,
+                'check_out_photo_url' => $attendance?->check_out_photo_url,
             ];
         });
 

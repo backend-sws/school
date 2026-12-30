@@ -188,4 +188,36 @@ class LmsClass extends Model
     {
         return self::userCanGradeInClass($user, $lmsClassId);
     }
+
+    /**
+     * Allocation-aware content edit & grading check.
+     * Admins and the Class Teacher can manage any subject allocation in the class;
+     * Subject Teachers can only manage/grade items belonging to their allocated subject room.
+     */
+    public static function userCanEditContentInAllocation($user, int $lmsClassId, ?int $allocationId = null): bool
+    {
+        if ($user->isSuperAdmin() || $user->hasAnyAbility(['manage_all_lms_classes', 'create_lms_classes', 'update_lms_classes', 'delete_lms_classes'])) {
+            return true;
+        }
+
+        $class = self::find($lmsClassId);
+        if (!$class) {
+            return false;
+        }
+
+        if (\App\Services\AcademicScopeService::isUserClassTeacher($user, $class)) {
+            return true;
+        }
+
+        if (!$allocationId || !$class->stream_id || !$class->session_id) {
+            return false;
+        }
+
+        return ClassSubjectAllocation::query()
+            ->where('id', $allocationId)
+            ->where('stream_id', $class->stream_id)
+            ->where('session_id', $class->session_id)
+            ->where('instructor_id', $user->id)
+            ->exists();
+    }
 }

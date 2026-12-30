@@ -52,13 +52,14 @@ class LmsAssignmentController extends BaseController
 
     public function store(Request $request, int $lms_class_id): JsonResponse
     {
-        if (!$request->user()->hasAbility('create_lms_classes') && !LmsClass::userCanEditContentInClass($request->user(), $lms_class_id)) {
-            return $this->forbidden('You do not have permission to create assignments.');
-        }
-
         $class = LmsClass::find($lms_class_id);
         if (!$class) {
             return $this->error('Class not found.', 404);
+        }
+
+        $allocationId = $request->filled('class_subject_allocation_id') ? (int) $request->input('class_subject_allocation_id') : null;
+        if (!LmsClass::userCanEditContentInAllocation($request->user(), $lms_class_id, $allocationId)) {
+            return $this->forbidden('You do not have permission to create assignments for this subject.');
         }
 
         $validated = $request->validate([
@@ -113,13 +114,14 @@ class LmsAssignmentController extends BaseController
 
     public function update(Request $request, int $lms_class_id, int $id): JsonResponse
     {
-        if (!$request->user()->hasAbility('update_lms_classes') && !LmsClass::userCanEditContentInClass($request->user(), $lms_class_id)) {
-            return $this->forbidden('You do not have permission to update assignments.');
-        }
-
         $assignment = LmsAssignment::where('lms_class_id', $lms_class_id)->find($id);
         if (!$assignment) {
             return $this->error('Assignment not found.', 404);
+        }
+
+        $allocationId = $assignment->class_subject_allocation_id ? (int) $assignment->class_subject_allocation_id : null;
+        if (!LmsClass::userCanEditContentInAllocation($request->user(), $lms_class_id, $allocationId)) {
+            return $this->forbidden('You do not have permission to update assignments for this subject.');
         }
 
         $validated = $request->validate([
@@ -141,13 +143,14 @@ class LmsAssignmentController extends BaseController
 
     public function destroy(Request $request, int $lms_class_id, int $id): JsonResponse
     {
-        if (!$request->user()->hasAbility('delete_lms_classes') && !LmsClass::userCanEditContentInClass($request->user(), $lms_class_id)) {
-            return $this->forbidden('You do not have permission to delete assignments.');
-        }
-
         $assignment = LmsAssignment::where('lms_class_id', $lms_class_id)->find($id);
         if (!$assignment) {
             return $this->error('Assignment not found.', 404);
+        }
+
+        $allocationId = $assignment->class_subject_allocation_id ? (int) $assignment->class_subject_allocation_id : null;
+        if (!LmsClass::userCanEditContentInAllocation($request->user(), $lms_class_id, $allocationId)) {
+            return $this->forbidden('You do not have permission to delete assignments for this subject.');
         }
 
         $assignment->delete();

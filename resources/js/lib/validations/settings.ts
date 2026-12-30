@@ -47,6 +47,34 @@ export const collegeProfileSchema = z.object({
   receipt_header: z.any().optional(),
   receipt_footer: z.any().optional(),
   admit_card_instructions: safeOptionalString(5000, "Admit card instructions"),
+  staff_self_attendance_enabled: z.any().optional(),
+  campus_latitude: z
+    .string()
+    .optional()
+    .or(z.literal(""))
+    .refine(
+      (val) => !val || (!Number.isNaN(Number(val)) && Number(val) >= -90 && Number(val) <= 90),
+      "Latitude must be between -90 and 90"
+    ),
+  campus_longitude: z
+    .string()
+    .optional()
+    .or(z.literal(""))
+    .refine(
+      (val) => !val || (!Number.isNaN(Number(val)) && Number(val) >= -180 && Number(val) <= 180),
+      "Longitude must be between -180 and 180"
+    ),
+  geofence_radius_meters: z
+    .string()
+    .optional()
+    .or(z.literal(""))
+    .refine(
+      (val) => !val || (/^\d+$/.test(val) && Number(val) >= 25 && Number(val) <= 5000),
+      "Radius must be between 25 and 5000 meters"
+    ),
+  require_live_photo: z.any().optional(),
+  allow_self_checkout: z.any().optional(),
+  half_day_after_time: z.string().optional().or(z.literal("")),
 });
 
 export type CollegeProfileFormValues = z.infer<typeof collegeProfileSchema>;

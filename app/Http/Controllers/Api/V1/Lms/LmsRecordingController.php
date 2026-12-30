@@ -38,13 +38,14 @@ class LmsRecordingController extends BaseController
 
     public function store(Request $request, int $lms_class_id): JsonResponse
     {
-        if (! $request->user()->hasAbility('create_lms_classes') && ! LmsClass::userCanEditContentInClass($request->user(), $lms_class_id)) {
-            return $this->forbidden('You do not have permission to add recordings.');
-        }
-
         $class = LmsClass::find($lms_class_id);
         if (! $class) {
             return $this->error('Class not found.', 404);
+        }
+
+        $allocationId = $request->filled('class_subject_allocation_id') ? (int) $request->input('class_subject_allocation_id') : null;
+        if (! LmsClass::userCanEditContentInAllocation($request->user(), $lms_class_id, $allocationId)) {
+            return $this->forbidden('You do not have permission to add recordings for this subject.');
         }
 
         $validated = $request->validate([
@@ -97,13 +98,14 @@ class LmsRecordingController extends BaseController
 
     public function update(Request $request, int $lms_class_id, int $id): JsonResponse
     {
-        if (! $request->user()->hasAbility('update_lms_classes') && ! LmsClass::userCanEditContentInClass($request->user(), $lms_class_id)) {
-            return $this->forbidden('You do not have permission to update recordings.');
-        }
-
         $recording = LmsRecording::where('lms_class_id', $lms_class_id)->find($id);
         if (! $recording) {
             return $this->error('Recording not found.', 404);
+        }
+
+        $allocationId = $recording->class_subject_allocation_id ? (int) $recording->class_subject_allocation_id : null;
+        if (! LmsClass::userCanEditContentInAllocation($request->user(), $lms_class_id, $allocationId)) {
+            return $this->forbidden('You do not have permission to update recordings for this subject.');
         }
 
         $validated = $request->validate([
@@ -126,13 +128,14 @@ class LmsRecordingController extends BaseController
 
     public function destroy(Request $request, int $lms_class_id, int $id): JsonResponse
     {
-        if (! $request->user()->hasAbility('delete_lms_classes') && ! LmsClass::userCanEditContentInClass($request->user(), $lms_class_id)) {
-            return $this->forbidden('You do not have permission to delete recordings.');
-        }
-
         $recording = LmsRecording::where('lms_class_id', $lms_class_id)->find($id);
         if (! $recording) {
             return $this->error('Recording not found.', 404);
+        }
+
+        $allocationId = $recording->class_subject_allocation_id ? (int) $recording->class_subject_allocation_id : null;
+        if (! LmsClass::userCanEditContentInAllocation($request->user(), $lms_class_id, $allocationId)) {
+            return $this->forbidden('You do not have permission to delete recordings for this subject.');
         }
 
         $recording->delete();

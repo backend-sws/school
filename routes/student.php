@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\LmsClass;
+use App\Support\EffectiveStudentContext;
 use App\Http\Controllers\Settings\PasswordController;
 use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Controllers\Settings\TwoFactorAuthenticationController;
@@ -66,8 +67,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         })->name('student-fees-history');
 
         Route::get('/my-classes', function () {
-            $user = Auth::user();
-            if ($user->hasAbility('view_my_lms_classes')) {
+            $authUser = Auth::user();
+            $user = EffectiveStudentContext::getEffectiveUser($authUser) ?? $authUser;
+            if ($user && ($authUser->hasAnyAbility(['view_my_lms_classes', 'student_portal_classes']) || $user->hasAbility('view_my_lms_classes'))) {
                 $classes = LmsClass::query()
                     ->where(function ($q) use ($user) {
                         $q->whereHas('enrollments', fn ($eq) => $eq->where('user_id', $user->id)->where('status', 'active'))
@@ -88,11 +90,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
             return Inertia::render('student-portal/my-classes/index');
         })->name('student-my-classes');
         Route::get('/my-classes/{id}', function () {
-            $user = Auth::user();
+            $authUser = Auth::user();
+            $user = EffectiveStudentContext::getEffectiveUser($authUser) ?? $authUser;
             $backHref = '/student-portal/my-classes';
             $backLabel = 'Back to My Classes';
 
-            if ($user && $user->hasAbility('view_my_lms_classes')) {
+            if ($user && ($authUser->hasAnyAbility(['view_my_lms_classes', 'student_portal_classes']) || $user->hasAbility('view_my_lms_classes'))) {
                 $classesCount = LmsClass::query()
                     ->where(function ($q) use ($user) {
                         $q->whereHas('enrollments', fn ($eq) => $eq->where('user_id', $user->id)->where('status', 'active'))
@@ -135,6 +138,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 'portal' => 'student',
             ]);
         })->name('student-my-class-room')->whereNumber('id');
+
+        Route::get('/results', function () {
+            return Inertia::render('student-portal/results/index');
+        })->name('student-results');
 
         Route::get('/exams/{exam}/marksheet', [\App\Http\Controllers\Examination\MarksheetController::class, 'studentView'])->name('student-marksheet');
 

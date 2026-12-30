@@ -496,7 +496,7 @@ changePassword.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => 
     changePassword.form = changePasswordForm
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\StudentAuthController::logout
- * @see app/Http/Controllers/Api/V1/Auth/StudentAuthController.php:462
+ * @see app/Http/Controllers/Api/V1/Auth/StudentAuthController.php:463
  * @route '/api/v1/student-auth/logout'
  */
 export const logout = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -511,7 +511,7 @@ logout.definition = {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\StudentAuthController::logout
- * @see app/Http/Controllers/Api/V1/Auth/StudentAuthController.php:462
+ * @see app/Http/Controllers/Api/V1/Auth/StudentAuthController.php:463
  * @route '/api/v1/student-auth/logout'
  */
 logout.url = (options?: RouteQueryOptions) => {
@@ -520,7 +520,7 @@ logout.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Api\V1\Auth\StudentAuthController::logout
- * @see app/Http/Controllers/Api/V1/Auth/StudentAuthController.php:462
+ * @see app/Http/Controllers/Api/V1/Auth/StudentAuthController.php:463
  * @route '/api/v1/student-auth/logout'
  */
 logout.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -530,7 +530,7 @@ logout.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Api\V1\Auth\StudentAuthController::logout
- * @see app/Http/Controllers/Api/V1/Auth/StudentAuthController.php:462
+ * @see app/Http/Controllers/Api/V1/Auth/StudentAuthController.php:463
  * @route '/api/v1/student-auth/logout'
  */
     const logoutForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -540,7 +540,7 @@ logout.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Api\V1\Auth\StudentAuthController::logout
- * @see app/Http/Controllers/Api/V1/Auth/StudentAuthController.php:462
+ * @see app/Http/Controllers/Api/V1/Auth/StudentAuthController.php:463
  * @route '/api/v1/student-auth/logout'
  */
         logoutForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

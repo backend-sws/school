@@ -39,13 +39,14 @@ class LmsAnnouncementController extends BaseController
 
     public function store(Request $request, int $lms_class_id): JsonResponse
     {
-        if (! $request->user()->hasAbility('create_lms_classes') && ! LmsClass::userCanEditContentInClass($request->user(), $lms_class_id)) {
-            return $this->forbidden('You do not have permission to create announcements.');
-        }
-
         $class = LmsClass::find($lms_class_id);
         if (! $class) {
             return $this->error('Class not found.', 404);
+        }
+
+        $allocationId = $request->filled('class_subject_allocation_id') ? (int) $request->input('class_subject_allocation_id') : null;
+        if (! LmsClass::userCanEditContentInAllocation($request->user(), $lms_class_id, $allocationId)) {
+            return $this->forbidden('You do not have permission to create announcements for this subject.');
         }
 
         $validated = $request->validate([
@@ -92,13 +93,14 @@ class LmsAnnouncementController extends BaseController
 
     public function update(Request $request, int $lms_class_id, int $id): JsonResponse
     {
-        if (! $request->user()->hasAbility('update_lms_classes') && ! LmsClass::userCanEditContentInClass($request->user(), $lms_class_id)) {
-            return $this->forbidden('You do not have permission to update announcements.');
-        }
-
         $announcement = LmsAnnouncement::where('lms_class_id', $lms_class_id)->find($id);
         if (! $announcement) {
             return $this->error('Announcement not found.', 404);
+        }
+
+        $allocationId = $announcement->class_subject_allocation_id ? (int) $announcement->class_subject_allocation_id : null;
+        if (! LmsClass::userCanEditContentInAllocation($request->user(), $lms_class_id, $allocationId)) {
+            return $this->forbidden('You do not have permission to update announcements for this subject.');
         }
 
         $validated = $request->validate([
@@ -115,13 +117,14 @@ class LmsAnnouncementController extends BaseController
 
     public function destroy(Request $request, int $lms_class_id, int $id): JsonResponse
     {
-        if (! $request->user()->hasAbility('delete_lms_classes') && ! LmsClass::userCanEditContentInClass($request->user(), $lms_class_id)) {
-            return $this->forbidden('You do not have permission to delete announcements.');
-        }
-
         $announcement = LmsAnnouncement::where('lms_class_id', $lms_class_id)->find($id);
         if (! $announcement) {
             return $this->error('Announcement not found.', 404);
+        }
+
+        $allocationId = $announcement->class_subject_allocation_id ? (int) $announcement->class_subject_allocation_id : null;
+        if (! LmsClass::userCanEditContentInAllocation($request->user(), $lms_class_id, $allocationId)) {
+            return $this->forbidden('You do not have permission to delete announcements for this subject.');
         }
 
         $announcement->delete();

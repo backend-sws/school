@@ -1,7 +1,9 @@
 import React, { useMemo } from 'react';
 import { MainPageHeader } from "@/components/shared/page/MainPageHeader";
 import { Head, Link, usePage } from "@inertiajs/react";
-import { Pencil, Eye, Users, UserPlus, Copy, Mail, Download, UserCheck, ShieldAlert, CheckCircle2, Receipt, GraduationCap, FileText, ChevronDown } from "lucide-react";
+import { Pencil, Eye, Users, UserPlus, Copy, Mail, Download, UserCheck, ShieldAlert, CheckCircle2, Receipt, GraduationCap, FileText, ChevronDown, LogIn } from "lucide-react";
+import { useAuth } from "@/hooks/use-can";
+import { startImpersonation } from "@/lib/impersonate";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -51,6 +53,7 @@ const ManageStudent = () => {
   const scopeType = (props as { institution?: { type?: string } }).institution?.type ?? null;
   const listConfig = getStudentListDisplayConfig(scopeType);
   const metadata = getMetadata("/students/manage");
+  const { auth } = useAuth();
   const queryClient = useQueryClient();
   const [studentFor360, setStudentFor360] = React.useState<{ id: number; name: string } | null>(null);
 
@@ -510,6 +513,18 @@ const ManageStudent = () => {
                               <GraduationCap className="size-4" />
                             </Button>
                           </TooltipWrapper>
+                          {auth?.can_impersonate && Boolean(val.status) && (
+                            <TooltipWrapper content="Login As Student">
+                              <Button
+                                size="icon-sm"
+                                variant="ghost"
+                                className="text-muted-foreground hover:text-emerald-600"
+                                onClick={() => startImpersonation(Number(val.id), String(val.name ?? "Student"))}
+                              >
+                                <LogIn className="size-4" />
+                              </Button>
+                            </TooltipWrapper>
+                          )}
                           <PermissionGate can="view_fee_particulars">
                             <TooltipWrapper content="View Fee Ledger">
                               <Link href={`/accounts/fee-hub/students?student=${val.id}`}>

@@ -25,7 +25,9 @@ import {
     CheckCheck,
     Check,
     X,
-    Filter
+    Filter,
+    MapPin,
+    Camera,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { PageContainer } from '@/components/shared/page/PageContainer';
@@ -62,6 +64,7 @@ export default function StaffAttendance() {
     const [searchQuery, setSearchQuery] = useState('');
     const [filterStatus, setFilterStatus] = useState<'all' | 'present' | 'absent' | 'half_day' | 'on_leave'>('all');
     const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
+    const [photoPreviewAtt, setPhotoPreviewAtt] = useState<any | null>(null);
 
     const fetchAttendance = async () => {
         setLoading(true);
@@ -537,6 +540,33 @@ export default function StaffAttendance() {
                                                                 {att.designation || 'Staff'}
                                                             </Badge>
                                                         </div>
+                                                        {(att.check_in_time || att.check_out_time) && (
+                                                            <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
+                                                                {att.check_in_time && (
+                                                                    <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700 border border-emerald-500/20">
+                                                                        <MapPin className="w-2.5 h-2.5" />
+                                                                        In {att.check_in_time}
+                                                                        {att.check_in_distance_meters !== null && att.check_in_distance_meters !== undefined ? ` (${att.check_in_distance_meters}m)` : ''}
+                                                                    </span>
+                                                                )}
+                                                                {att.check_out_time && (
+                                                                    <span className="inline-flex items-center gap-1 rounded-md bg-blue-500/10 px-1.5 py-0.5 text-[10px] font-medium text-blue-700 border border-blue-500/20">
+                                                                        Out {att.check_out_time}
+                                                                        {att.check_out_distance_meters !== null && att.check_out_distance_meters !== undefined ? ` (${att.check_out_distance_meters}m)` : ''}
+                                                                    </span>
+                                                                )}
+                                                                {(att.check_in_photo_url || att.check_out_photo_url) && (
+                                                                    <button
+                                                                        type="button"
+                                                                        onClick={() => setPhotoPreviewAtt(att)}
+                                                                        className="inline-flex items-center gap-1 rounded-md bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary hover:bg-primary/20 transition-colors cursor-pointer"
+                                                                    >
+                                                                        <Camera className="w-2.5 h-2.5" />
+                                                                        Selfie
+                                                                    </button>
+                                                                )}
+                                                            </div>
+                                                        )}
                                                     </div>
                                                 </div>
                                             </TableCell>
@@ -658,6 +688,68 @@ export default function StaffAttendance() {
                     </TabsContent>
                 </Tabs>
             </div>
+
+            <Dialog open={Boolean(photoPreviewAtt)} onOpenChange={(open) => !open && setPhotoPreviewAtt(null)}>
+                <DialogContent className="sm:max-w-lg">
+                    <DialogHeader>
+                        <DialogTitle>Self Check-In / Out Verification</DialogTitle>
+                        <DialogDescription>
+                            {photoPreviewAtt?.name} ({photoPreviewAtt?.employee_id || 'Staff'}) — {date}
+                        </DialogDescription>
+                    </DialogHeader>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-2">
+                        <div className="rounded-xl border p-3 space-y-2">
+                            <div className="flex items-center justify-between text-xs font-semibold">
+                                <span className="text-emerald-700">Check-In Photo</span>
+                                <span>{photoPreviewAtt?.check_in_time || '—'}</span>
+                            </div>
+                            {photoPreviewAtt?.check_in_photo_url ? (
+                                <img
+                                    src={photoPreviewAtt.check_in_photo_url}
+                                    alt="Check-in selfie"
+                                    className="w-full aspect-square object-cover rounded-lg border"
+                                />
+                            ) : (
+                                <div className="w-full aspect-square rounded-lg bg-muted/40 flex items-center justify-center text-xs text-muted-foreground">
+                                    No check-in photo
+                                </div>
+                            )}
+                            {photoPreviewAtt?.check_in_distance_meters !== null && photoPreviewAtt?.check_in_distance_meters !== undefined && (
+                                <div className="text-[11px] text-muted-foreground">
+                                    Campus distance: {photoPreviewAtt.check_in_distance_meters}m
+                                </div>
+                            )}
+                        </div>
+                        <div className="rounded-xl border p-3 space-y-2">
+                            <div className="flex items-center justify-between text-xs font-semibold">
+                                <span className="text-blue-700">Check-Out Photo</span>
+                                <span>{photoPreviewAtt?.check_out_time || '—'}</span>
+                            </div>
+                            {photoPreviewAtt?.check_out_photo_url ? (
+                                <img
+                                    src={photoPreviewAtt.check_out_photo_url}
+                                    alt="Check-out selfie"
+                                    className="w-full aspect-square object-cover rounded-lg border"
+                                />
+                            ) : (
+                                <div className="w-full aspect-square rounded-lg bg-muted/40 flex items-center justify-center text-xs text-muted-foreground">
+                                    No check-out photo
+                                </div>
+                            )}
+                            {photoPreviewAtt?.check_out_distance_meters !== null && photoPreviewAtt?.check_out_distance_meters !== undefined && (
+                                <div className="text-[11px] text-muted-foreground">
+                                    Campus distance: {photoPreviewAtt.check_out_distance_meters}m
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                    <DialogFooter>
+                        <Button type="button" variant="outline" onClick={() => setPhotoPreviewAtt(null)}>
+                            Close
+                        </Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
         </PageContainer>
     );
 }

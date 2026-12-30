@@ -40,13 +40,14 @@ class LmsTestController extends BaseController
 
     public function store(Request $request, int $lms_class_id): JsonResponse
     {
-        if (! $request->user()->hasAbility('create_lms_classes') && ! LmsClass::userCanEditContentInClass($request->user(), $lms_class_id)) {
-            return $this->forbidden('You do not have permission to create tests.');
-        }
-
         $class = LmsClass::find($lms_class_id);
         if (! $class) {
             return $this->error('Class not found.', 404);
+        }
+
+        $allocationId = $request->filled('class_subject_allocation_id') ? (int) $request->input('class_subject_allocation_id') : null;
+        if (! LmsClass::userCanEditContentInAllocation($request->user(), $lms_class_id, $allocationId)) {
+            return $this->forbidden('You do not have permission to create tests for this subject.');
         }
 
         $validated = $request->validate([
@@ -101,13 +102,14 @@ class LmsTestController extends BaseController
 
     public function update(Request $request, int $lms_class_id, int $id): JsonResponse
     {
-        if (! $request->user()->hasAbility('update_lms_classes') && ! LmsClass::userCanEditContentInClass($request->user(), $lms_class_id)) {
-            return $this->forbidden('You do not have permission to update tests.');
-        }
-
         $test = LmsTest::where('lms_class_id', $lms_class_id)->find($id);
         if (! $test) {
             return $this->error('Test not found.', 404);
+        }
+
+        $allocationId = $test->class_subject_allocation_id ? (int) $test->class_subject_allocation_id : null;
+        if (! LmsClass::userCanEditContentInAllocation($request->user(), $lms_class_id, $allocationId)) {
+            return $this->forbidden('You do not have permission to update tests for this subject.');
         }
 
         $validated = $request->validate([
@@ -129,13 +131,14 @@ class LmsTestController extends BaseController
 
     public function destroy(Request $request, int $lms_class_id, int $id): JsonResponse
     {
-        if (! $request->user()->hasAbility('delete_lms_classes') && ! LmsClass::userCanEditContentInClass($request->user(), $lms_class_id)) {
-            return $this->forbidden('You do not have permission to delete tests.');
-        }
-
         $test = LmsTest::where('lms_class_id', $lms_class_id)->find($id);
         if (! $test) {
             return $this->error('Test not found.', 404);
+        }
+
+        $allocationId = $test->class_subject_allocation_id ? (int) $test->class_subject_allocation_id : null;
+        if (! LmsClass::userCanEditContentInAllocation($request->user(), $lms_class_id, $allocationId)) {
+            return $this->forbidden('You do not have permission to delete tests for this subject.');
         }
 
         $test->delete();

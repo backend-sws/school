@@ -438,9 +438,10 @@ class StudentAuthController extends BaseController
             return $this->error("The old password you entered is incorrect.", 422);
         }
 
-        // 2. Update to New Password
+        // 2. Update to New Password & clear forced reset flag
         $user->update([
-            'password' => Hash::make($request->password)
+            'password' => Hash::make($request->password),
+            'system_generated_password' => false,
         ]);
 
         // 3. Optional: Logout from other devices (Audit log already handled globally)

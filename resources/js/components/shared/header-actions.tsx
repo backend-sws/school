@@ -8,7 +8,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { UserMenuContent } from "@/components/user-menu-content";
-import { UsersRound, Bell, Search } from "lucide-react";
+import { UsersRound, Bell, Search, UserCheck } from "lucide-react";
+import { ImpersonateUserModal } from "@/components/ImpersonateUserModal";
 import { useInitials } from "@/hooks/use-initials";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import R2Api from "@/lib/api/r2Api";
@@ -71,6 +72,7 @@ interface HeaderActionsProps {
  */
 export function HeaderActions({ compact = false, hideSearch = false }: HeaderActionsProps) {
   const [switchAccountOpen, setSwitchAccountOpen] = useState(false);
+  const [impersonateOpen, setImpersonateOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const { auth, can } = useAuth();
   const portalConfig = (auth as (Auth & { portal_config?: PortalConfig }) | null)?.portal_config;
@@ -143,6 +145,24 @@ export function HeaderActions({ compact = false, hideSearch = false }: HeaderAct
           <TooltipContent side="bottom" className="text-[10px] font-bold uppercase tracking-wider">Appearance</TooltipContent>
         </Tooltip>
 
+        {/* Impersonate Staff / Student */}
+        {auth?.can_impersonate && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setImpersonateOpen(true)}
+                className="size-9 shrink-0 rounded-xl text-muted-foreground/60 hover:bg-primary/5 hover:text-primary transition-all duration-300"
+                aria-label="Login As Staff or Student"
+              >
+                <UserCheck className="size-[1.15rem]" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom" className="text-[10px] font-bold uppercase tracking-wider">Login As User</TooltipContent>
+          </Tooltip>
+        )}
+
         {/* Switch account */}
         {canSwitchAccount && (
           <Tooltip>
@@ -205,6 +225,9 @@ export function HeaderActions({ compact = false, hideSearch = false }: HeaderAct
       </div>
 
       <CommandPalette open={searchOpen} setOpen={setSearchOpen} />
+      {auth?.can_impersonate && (
+        <ImpersonateUserModal open={impersonateOpen} onOpenChange={setImpersonateOpen} />
+      )}
     </>
   );
 }

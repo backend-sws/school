@@ -2,6 +2,7 @@ import { MobileNav } from "@/components/mobile-nav";
 import { AppShell } from "@/components/app-shell";
 import { AppSidebar } from "@/components/app-sidebar";
 import { AppSidebarHeader } from "@/components/app-sidebar-header";
+import { ImpersonationBanner } from "@/components/ImpersonationBanner";
 import { RealtimeNotificationsSubscriber } from "@/components/RealtimeNotificationsSubscriber";
 import { SidebarInset } from "@/components/ui/sidebar";
 import { type BreadcrumbItem } from "@/types";
@@ -28,6 +29,7 @@ export default function AppSidebarLayout({
           <PremiumBackground variant="mobile" orbOpacity={0.15} motifCount={8} />
         </div>
         <div className="relative z-10 flex flex-col h-full min-h-0">
+          <ImpersonationBanner />
           <AppSidebarHeader breadcrumbs={breadcrumbs} />
           <main className={cn("flex min-h-0 flex-1 flex-col overflow-y-auto bg-background/50 md:bg-background", CONTENT_CLASSES[pipeline.content])}>
             {children}

@@ -126,6 +126,7 @@ export const unifiedSidebarConfig: SidebarConfig = {
                 { title: "Classrooms", href: "/lms/classes", icon: Users, permission: "view_lms_classes", feature: "lms" },
                 { title: "Attendance", href: "/attendance", icon: UserCheck, permission: "view_attendance", feature: "academics" },
                 { title: "My Classes", href: "/student-portal/my-classes", icon: BookOpen, permission: "student_portal_classes", feature: "lms" },
+                { title: "Results & Exams", href: "/student-portal/results", icon: Award, permission: "student_portal_classes", feature: "academics" },
             ],
         },
         {

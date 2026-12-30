@@ -1,4 +1,6 @@
 import React from "react";
+import { usePage } from "@inertiajs/react";
+import type { SharedData } from "@/types";
 import { Bell, Loader2 } from "lucide-react";
 import Each from "@/components/Each";
 import { STUDENT_DASHBOARD_LABELS } from "@/constants/page/studentDashboard";
@@ -7,8 +9,11 @@ import api from "@/lib/api/api";
 import { index as noticesIndex } from "@/actions/App/Http/Controllers/Api/V1/StudentDashboard/StudentNoticeController";
 
 export const NoticeBoardCard = ({ className }: { className?: string }) => {
+  const { auth } = usePage<SharedData>().props;
+  const effectiveUserId = auth?.effective_user?.id ?? auth?.user?.id;
+
   const { data: noticesResponse, isLoading } = useQuery({
-    queryKey: ["student-notices"],
+    queryKey: ["student-notices", effectiveUserId],
     queryFn: () => api.get(noticesIndex.url()),
   });
 

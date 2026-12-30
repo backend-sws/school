@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Examination\MarksheetController::show
- * @see app/Http/Controllers/Examination/MarksheetController.php:25
+ * @see app/Http/Controllers/Examination/MarksheetController.php:26
  * @route '/examination/exams/{exam}/marksheet/{student}'
  */
 export const show = (args: { exam: number | { id: number }, student: number | { id: number } } | [exam: number | { id: number }, student: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\Examination\MarksheetController::show
- * @see app/Http/Controllers/Examination/MarksheetController.php:25
+ * @see app/Http/Controllers/Examination/MarksheetController.php:26
  * @route '/examination/exams/{exam}/marksheet/{student}'
  */
 show.url = (args: { exam: number | { id: number }, student: number | { id: number } } | [exam: number | { id: number }, student: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -46,7 +46,7 @@ show.url = (args: { exam: number | { id: number }, student: number | { id: numbe
 
 /**
 * @see \App\Http\Controllers\Examination\MarksheetController::show
- * @see app/Http/Controllers/Examination/MarksheetController.php:25
+ * @see app/Http/Controllers/Examination/MarksheetController.php:26
  * @route '/examination/exams/{exam}/marksheet/{student}'
  */
 show.get = (args: { exam: number | { id: number }, student: number | { id: number } } | [exam: number | { id: number }, student: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -55,7 +55,7 @@ show.get = (args: { exam: number | { id: number }, student: number | { id: numbe
 })
 /**
 * @see \App\Http\Controllers\Examination\MarksheetController::show
- * @see app/Http/Controllers/Examination/MarksheetController.php:25
+ * @see app/Http/Controllers/Examination/MarksheetController.php:26
  * @route '/examination/exams/{exam}/marksheet/{student}'
  */
 show.head = (args: { exam: number | { id: number }, student: number | { id: number } } | [exam: number | { id: number }, student: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -65,7 +65,7 @@ show.head = (args: { exam: number | { id: number }, student: number | { id: numb
 
     /**
 * @see \App\Http\Controllers\Examination\MarksheetController::show
- * @see app/Http/Controllers/Examination/MarksheetController.php:25
+ * @see app/Http/Controllers/Examination/MarksheetController.php:26
  * @route '/examination/exams/{exam}/marksheet/{student}'
  */
     const showForm = (args: { exam: number | { id: number }, student: number | { id: number } } | [exam: number | { id: number }, student: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -75,7 +75,7 @@ show.head = (args: { exam: number | { id: number }, student: number | { id: numb
 
             /**
 * @see \App\Http\Controllers\Examination\MarksheetController::show
- * @see app/Http/Controllers/Examination/MarksheetController.php:25
+ * @see app/Http/Controllers/Examination/MarksheetController.php:26
  * @route '/examination/exams/{exam}/marksheet/{student}'
  */
         showForm.get = (args: { exam: number | { id: number }, student: number | { id: number } } | [exam: number | { id: number }, student: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -84,7 +84,7 @@ show.head = (args: { exam: number | { id: number }, student: number | { id: numb
         })
             /**
 * @see \App\Http\Controllers\Examination\MarksheetController::show
- * @see app/Http/Controllers/Examination/MarksheetController.php:25
+ * @see app/Http/Controllers/Examination/MarksheetController.php:26
  * @route '/examination/exams/{exam}/marksheet/{student}'
  */
         showForm.head = (args: { exam: number | { id: number }, student: number | { id: number } } | [exam: number | { id: number }, student: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

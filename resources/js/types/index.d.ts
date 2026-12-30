@@ -22,6 +22,17 @@ export interface Auth {
   role: string;
   roles: Role[];
   permissions: string[];
+  has_staff_profile?: boolean;
+  can_impersonate?: boolean;
+  impersonation?: {
+    active: boolean;
+    impersonator_id?: number;
+    impersonator_name?: string | null;
+    impersonator_email?: string | null;
+    started_at?: string | null;
+    impersonated_user_name?: string | null;
+    impersonated_role?: string | null;
+  };
   current_institution_id?: number | null;
   current_organization_id?: number | null;
   current_organization_name?: string | null;

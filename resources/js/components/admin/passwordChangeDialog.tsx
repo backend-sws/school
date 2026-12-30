@@ -10,14 +10,35 @@ import AuthApi from "@/lib/api/student/AuthApi";
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-
+import { z } from "zod";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
-import {
-  ChangePasswordInput,
-  changePasswordSchema,
-} from "@/lib/validations/changePassword";
+import { toast } from "sonner";
+import { safeStringRefine, SAFE_STRING_MESSAGE } from "@/lib/validations/common";
 import { ModalDialog } from "../shared/Modal";
+
+const studentChangePasswordSchema = z
+  .object({
+    old_password: z
+      .string()
+      .min(6, "Current password is required")
+      .refine(safeStringRefine, SAFE_STRING_MESSAGE),
+    password: z
+      .string()
+      .min(8, "Password must be at least 8 characters")
+      .refine(safeStringRefine, SAFE_STRING_MESSAGE),
+    password_confirmation: z
+      .string()
+      .min(8, "Confirm password is required")
+      .refine(safeStringRefine, SAFE_STRING_MESSAGE),
+  })
+  .refine((data) => data.password === data.password_confirmation, {
+    message: "Passwords do not match",
+    path: ["password_confirmation"],
+  });
+
+type StudentChangePasswordInput = z.infer<typeof studentChangePasswordSchema>;
+
 interface ChangePasswordDialogProps {
   open: boolean;
   onClose: (open: boolean) => void;
@@ -34,24 +55,25 @@ export default function ChangePasswordDialog({
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors },
     reset,
-  } = useForm<ChangePasswordInput>({
-    resolver: zodResolver(changePasswordSchema),
+  } = useForm<StudentChangePasswordInput>({
+    resolver: zodResolver(studentChangePasswordSchema),
   });
 
   const mutation = useMutation({
-    mutationFn: (data: ChangePasswordInput, isSubmitting) =>
-      AuthApi.ChangePassword(data),
+    mutationFn: (payload: StudentChangePasswordInput) =>
+      AuthApi.ChangePassword(payload),
     onSuccess: (response: any) => {
-      if (!response.success) {
-        setFormError(response.message || "Password change failed");
+      const ok = response?.success ?? response?.data?.success ?? true;
+      if (!ok) {
+        setFormError(response?.message || "Password change failed");
         return;
       }
 
+      toast.success(response?.message || "Password changed successfully");
       reset();
       onClose(false);
-
       setFormError(null);
     },
     onError: (error: any) => {
@@ -63,9 +85,9 @@ export default function ChangePasswordDialog({
     },
   });
 
-  const onSubmit = (data: ChangePasswordInput) => {
+  const onSubmit = (formData: StudentChangePasswordInput) => {
     setFormError(null);
-    mutation.mutate(data);
+    mutation.mutate(formData);
   };
 
   return (
@@ -74,10 +96,9 @@ export default function ChangePasswordDialog({
       open={open}
       onClose={onClose}
       handleSubmit={handleSubmit(onSubmit)}
-      isLoading={isSubmitting}
+      isLoading={mutation.isPending}
       submitLabel="Change Password"
       className="sm:max-w-2xl"
-      // disabled={isSubmitting}
     >
       {/* Old Password */}
       <div className="space-y-2">

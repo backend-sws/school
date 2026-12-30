@@ -40,21 +40,7 @@ class StudentNoticeController extends BaseController
          * - Notices marked for 'all'
          * - OR Targeted notices matching student's stream_id and session_id
          */
-        $notices = Notice::where('is_published', true)
-            ->where('final_publish', true)
-            ->where(function ($query) {
-                $query->whereNull('expired_at')
-                      ->orWhere('expired_at', '>', now());
-            })
-            ->where(function ($query) use ($profile) {
-                // Case 1: Target is 'all'
-                $query->where('target_type', 'all')
-                // Case 2: Specific Targets
-                ->orWhereHas('targets', function ($subQuery) use ($profile) {
-                    $subQuery->where('stream_id', $profile->stream_id)
-                             ->where('session_id', $profile->session_id);
-                });
-            })
+        $notices = $this->baseScopedQuery($profile)
             ->orderBy('published_at', 'desc')
             ->get();
 
@@ -93,10 +79,37 @@ class StudentNoticeController extends BaseController
      */
     public function show($id)
     {
-        $notice = Notice::where('is_published', true)
-            ->where('final_publish', true)
-            ->findOrFail($id);
+        $user = EffectiveStudentContext::getEffectiveUser(Auth::user());
+        if (! $user) {
+            return $this->error('Unauthorized.', 401);
+        }
+        $profile = $user->studentProfile;
+
+        if (!$profile) {
+            return $this->error("Student profile not found.", 404);
+        }
+
+        $notice = $this->baseScopedQuery($profile)->findOrFail($id);
 
         return $this->successWithMap($notice, 'passthrough');
+    }
+
+    private function baseScopedQuery($profile)
+    {
+        return Notice::where('is_published', true)
+            ->where('final_publish', true)
+            ->where(function ($query) {
+                $query->whereNull('expired_at')
+                    ->orWhere('expired_at', '>', now());
+            })
+            ->where(function ($query) use ($profile) {
+                // Case 1: Target is 'all'
+                $query->where('target_type', 'all')
+                    // Case 2: Specific Targets
+                    ->orWhereHas('targets', function ($subQuery) use ($profile) {
+                        $subQuery->where('stream_id', $profile->stream_id)
+                            ->where('session_id', $profile->session_id);
+                    });
+            });
     }
 }

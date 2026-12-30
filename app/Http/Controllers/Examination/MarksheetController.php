@@ -7,6 +7,7 @@ use App\Models\Exam;
 use App\Models\StudentProfile;
 use App\Services\AcademicScopeService;
 use App\Services\ExaminationService;
+use App\Support\EffectiveStudentContext;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -64,9 +65,13 @@ class MarksheetController extends Controller
      */
     public function studentView(Exam $exam)
     {
-        $user = auth()->user();
-        $student = StudentProfile::where('user_id', $user->id)->firstOrFail();
+        $effectiveUser = EffectiveStudentContext::getEffectiveUser(auth()->user());
+        $student = StudentProfile::where('user_id', $effectiveUser->id)->firstOrFail();
         $student->load(['user', 'lmsAllocations.lmsClass', 'institution']);
+
+        if ($exam->institution_id && $student->institution_id && (int) $exam->institution_id !== (int) $student->institution_id) {
+            abort(403, 'You do not have permission to view this marksheet.');
+        }
 
         // Only allow viewing if published
         if (!$exam->is_published) {
