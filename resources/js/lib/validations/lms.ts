@@ -82,6 +82,9 @@ export const LmsTestSchema = z.object({
   description: safeOptionalString(5000, "Description"),
   duration_minutes: z.union([z.literal(""), z.coerce.number().min(0)]).optional(),
   max_attempts: z.union([z.literal(""), z.coerce.number().min(1)]).optional(),
+  available_from: safeOptionalString(50, "Available from"),
+  available_until: safeOptionalString(50, "Available until"),
+  shuffle_questions: z.boolean().optional(),
 });
 export type LmsTestFormValues = z.infer<typeof LmsTestSchema>;
 

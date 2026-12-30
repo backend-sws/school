@@ -7,6 +7,7 @@ use App\Models\LmsClass;
 use App\Models\LmsClassEnrollment;
 use App\Models\LmsTest;
 use App\Notifications\LmsTestCreatedNotification;
+use App\Support\EffectiveStudentContext;
 use App\Traits\DispatchesRealtimeNotifications;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -26,17 +27,49 @@ class LmsTestController extends BaseController
             return $this->error('Class not found.', 404);
         }
 
+        $user = $request->user();
+        $effectiveUser = EffectiveStudentContext::getEffectiveUser($user) ?? $user;
+
         $query = LmsTest::query()
             ->where('lms_class_id', $lms_class_id)
-            ->with(['createdBy:id,name'])
-            ->withCount('questions')
+            ->with([
+                'createdBy:id,name',
+                'attempts' => fn ($q) => $q->where('user_id', $effectiveUser->id)->orderByDesc('id'),
+            ])
+            ->withCount([
+                'questions',
+                'attempts as submissions_count' => fn ($q) => $q->whereIn('status', ['submitted', 'graded']),
+            ])
+            ->withSum('questions', 'points')
             ->orderBy('sort_order');
 
         if ($request->filled('allocation_id')) {
             $query->where('class_subject_allocation_id', (int) $request->allocation_id);
         }
 
-        return $this->paginatedWithMap($query->paginate($request->input('per_page', 15)), 'passthrough');
+        $paginated = $query->paginate($request->input('per_page', 15));
+        $paginated->getCollection()->transform(function (LmsTest $test) {
+            $myAttempts = $test->attempts ?? collect();
+            $completed = $myAttempts->whereIn('status', ['submitted', 'graded']);
+            $latest = $myAttempts->first();
+
+            $test->setAttribute('total_points', (float) ($test->questions_sum_points ?? 0));
+            $test->setAttribute('my_attempts_count', $myAttempts->count());
+            $test->setAttribute('my_latest_attempt', $latest ? [
+                'id' => $latest->id,
+                'status' => $latest->status,
+                'score' => $latest->score !== null ? (float) $latest->score : null,
+                'submitted_at' => $latest->submitted_at?->toIso8601String(),
+                'graded_at' => $latest->graded_at?->toIso8601String(),
+                'feedback' => $latest->feedback,
+            ] : null);
+            $test->setAttribute('my_best_score', $completed->isNotEmpty() ? (float) $completed->max('score') : null);
+            $test->unsetRelation('attempts');
+
+            return $test;
+        });
+
+        return $this->paginatedWithMap($paginated, 'passthrough');
     }
 
     public function store(Request $request, int $lms_class_id): JsonResponse
@@ -57,7 +90,7 @@ class LmsTestController extends BaseController
             'duration_minutes' => 'nullable|integer|min:0',
             'max_attempts' => 'nullable|integer|min:1',
             'available_from' => 'nullable|date',
-            'available_until' => 'nullable|date',
+            'available_until' => 'nullable|date|after_or_equal:available_from',
             'shuffle_questions' => 'nullable|boolean',
             'sort_order' => 'nullable|integer|min:0',
             'class_subject_allocation_id' => 'nullable|exists:class_subject_allocations,id',
@@ -96,6 +129,11 @@ class LmsTestController extends BaseController
         $test = LmsTest::where('lms_class_id', $lms_class_id)->with(['questions', 'createdBy:id,name'])->find($id);
         if (! $test) {
             return $this->error('Test not found.', 404);
+        }
+
+        $allocationId = $test->class_subject_allocation_id ? (int) $test->class_subject_allocation_id : null;
+        if (! LmsClass::userCanEditContentInAllocation($request->user(), $lms_class_id, $allocationId)) {
+            $test->questions->each->makeHidden('correct_answer');
         }
 
         return $this->successWithMap($test, 'passthrough');

@@ -16,15 +16,26 @@ class LmsTestAttempt extends Model
         'submitted_at',
         'score',
         'answers_snapshot',
+        'question_scores',
+        'feedback',
+        'graded_by',
+        'graded_at',
         'status',
     ];
 
     protected $casts = [
         'started_at' => 'datetime',
         'submitted_at' => 'datetime',
+        'graded_at' => 'datetime',
         'score' => 'decimal:2',
         'answers_snapshot' => 'array',
+        'question_scores' => 'array',
     ];
+
+    public function grader(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'graded_by');
+    }
 
     public function lmsTest(): BelongsTo
     {

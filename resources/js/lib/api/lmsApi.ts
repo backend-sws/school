@@ -85,10 +85,14 @@ const lmsApi = {
     // Attempts
     myAttempts: (classId: string | number, testId: string | number) =>
       api.get(`${BASE}/classes/${classId}/tests/${testId}/attempts`),
+    allAttempts: (classId: string | number, testId: string | number) =>
+      api.get(`${BASE}/classes/${classId}/tests/${testId}/attempts/all`),
     startAttempt: (classId: string | number, testId: string | number) =>
       api.post(`${BASE}/classes/${classId}/tests/${testId}/attempts`),
     submitAttempt: (classId: string | number, testId: string | number, attemptId: string | number, data: Record<string, unknown>) =>
       api.patch(`${BASE}/classes/${classId}/tests/${testId}/attempts/${attemptId}/submit`, data),
+    gradeAttempt: (classId: string | number, testId: string | number, attemptId: string | number, data: Record<string, unknown>) =>
+      api.patch(`${BASE}/classes/${classId}/tests/${testId}/attempts/${attemptId}/grade`, data),
   },
   liveSessions: {
     index: (classId: string | number, params?: Record<string, unknown>) =>

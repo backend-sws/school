@@ -28,11 +28,20 @@ import { Badge } from "@/components/ui/badge";
 import { ImmersiveBuilderLayout, ImmersiveBuilderStat } from "../shared/ImmersiveBuilderLayout";
 
 /**
- * Utility to strip HTML tags from a string
+ * Safely convert stored HTML from legacy question editor into readable plain text
  */
 function stripHtml(html: string) {
     if (!html) return "";
-    return html.replace(/<[^>]*>?/gm, '');
+    return html
+        .replace(/<\s*br\s*\/?>/gi, "\n")
+        .replace(/<\/(p|div|li|h[1-6])>/gi, "\n")
+        .replace(/<[^>]*>?/gm, "")
+        .replace(/&nbsp;/g, " ")
+        .replace(/&amp;/g, "&")
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
 }
 
 interface LmsTestQuestionManagerProps {
@@ -281,7 +290,10 @@ const QuestionEditor = ({
                     <ControlledFormComponent
                         name="question_text"
                         label="Define your question"
-                        type={FORM_TYPE.EDITOR}
+                        type={FORM_TYPE.TEXTAREA}
+                        placeholder="Enter your question..."
+                        rows={4}
+                        className="rounded-2xl border-border focus:border-primary bg-background font-medium text-sm min-h-[120px]"
                         control={control}
                         required
                     />
@@ -395,7 +407,7 @@ export function LmsTestQuestionManager({ open, onClose, classId, testId, testTit
     const totalPoints = useMemo(() => questions.reduce((sum: number, q: any) => sum + (Number(q.points) || 0), 0), [questions]);
 
     // --- Form Setup ---
-    const { handleSubmit, control, reset, watch, formState: { isDirty } } = useForm<LmsTestQuestionFormValues>({
+    const { handleSubmit, control, reset, watch, setValue, formState: { isDirty } } = useForm<LmsTestQuestionFormValues>({
         resolver: zodResolver(LmsTestQuestionSchema) as any,
         defaultValues: {
             question_text: "",
@@ -408,16 +420,25 @@ export function LmsTestQuestionManager({ open, onClose, classId, testId, testTit
         mode: "onChange",
     });
 
-    const { fields, append, remove } = useFieldArray({ control, name: "options" });
+    const { fields, append, remove, replace } = useFieldArray({ control, name: "options" });
     const questionType = watch("type");
     const optionsWatch = watch("options") as { key: string; text: string }[];
+
+    const handleRemoveOption = (index: number) => {
+        const current = (optionsWatch || []).filter((_, i) => i !== index).map((opt, idx) => ({
+            key: String.fromCharCode(65 + idx),
+            text: opt.text || "",
+        }));
+        replace(current);
+        setValue("correct_answer", "", { shouldDirty: true });
+    };
 
     // Sync form with selection
     useEffect(() => {
         if (selectedQuestion) {
             reset({
                 ...selectedQuestion,
-                question_text: selectedQuestion.question_text || "",
+                question_text: stripHtml(selectedQuestion.question_text || ""),
                 type: selectedQuestion.type || "mcq",
                 options: selectedQuestion.options || [],
                 correct_answer: selectedQuestion.correct_answer || "",
@@ -471,7 +492,7 @@ export function LmsTestQuestionManager({ open, onClose, classId, testId, testTit
     const duplicateMutation = useMutation({
         mutationFn: (q: any) => lmsApi.tests.storeQuestion(classId, testId, {
             ...q,
-            question_text: `${q.question_text} (Copy)`,
+            question_text: `${stripHtml(q.question_text || "")} (Copy)`,
             sort_order: questions.length
         }),
         onSuccess: () => {
@@ -588,7 +609,7 @@ export function LmsTestQuestionManager({ open, onClose, classId, testId, testTit
                     questionType={questionType}
                     fields={fields}
                     appendOption={append}
-                    removeOption={remove}
+                    removeOption={handleRemoveOption}
                     options={optionsWatch || []}
                 />
             ) : (

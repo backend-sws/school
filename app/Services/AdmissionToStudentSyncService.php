@@ -173,7 +173,7 @@ class AdmissionToStudentSyncService
         $result = app(GuardianService::class)->resolveOrCreateAndLinkToStudent(
             $app->institution_id,
             $app->email,
-            $app->mobile,
+            $app->father_mobile ?: $app->mobile,
             $guardianName,
             (int) $app->user_id,
             $relation

@@ -42,7 +42,7 @@ class FamilyFeeService
 
     /**
      * Resolve all sibling User models for a given anchor student within an institution.
-     * Matches via guardian_students pivot AND via matching father_mobile on student_profiles.
+     * Matches ONLY via normalized father_mobile on student_profiles (never by email or legacy email-linked guardians).
      *
      * @return array{parent: array<string, mixed>, students: Collection<int, User>}
      */
@@ -55,48 +55,27 @@ class FamilyFeeService
         $parentMobile = $anchorStudent->studentProfile?->father_mobile ?: null;
         $parentEmail = null;
 
-        // 1. Guardian pivot records in this institution
-        $guardians = Guardian::query()
+        // Metadata fallback only (never expand siblings from guardian_students, which may contain legacy email-linked rows)
+        $primaryGuardian = $anchorStudent->guardians
             ->where('institution_id', $institutionId)
-            ->whereHas('students', fn ($q) => $q->where('users.id', $anchorStudent->id))
-            ->with(['students' => fn ($q) => $q->where('status', 1)])
-            ->get();
-
-        $mobilesToMatch = collect();
-        if (strlen(self::normalizeMobile($parentMobile)) >= 10) {
-            $mobilesToMatch->push(self::normalizeMobile($parentMobile));
-        }
-
-        foreach ($guardians as $guardian) {
-            if (!$parentName && $guardian->name) {
-                $parentName = $guardian->name;
+            ->first();
+        if ($primaryGuardian) {
+            if (!$parentName && $primaryGuardian->name) {
+                $parentName = $primaryGuardian->name;
             }
-            if (!$parentMobile && $guardian->mobile) {
-                $parentMobile = $guardian->mobile;
-            }
-            if (!$parentEmail && $guardian->email) {
-                $parentEmail = $guardian->email;
-            }
-            if ($guardian->mobile && strlen(self::normalizeMobile($guardian->mobile)) >= 10) {
-                $mobilesToMatch->push(self::normalizeMobile($guardian->mobile));
-            }
-            foreach ($guardian->students as $st) {
-                $studentIds->push($st->id);
+            if (!$parentEmail && $primaryGuardian->email) {
+                $parentEmail = $primaryGuardian->email;
             }
         }
 
-        // 2. Same normalized father_mobile in the same institution
-        $mobilesToMatch = $mobilesToMatch->filter()->unique()->values();
-        if ($mobilesToMatch->isNotEmpty()) {
+        // Match siblings strictly by normalized father_mobile in the same institution
+        $normFatherMobile = self::normalizeMobile($parentMobile);
+        if (strlen($normFatherMobile) >= 10) {
             $matchedUserIds = StudentProfile::withoutGlobalScopes()
                 ->where('institution_id', $institutionId)
                 ->whereNotNull('father_mobile')
                 ->where('father_mobile', '!=', '')
-                ->where(function ($q) use ($mobilesToMatch) {
-                    foreach ($mobilesToMatch as $last10) {
-                        $q->orWhere('father_mobile', 'like', "%{$last10}");
-                    }
-                })
+                ->where('father_mobile', 'like', "%{$normFatherMobile}")
                 ->whereHas('user', fn ($uq) => $uq->where('status', 1))
                 ->pluck('user_id');
 
@@ -127,6 +106,7 @@ class FamilyFeeService
 
     /**
      * Resolve all family students accessible to a logged-in Parent / Student portal user.
+     * Matches siblings strictly by normalized father_mobile on student_profiles.
      *
      * @return array{parent: array<string, mixed>, students: Collection<int, User>}
      */
@@ -137,48 +117,43 @@ class FamilyFeeService
         $parentMobile = null;
         $parentEmail = $portalUser->email;
 
-        // 1. Direct verified guardian records owned by this user
-        $guardianRecords = $portalUser->guardianRecords()
-            ->where('institution_id', $institutionId)
-            ->with(['students' => fn ($q) => $q->where('status', 1)->whereHas('studentProfile')])
-            ->get();
-
         $mobilesToMatch = collect();
 
-        foreach ($guardianRecords as $guardian) {
-            if (!$parentName && $guardian->name) {
-                $parentName = $guardian->name;
-            }
-            if (!$parentMobile && $guardian->mobile) {
-                $parentMobile = $guardian->mobile;
-            }
-            if ($guardian->mobile && strlen(self::normalizeMobile($guardian->mobile)) >= 10) {
-                $mobilesToMatch->push(self::normalizeMobile($guardian->mobile));
-            }
-            foreach ($guardian->students as $st) {
-                $studentIds->push($st->id);
-            }
-        }
-
-        // 2. Fallback / expansion via active effective student context
+        // 1. Primary source: active effective student's father_mobile
         $effectiveStudent = EffectiveStudentContext::getEffectiveUser($portalUser);
         if ($effectiveStudent && $effectiveStudent->studentProfile) {
             $studentIds->push($effectiveStudent->id);
             $effectiveStudent->loadMissing('studentProfile');
             $fatherMobile = $effectiveStudent->studentProfile?->father_mobile;
-            if (!$parentName) {
-                $parentName = $effectiveStudent->studentProfile?->father_name ?: $portalUser->name;
-            }
-            if (!$parentMobile && $fatherMobile) {
-                $parentMobile = $fatherMobile;
-            }
+            $parentName = $effectiveStudent->studentProfile?->father_name ?: $portalUser->name;
+            $parentMobile = $fatherMobile;
             $norm = self::normalizeMobile($fatherMobile);
             if (strlen($norm) >= 10) {
                 $mobilesToMatch->push($norm);
             }
         }
 
-        // 3. Also pull verified-guardian siblings and same father_mobile siblings in this institution
+        // 2. Fallback if no father_mobile on effective student: guardian record mobile (never expand by email)
+        if ($mobilesToMatch->isEmpty()) {
+            $guardianRecords = $portalUser->guardianRecords()
+                ->where('institution_id', $institutionId)
+                ->get();
+
+            foreach ($guardianRecords as $guardian) {
+                if (!$parentName && $guardian->name) {
+                    $parentName = $guardian->name;
+                }
+                if (!$parentMobile && $guardian->mobile) {
+                    $parentMobile = $guardian->mobile;
+                }
+                $norm = self::normalizeMobile($guardian->mobile);
+                if (strlen($norm) >= 10) {
+                    $mobilesToMatch->push($norm);
+                }
+            }
+        }
+
+        // 3. Match siblings in this institution strictly by normalized father_mobile
         $mobilesToMatch = $mobilesToMatch->filter()->unique()->values();
         if ($mobilesToMatch->isNotEmpty()) {
             $matchedUserIds = StudentProfile::withoutGlobalScopes()
